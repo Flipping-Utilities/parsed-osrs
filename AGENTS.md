@@ -215,3 +215,19 @@ GAME=osrs npm run start
 # RS3
 GAME=rs3 DB_PATH_RS3=data/database-rs3.sqlite npm run start
 ```
+
+## Daily refresh on Coolify
+
+The data in `data/` is refreshed daily by a Coolify app built from `Dockerfile.cron`
+(project "flipping utilities", app `wiki-scraper-cron`). The container idles; a Coolify scheduled
+task runs `scripts/daily-publish.sh` at 06:00 UTC, which:
+
+1. syncs a shallow checkout of `main` on the `/state` volume,
+2. runs the OSRS then RS3 pipeline against the SQLite DBs in `/state/db/`
+   (the redirect/alias sweep only runs on Mondays),
+3. commits `data/` as `update - YYYY/MM/DD` and pushes to `main` with a write deploy key
+   (`GIT_DEPLOY_KEY_B64`).
+
+Each dump re-fetches pages edited on the wiki since the previous dump (`list=recentchanges`,
+see `refresh-changed-pages.ts`); if the previous dump is older than 25 days every page is
+re-fetched instead. To run it by hand, execute the scheduled task from Coolify.

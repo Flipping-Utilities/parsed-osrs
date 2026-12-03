@@ -1,0 +1,48 @@
+# syntax=docker/dockerfile:1.6
+# ────────────────────────────────────────────────────────────────────────────
+# Long-running "cron" image for the daily wiki refresh on Coolify.
+#
+# The container just idles; a Coolify scheduled task runs
+# `scripts/daily-publish.sh` inside it once a day. That script scrapes
+# OSRS + RS3 into SQLite DBs on the /state volume and pushes the extracted
+# JSON (data/) back to this repo.
+#
+# Required env: GIT_DEPLOY_KEY_B64 (write deploy key), DISCORD_USERNAME.
+# Required volume: /state (DBs + git checkout; seed the DBs to skip the
+# ~20h cold dump).
+# ────────────────────────────────────────────────────────────────────────────
+
+FROM node:24-slim AS builder
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci
+COPY . .
+RUN npm run build
+
+
+FROM node:24-slim
+WORKDIR /app
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends git openssh-client ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --omit=dev
+
+COPY --from=builder /app/dist ./dist
+COPY scripts/daily-publish.sh ./scripts/daily-publish.sh
+RUN chmod +x ./scripts/daily-publish.sh && \
+    mkdir -p /state /app/output /app/output-rs3 && \
+    chown -R node:node /state /app/output /app/output-rs3
+
+ENV NODE_ENV=production \
+    STATE_DIR=/state \
+    SKIP_REDIRECT_REFRESH=true
+
+USER node
+VOLUME /state
+
+CMD ["sleep", "infinity"]

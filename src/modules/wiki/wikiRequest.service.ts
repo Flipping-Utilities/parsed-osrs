@@ -442,6 +442,44 @@ export class WikiRequestService {
   }
 
   /**
+   * Page IDs edited or created on the wiki since `since`, mapped to their
+   * newest revision ID, via `list=recentchanges`. MediaWiki keeps ~30 days of
+   * recent changes, so callers must fall back to a full refresh beyond that.
+   */
+  public async queryChangedPagesSince(since: Date): Promise<Map<number, number>> {
+    const changed = new Map<number, number>();
+    let next: string | undefined;
+    do {
+      const params: Record<string, string> = {
+        action: "query",
+        format: "json",
+        formatversion: "2",
+        list: "recentchanges",
+        rcprop: "ids",
+        rctype: "edit|new",
+        rcdir: "newer",
+        rcstart: since.toISOString(),
+        rclimit: "max",
+      };
+      if (next) params.rccontinue = next;
+      const data = await this.send<{
+        error?: { code?: string; info?: string };
+        continue?: { rccontinue?: string };
+        query?: { recentchanges?: Array<{ pageid: number; revid: number }> };
+      }>({ url: API_PATH, method: "GET", params });
+      if (data.error) {
+        throw new Error(`Wiki API error: ${data.error.info ?? data.error.code}`);
+      }
+      for (const rc of data.query?.recentchanges ?? []) {
+        if (!rc.pageid || !rc.revid) continue;
+        if ((changed.get(rc.pageid) ?? 0) < rc.revid) changed.set(rc.pageid, rc.revid);
+      }
+      next = data.continue?.rccontinue;
+    } while (next);
+    return changed;
+  }
+
+  /**
    * @deprecated Redirects are now returned inline by {@link queryPagesByIds}
   and by the batched pass in `PageListDumper.dumpRedirectList`. Kept for
   compatibility only.

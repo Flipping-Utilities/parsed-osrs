@@ -80,8 +80,9 @@ export class Rs3DevService implements OnModuleInit {
           "Re-extracting only.",
       );
     } else {
+      const previous = await this.databaseService.getKv(LAST_DUMP_KEY);
       await this.databaseService.setKv(LAST_DUMP_KEY, new Date().toISOString());
-      await this.dumpWikiContent();
+      await this.dumpWikiContent(previous ? new Date(previous) : null);
     }
     await this.extractWikiContent();
   }
@@ -98,7 +99,11 @@ export class Rs3DevService implements OnModuleInit {
     return ageMs < minMs;
   }
 
-  async dumpWikiContent() {
+  /**
+   * @param previousDumpAt start of the previous dump; pages edited on the
+   *   wiki since then are re-fetched. `null` re-fetches every page.
+   */
+  async dumpWikiContent(previousDumpAt: Date | null = null) {
     await this.pageListDumper.dumpAllItemPageList();
     await this.pageListDumper.dumpGEItemPageList();
     await this.pageListDumper.dumpItemSetsPageList();
@@ -118,6 +123,7 @@ export class Rs3DevService implements OnModuleInit {
     await this.pageListDumper.dumpMusicPageList();
     await this.moduleDumper.dumpAllModules();
     await this.pageContentDumper.dumpPagesWithMissingContent();
+    await this.pageContentDumper.refreshChangedPages(previousDumpAt);
     // Skill-resource identification scans the dumped wikitext in the RS3 DB,
     // so it must run after the content dumper has filled the page text.
     await this.pageListDumper.dumpSkillResourcePageList();
