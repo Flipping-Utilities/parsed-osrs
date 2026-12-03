@@ -9,7 +9,8 @@
 #                         db/database.sqlite, db/database-rs3.sqlite,
 #                         repo/ (git checkout that gets committed),
 #                         wiki-data-rs3/, ssh/
-#   GIT_DEPLOY_KEY_B64  base64 of a write deploy key for GIT_REMOTE
+#   GIT_DEPLOY_KEY_B64  base64 of a write deploy key for GIT_REMOTE (or put the
+#                       key at $STATE_DIR/ssh/deploy_key)
 #   GIT_REMOTE          default git@github.com:Flipping-Utilities/parsed-osrs.git
 #   GIT_BRANCH          default main
 #   GAMES               default "osrs rs3"
@@ -35,8 +36,12 @@ if ! flock -n 9; then
 fi
 
 # --- git auth ---------------------------------------------------------------
+# Either GIT_DEPLOY_KEY_B64 or a key file already placed on the volume.
 KEY="$STATE_DIR/ssh/deploy_key"
-printf '%s' "${GIT_DEPLOY_KEY_B64:?GIT_DEPLOY_KEY_B64 is required}" | base64 -d >"$KEY"
+if [ -n "${GIT_DEPLOY_KEY_B64:-}" ]; then
+  printf '%s' "$GIT_DEPLOY_KEY_B64" | base64 -d >"$KEY"
+fi
+[ -s "$KEY" ] || { log "no deploy key: set GIT_DEPLOY_KEY_B64 or create $KEY"; exit 1; }
 chmod 600 "$KEY"
 export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$STATE_DIR/ssh/known_hosts"
 export GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-wiki-scraper}"
