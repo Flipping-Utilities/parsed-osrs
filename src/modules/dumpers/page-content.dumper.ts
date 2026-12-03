@@ -11,6 +11,7 @@ import { DatabaseService } from "../database/database.service";
 import { PageTag, WikiPage } from "../database/schema";
 import { WikiPageWithContent, WikiRequestService } from "../wiki/wikiRequest.service";
 import { PageListDumper } from "./page-list.dumper";
+import { refreshChangedPages } from "./refresh-changed-pages";
 
 // Chunk size for batched page fetches; must match MAX_PAGEIDS_PER_REQUEST
 // in WikiRequestService. Kept here as a local constant for clarity.
@@ -144,6 +145,17 @@ export class PageContentDumper {
     );
 
     this.logger.log(`Done: Dumping monster pages`);
+  }
+
+  /** Re-fetch tracked pages edited on the wiki since the previous dump. */
+  async refreshChangedPages(since: Date | null): Promise<void> {
+    await refreshChangedPages({
+      db: this.db,
+      wiki: this.WikiRequestService,
+      logger: this.logger,
+      since,
+      dumpPagesByIds: (ids, label) => this.dumpPagesByIds(ids, label),
+    });
   }
 
   async dumpPagesWithMissingContent() {

@@ -11,6 +11,7 @@ import { WikiPage } from "../../modules/database/schema";
 import { WikiPageWithContent } from "../../modules/wiki/wikiRequest.service";
 import { Rs3WikiRequestService } from "../wiki/rs3-wiki-request.service";
 import { Rs3PageListDumper } from "./rs3-page-list.dumper";
+import { refreshChangedPages } from "../../modules/dumpers/refresh-changed-pages";
 
 const PAGE_FETCH_CHUNK = 50;
 
@@ -103,6 +104,17 @@ export class Rs3PageContentDumper {
     );
 
     this.logger.log(`Done: Dumping All pages`);
+  }
+
+  /** Re-fetch tracked pages edited on the wiki since the previous dump. */
+  async refreshChangedPages(since: Date | null): Promise<void> {
+    await refreshChangedPages({
+      db: this.db,
+      wiki: this.WikiRequestService,
+      logger: this.logger,
+      since,
+      dumpPagesByIds: (ids, label) => this.dumpPagesByIds(ids, label),
+    });
   }
 
   async dumpPagesWithMissingContent() {
