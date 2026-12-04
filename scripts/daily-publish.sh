@@ -67,21 +67,15 @@ if [ "$(date -u +%u)" = "1" ]; then
 fi
 # Run from APP_DIR so relative fallbacks (./output, ...) stay out of the repo.
 cd "$APP_DIR"
+# Both pipelines create the OSRS and RS3 output folders at import time, so
+# every path is set for every run.
+export DATA_FOLDER_PATH="$REPO/data" WIKI_FOLDER_PATH="$REPO/data"
+export DATA_FOLDER_PATH_RS3="$REPO/data/rs3" WIKI_FOLDER_PATH_RS3="$STATE_DIR/wiki-data-rs3"
+export DB_PATH="$STATE_DIR/db/database.sqlite" DB_PATH_RS3="$STATE_DIR/db/database-rs3.sqlite"
 failed=""
 for game in $GAMES; do
   log "scraping $game"
-  if [ "$game" = "rs3" ]; then
-    env GAME=rs3 \
-      DATA_FOLDER_PATH="$REPO/data" WIKI_FOLDER_PATH="$REPO/data" \
-      DATA_FOLDER_PATH_RS3="$REPO/data/rs3" WIKI_FOLDER_PATH_RS3="$STATE_DIR/wiki-data-rs3" \
-      DB_PATH_RS3="$STATE_DIR/db/database-rs3.sqlite" \
-      node dist/src/main.js || failed="$failed $game"
-  else
-    env GAME=osrs \
-      DATA_FOLDER_PATH="$REPO/data" WIKI_FOLDER_PATH="$REPO/data" \
-      DB_PATH="$STATE_DIR/db/database.sqlite" \
-      node dist/src/main.js || failed="$failed $game"
-  fi
+  GAME=$game node dist/src/main.js || failed="$failed $game"
 done
 
 # --- publish ----------------------------------------------------------------

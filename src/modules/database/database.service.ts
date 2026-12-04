@@ -66,7 +66,7 @@ export class DatabaseService implements OnModuleInit {
           // parsed as having host "app" — see
           // https://github.com/libsql/libsql-client-ts#supported-urls.
           createClient({
-            url: pathToFileURL(path.join(process.cwd(), this.resolveDbPath())).toString(),
+            url: pathToFileURL(path.resolve(process.cwd(), this.resolveDbPath())).toString(),
           });
 
     this.db = drizzle(client, { schema });

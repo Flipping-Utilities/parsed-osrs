@@ -219,7 +219,7 @@ GAME=rs3 DB_PATH_RS3=data/database-rs3.sqlite npm run start
 ## Daily refresh on Coolify
 
 The data in `data/` is refreshed daily by a Coolify app built from `Dockerfile.cron`
-(project "flipping utilities", app `wiki-scraper-cron`). The container idles; a Coolify scheduled
+(home Coolify at 10.0.0.169, project "osrs-local", app `wiki-scraper-cron`). The container idles; a Coolify scheduled
 task runs `scripts/daily-publish.sh` at 06:00 UTC, which:
 
 1. syncs a shallow checkout of `main` on the `/state` volume,
