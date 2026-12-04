@@ -1,13 +1,14 @@
 # syntax=docker/dockerfile:1.6
 # ────────────────────────────────────────────────────────────────────────────
-# Long-running "cron" image for the daily wiki refresh on Coolify.
+# Long-running "cron" image for a scheduled wiki refresh.
 #
-# The container just idles; a Coolify scheduled task runs
+# The container just idles; an external scheduler runs
 # `scripts/daily-publish.sh` inside it once a day. That script scrapes
 # OSRS + RS3 into SQLite DBs on the /state volume and pushes the extracted
 # JSON (data/) back to this repo.
 #
-# Required env: GIT_DEPLOY_KEY_B64 (write deploy key), DISCORD_USERNAME.
+# Required: a push key (GIT_DEPLOY_KEY_B64 or /state/ssh/deploy_key) and
+# DISCORD_USERNAME. See AGENTS.md "Scheduled refresh".
 # Required volume: /state (DBs + git checkout; seed the DBs to skip the
 # ~20h cold dump).
 # ────────────────────────────────────────────────────────────────────────────
