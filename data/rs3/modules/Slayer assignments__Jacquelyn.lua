@@ -57,15 +57,6 @@ return {
 		},
 	},
 
-	["Ghosts"] = {
-		min = 15,
-		max = 25,
-		weight = 10,
-		reqs = {
-			combat = 20,
-		},
-	},
-
 	["Goblins"] = {
 		min = 15,
 		max = 30,

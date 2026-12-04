@@ -57,7 +57,7 @@ return {
 		method = 'min',
 		special = false,
 		threshold = 500,
-		items = {'Carved teak magic wardrobe (flatpack)', 'Mahogany table (flatpack)', 'Teak armchair (flatpack)','Mahogany armchair (flatpack)', 'Mahogany bench (flatpack)', 'Antipoison (3)', 'Antipoison (4)', 'Antipoison++ (3)', 'Antipoison++ (4)', 'Black salamander', 'Green salamander', 'Red salamander', 'Carbon black', 'Felt', 'Powerburst of masterstroke (4)', 'Powerburst of opportunity (4)', 'Powerburst of vitality (4)'}
+		items = {'Eternal armour case', 'Mahogany table', 'Mahogany long table', 'Teak wardrobe', 'Barker Toad scroll (Toad Bark)', 'Spirit Dagannoth scroll (Spike Shot)', 'Spirit Terrorbird scroll (Tireless Run)', 'Granite Crab scroll (Stony Shell)', 'Geyser Titan scroll (Boil)', 'Arctic bear pouch', 'Spirit dagannoth pouch', 'Barker toad pouch', 'Antipoison (3)', 'Antipoison (4)', 'Antipoison++ (3)', 'Antipoison++ (4)', 'Black salamander', 'Green salamander', 'Red salamander', 'Carbon black', 'Felt', 'Powerburst of masterstroke (4)', 'Powerburst of opportunity (4)', 'Powerburst of vitality (4)'}
 	},
 	['Crystal parts'] = {
 		short = 'crystal',
@@ -257,10 +257,11 @@ return {
 	},
 	['Offcut components'] = {
 		short = 'offcut',
-		method = 'traded-avg',
+		method = 'min',
 		special = true,
 		threshold = 100,
-		items = {'4-poster (flatpack)', 'Asgarnian ale (barrel) (flatpack)', 'Beer barrel (flatpack)', 'Carved oak bench (flatpack)', 'Carved oak magic wardrobe (flatpack)', 'Carved oak table (flatpack)', 'Carved teak bench (flatpack)', 'Carved teak magic wardrobe (flatpack)', 'Carved teak table (flatpack)', 'Chef\'s delight (barrel) (flatpack)', 'Cider barrel (flatpack)', 'Crude wooden chair (flatpack)', 'Dragon bitter (barrel) (flatpack)', 'Fancy teak dresser (flatpack)', 'Gilded 4-poster (flatpack)', 'Gilded bench (flatpack)', 'Gilded cape rack (flatpack)', 'Gilded clock (flatpack)', 'Gilded dresser (flatpack)', 'Gilded magic wardrobe (flatpack)', 'Gilded wardrobe (flatpack)', 'Greenman\'s ale (barrel) (flatpack)', 'Large oak bed (flatpack)', 'Large teak bed (flatpack)', 'Magical cape rack (flatpack)', 'Mahogany armchair (flatpack)', 'Mahogany armour case (flatpack)', 'Mahogany bench (flatpack)', 'Mahogany bookcase (flatpack)', 'Mahogany cape rack (flatpack)', 'Mahogany dresser (flatpack)', 'Mahogany fancy dress box (flatpack)', 'Mahogany magic wardrobe (flatpack)', 'Mahogany table (flatpack)', 'Mahogany toy box (flatpack)', 'Mahogany treasure chest (flatpack)', 'Mahogany wardrobe (flatpack)', 'Marble cape rack (flatpack)', 'Marble magic wardrobe (flatpack)', 'Oak armchair (flatpack)', 'Oak armour case (flatpack)', 'Oak bed (flatpack)', 'Oak bench (flatpack)', 'Oak bookcase (flatpack)', 'Oak cape rack (flatpack)', 'Oak chair (flatpack)', 'Oak clock (flatpack)', 'Oak dining table (flatpack)', 'Oak drawers (flatpack)', 'Oak dresser (flatpack)', 'Oak fancy dress box (flatpack)', 'Oak kitchen table (flatpack)', 'Oak magic wardrobe (flatpack)', 'Oak shaving stand (flatpack)', 'Oak toy box (flatpack)', 'Oak treasure chest (flatpack)', 'Oak wardrobe (flatpack)', 'Opulent table (flatpack)', 'Rocking chair (flatpack)', 'Shaving stand (flatpack)', 'Shoe box (flatpack)', 'Teak armchair (flatpack)', 'Teak armour case (flatpack)', 'Teak bed (flatpack)', 'Teak cape rack (flatpack)', 'Teak clock (flatpack)', 'Teak dining bench (flatpack)', 'Teak drawers (flatpack)', 'Teak dresser (flatpack)', 'Teak fancy dress box (flatpack)', 'Teak kitchen table (flatpack)', 'Teak magic wardrobe (flatpack)', 'Teak table (flatpack)', 'Teak toy box (flatpack)', 'Teak treasure chest (flatpack)', 'Teak wardrobe (flatpack)', 'Wood dining table (flatpack)', 'Wood kitchen table (flatpack)', 'Wooden bed (flatpack)', 'Wooden bench (flatpack)', 'Wooden bookcase (flatpack)', 'Wooden chair (flatpack)'}
+		-- Trade volume > 500 as of 18 November 2026
+		items = {'Eternal armour case', 'Eternal bench', 'Eternal chair', 'Eternal corner bookcase', 'Eternal fancy dress box', 'Eternal long table', 'Eternal magic wardrobe', 'Eternal round table', 'Eternal table', 'Eternal wardrobe', 'Mahogany armchair', 'Mahogany bench', 'Mahogany bookcase', 'Mahogany drawers', 'Mahogany long table', 'Mahogany magic wardrobe', 'Mahogany small table', 'Mahogany table', 'Mahogany toy box', 'Mahogany treasure chest', 'Teak long table', 'Teak wardrobe'}
 	},
 	['Pious components'] = {
 		short = 'pious',

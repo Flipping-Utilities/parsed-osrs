@@ -28,7 +28,8 @@ local interval = {
 	['9'] = {'9 ticks','5.4'},
 	['10'] = {'10 ticks','6.0'},
 	['11'] = {'11 ticks','6.6'},
-	['12'] = {'12 ticks','7.2'}
+	['12'] = {'12 ticks','7.2'},
+	['15'] = {'15 ticks','9'},
 }
 
 local function render(args)

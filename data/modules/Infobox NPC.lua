@@ -33,6 +33,7 @@ function p.main(frame)
 		{ name = 'gender', func = 'has_content' },
 		{ name = 'options', func = 'has_content' },
 		{ name = 'respawn', func = respawnarg },
+		{ name = 'icon', func = 'has_content' },
 		{ name = 'examine', func = 'has_content' },
 		{ name = 'map', func = maparg },
 
@@ -166,6 +167,13 @@ function p.main(frame)
 		ret:addRow{
 			{ tag = 'th', content = 'Respawn time', colspan = '8' },
 			{ tag = 'argd', content = 'respawn', colspan = '12' }
+		}
+	end
+
+	if ret:paramDefined('icon', 'all') then
+		ret:addRow{
+			{ tag = 'th', content = '[[Map icon]]', colspan = '8' },
+			{ tag = 'argd', content = 'icon', colspan = '12' }
 		}
 	end
 

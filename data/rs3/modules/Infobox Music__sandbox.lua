@@ -49,23 +49,23 @@ function p._main(args)
 		{ name = 'time_signature', func = 'has_content' },
 		{ name = 'duration', func = { name = durationarg, params = { 'duration' }, flag = { 'p' } } },
 		{ name = 'composer', func = 'has_content' },
-		{ name = 'soundcloud', func = { name = soundcloudarg, params = { 'soundcloud' }, flag = { 'p' } } },
-		{ name = 'scexclusive', func = { name = scexclusivearg, params = { 'scexclusive' }, flag = { 'p' } } },
-		{ name = 'downloads', func = { name = downloadsarg, params = { 'downloads' }, flag = { 'p' } } },
 		{ name = 'map', func = maparg },
 		{ name = 'id', func = 'has_content' },
 		{ name = 'sort_string', func = 'has_content' },
 		{ name = 'unlock_detail', func = 'has_content' },
 		{ name = 'jingle', func = 'has_content' },
+		{ name = 'event', func = 'has_content' },
+		{ name = 'tempo', func = 'has_content' },
 		{ name = 'bucketfile', func = { name = has_content, params = { 'file' }, flag = { 'd' } } },
 		{ name = 'bucketarg', func = { name = bucketarg, params = {
 				'number_bucket', 'name_bucket', 'hint', 'members', 'duration', 'release', 'file', 'sort_string'
 			}, flag = { 'd', 'd', 'd', 'd', 'd', 'p', 'd', 'p' } } }
 	}
-
+	local jingles = 'true'
 	ret:useBucket('music', {
 		name_bucket = 'display_name',
 		number_bucket = 'music_number',
+		id = 'music_track_id',
 		unlisted_bucket = 'is_unlisted',
 		members = 'is_members_only',
 		sort_string = 'sort_string',
@@ -73,9 +73,10 @@ function p._main(args)
 		release = 'release',
 		duration = 'duration',
 		hint = 'hint',
-		jingle = 'is_jingle',
+		jingles = 'is_jingle',
 		unlock_detail = 'unlock_detail',
 		composer = 'composer',
+		location = 'location',
 		bucketarg = 'json'
 	})
 
@@ -149,7 +150,7 @@ function p._main(args)
 		}
 		end
 		-- PARAMETER: hint
-	if args.hint ~= 'N/A' and args.hint == 'Not unlockable' then
+	if args.hint ~= 'N/A' and args.hint ~= 'Not unlockable' then
 			ret:addRow{
 				{ tag = 'th', content = 'Unlock hint', colspan = '8' },
 				{ tag = 'argd', content = 'hint', colspan = '12' }
@@ -169,8 +170,15 @@ function p._main(args)
 				{ tag = 'argd', content = 'quest', colspan = '12' }
 			}
 			end
-		end
-
+	end
+	
+	if args.event then
+		-- PARAMETER: event
+			ret:addRow{
+				{ tag = 'th', content = '[[Events|Event]]', colspan = '8' },
+				{ tag = 'argd', content = 'event', colspan = '12' }
+			}
+			end
 	ret:pad(20)
 	ret:addRow{
 		{ tag = 'th', content = 'Details', class = 'infobox-subheader', colspan = '20' }
@@ -182,7 +190,11 @@ function p._main(args)
 		{ tag = 'th', content = 'Duration', colspan = '8' },
 		{ tag = 'argd', content = 'duration', colspan = '12' }
 	}
-
+	-- PARAMETER: tempo
+	ret:addRow{
+		{ tag = 'th', content = 'Tempo', colspan = '8' },
+		{ tag = 'argd', content = 'tempo', colspan = '12' }
+	}
 	-- PARAMETER: platform
 	if ret:paramDefined('platform') then
 		ret:addRow{
@@ -436,15 +448,10 @@ local composers = {
 	['mod debris'] = 'Mod Debris',
 	['artur baryshev'] = 'Artur Baryshev',
 }
--- Function that can perform case-insensitive replaces
-function replace_i(s, search, replace)
-	local i, j = s:lower():find(search:lower())
-	return s:sub(0, i-1) .. replace .. s:sub(j+1)
-end
 
 function addcategories( ibox, catargs )
 	local args = ibox.args
-	local ret = { 'Music tracks' }
+	local ret = {}
 
 	local cat_map = {
 		-- Added if the parameter has content
@@ -465,7 +472,8 @@ function addcategories( ibox, catargs )
 			members = 'Needs members status',
 			location = 'Missing track location',
 			map = 'Needs map',
-			release = 'Needs release date'
+			release = 'Needs release date',
+			tempo = 'Needs tempo'
 		}
 	}
 
@@ -474,6 +482,8 @@ function addcategories( ibox, catargs )
 	end
 	if string.lower( args.hint ) == 'not unlockable' then
 		table.insert( ret, 'Unlisted music tracks' )
+	elseif args.hint and not args.unlock_detail then
+		table.insert( ret, 'Missing unlock detail' )	
 	end
 	if yesno( args.vocals ) then
 		table.insert( ret, 'Music tracks with vocals' )
@@ -489,7 +499,6 @@ function addcategories( ibox, catargs )
 		table.insert( ret, 'Jingles' )
 		else
 		table.insert( ret, 'Music tracks' )
-		jingle = 'no'
 	end
 	if args.album then
 		table.insert( ret, 'Music included in albums' )
@@ -500,8 +509,18 @@ function addcategories( ibox, catargs )
 	if not args.number and not args.jingle and args.hint ~= "Not unlockable" then
 		table.insert( ret, 'Missing track number' )	
 	end
-	
-	if args.composer then
+	if args.event then
+		if string.match(args.event, 'Halloween') then
+			table.insert( ret, 'Halloween event music tracks' )	
+		end
+		if string.match(args.event, 'Christmas') then
+			table.insert( ret, 'Christmas event music tracks' )	
+		end
+		if string.match(args.event, 'Easter') then
+			table.insert( ret, 'Easter event music tracks' )	
+		end
+	end
+	if args.composer ~= nil then
 
 	local complist = string.lower(args.composer)
 	local compcount = 0

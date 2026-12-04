@@ -84,7 +84,7 @@ return {
         level = 15,
         xp = 24,
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Baby impling',
     	title = 'Baby impling<br>(Puro-Puro)',
@@ -96,7 +96,7 @@ return {
     	},
     	outputItem = 'Baby impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Baby impling',
     	title = 'Baby impling<br>(Gielinor)',
@@ -108,7 +108,7 @@ return {
     	},
     	outputItem = 'Baby impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Tropical wagtail',
     	pic = 'Tropical wagtail icon',
@@ -138,7 +138,7 @@ return {
     	},
     	outputItem = 'Young impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Young impling',
     	title = 'Young impling<br>(Gielinor)',
@@ -150,7 +150,7 @@ return {
     	},
     	outputItem = 'Young impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Wild kebbit',
     	pic = 'Wild kebbit icon',
@@ -178,7 +178,7 @@ return {
     		{ name = 'Butterfly jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Ferret (Hunter)',
     	title = 'Ferret',
@@ -205,7 +205,7 @@ return {
     	},
     	outputItem = 'Gourmet impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Gourmet impling',
     	title = 'Gourmet impling<br>(Gielinor)',
@@ -217,7 +217,7 @@ return {
     	},
     	outputItem = 'Gourmet impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Swamp lizard (Hunter)',
     	title = 'Swamp lizard',
@@ -268,7 +268,7 @@ return {
     		{ name = 'Butterfly jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Earth impling',
     	title = 'Earth impling<br>(Puro-Puro)',
@@ -280,7 +280,7 @@ return {
     	},
     	outputItem = 'Earth impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Earth impling',
     	title = 'Earth impling<br>(Gielinor)',
@@ -292,7 +292,7 @@ return {
     	},
     	outputItem = 'Earth impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Prickly kebbit',
     	pic = 'Prickly kebbit icon',
@@ -328,7 +328,7 @@ return {
     	},
     	outputItem = 'Essence impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Essence impling',
     	title = 'Essence impling<br>(Gielinor)',
@@ -340,7 +340,7 @@ return {
     	},
     	outputItem = 'Essence impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Spotted kebbit',
     	pic = 'Spotted kebbit icon',
@@ -368,7 +368,7 @@ return {
     		{ name = 'Butterfly jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Orange salamander (Hunter)',
     	title = 'Orange salamander',
@@ -417,7 +417,7 @@ return {
     	},
     	outputItem = 'Eclectic impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {
     	name = 'Eclectic impling',
     	title = 'Eclectic impling<br>(Gielinor)',
@@ -429,7 +429,7 @@ return {
     	},
     	outputItem = 'Eclectic impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Common tench',
         level = 51,
@@ -485,7 +485,7 @@ return {
     	},
     	outputItem = 'Nature impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Nature impling',
     	title = 'Nature impling<br>(Gielinor)',
@@ -497,7 +497,7 @@ return {
     	},
     	outputItem = 'Nature impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Red salamander (Hunter)',
     	title = 'Red salamander',
@@ -549,7 +549,7 @@ return {
     	},
     	outputItem = 'Magpie impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Magpie impling',
     	title = 'Magpie impling<br>(Gielinor)',
@@ -561,7 +561,7 @@ return {
     	},
     	outputItem = 'Magpie impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Sunlight Moth',
     	pic = 'Sunlight Moth icon',
@@ -571,7 +571,7 @@ return {
     		{ name = 'Butterfly jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Black salamander (Hunter)',
     	title = 'Black salamander',
@@ -640,7 +640,7 @@ return {
     	},
     	outputItem = 'Ninja impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Ninja impling',
     	title = 'Ninja impling<br>(Gielinor)',
@@ -652,7 +652,7 @@ return {
     	},
     	outputItem = 'Ninja impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Moonlight moth',
     	pic = 'Moonlight moth icon',
@@ -662,7 +662,7 @@ return {
     		{ name = 'Butterfly jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Letvek (Hunter)',
     	title = 'Letvek',
@@ -702,7 +702,7 @@ return {
     		{ name = 'Impling jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Stymphike',
     	pic = 'Stymphike icon',
@@ -726,7 +726,7 @@ return {
     	},
     	outputItem = 'Dragon impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Dragon impling',
     	title = 'Dragon impling<br>(Gielinor)',
@@ -738,7 +738,7 @@ return {
     	},
     	outputItem = 'Dragon impling jar',
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Greater siren',
         level = 87,
@@ -755,7 +755,7 @@ return {
     		{ name = 'Impling jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Lucky impling',
     	title = 'Lucky impling<br>(Gielinor)',
@@ -766,7 +766,7 @@ return {
     		{ name = 'Impling jar', quantity = 1 }
     	},
         members = 'Yes',
-        type = 'Butterfly net'
+        type = 'Insect net'
     }, {   
     	name = 'Redwood bird house',
         level = 89,

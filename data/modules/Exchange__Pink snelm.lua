@@ -3,7 +3,7 @@ return {
 	item      = "Pink snelm",
 	icon      = "Pink snelm.png",
     alchable  = true,
-	value     = nil,
+	value     = 300,
 	limit     = nil,
 	members   = true,
 	category  = nil,

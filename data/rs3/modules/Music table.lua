@@ -17,7 +17,7 @@ local EXCLUDED_CATEGORIES = {
 local function query_tracks(category, excluded_categories)
     local q = bucket('music')
         .select('page_name', 'display_name', 'music_number', 'sort_string', 'hint', 'is_members_only', 'duration',
-             'release', 'file')
+             'release', 'file', 'unlock_detail')
         .orderBy('sort_string', 'asc')
         .limit(5000)
 
@@ -54,6 +54,7 @@ local function build_table(tracks, category)
         local title = ('[[%s|%s]]'):format(track.page_name, track.display_name or track.page_name)
         local file = has_content(track.file) and ('[[:File:%s|Play track]]'):format(track.file) or ''
         local release = ''
+        local unlock = track.unlock_detail or track.hint
 		if track.release then
 			local day, year = string.match(track.release, '(%d+%s%a+)%s(%d+)')
 			release = '[[' .. day .. ']] [[' .. year .. ']]'
@@ -64,7 +65,7 @@ local function build_table(tracks, category)
         tr = tbl:tr { attr = { ['data-rowid'] = track.music_number } }
             --:td(track.music_number)
             tr:td { title, attr = { ['data-sort-value'] = track.sort_string or track.page_name } }
-            :td(track.hint)
+            :td(unlock)
             :td(track.duration)
 
 		if not category then

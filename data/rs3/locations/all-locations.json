@@ -309,6 +309,7 @@
     "type": "",
     "members": true,
     "region": "Al Kharid",
+    "leagueRegion": "Desert",
     "position": {
       "x": 3252,
       "y": 3171
@@ -812,6 +813,7 @@
     "type": "",
     "members": true,
     "region": "Anachronia",
+    "leagueRegion": "Anachronia",
     "position": {
       "x": 3646,
       "y": 4294
@@ -1583,6 +1585,7 @@
     "type": "",
     "members": true,
     "region": "Tirannwn",
+    "leagueRegion": "Tirannwn",
     "position": {
       "x": 2377,
       "y": 3181
@@ -1693,6 +1696,7 @@
     "type": "",
     "members": false,
     "region": "Falador",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 3049,
       "y": 3340
@@ -1833,6 +1837,7 @@
     "type": "",
     "members": false,
     "region": "North-west of Taverley",
+    "leagueRegion": "Asgarnia",
     "polygon": {
       "raw": "2892,3460,2878,3460,2878,3493,2892,3493",
       "vertices": [
@@ -2523,6 +2528,7 @@
     "type": "",
     "members": true,
     "region": "Kharidian Desert",
+    "leagueRegion": "Desert",
     "position": {
       "x": 3171,
       "y": 3038
@@ -2635,6 +2641,7 @@
     "type": "",
     "members": true,
     "region": "Asgarnia",
+    "leagueRegion": "Asgarnia&Karamja&Desert",
     "position": {
       "x": 3014,
       "y": 3518
@@ -3045,7 +3052,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "Fort Forinthry"
+    "region": "Fort Forinthry",
+    "leagueRegion": "Misthalin&Desert,Misthalin&Transmutation"
   },
   {
     "name": "Botany Bay",
@@ -3354,7 +3362,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Asgarnia"
+    "region": "Asgarnia",
+    "leagueRegion": "Asgarnia"
   },
   {
     "name": "Burthorpe Agility Course",
@@ -3817,7 +3826,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "Fremennik Province"
+    "region": "Fremennik Province",
+    "leagueRegion": "Fremennik"
   },
   {
     "name": "Cavern of Tainted Memories",
@@ -4122,7 +4132,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "Fort Forinthry"
+    "region": "Fort Forinthry",
+    "leagueRegion": "Misthalin"
   },
   {
     "name": "Charm sprite hunter area",
@@ -4250,7 +4261,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Land of Snow"
+    "region": "Land of Snow",
+    "leagueRegion": "no"
   },
   {
     "name": "City of Um",
@@ -4518,6 +4530,7 @@
     "type": "",
     "members": true,
     "region": "Senntisten",
+    "leagueRegion": "Mishtalin",
     "position": {
       "x": 352,
       "y": 160
@@ -5754,7 +5767,11 @@
     "type": "",
     "members": true,
     "region": "Havenhythe",
-    "leagueRegion": "Havenhythe"
+    "leagueRegion": "Havenhythe",
+    "position": {
+      "x": 4644,
+      "y": 3456
+    }
   },
   {
     "name": "Dondakan's mine",
@@ -5914,6 +5931,7 @@
     "type": "",
     "members": true,
     "region": "Ancient Cavern",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 1695,
       "y": 5283
@@ -6848,6 +6866,7 @@
     "type": "",
     "members": true,
     "region": "Meilyr Clan district of Prifddinas",
+    "leagueRegion": "Tirannwn",
     "position": {
       "x": 2236,
       "y": 3396
@@ -7512,7 +7531,11 @@
     "type": "",
     "members": true,
     "region": "South of Heathervein",
-    "leagueRegion": "Havenhythe"
+    "leagueRegion": "Havenhythe",
+    "position": {
+      "x": 4557,
+      "y": 3423
+    }
   },
   {
     "name": "Exam Centre",
@@ -7612,6 +7635,7 @@
     "type": "",
     "members": false,
     "region": "Asgarnia",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 3000,
       "y": 3353
@@ -7659,6 +7683,7 @@
     "type": "",
     "members": false,
     "region": "South of Falador",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 3040,
       "y": 3295
@@ -8088,7 +8113,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Wilderness"
+    "region": "Wilderness",
+    "leagueRegion": "Wilderness"
   },
   {
     "name": "Fort Forinthry",
@@ -8250,6 +8276,7 @@
     "type": "",
     "members": false,
     "region": "Fort Forinthry",
+    "leagueRegion": "Misthalin",
     "position": {
       "x": 3357,
       "y": 3531
@@ -8827,6 +8854,7 @@
     "type": "",
     "members": true,
     "region": "Tree Gnome Village",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 2533,
       "y": 3156
@@ -9190,6 +9218,7 @@
     "type": "",
     "members": true,
     "region": "Kharidian Desert",
+    "leagueRegion": "Desert",
     "position": {
       "x": 3105,
       "y": 2855
@@ -9624,6 +9653,7 @@
     "type": "",
     "members": true,
     "region": "West of the Legends' Guild",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 2707,
       "y": 3371
@@ -9890,7 +9920,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Land of Harvest"
+    "region": "Land of Harvest",
+    "leagueRegion": "no"
   },
   {
     "name": "Haunt on the Hill",
@@ -10026,6 +10057,7 @@
     ],
     "type": "",
     "members": false,
+    "leagueRegion": "Havenhythe",
     "position": {
       "x": 4250,
       "y": 3345
@@ -10428,6 +10460,7 @@
     "type": "",
     "members": true,
     "region": "Beneath Heroes' Guild",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 2905,
       "y": 3516
@@ -10696,6 +10729,18 @@
     "position": {
       "x": 4335,
       "y": 3441
+    }
+  },
+  {
+    "name": "Holy Lake",
+    "aliases": [],
+    "type": "",
+    "members": true,
+    "region": "Karamja",
+    "leagueRegion": "Karamja",
+    "position": {
+      "x": 2797,
+      "y": 3017
     }
   },
   {
@@ -12358,7 +12403,8 @@
       "Misth"
     ],
     "type": "",
-    "members": false
+    "members": false,
+    "leagueRegion": "Misthalin"
   },
   {
     "name": "Kitchen",
@@ -12394,7 +12440,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "Fort Forinthry"
+    "region": "Fort Forinthry",
+    "leagueRegion": "Misthalin"
   },
   {
     "name": "Klenter's Pyramid",
@@ -12482,6 +12529,7 @@
     "type": "",
     "members": true,
     "region": "Ancient Cavern",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 133,
       "y": 64
@@ -13573,7 +13621,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Harvest Hollow"
+    "region": "Harvest Hollow",
+    "leagueRegion": "no"
   },
   {
     "name": "Mammoth Iceberg",
@@ -14088,6 +14137,7 @@
     "aliases": [],
     "type": "",
     "members": false,
+    "leagueRegion": "Asgarnia,Wilderness",
     "position": {
       "x": 2783,
       "y": 4831
@@ -14905,6 +14955,7 @@
     "type": "",
     "members": true,
     "region": "Khazard Battlefield",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 2502,
       "y": 3254
@@ -15209,6 +15260,7 @@
     "type": "",
     "members": true,
     "region": "Mazcab",
+    "leagueRegion": "Desert",
     "position": {
       "x": 4187,
       "y": 793
@@ -16016,6 +16068,7 @@
     "type": "",
     "members": true,
     "region": "Piscatoris",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 2298,
       "y": 3628
@@ -16285,7 +16338,8 @@
     "aliases": [],
     "type": "",
     "members": false,
-    "region": "Pocket dimension"
+    "region": "Pocket dimension",
+    "leagueRegion": "no"
   },
   {
     "name": "Player-owned house",
@@ -16570,6 +16624,7 @@
     "type": "",
     "members": true,
     "region": "East of the Mage Training Arena",
+    "leagueRegion": "Misthalin",
     "position": {
       "x": 3409,
       "y": 3330
@@ -16832,6 +16887,7 @@
     "type": "",
     "members": true,
     "region": "Prifddinas",
+    "leagueRegion": "Tirannwn",
     "position": {
       "x": 2285,
       "y": 3391
@@ -16857,6 +16913,7 @@
     "type": "",
     "members": true,
     "region": "ScapeRune",
+    "leagueRegion": "Global",
     "position": {
       "x": 3424,
       "y": 4777
@@ -17021,7 +17078,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "Fort Forinthry"
+    "region": "Fort Forinthry",
+    "leagueRegion": "Misthalin&Wilderness&Desert,Misthalin&Wilderness&Transmutation"
   },
   {
     "name": "Rantz's cave",
@@ -17074,6 +17132,7 @@
     "type": "",
     "members": true,
     "region": "Underworld",
+    "leagueRegion": "Misthalin",
     "position": {
       "x": 863,
       "y": 1763
@@ -17138,6 +17197,7 @@
     "type": "",
     "members": false,
     "region": "Wilderness",
+    "leagueRegion": "Wilderness",
     "position": {
       "x": 3203,
       "y": 3830
@@ -17436,6 +17496,7 @@
     "type": "",
     "members": true,
     "region": "Underworld",
+    "leagueRegion": "Impossible",
     "position": {
       "x": 4576,
       "y": 6915
@@ -17544,6 +17605,7 @@
     "type": "",
     "members": true,
     "region": "Taverley",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 2895,
       "y": 3445
@@ -17630,7 +17692,7 @@
     "type": "",
     "members": false,
     "region": "Troll Country",
-    "leagueRegion": "Misthalin, Asgarnia, Kandarin, Fremennik",
+    "leagueRegion": "Misthalin, Asgarnia, Kandarin",
     "position": {
       "x": 2911,
       "y": 4831
@@ -17647,6 +17709,7 @@
     "type": "",
     "members": false,
     "region": "Eastern Sea",
+    "leagueRegion": "no",
     "position": {
       "x": 3555,
       "y": 11547
@@ -18581,6 +18644,7 @@
     "type": "",
     "members": true,
     "region": "Karamja",
+    "leagueRegion": "Karamja&Kandarin",
     "position": {
       "x": 2975,
       "y": 3043
@@ -18626,7 +18690,13 @@
     "name": "Shuruk-Ba",
     "aliases": [],
     "type": "",
-    "members": false
+    "members": true,
+    "region": "Havenhythe",
+    "leagueRegion": "Havenhythe",
+    "position": {
+      "x": 4746,
+      "y": 3396
+    }
   },
   {
     "name": "Sigmund's base",
@@ -19120,7 +19190,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "Anachronia base camp"
+    "region": "Anachronia base camp",
+    "leagueRegion": "Anachronia"
   },
   {
     "name": "Sparse Plane",
@@ -19664,6 +19735,7 @@
     "type": "",
     "members": false,
     "region": "Land of Sunlight",
+    "leagueRegion": "no",
     "position": {
       "x": 608,
       "y": 5216
@@ -21409,6 +21481,7 @@
     "type": "",
     "members": false,
     "region": "Misthalin",
+    "leagueRegion": "no",
     "position": {
       "x": 3811,
       "y": 4251
@@ -21467,6 +21540,7 @@
     "type": "",
     "members": false,
     "region": "Misthalin",
+    "leagueRegion": "no",
     "position": {
       "x": 3791,
       "y": 4271
@@ -21687,7 +21761,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "The Arc"
+    "region": "The Arc",
+    "leagueRegion": "Asgarnia"
   },
   {
     "name": "Underground Pass",
@@ -21922,6 +21997,7 @@
     "type": "",
     "members": true,
     "region": "Unknown",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 4514,
       "y": 5607
@@ -22405,6 +22481,7 @@
     "type": "",
     "members": true,
     "region": "The Arc",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 3858,
       "y": 1944
@@ -23274,6 +23351,7 @@
     ],
     "type": "",
     "members": false,
+    "leagueRegion": "Wilderness",
     "position": {
       "x": 3165,
       "y": 3745
@@ -23462,6 +23540,7 @@
     "type": "",
     "members": false,
     "region": "Wilderness",
+    "leagueRegion": "Wilderness",
     "position": {
       "x": 3133,
       "y": 3709

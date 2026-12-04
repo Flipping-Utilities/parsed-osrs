@@ -126,7 +126,7 @@ function p.create_table(items)
 	:done()
 	
 	local tab = mw.html.create('table')
-		:addClass('wikitable mw-collapsible mw-collapsed'):css("min-width", "250px")
+		:addClass('wikitable mw-collapsible'):css("min-width", "250px")
 		:tag('tr')
 		    :tag('th')
 	            :attr({colspan=Max_item_alts * 2})
@@ -145,13 +145,13 @@ function p.create_table(items)
 	    	-- If only 1 alt, do not put a # on it, i.e. only specify if it is ambiguous which alt item the header would refer to
 	    	tabheader:tag('th')
 	    		:attr({colspan=2})
-	    		:wikitext('Alt Item')
+	    		:wikitext('Alternative item')
 	    	:done()
 	    else
 	    	for i=2,Max_item_alts do
 	    		tabheader:tag('th')
 	    			:attr({colspan=2})
-	    			:wikitext('Alt Item '..tostring((i - 1)))
+	    			:wikitext('Alternative item '..tostring((i - 1)))
 	    		:done()
 	    	end
 	    end

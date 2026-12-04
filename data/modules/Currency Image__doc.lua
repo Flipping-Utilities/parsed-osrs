@@ -41,6 +41,7 @@ Shark
 Speedrun points
 Spirit flakes
 Stardust
+Stymphike feather
 Survival tokens
 Termites
 Tokkul

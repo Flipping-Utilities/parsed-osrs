@@ -384,7 +384,7 @@ end
 local function setDropLevelVar(key, version, value)
 	local var_name = string.format("DropLevel_%s_%s", key, version)
 	var.vardefine(var_name, value)
-	mw.log('Set variable `' .. var_name .. '` with value `' .. value .. '`')
+	--mw.log('Set variable `' .. var_name .. '` with value `' .. value .. '`')
 end
 
 --- TODO: Don't use [[Module:Infobox]] to implement this module any more.
@@ -549,7 +549,7 @@ end
 function p.main(frame)
 	local args = frame:getParent().args
 	local preset = frame.args[1] and string.lower(frame.args[1]) or args.preset
-	mw.log(preset)
+	--mw.log(preset)
 	local mand = {}
 	if preset and presets[preset] then
 		args, mand = presets[preset](args)

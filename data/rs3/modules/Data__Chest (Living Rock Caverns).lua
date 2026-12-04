@@ -12,4 +12,5 @@ return {
 	{ total = 2, light = 3, lightSpirit = 0, dark = 3, darkSpirit = 0, banite = 0, baniteSpirit = 0, evidence = '', username = '~2026-NightshadeElixirGypsum7499', timestamp = '2026-04-28 20:50:21' },
 	{ total = 100, light = 15, lightSpirit = 68, dark = 25, darkSpirit = 41, banite = 7, baniteSpirit = 81, evidence = 'https://imgur.com/a/pSwlSMo', username = 'null', timestamp = '2026-06-07 14:07:58' },
 	{ total = 6, light = 3, lightSpirit = 4, dark = 0, darkSpirit = 1, banite = 0, baniteSpirit = 5, evidence = '', username = 'null', timestamp = '2026-10-06 00:03:44' },
+	{ total = 100, light = 28, lightSpirit = 59, dark = 17, darkSpirit = 45, banite = 18, baniteSpirit = 63, evidence = '', username = 'IronRealAnti', timestamp = '2026-11-20 13:37:14' },
 }

@@ -653,6 +653,20 @@ local icons = {
 	iconAnchor = {15,15},
 	popupAnchor = {0,0},
 },
+['essence deposit'] = {
+	alias = {'essence chunk'},
+	icon = 'Essence chunk.png',
+	iconSize = {26,26},
+	iconAnchor = {13,26},
+	popupAnchor = {0,-26},
+},
+['essence vein'] = {
+	alias = {'essence lump'},
+	icon = 'Essence lump.png',
+	iconSize = {19,31},
+	iconAnchor = {9.5,31},
+	popupAnchor = {0,-31},
+},
 ['estate agent'] = {
 	alias = {},
 	icon = 'Estate agent map icon.png',
@@ -1100,6 +1114,13 @@ local icons = {
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
+},
+['large essence deposit'] = {
+	alias = {'essence slab'},
+	icon = 'Essence slab.png',
+	iconSize = {29,30},
+	iconAnchor = {14.5,30},
+	popupAnchor = {0,-30},
 },
 ['lava rune'] = {
 	alias = {},

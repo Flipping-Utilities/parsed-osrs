@@ -1,34 +1,5 @@
 [
   {
-    "name": "7th Realm",
-    "aliases": [
-      "7th realm"
-    ],
-    "members": true,
-    "number": 262,
-    "fileName": "7th_Realm.ogg",
-    "fileUrl": "https://runescape.wiki/w/Special:FilePath/7th_Realm.ogg",
-    "release": "17 January 2005",
-    "update": "Karamja Dungeon",
-    "location": "Brimhaven Dungeon",
-    "hint": "This track unlocks at Brimhaven Dungeon.",
-    "quest": "No",
-    "duration": "04:11",
-    "composer": "Mod Ian, Mod Bond (rework)",
-    "instruments": [
-      "Keyboard",
-      "glockenspiel",
-      "tom-tom's",
-      "high hat",
-      "snare",
-      "crash"
-    ],
-    "position": {
-      "x": 93,
-      "y": 135
-    }
-  },
-  {
     "name": "A Familiar Feeling",
     "aliases": [
       "Familiar feeling",
@@ -678,6 +649,7 @@
     "hint": "This track was unlocked automatically.",
     "quest": "No",
     "duration": "02:33",
+    "tempo": "120 BPM",
     "composer": "Mod Ian",
     "instruments": [
       "trumpets",
@@ -756,14 +728,15 @@
     ],
     "members": false,
     "number": 2,
-    "fileName": "Al_Kharid_(music_track).ogg",
-    "fileUrl": "https://runescape.wiki/w/Special:FilePath/Al_Kharid_(music_track).ogg",
+    "fileName": "Al_Kharid.ogg",
+    "fileUrl": "https://runescape.wiki/w/Special:FilePath/Al_Kharid.ogg",
     "release": "15 March 2004",
     "update": "RS2 Music player and fixes",
     "location": "Al Kharid",
     "hint": "This track unlocks at Al Kharid.",
     "quest": "No",
     "duration": "03:18",
+    "tempo": "140 BPM",
     "composer": "Mod Ian",
     "position": {
       "x": 3418,
@@ -898,6 +871,7 @@
     "hint": "This track unlocks at Ourania Altar.",
     "quest": "No",
     "duration": "04:57",
+    "tempo": "164 BPM",
     "composer": "Mod Ian",
     "position": {
       "x": 3295,
@@ -940,6 +914,7 @@
     "hint": "This track unlocks during Bringing Home the Bacon quest.",
     "quest": "Bringing Home the Bacon",
     "duration": "01:59",
+    "tempo": "116 BPM",
     "composer": "Mod Bond",
     "position": {
       "x": 3022,
@@ -961,6 +936,7 @@
     "hint": "This track was unlocked during or after the 2015 Hallowe'en holiday event.",
     "quest": "No",
     "duration": "03:20",
+    "tempo": "86 BPM",
     "composer": "Mod Bond"
   },
   {
@@ -979,6 +955,7 @@
     "hint": "This track unlocks during the quest 'Eclipse of the Heart'.",
     "quest": "Eclipse of the Heart",
     "duration": "07:37",
+    "tempo": "136 BPM (in 4/4), 68 BPM (during halftime section)",
     "composer": "Mod Surma,",
     "instruments": [
       "Electric guitar"
@@ -997,7 +974,11 @@
     "hint": "This track unlocks when discovering the village of Amberfell.",
     "quest": "Secrets of Amberfell",
     "duration": "04:28",
-    "composer": "Mod Nixon"
+    "composer": "Mod Nixon",
+    "position": {
+      "x": 4480,
+      "y": 3360
+    }
   },
   {
     "name": "Ambient Jungle",
@@ -1039,6 +1020,7 @@
     "hint": "This track unlocks on Aminishi.",
     "quest": "No",
     "duration": "05:29",
+    "tempo": "125 BPM",
     "composer": "Mod Bond",
     "position": {
       "x": 4113,
@@ -1071,6 +1053,7 @@
     "hint": "This track unlocks somewhere in the Elven City.",
     "quest": "No",
     "duration": "02:46",
+    "tempo": "64 BPM",
     "composer": "Mod Lord",
     "instruments": [
       "Harp",
@@ -1090,6 +1073,7 @@
     "hint": "This track unlocks during the Fate of the Gods quest.",
     "quest": "Fate of the Gods",
     "duration": "03:21",
+    "tempo": "120 BPM",
     "composer": "Mod Bond"
   },
   {
@@ -1162,7 +1146,8 @@
     "instruments": [
       "Maraca",
       "piano",
-      "drum"
+      "drum",
+      "sitar"
     ],
     "position": {
       "x": 3491,
@@ -1187,6 +1172,7 @@
     "hint": "This track unlocks during fight with Nex - Angel of Death.",
     "quest": "No",
     "duration": "05:45",
+    "tempo": "68 BPM",
     "composer": "Mod Bond, Helen Robertson",
     "position": {
       "x": 2850,
@@ -1209,6 +1195,7 @@
     "hint": "This track unlocks prior to fight with Nex - Angel of Death.",
     "quest": "No",
     "duration": "02:55",
+    "tempo": "90 BPM",
     "composer": "Mod Bond, Helen Robertson",
     "position": {
       "x": 2850,
@@ -1234,6 +1221,7 @@
     "hint": "This track unlocks in the Heart of Gielinor.",
     "quest": "No",
     "duration": "04:15",
+    "tempo": "120 BPM",
     "composer": "Mod Bond",
     "position": {
       "x": 3200,
@@ -1271,9 +1259,13 @@
     "hint": "This track unlocks at one of the Summoning Obelisks (excluding Taverley).",
     "quest": "Wolf Whistle",
     "duration": "02:39",
+    "tempo": "115 BPM",
     "composer": "Mod Bond",
     "instruments": [
-      "Xylophone"
+      "Bell Kit",
+      "Hand Bells (Struck)",
+      "Synthesizer",
+      "Strings"
     ],
     "position": {
       "x": 3440,
@@ -1310,6 +1302,7 @@
     "hint": "This track unlocks at Marim's main gate.",
     "quest": "Monkey Madness",
     "duration": "03:57",
+    "tempo": "110 BPM",
     "composer": "Mod Ian",
     "instruments": [
       "Drums",
@@ -1337,7 +1330,14 @@
     "hint": "This track unlocks during the Raksha, the Shadow Colossus miniquest.",
     "quest": "Raksha, the Shadow Colossus",
     "duration": "04:05",
+    "tempo": "124 BPM",
     "composer": "Julian Surma",
+    "instruments": [
+      "Electric Guitar",
+      "Strings",
+      "Drums",
+      "Choir"
+    ],
     "position": {
       "x": 5761,
       "y": 2847
@@ -1358,7 +1358,12 @@
     "hint": "This track unlocks in a Player Owned House Aquarium.",
     "quest": "No",
     "duration": "04:29",
-    "composer": "Mod Bond"
+    "tempo": "80 BPM",
+    "composer": "Mod Bond",
+    "instruments": [
+      "Synthesizer",
+      "Strings"
+    ]
   },
   {
     "name": "Arabian",
@@ -1373,17 +1378,39 @@
     "hint": "This track unlocks in the Kharidian Desert.",
     "quest": "No",
     "duration": "02:24",
+    "tempo": "150 BPM",
     "composer": "Mod Ian",
     "instruments": [
       "Flute",
-      "oud",
       "acoustic guitar",
       "bass guitar",
-      "percussion"
+      "percussion",
+      "bongos"
     ],
-    "position": {
-      "x": 3313,
-      "y": 3233
+    "polygon": {
+      "raw": "3264,3200,3264,3264,3328,3264,3328,3200",
+      "vertices": [
+        {
+          "x": 3264,
+          "y": 3200
+        },
+        {
+          "x": 3264,
+          "y": 3264
+        },
+        {
+          "x": 3328,
+          "y": 3264
+        },
+        {
+          "x": 3328,
+          "y": 3200
+        }
+      ],
+      "centroid": {
+        "x": 3296,
+        "y": 3232
+      }
     }
   },
   {
@@ -1401,6 +1428,7 @@
     "hint": "This track was unlocked automatically.",
     "quest": "No",
     "duration": "03:04",
+    "tempo": "100 BPM",
     "composer": "Mod Ian",
     "instruments": [
       "Ocarina",
@@ -1435,6 +1463,7 @@
     "hint": "This track unlocks at the desert entrance to the Kalphite Lair.",
     "quest": "No",
     "duration": "02:25",
+    "tempo": "65 BPM",
     "composer": "Mod Ian",
     "position": {
       "x": 3226,
@@ -1454,13 +1483,15 @@
     "hint": "This track unlocks at the hellhounds in Taverley Dungeon.",
     "quest": "No",
     "duration": "03:44",
+    "tempo": "120 BPM",
     "composer": "Mod Ian",
     "instruments": [
       "Voices",
       "harpsicord",
       "various percussion",
       "strings",
-      "trumpet"
+      "trumpet",
+      "timpani"
     ],
     "position": {
       "x": 2860,
@@ -2062,11 +2093,7 @@
       "strings",
       "glockenspiel",
       "bass guitar"
-    ],
-    "position": {
-      "x": 2956,
-      "y": 3187
-    }
+    ]
   },
   {
     "name": "Autumn Breeze",
@@ -2762,7 +2789,11 @@
       "bass drum",
       "cymbals",
       "tambourine"
-    ]
+    ],
+    "position": {
+      "x": 3360,
+      "y": 5857
+    }
   },
   {
     "name": "Battlefield I",
@@ -3490,11 +3521,7 @@
       "harp",
       "strings",
       "music effects"
-    ],
-    "position": {
-      "x": 3101,
-      "y": 3158
-    }
+    ]
   },
   {
     "name": "Body Parts",
@@ -4055,7 +4082,48 @@
     "hint": "This track unlocks during the Tuska World Event or visiting Mazcab",
     "quest": "No",
     "duration": "05:13",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "polygon": {
+      "raw": "4224,832,4224,768,4416,768,4416,832,4224,832,4224,896,4160,896,4160,832",
+      "vertices": [
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 832
+        }
+      ],
+      "centroid": {
+        "x": 4256,
+        "y": 832
+      }
+    }
   },
   {
     "name": "Bubble and Squeak",
@@ -4124,11 +4192,7 @@
     "hint": "This track unlocks at the Kharid-et Dig Site.",
     "quest": "No",
     "duration": "05:01",
-    "composer": "Mod Ian",
-    "position": {
-      "x": 3367,
-      "y": 3189
-    }
+    "composer": "Mod Ian"
   },
   {
     "name": "Burthorpe Danger",
@@ -4953,7 +5017,11 @@
     "composer": "Mod Bond",
     "instruments": [
       "Banjo"
-    ]
+    ],
+    "position": {
+      "x": 1632,
+      "y": 4704
+    }
   },
   {
     "name": "Charred Remains",
@@ -5160,7 +5228,11 @@
     "hint": "This track unlocks during the Circus.",
     "quest": "No",
     "duration": "04:54",
-    "composer": "Mod Grace, Mod Bond (rework)"
+    "composer": "Mod Grace, Mod Bond (rework)",
+    "position": {
+      "x": 3551,
+      "y": 5595
+    }
   },
   {
     "name": "Citadel I",
@@ -5263,7 +5335,11 @@
     "hint": "This track unlocks on entering a Clan Citadel.",
     "quest": "No",
     "duration": "03:44",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "position": {
+      "x": 3177,
+      "y": 3478
+    }
   },
   {
     "name": "Citadel V",
@@ -5579,7 +5655,11 @@
     "hint": "This track unlocks during Missing Presumed Death quest.",
     "quest": "Missing, Presumed Death",
     "duration": "03:40",
-    "composer": "Michael M"
+    "composer": "Michael M",
+    "position": {
+      "x": 3744,
+      "y": 4513
+    }
   },
   {
     "name": "Close Quarters",
@@ -6152,7 +6232,140 @@
     "hint": "This track unlocks at the Wilderness, north of Varrock.",
     "quest": "No",
     "duration": "02:42",
-    "composer": "Mod Ian, Mod Bond (rework)"
+    "composer": "Mod Ian, Mod Bond (rework)",
+    "polygon": {
+      "raw": "3200,3520,3328,3520,3328,3534,3323,3529,3282,3529,3282,3532,3278,3536,3277,3537,3273,3537,3273,3538,3272,3538,3272,3542,3271,3542,3271,3543,3270,3543,3270,3550,3271,3550,3271,3558,3270,3558,3270,3570,3272,3570,3272,3571,3273,3571,3273,3575,3275,3575,3275,3577,3277,3577,3277,3579,3328,3579,3328,3584,3200,3584",
+      "vertices": [
+        {
+          "x": 3200,
+          "y": 3520
+        },
+        {
+          "x": 3328,
+          "y": 3520
+        },
+        {
+          "x": 3328,
+          "y": 3534
+        },
+        {
+          "x": 3323,
+          "y": 3529
+        },
+        {
+          "x": 3282,
+          "y": 3529
+        },
+        {
+          "x": 3282,
+          "y": 3532
+        },
+        {
+          "x": 3278,
+          "y": 3536
+        },
+        {
+          "x": 3277,
+          "y": 3537
+        },
+        {
+          "x": 3273,
+          "y": 3537
+        },
+        {
+          "x": 3273,
+          "y": 3538
+        },
+        {
+          "x": 3272,
+          "y": 3538
+        },
+        {
+          "x": 3272,
+          "y": 3542
+        },
+        {
+          "x": 3271,
+          "y": 3542
+        },
+        {
+          "x": 3271,
+          "y": 3543
+        },
+        {
+          "x": 3270,
+          "y": 3543
+        },
+        {
+          "x": 3270,
+          "y": 3550
+        },
+        {
+          "x": 3271,
+          "y": 3550
+        },
+        {
+          "x": 3271,
+          "y": 3558
+        },
+        {
+          "x": 3270,
+          "y": 3558
+        },
+        {
+          "x": 3270,
+          "y": 3570
+        },
+        {
+          "x": 3272,
+          "y": 3570
+        },
+        {
+          "x": 3272,
+          "y": 3571
+        },
+        {
+          "x": 3273,
+          "y": 3571
+        },
+        {
+          "x": 3273,
+          "y": 3575
+        },
+        {
+          "x": 3275,
+          "y": 3575
+        },
+        {
+          "x": 3275,
+          "y": 3577
+        },
+        {
+          "x": 3277,
+          "y": 3577
+        },
+        {
+          "x": 3277,
+          "y": 3579
+        },
+        {
+          "x": 3328,
+          "y": 3579
+        },
+        {
+          "x": 3328,
+          "y": 3584
+        },
+        {
+          "x": 3200,
+          "y": 3584
+        }
+      ],
+      "centroid": {
+        "x": 3277,
+        "y": 3553
+      }
+    }
   },
   {
     "name": "Cursed",
@@ -6264,11 +6477,7 @@
       "keyboard",
       "drums",
       "flute"
-    ],
-    "position": {
-      "x": 3449,
-      "y": 3710
-    }
+    ]
   },
   {
     "name": "Dagannoth Dawn",
@@ -6554,7 +6763,40 @@
       "timpani",
       "harp",
       "bell"
-    ]
+    ],
+    "polygon": {
+      "raw": "3392,3648,3392,3712,3264,3712,3264,3776,3200,3776,3200,3648",
+      "vertices": [
+        {
+          "x": 3392,
+          "y": 3648
+        },
+        {
+          "x": 3392,
+          "y": 3712
+        },
+        {
+          "x": 3264,
+          "y": 3712
+        },
+        {
+          "x": 3264,
+          "y": 3776
+        },
+        {
+          "x": 3200,
+          "y": 3776
+        },
+        {
+          "x": 3200,
+          "y": 3648
+        }
+      ],
+      "centroid": {
+        "x": 3285,
+        "y": 3712
+      }
+    }
   },
   {
     "name": "Darker Threads",
@@ -7077,7 +7319,11 @@
     "hint": "This track unlocks during Nomad's Requiem.",
     "quest": "Nomad's Requiem",
     "duration": "04:43",
-    "composer": "Mod Grace, Mod Bond (rework)"
+    "composer": "Mod Grace, Mod Bond (rework)",
+    "position": {
+      "x": 3296,
+      "y": 5889
+    }
   },
   {
     "name": "Desolo I",
@@ -7346,7 +7592,160 @@
     "hint": "This track unlocks On Anachronia.",
     "quest": "No",
     "duration": "04:17",
-    "composer": "Mod Surma"
+    "composer": "Mod Surma",
+    "polygon": {
+      "raw": "3963,4482,3998,4473,4004,4477,4019,4463,4033,4460,4043,4436,4067,4423,4082,4425,4087,4437,4100,4446,4174,4424,4182,4403,4147,4403,4148,4396,4140,4394,4127,4373,4116,4373,4114,4387,4091,4397,4083,4409,4074,4409,4069,4402,4056,4404,4048,4372,4037,4372,4029,4418,4012,4418,4003,4438,3990,4428,3975,4428,3960,4442,3941,4437,3904,4439,3903,4473,3919,4480,3928,4466",
+      "vertices": [
+        {
+          "x": 3963,
+          "y": 4482
+        },
+        {
+          "x": 3998,
+          "y": 4473
+        },
+        {
+          "x": 4004,
+          "y": 4477
+        },
+        {
+          "x": 4019,
+          "y": 4463
+        },
+        {
+          "x": 4033,
+          "y": 4460
+        },
+        {
+          "x": 4043,
+          "y": 4436
+        },
+        {
+          "x": 4067,
+          "y": 4423
+        },
+        {
+          "x": 4082,
+          "y": 4425
+        },
+        {
+          "x": 4087,
+          "y": 4437
+        },
+        {
+          "x": 4100,
+          "y": 4446
+        },
+        {
+          "x": 4174,
+          "y": 4424
+        },
+        {
+          "x": 4182,
+          "y": 4403
+        },
+        {
+          "x": 4147,
+          "y": 4403
+        },
+        {
+          "x": 4148,
+          "y": 4396
+        },
+        {
+          "x": 4140,
+          "y": 4394
+        },
+        {
+          "x": 4127,
+          "y": 4373
+        },
+        {
+          "x": 4116,
+          "y": 4373
+        },
+        {
+          "x": 4114,
+          "y": 4387
+        },
+        {
+          "x": 4091,
+          "y": 4397
+        },
+        {
+          "x": 4083,
+          "y": 4409
+        },
+        {
+          "x": 4074,
+          "y": 4409
+        },
+        {
+          "x": 4069,
+          "y": 4402
+        },
+        {
+          "x": 4056,
+          "y": 4404
+        },
+        {
+          "x": 4048,
+          "y": 4372
+        },
+        {
+          "x": 4037,
+          "y": 4372
+        },
+        {
+          "x": 4029,
+          "y": 4418
+        },
+        {
+          "x": 4012,
+          "y": 4418
+        },
+        {
+          "x": 4003,
+          "y": 4438
+        },
+        {
+          "x": 3990,
+          "y": 4428
+        },
+        {
+          "x": 3975,
+          "y": 4428
+        },
+        {
+          "x": 3960,
+          "y": 4442
+        },
+        {
+          "x": 3941,
+          "y": 4437
+        },
+        {
+          "x": 3904,
+          "y": 4439
+        },
+        {
+          "x": 3903,
+          "y": 4473
+        },
+        {
+          "x": 3919,
+          "y": 4480
+        },
+        {
+          "x": 3928,
+          "y": 4466
+        }
+      ],
+      "centroid": {
+        "x": 4044,
+        "y": 4425
+      }
+    }
   },
   {
     "name": "Dip A Toe",
@@ -7766,7 +8165,32 @@
     "composer": "Iain H, Mod Bond (rework)",
     "instruments": [
       "Piano"
-    ]
+    ],
+    "polygon": {
+      "raw": "3246,9499,3250,9499,3250,9502,3246,9502",
+      "vertices": [
+        {
+          "x": 3246,
+          "y": 9499
+        },
+        {
+          "x": 3250,
+          "y": 9499
+        },
+        {
+          "x": 3250,
+          "y": 9502
+        },
+        {
+          "x": 3246,
+          "y": 9502
+        }
+      ],
+      "centroid": {
+        "x": 3248,
+        "y": 9501
+      }
+    }
   },
   {
     "name": "Doorways",
@@ -8531,7 +8955,48 @@
     "hint": "This track unlocks during the Tuska World Event or visiting Mazcab",
     "quest": "No",
     "duration": "05:05",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "polygon": {
+      "raw": "4224,832,4224,768,4416,768,4416,832,4224,832,4224,896,4160,896,4160,832",
+      "vertices": [
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 832
+        }
+      ],
+      "centroid": {
+        "x": 4256,
+        "y": 832
+      }
+    }
   },
   {
     "name": "Elf City (Part 2) Medley",
@@ -8969,11 +9434,7 @@
     "hint": "This track unlocks in Melzar's Maze.",
     "quest": "Dragon Slayer",
     "duration": "03:59",
-    "composer": "Mod Ian",
-    "position": {
-      "x": 2932,
-      "y": 3247
-    }
+    "composer": "Mod Ian"
   },
   {
     "name": "Empyrean Citadel",
@@ -9083,11 +9544,15 @@
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/Eruption.ogg",
     "release": "22 June 2009",
     "update": "Extended Agility courses",
-    "location": "Wilderness Crater",
+    "location": "Wilderness Crater and Forinthry Dungeon",
     "hint": "This track unlocks in the Wilderness crater.",
     "quest": "No",
     "duration": "05:42",
-    "composer": "Mod Sam J, Mod Bond (rework)"
+    "composer": "Mod Sam J, Mod Bond (rework)",
+    "position": {
+      "x": 3136,
+      "y": 3712
+    }
   },
   {
     "name": "Escape",
@@ -9918,7 +10383,17 @@
     "hint": "This track unlocks during the quest 'Heralds of Crimson'.",
     "quest": "Heralds of Crimson",
     "duration": "4:13",
-    "composer": "Artur Baryshev"
+    "tempo": "90 BPM, Ambiguous During Select Portions",
+    "composer": "Artur Baryshev",
+    "instruments": [
+      "Flute",
+      "Bassoon",
+      "Percussion"
+    ],
+    "position": {
+      "x": 4639,
+      "y": 3236
+    }
   },
   {
     "name": "Fern",
@@ -9948,14 +10423,14 @@
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/Fight_of_the_Dwarves.ogg",
     "release": "9 September 2009",
     "update": "Forgiveness of a Chaos Dwarf",
-    "location": "Chaos Dwarf Battlefield",
+    "location": "Red Axe base",
     "hint": "This track unlocks during Forgiveness of a Chaos Dwarf.",
     "quest": "Forgiveness of a Chaos Dwarf",
     "duration": "04:08",
     "composer": "Mod Ian",
     "position": {
-      "x": 1505,
-      "y": 4705
+      "x": 1498,
+      "y": 4511
     }
   },
   {
@@ -10363,7 +10838,11 @@
     "hint": "This track unlocks during the Golem.",
     "quest": "No",
     "duration": "05:07",
-    "composer": "Mod Ian, Mod Bond (rework)"
+    "composer": "Mod Ian, Mod Bond (rework)",
+    "position": {
+      "x": 2722,
+      "y": 4899
+    }
   },
   {
     "name": "Forgotten Continent",
@@ -10501,7 +10980,11 @@
     "hint": "This track unlocks during the Fate of the Gods quest.",
     "quest": "Fate of the Gods",
     "duration": "03:21",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "position": {
+      "x": 3970,
+      "y": 6275
+    }
   },
   {
     "name": "Freshwater",
@@ -10687,9 +11170,10 @@
     "fileName": "Game_Intro_1.ogg",
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/Game_Intro_1.ogg",
     "cacheId": 31,
-    "release": "Unreleased",
+    "release": "No",
+    "update": "No",
     "location": "N/A",
-    "hint": "Not unlockable",
+    "hint": "N/A",
     "quest": "N/A",
     "duration": "00:24",
     "composer": "Ian Taylor"
@@ -11347,14 +11831,14 @@
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/Go_with_the_Flow.ogg",
     "release": "4 January 2011",
     "update": "King of the Dwarves",
-    "location": "Keldagrim",
+    "location": "Lava Flow Mine",
     "hint": "This track unlocks during King of the Dwarves.",
     "quest": "King of the Dwarves",
     "duration": "04:11",
     "composer": "Mod Bond",
     "position": {
-      "x": 2880,
-      "y": 10198
+      "x": 2208,
+      "y": 5664
     }
   },
   {
@@ -12146,11 +12630,7 @@
       "brass (trumpets",
       "horns)",
       "synthesiser"
-    ],
-    "position": {
-      "x": 3214,
-      "y": 9621
-    }
+    ]
   },
   {
     "name": "Haunted Mine",
@@ -12316,11 +12796,60 @@
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/Heathervein.ogg",
     "release": "28 September 2026",
     "update": "Havenhythe Part II: Journey into the East!",
-    "location": "Berylbrook, Heathervein, Divine Fall, Exalted Quarry.",
+    "location": "Berylbrook, Divine Fall, Exalted Quarry, Heathervein",
     "hint": "This track unlocks during the quest 'Heralds of Crimson'.",
     "quest": "Heralds of Crimson",
     "duration": "4:30",
-    "composer": "Mod Grace"
+    "composer": "Mod Grace",
+    "polygon": {
+      "raw": "4544,3392,4544,3328,4608,3328,4608,3392,4672,3392,4672,3456,4608,3456,4608,3520,4480,3520,4480,3392",
+      "vertices": [
+        {
+          "x": 4544,
+          "y": 3392
+        },
+        {
+          "x": 4544,
+          "y": 3328
+        },
+        {
+          "x": 4608,
+          "y": 3328
+        },
+        {
+          "x": 4608,
+          "y": 3392
+        },
+        {
+          "x": 4672,
+          "y": 3392
+        },
+        {
+          "x": 4672,
+          "y": 3456
+        },
+        {
+          "x": 4608,
+          "y": 3456
+        },
+        {
+          "x": 4608,
+          "y": 3520
+        },
+        {
+          "x": 4480,
+          "y": 3520
+        },
+        {
+          "x": 4480,
+          "y": 3392
+        }
+      ],
+      "centroid": {
+        "x": 4582,
+        "y": 3418
+      }
+    }
   },
   {
     "name": "Heistborn",
@@ -12457,9 +12986,30 @@
     "quest": "No",
     "duration": "03:51",
     "composer": "Joseph Rainey",
-    "position": {
-      "x": 3385,
-      "y": 3255
+    "polygon": {
+      "raw": "3392,3264,3423,3264,3424,3200,3392,3200",
+      "vertices": [
+        {
+          "x": 3392,
+          "y": 3264
+        },
+        {
+          "x": 3423,
+          "y": 3264
+        },
+        {
+          "x": 3424,
+          "y": 3200
+        },
+        {
+          "x": 3392,
+          "y": 3200
+        }
+      ],
+      "centroid": {
+        "x": 3408,
+        "y": 3232
+      }
     }
   },
   {
@@ -12476,9 +13026,30 @@
     "quest": "No",
     "duration": "03:24",
     "composer": "Joseph Rainey",
-    "position": {
-      "x": 3361,
-      "y": 3232
+    "polygon": {
+      "raw": "3328,3264,3392,3264,3392,3200,3328,3200",
+      "vertices": [
+        {
+          "x": 3328,
+          "y": 3264
+        },
+        {
+          "x": 3392,
+          "y": 3264
+        },
+        {
+          "x": 3392,
+          "y": 3200
+        },
+        {
+          "x": 3328,
+          "y": 3200
+        }
+      ],
+      "centroid": {
+        "x": 3360,
+        "y": 3232
+      }
     }
   },
   {
@@ -14044,14 +14615,14 @@
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/Joy_of_the_Hunt.ogg",
     "release": "21 November 2006",
     "update": "HUNTER SKILL!",
-    "location": "Feldip Hunter Area",
+    "location": "Piscatoris Hunter area",
     "hint": "This track unlocks at the Feldip Hunter area cave.",
     "quest": "No",
     "duration": "03:50",
     "composer": "Mod Ian",
     "position": {
-      "x": 2541,
-      "y": 2905
+      "x": 2336,
+      "y": 3584
     }
   },
   {
@@ -14678,7 +15249,11 @@
     "hint": "This track unlocks during Glorious Memories.",
     "quest": "Glorious Memories",
     "duration": "04:43",
-    "composer": "Mod Jolley"
+    "composer": "Mod Jolley",
+    "position": {
+      "x": 3423,
+      "y": 4385
+    }
   },
   {
     "name": "Lament",
@@ -14906,7 +15481,11 @@
     "hint": "This track unlocks On Anachronia.",
     "quest": "No",
     "duration": "04:35",
-    "composer": "Mod Surma"
+    "composer": "Mod Surma",
+    "position": {
+      "x": 4128,
+      "y": 4064
+    }
   },
   {
     "name": "Last Stand",
@@ -15374,11 +15953,7 @@
     "hint": "This track unlocks at Varrock Museum.",
     "quest": "No",
     "duration": "03:28",
-    "composer": "Mod Bond",
-    "position": {
-      "x": 3259,
-      "y": 3449
-    }
+    "composer": "Mod Bond"
   },
   {
     "name": "Lord of Regret",
@@ -15395,7 +15970,11 @@
     "composer": "Mod Grace",
     "instruments": [
       "Piano"
-    ]
+    ],
+    "position": {
+      "x": 4448,
+      "y": 3424
+    }
   },
   {
     "name": "Lords and Ladies",
@@ -15503,7 +16082,48 @@
     "hint": "This track unlocks during the Tuska World Event or visiting Mazcab",
     "quest": "No",
     "duration": "05:12",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "polygon": {
+      "raw": "4224,832,4224,768,4416,768,4416,832,4224,832,4224,896,4160,896,4160,832",
+      "vertices": [
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 832
+        }
+      ],
+      "centroid": {
+        "x": 4256,
+        "y": 832
+      }
+    }
   },
   {
     "name": "Love and Hate",
@@ -15719,7 +16339,11 @@
     "hint": "This track unlocks during the Swept Away quest.",
     "quest": "Swept Away",
     "duration": "04:09",
-    "composer": "Mod Grace"
+    "composer": "Mod Grace",
+    "position": {
+      "x": 3168,
+      "y": 4519
+    }
   },
   {
     "name": "Magic Dance",
@@ -15736,7 +16360,11 @@
     "hint": "This track unlocks in the east of Yanille.",
     "quest": "No",
     "duration": "03:48",
-    "composer": "Mod Ian, Mod Bond (rework)"
+    "composer": "Mod Ian, Mod Bond (rework)",
+    "position": {
+      "x": 2592,
+      "y": 3104
+    }
   },
   {
     "name": "Magic Magic Magic",
@@ -16300,7 +16928,11 @@
     "hint": "This track unlocks during Castle Wars.",
     "quest": "No",
     "duration": "03:15",
-    "composer": "Mod Ian, Mod Bond (rework)"
+    "composer": "Mod Ian, Mod Bond (rework)",
+    "position": {
+      "x": 2414,
+      "y": 3104
+    }
   },
   {
     "name": "Melzar's Maze",
@@ -17169,32 +17801,7 @@
     "hint": "This track was unlocked automatically.",
     "quest": "No",
     "duration": "04:03",
-    "composer": "Mod Ian",
-    "polygon": {
-      "raw": "2976,3104,2976,3136,3008,3136,3008,3104",
-      "vertices": [
-        {
-          "x": 2976,
-          "y": 3104
-        },
-        {
-          "x": 2976,
-          "y": 3136
-        },
-        {
-          "x": 3008,
-          "y": 3136
-        },
-        {
-          "x": 3008,
-          "y": 3104
-        }
-      ],
-      "centroid": {
-        "x": 2992,
-        "y": 3120
-      }
-    }
+    "composer": "Mod Ian"
   },
   {
     "name": "Mutant Medley",
@@ -17252,7 +17859,11 @@
     "hint": "This track unlocks in the Sunken Pyramid in Menaphos.",
     "quest": "No",
     "duration": "05:11",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "position": {
+      "x": 3040,
+      "y": 9246
+    }
   },
   {
     "name": "Mystery Revealed",
@@ -18079,7 +18690,192 @@
     "hint": "This track unlocks On Anachronia.",
     "quest": "No",
     "duration": "04:26",
-    "composer": "Mod Ian"
+    "composer": "Mod Ian",
+    "polygon": {
+      "raw": "3855,4256,3855,4264,3880,4264,3880,4299,3876,4299,3876,4315,3874,4315,3874,4321,3879,4321,3879,4325,3877,4325,3877,4344,3891,4344,3891,4335,3896,4335,3896,4331,3899,4331,3899,4323,3891,4323,3891,4306,3908,4306,3908,4292,3919,4292,3919,4288,3938,4288,3938,4272,3943,4272,3943,4263,3947,4263,3947,4257,3943,4257,3943,4248,3937,4248,3937,4233,3907,4233,3907,4236,3900,4236,3900,4238,3893,4238,3893,4233,3888,4233,3888,4238,3880,4238,3880,4256",
+      "vertices": [
+        {
+          "x": 3855,
+          "y": 4256
+        },
+        {
+          "x": 3855,
+          "y": 4264
+        },
+        {
+          "x": 3880,
+          "y": 4264
+        },
+        {
+          "x": 3880,
+          "y": 4299
+        },
+        {
+          "x": 3876,
+          "y": 4299
+        },
+        {
+          "x": 3876,
+          "y": 4315
+        },
+        {
+          "x": 3874,
+          "y": 4315
+        },
+        {
+          "x": 3874,
+          "y": 4321
+        },
+        {
+          "x": 3879,
+          "y": 4321
+        },
+        {
+          "x": 3879,
+          "y": 4325
+        },
+        {
+          "x": 3877,
+          "y": 4325
+        },
+        {
+          "x": 3877,
+          "y": 4344
+        },
+        {
+          "x": 3891,
+          "y": 4344
+        },
+        {
+          "x": 3891,
+          "y": 4335
+        },
+        {
+          "x": 3896,
+          "y": 4335
+        },
+        {
+          "x": 3896,
+          "y": 4331
+        },
+        {
+          "x": 3899,
+          "y": 4331
+        },
+        {
+          "x": 3899,
+          "y": 4323
+        },
+        {
+          "x": 3891,
+          "y": 4323
+        },
+        {
+          "x": 3891,
+          "y": 4306
+        },
+        {
+          "x": 3908,
+          "y": 4306
+        },
+        {
+          "x": 3908,
+          "y": 4292
+        },
+        {
+          "x": 3919,
+          "y": 4292
+        },
+        {
+          "x": 3919,
+          "y": 4288
+        },
+        {
+          "x": 3938,
+          "y": 4288
+        },
+        {
+          "x": 3938,
+          "y": 4272
+        },
+        {
+          "x": 3943,
+          "y": 4272
+        },
+        {
+          "x": 3943,
+          "y": 4263
+        },
+        {
+          "x": 3947,
+          "y": 4263
+        },
+        {
+          "x": 3947,
+          "y": 4257
+        },
+        {
+          "x": 3943,
+          "y": 4257
+        },
+        {
+          "x": 3943,
+          "y": 4248
+        },
+        {
+          "x": 3937,
+          "y": 4248
+        },
+        {
+          "x": 3937,
+          "y": 4233
+        },
+        {
+          "x": 3907,
+          "y": 4233
+        },
+        {
+          "x": 3907,
+          "y": 4236
+        },
+        {
+          "x": 3900,
+          "y": 4236
+        },
+        {
+          "x": 3900,
+          "y": 4238
+        },
+        {
+          "x": 3893,
+          "y": 4238
+        },
+        {
+          "x": 3893,
+          "y": 4233
+        },
+        {
+          "x": 3888,
+          "y": 4233
+        },
+        {
+          "x": 3888,
+          "y": 4238
+        },
+        {
+          "x": 3880,
+          "y": 4238
+        },
+        {
+          "x": 3880,
+          "y": 4256
+        }
+      ],
+      "centroid": {
+        "x": 3901,
+        "y": 4283
+      }
+    }
   },
   {
     "name": "On the High Ropes",
@@ -18224,6 +19020,46 @@
       "x": 2872,
       "y": 10175
     }
+  },
+  {
+    "name": "Organ Music 1",
+    "aliases": [],
+    "members": false,
+    "number": 654,
+    "fileName": "Organ_Music_1.ogg",
+    "fileUrl": "https://runescape.wiki/w/Special:FilePath/Organ_Music_1.ogg",
+    "release": "29 March 2004",
+    "update": "RS2 Launched!",
+    "location": "Church organ",
+    "hint": "Not unlockable",
+    "quest": "No",
+    "duration": "01:17",
+    "tempo": "110 BPM",
+    "signature": "3/4",
+    "composer": "Ian Taylor",
+    "instruments": [
+      "Church Organ"
+    ]
+  },
+  {
+    "name": "Organ Music 2",
+    "aliases": [],
+    "members": false,
+    "number": 655,
+    "fileName": "Organ_Music_2.ogg",
+    "fileUrl": "https://runescape.wiki/w/Special:FilePath/Organ_Music_2.ogg",
+    "release": "29 March 2004",
+    "update": "RS2 Launched!",
+    "location": "Church organ",
+    "hint": "Not unlockable",
+    "quest": "No",
+    "duration": "01:41",
+    "tempo": "135 BPM",
+    "signature": "4/4",
+    "composer": "Ian Taylor",
+    "instruments": [
+      "Church Organ"
+    ]
   },
   {
     "name": "Oriental",
@@ -18425,7 +19261,11 @@
     "location": "Paddlington",
     "hint": "This track unlocks during the quest 'Duck Quest'.",
     "quest": "Duck Quest",
-    "duration": "04:50"
+    "duration": "04:50",
+    "position": {
+      "x": 2269,
+      "y": 1631
+    }
   },
   {
     "name": "Palace",
@@ -19313,7 +20153,11 @@
       "cymbal",
       "horn",
       "synthesiser"
-    ]
+    ],
+    "position": {
+      "x": 2912,
+      "y": 3040
+    }
   },
   {
     "name": "Rellekka",
@@ -20315,7 +21159,11 @@
     "hint": "This track unlocks during the Fate of the Gods quest.",
     "quest": "Fate of the Gods",
     "duration": "04:11",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "position": {
+      "x": 4060,
+      "y": 6238
+    }
   },
   {
     "name": "Sands of Time",
@@ -20615,7 +21463,7 @@
     "update": "New Skill: Necromancy - This Week In RuneScape",
     "location": "City of Um",
     "hint": "This track unlocks during the quest 'That Old Black Magic'.",
-    "quest": "Necromancy!",
+    "quest": "That Old Black Magic",
     "duration": "01:55",
     "composer": "James Hannigan",
     "instruments": [
@@ -21040,11 +21888,7 @@
     "instruments": [
       "Recorder",
       "Harmonium"
-    ],
-    "position": {
-      "x": 2889,
-      "y": 3178
-    }
+    ]
   },
   {
     "name": "Sea Shanty II",
@@ -21063,7 +21907,7 @@
     "location": "Port Sarim",
     "hint": "This track unlocks at Port Sarim.",
     "quest": "No",
-    "duration": "02:04",
+    "duration": "02:41",
     "composer": "Mod Ian, Mod Bond (rework)",
     "instruments": [
       "harmonica",
@@ -21211,7 +22055,48 @@
     "hint": "This track unlocks during the Tuska World Event or visiting Mazcab",
     "quest": "No",
     "duration": "05:21",
-    "composer": "Mod Bond"
+    "composer": "Mod Bond",
+    "polygon": {
+      "raw": "4224,832,4224,768,4416,768,4416,832,4224,832,4224,896,4160,896,4160,832",
+      "vertices": [
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 768
+        },
+        {
+          "x": 4416,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 832
+        },
+        {
+          "x": 4224,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 896
+        },
+        {
+          "x": 4160,
+          "y": 832
+        }
+      ],
+      "centroid": {
+        "x": 4256,
+        "y": 832
+      }
+    }
   },
   {
     "name": "Seen and not Herb",
@@ -22404,7 +23289,11 @@
     "hint": "This track unlocks to the north of Sophanem.",
     "quest": "No",
     "duration": "04:31",
-    "composer": "Mod Ian"
+    "composer": "Mod Ian",
+    "position": {
+      "x": 3296,
+      "y": 2848
+    }
   },
   {
     "name": "Spirit",
@@ -22619,7 +23508,11 @@
     "hint": "This track unlocks at the entrance to the Haunted Mine.",
     "quest": "Haunted Mine",
     "duration": "03:44",
-    "composer": "Mod Ian"
+    "composer": "Mod Ian",
+    "position": {
+      "x": 3424,
+      "y": 9632
+    }
   },
   {
     "name": "Spring Song",
@@ -23178,14 +24071,10 @@
     "release": "27 September 2004",
     "update": "Skills, Duels and the Kalphite",
     "location": "Jaldraocht Pyramid",
-    "hint": "This track unlocks in the desert north of Jaldraocht Pyramid.",
+    "hint": "This track unlocks in the desert north of Jaldraocht Pyramid",
     "quest": "No",
     "duration": "04:52",
-    "composer": "Mod Ian",
-    "position": {
-      "x": 3233,
-      "y": 2896
-    }
+    "composer": "Mod Ian"
   },
   {
     "name": "Super Furry Animal",
@@ -23780,7 +24669,11 @@
     "location": "Temple of Isolation",
     "hint": "This track unlocks during the quest 'Beneath Scabaras' Sands'.",
     "quest": "Beneath Scabaras' Sands",
-    "duration": "06:10"
+    "duration": "06:10",
+    "position": {
+      "x": 3450,
+      "y": 7583
+    }
   },
   {
     "name": "Temple of Light",
@@ -24929,11 +25822,7 @@
     "hint": "This track unlocks at the Wizard's Tower.",
     "quest": "No",
     "duration": "02:02",
-    "composer": "Michael M",
-    "position": {
-      "x": 3101,
-      "y": 3158
-    }
+    "composer": "Michael M"
   },
   {
     "name": "The Heist",
@@ -25770,7 +26659,11 @@
     "hint": "This track unlocks during the Rex Matriarchs boss encounter.",
     "quest": "No",
     "duration": "06:00",
-    "composer": "Julian Surma"
+    "composer": "Julian Surma",
+    "position": {
+      "x": 4016,
+      "y": 9791
+    }
   },
   {
     "name": "The Rogues' Den",
@@ -26043,11 +26936,7 @@
       "Slow strings",
       "choir",
       "harp"
-    ],
-    "position": {
-      "x": 2838,
-      "y": 3270
-    }
+    ]
   },
   {
     "name": "The Shadow Colossus",
@@ -26485,8 +27374,8 @@
     "location": "Grand Exchange",
     "hint": "This track was unlocked automatically.",
     "quest": "No",
-    "duration": "04:31",
-    "composer": "Mod Ian"
+    "duration": "04:34",
+    "composer": "Mod Ian, Mod Nixon (rework)"
   },
   {
     "name": "The Twilight Ritual",
@@ -27253,7 +28142,32 @@
     "hint": "This track unlocks during Recipe For Disaster.",
     "quest": "Recipe for Disaster: Freeing the Goblin generals",
     "duration": "03:24",
-    "composer": "Mod Ian"
+    "composer": "Mod Ian",
+    "polygon": {
+      "raw": "2961,3507,2962,3507,2962,3508,2961,3508",
+      "vertices": [
+        {
+          "x": 2961,
+          "y": 3507
+        },
+        {
+          "x": 2962,
+          "y": 3507
+        },
+        {
+          "x": 2962,
+          "y": 3508
+        },
+        {
+          "x": 2961,
+          "y": 3508
+        }
+      ],
+      "centroid": {
+        "x": 2962,
+        "y": 3508
+      }
+    }
   },
   {
     "name": "Torqueo I",
@@ -28178,11 +29092,15 @@
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/TzHaar!.ogg",
     "release": "19 September 2005",
     "update": "Massive minigame - Fight Pits",
-    "location": "TzHaar Fight Cave",
+    "location": "TzHaar City",
     "hint": "This track unlocks in the TzHaar City.",
     "quest": "No",
     "duration": "03:42",
-    "composer": "Mod Ian"
+    "composer": "Mod Ian",
+    "position": {
+      "x": 4640,
+      "y": 5088
+    }
   },
   {
     "name": "Unavoidable Conflict",
@@ -28663,11 +29581,7 @@
       "Violin",
       "Mandolin",
       "and Drums"
-    ],
-    "position": {
-      "x": 3425,
-      "y": 3163
-    }
+    ]
   },
   {
     "name": "Vanescula Fight",
@@ -29012,7 +29926,7 @@
     "fileUrl": "https://runescape.wiki/w/Special:FilePath/Vision.ogg",
     "release": "15 March 2004",
     "update": "RS2 Music player and fixes",
-    "location": "Wizards' Tower",
+    "location": "Wizards' Tower, Mage Training Arena",
     "hint": "This track unlocks at the Wizards' Tower.",
     "quest": "No",
     "duration": "02:50",
@@ -29027,11 +29941,7 @@
       "nylon guitar",
       "drums",
       "piano"
-    ],
-    "position": {
-      "x": 3101,
-      "y": 3158
-    }
+    ]
   },
   {
     "name": "Void Knights' Theme",
@@ -30793,7 +31703,11 @@
     "location": "Zolarea",
     "hint": "This track unlocks during the quest 'Stellar Born'.",
     "quest": "Stellar Born",
-    "duration": "05:22"
+    "duration": "05:22",
+    "position": {
+      "x": 4896,
+      "y": 5472
+    }
   },
   {
     "name": "Zombie Invasion",

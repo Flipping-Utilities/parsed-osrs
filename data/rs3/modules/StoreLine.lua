@@ -904,6 +904,10 @@ local function itemResale(item)
 	local itemCurrency1 = item.currency[1]
 	local itemSell1 = item.sell[1]
 
+	if itemSell1 == 'free' then
+		itemSell1 = 0
+	end
+
 	if not multipleCurrency and type(itemSell1) == 'number' then
 		if item.altValue ~= nil then
 			differentCurrency = item.altCurrency ~= itemCurrency1
@@ -1121,7 +1125,7 @@ local function itemSellModNotes(item)
 		-- Avoid inserting 'non-discounted' prices
 		if value ~= itemValue then
 			table.insert(values, value)
-			table.insert(miscs, itemMiscs[i])
+			table.insert(miscs, itemMiscs and itemMiscs[i])
 		end
 	end
 

@@ -6,7 +6,7 @@ return {
     limit      = 125,
     members    = true,
     category   = nil,
-    examine    = 'For catching insects...',
+    examine    = 'For catching insects....',
     hialch     = 12,
     lowalch    = 8
 }

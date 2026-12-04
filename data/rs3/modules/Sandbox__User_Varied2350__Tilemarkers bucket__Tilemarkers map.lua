@@ -4,6 +4,7 @@ local tm2 = require('Module:Tilemarkers')
 local map = require('Module:Map')
 local yesno = require('Module:Yesno')
 local fln = require('Module:FloorNumber')._main
+local onmain = require('Module:Mainonly').on_main
 
 local defaultHexColor = '#FF3388FF'
 
@@ -406,7 +407,7 @@ function p._main(args)
         end
     end
     
-    if parsedArgs.usebucket then
+    if parsedArgs.usebucket and onmain() then
     	-- write to bucket if enabled
     	bucket("tilemarkerpreset").put({ 
     		author = parsedArgs.author,

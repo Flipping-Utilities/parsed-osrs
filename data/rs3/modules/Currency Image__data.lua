@@ -62,6 +62,7 @@ return {
 	["premier reward tokens"] = { filename = "Premier reward token sprite.png", bins = { 1 } },
 	["produce points"] = { filename = "Produce points.png", bins = { 1 } },
 	["quest points"] = { filename = "Quest points.png", bins = { 1 } },
+	["rare item tokens"] = { filename = "Rare item tokens.png", bins = { 1 } },
 	["rasial's sigil"] = { filename = "Rasial's Sigil.png", bins = { 1 } },
 	["reaper points"] = { filename = "Reaper points.png", bins = { 1 } },
 	["renown"] = { filename = "Renown.png", bins = { 1 } },

@@ -24,7 +24,7 @@ local function overwrite2(args, map, labels)
     end
     -- make a copy to work in
     for prop, val in pairs(args) do
-        mw.logObject({ prop, val })
+        --mw.logObject({ prop, val })
         local num = string.match(prop, "%d+$") or ''
         local nonum = string.gsub(prop, num .. '$', '')
         local mapped = map[nonum]
@@ -108,7 +108,7 @@ function p.divination(args)
     }
     local mustargs = {
     }
-    mw.logObject({ map, labels, mustargs })
+    --mw.logObject({ map, labels, mustargs })
     return overwrite2(args, map, labels), mustargs
 end
 
@@ -125,7 +125,7 @@ function p.farming(args)
     }
     local mustargs = {
     }
-    mw.logObject({ map, labels, mustargs })
+    --mw.logObject({ map, labels, mustargs })
     return overwrite2(args, map, labels), mustargs
 end
 
@@ -320,7 +320,7 @@ function p.mining(args)
         'tool',
         'time',
     }
-    mw.logObject({ map, labels, mustargs })
+    --mw.logObject({ map, labels, mustargs })
     return overwrite2(args, map, labels), mustargs
 end
 
@@ -510,7 +510,7 @@ function p.prayer(args)
     elseif lc(args.type) == 'dungeoneering' then
         -- Dungeoneering ashes, clears out the other params
     end
-    mw.logObject({ map, labels, args })
+    --mw.logObject({ map, labels, args })
     local mustargs = {
         'type',
     }
@@ -589,7 +589,7 @@ function p.thieving(args)
             labels.multiloot_x4_levels = lootlvl(args.level, 30)
         end
     end
-    mw.logObject({ map, labels, args, mustargs })
+    --mw.logObject({ map, labels, args, mustargs })
     return overwrite2(args, map, labels), mustargs
 end
 
@@ -611,7 +611,7 @@ function p.woodcutting(args)
         'tool',
         'time',
     }
-    mw.logObject({ map, labels, mustargs })
+    --mw.logObject({ map, labels, mustargs })
     return overwrite2(args, map, labels), mustargs
 end
 

@@ -14,7 +14,6 @@ require("Module:Mw.html extension")
 local var = mw.ext.VariablesLua
 
 -- precalculated cached data
-local droppeditem_data = mw.loadJsonData('Module:DropsLine/itemData.json')
 local geprices_data = mw.loadJsonData('Module:GEPrices/data.json')
 local highalch_data = mw.loadJsonData('Module:GEHighAlchs/data.json')
 
@@ -494,12 +493,9 @@ local function get_value_info(bucket_name, gemw, alch, altvalue, altcur)
     local value_info = {}
 
     -- Normal items: look up values from caches
-    local cached_alch = droppeditem_data[bucket_name]
-    if type(cached_alch) ~= 'number' then
-        cached_alch = highalch_data[bucket_name]
-        if type(cached_alch) ~= 'number' or cached_alch < -1 then
-            cached_alch = nil
-        end
+    local cached_alch = highalch_data[bucket_name]
+    if type(cached_alch) ~= 'number' or cached_alch < -1 then
+        cached_alch = nil
     end
 
     -- Find alch price (priority: cache → gemw → bucket)

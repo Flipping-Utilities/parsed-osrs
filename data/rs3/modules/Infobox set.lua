@@ -704,19 +704,19 @@ function p.main(frame)
 		end
 		if ret:paramDefined('2hand') then
 			ret:addRow {
-				{ tag = 'th', content = '2-Hand', colspan = '8' },
+				{ tag = 'th', content = '2-hand', colspan = '8' },
 				{ tag = 'argd', content = '2hand', colspan = '12' }
 			}
 		end
 		if ret:paramDefined('mhand') then
 			ret:addRow {
-				{ tag = 'th', content = 'M-Hand', colspan = '8' },
+				{ tag = 'th', content = 'Main-hand', colspan = '8' },
 				{ tag = 'argd', content = 'mhand', colspan = '12' }
 			}
 		end
 		if ret:paramDefined('ohand') then
 			ret:addRow {
-				{ tag = 'th', content = 'O-Hand', colspan = '8' },
+				{ tag = 'th', content = 'Off-hand', colspan = '8' },
 				{ tag = 'argd', content = 'ohand', colspan = '12' }
 			}
 		end			

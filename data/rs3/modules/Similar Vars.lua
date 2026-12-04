@@ -11,8 +11,8 @@ local function generatePagelink(t)
 	return '*[['..t.page_name..']]'
 end
 
-local function getRelatedVars(content)
-	local data = bucket("varbit")
+local function getRelatedVars(content, bucket_name)
+	local data = bucket(bucket_name)
 		.select("page_name", "name", "index")
 		.where("content", content)
 		.orderBy("index", "asc")
@@ -30,13 +30,18 @@ end
 function p.main(frame)
 	local args = frame:getParent().args
 	local content = VariablesLua.var('content_var', 'Unknown')
-	local raw_content = VariablesLua.var('raw_content_var', 'Unknown')
+	local raw_content = VariablesLua.var('content_raw', 'Unknown')
+	local bucket_name = VariablesLua.var('var_bucket', '')
+	
+	if bucket_name == '' then
+		return ''
+	end
 
 	args = {}
 	args['name'] = 'Similar Vars'
 	args['title'] = raw_content .. ' vars'
 	
-	args['group1'] = getRelatedVars(content)
+	args['group1'] = getRelatedVars(content, bucket_name)
 	args['style1'] = 'text-align:center;'
 	if args['group1'] ~= '' then
 		return navbox._navbox(args)

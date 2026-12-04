@@ -130,15 +130,17 @@ function p._main(args)
 
 		{ name = 'poisonresistance', func = { name = resistancearg, params = {'poisonresistance', 'poisonresistance'}, flag = { 'd', 'r' } } },
 		{ name = 'poisonresistance_bucket', func = { name = resistancearg_bucket, params = {'poisonresistance', 'poisonresistance'}, flag = { 'p', 'r' } } },
-		{ name = 'venomresistance', func = { name = resistancearg, params = {'venomresistance', 'venomresistance'}, flag = { 'd', 'r' } } },
-		{ name = 'venomresistance_bucket', func = { name = resistancearg_bucket, params = {'venomresistance', 'venomresistance'}, flag = { 'p', 'r' } } },
+		{ name = 'venomresistance', func = { name = venomresistancearg, params = {'venomresistance', 'venomresistance'}, flag = { 'd', 'r' } } },
+		{ name = 'venomresistance_bucket', func = { name = venomresistancearg_bucket, params = {'venomresistance', 'venomresistance'}, flag = { 'p', 'r' } } },
 
-		{ name = 'immunecannon', func = { name = immunearg, params = {'immunecannon', 'immunecannon'}, flag = { 'd', 'r', 'r' } } },
+		{ name = 'immunecannon', func = { name = immunearg, params = {'immunecannon', 'immunecannon'}, flag = { 'd', 'r'} } },
 		{ name = 'immunecannon_bucket', func = { name = immunearg_bucket, params = {'immunecannon', 'immunecannon'}, flag = { 'p', 'r' } } },
-		{ name = 'immunethrall', func = { name = immunearg, params = {'immunethrall', 'immunethrall'}, flag = { 'd', 'r', 'r' } } },
+		{ name = 'immunethrall', func = { name = immunearg, params = {'immunethrall', 'immunethrall'}, flag = { 'd', 'r'} } },
 		{ name = 'immunethrall_bucket', func = { name = immunearg_bucket, params = {'immunethrall', 'immunethrall'}, flag = { 'p', 'r' } } },
 		{ name = 'immuneburn', func = immuneburnarg },
-		{ name = 'freezeresistance', func = freezeresistancearg },
+		
+		{ name = 'freezeresistance', func = { name = resistancearg, params = {'freezeresistance', 'freezeresistance'}, flag = { 'd', 'r' } } },
+		{ name = 'freezeresistance_bucket', func = { name = resistancearg_bucket, params = {'freezeresistance', 'freezeresistance'}, flag = { 'p', 'r' } } },
 		
 		{ name = 'leagueRegion', func = tb.regionsForInfobox },
 		{ name = 'leagueRegion_raw', func = { name = 'has_content', params = { 'leagueRegion' }, flag = 'p' } },
@@ -202,7 +204,7 @@ function p._main(args)
 		flatarmour_bucket = 'flat_armour',
 		magicresistance_bucket = 'magic_resistance',
 		size_bucket = 'size',
-		freezeresistance = 'freeze_resistance',
+		freezeresistance_bucket = 'freeze_resistance',
 		elementalweaknesstype_bucket = 'elemental_weakness',
 		elementalweaknesspercent_bucket = 'elemental_weakness_percent',
 		leagueRegion_raw = 'league_region',
@@ -730,8 +732,6 @@ function immunearg_bucket(arg, arg_name)
 		return 'Not immune'
 	elseif arg == 'yes' or arg == 'immune' then
 		return 'Immune'
-	elseif arg:sub(1, #'poison') == 'poison' then
-		return 'Poisons'
 	else
 		return badarg(arg_name, "should be 'yes' or 'no'.")
 	end
@@ -747,11 +747,6 @@ function immunearg(arg, arg_name)
 		return 'Not immune'
 	elseif arg == 'yes' or arg == 'immune' then
 		return 'Immune'
-	elseif arg:sub(1, #'poison') == 'poison' then
-		return '<span '..
-			'title="This monster will be poisoned instead of envenomed." '..
-			'style="cursor:help; border-bottom:1px dotted;">'..
-			'Converts to poison</span>'
 	else
 		return badarg(arg_name, "should be 'yes' or 'no'.")
 	end
@@ -763,12 +758,10 @@ function resistancearg_bucket(arg, arg_name)
 	end
 
 	local arg = string.lower(arg)
-	if arg == '0' or arg == '100' or arg == '200' then
+	if tonumber(arg) then
 		return arg
-	elseif arg == 'poison' then
-		return 'Poisons'
 	else
-		return badarg(arg_name, "should be 0, 100, 200 or poison.")
+		return badarg(arg_name, "should be a number.")
 	end
 end
 
@@ -777,8 +770,35 @@ function resistancearg(arg, arg_name)
 		return nil
 	end
 
+	if tonumber(arg) then
+		return arg..'% resistance'
+	else
+		return badarg(arg_name, "should be a number.")
+	end
+end
+
+function venomresistancearg_bucket(arg, arg_name)
+	if not infobox.isDefined(arg) then
+		return nil
+	end
+
 	local arg = string.lower(arg)
-	if arg == '0' or arg == '100' or arg == '200' then
+	if tonumber(arg) then
+		return arg
+	elseif arg == 'poison' then
+		return 'Poisons'
+	else
+		return badarg(arg_name, "should be a number or poison.")
+	end
+end
+
+function venomresistancearg(arg, arg_name)
+	if not infobox.isDefined(arg) then
+		return nil
+	end
+
+	local arg = string.lower(arg)
+	if tonumber(arg) then
 		return arg..'% resistance'
 	elseif arg == 'poison' then
 		return '<span '..
@@ -786,7 +806,7 @@ function resistancearg(arg, arg_name)
 			'style="cursor:help; border-bottom:1px dotted;">'..
 			'Converts to poison</span>'
 	else
-		return badarg(arg_name, "should be 0, 100, 200 or poison.")
+		return badarg(arg_name, "should be a number or poison.")
 	end
 end
 
@@ -805,16 +825,8 @@ function immuneburnarg(arg)
 	elseif arg:find('strong') then
 		return 'Immune (strong)'
 	else
-		return badarg('immuneburn', "should be 'no', 'weak', 'normal', or 'strong'")
+		return badarg('immuneburn', "should be 'no', 'weak', 'normal', or 'strong'.")
 	end
-end
-
-function freezeresistancearg(arg)
-	if not infobox.isDefined(arg) then
-		return nil
-	end
-	
-	return arg..'% resistance'
 end
 
 function image_bucket(arg, override_arg)
@@ -1040,27 +1052,84 @@ function addcategories(args, catargs)
         end
     end
 	
-	local cat_map = {
-		-- Parameters that have text
-		-- map a category to a value
-		matches = {
-			members = { yes = 'Members\' monsters', no = 'Free-to-play monsters' },
-			poisonresistance = { ['100% resistance'] = 'Monsters immune to poison', ['0% resistance'] = 'Monsters susceptible to poison' },
-			venomresistance = { ['100% resistance'] = 'Monsters immune to venom', ['0% resistance'] = 'Monsters susceptible to venom' },
+	-- Parameters that have text
+	-- map a category to a value
+	local cat_map_txt = {
+		members = {
+			yes = 'Members\' monsters', 
+			no = 'Free-to-play monsters'
+		},
+		--[=[ --uncomment to include categories for cannons/thralls
+		immunecannon = {
+			yes = 'Monsters immune to cannons',
+			no = 'Monsters susceptible to cannons'
+		},
+		immunethrall = {
+			yes = 'Monsters immune to thralls',
+			no = 'Monsters susceptible to thralls'
+		},
+		--]=]
+		immuneburn = {
+			['immune (strong)'] = 'Monsters immune to strong burns',
+			['immune (normal)'] = 'Monsters immune to normal burns',
+			['immune (weak)'] = 'Monsters immune to weak burns',
+			--['no'] = 'Monsters susceptible to all burns',
+			--['not immune'] = 'Monsters susceptible to all burns'
 		}
 	}
 	
 	-- searches
-	for n, v in pairs(cat_map.matches) do
+	for n, v in pairs(cat_map_txt) do
 		for m, w in pairs(v) do
 			if args[n] then
-				if string.lower(tostring(args[n].d) or '') == m then
+				if string.lower(args[n].d or '') == m then
 					table.insert(ret, w)
 				end
 				if args[n].switches then
 					for _, x in ipairs(args[n].switches) do
-						if string.lower(tostring(x)) == m then
+						if string.lower(x or '') == m then
 							table.insert(ret, w)
+						end
+					end
+				end
+			end
+		end
+	end
+	
+	--map a susceptible/immune category for numerical resistances to a threshold
+	--Currently, resistances >=100 are immune and resistances < 100 are susceptible
+	--for any numerical resistance, however, the thresholds are still defined
+	--to be more scalable and future proof
+	local cat_map_threshold = {
+		poisonresistance = 100,
+		venomresistance = 100,
+		freezeresistance = 100
+	}
+	
+	--searches
+	for n, v in pairs(cat_map_threshold) do
+		if args[n] then
+			local status_effect = string.match(n, '^(%w+)resistance$')
+			local resistance_val = tonumber(string.match(args[n].d or '', '^(%d+)%% resistance$'))
+			if status_effect and resistance_val then
+				if resistance_val >= v then
+					table.insert(ret, 'Monsters immune to '..status_effect)
+				else
+					if status_effect ~= 'freeze' then --too many monsters susceptible to freeze have their freezeresistance param omitted
+						table.insert(ret, 'Monsters susceptible to '..status_effect)
+					end
+				end
+			end
+			if args[n].switches then
+				for _, x in ipairs(args[n].switches) do
+					resistance_val = tonumber(string.match(x or '', '^(%d+)%% resistance$'))
+					if status_effect and resistance_val then
+						if resistance_val >= v then
+							table.insert(ret, 'Monsters immune to '..status_effect)
+						else
+							if status_effect ~= 'freeze' then --too many monsters susceptible to freeze have their freezeresistance param omitted
+								table.insert(ret, 'Monsters susceptible to '..status_effect)
+							end
 						end
 					end
 				end

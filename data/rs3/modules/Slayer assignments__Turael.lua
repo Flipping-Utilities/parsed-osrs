@@ -1,70 +1,173 @@
 return {
 	
-	["Birds"] = {
-		min = 10,
-		max = 20,
-		weight = 10,
+	["Ankou"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
 		reqs = {
 			combat = 0,
 		},
 	},
 	
-	["Cave bugs"] = {
-		min = 10,
-		max = 20,
-		weight = 10,
+	["Bats"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
 		reqs = {
-			combat = 8,
-			slayer = 7,
-			other = '[[File:P2P icon.png|24px|link=Members]] [[Members]]',
+			combat = 40,
+		},
+	},
+
+	["Beastmaster's hounds"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 0,
+			slayer = 43,
 		},
 	},
 	
-	["Cows"] = {
-		min = 10,
-		max = 25,
-		weight = 10,
+	["Brine rats"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
 		reqs = {
 			combat = 0,
+			slayer = 47,
+			other = '[[File:Quest.png|24px|Olaf\'s Quest]] [[Olaf\'s Quest]]',
+		},
+	},
+	
+	["Catablepon"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 50,
+			slayer = 0,
 		},
 	},
 
-	["Crawling hands"] = {
-		min = 10,
-		max = 20,
-		weight = 30,
-		reqs = {
-			combat = 10,
-			slayer = 5,
-		}
-	},
-
-	["Gelatinous abominations"] = {
-		min = 10,
-		max = 20,
-		weight = 15,
+	["Chaos druids"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
 		reqs = {
 			combat = 0,
-			slayer = 1,
-		}
+			slayer = 0,
+		},
+	},
+	
+	["Dwarves"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 0,
+			slayer = 0,
+		},
+	},
+	
+	["Ghosts"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 25,
+			slayer = 0,
+		},
+	},
+	
+	["Hill giants"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 40,
+			slayer = 0,
+		},
+	},
+	
+	["Infernal mages"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 0,
+			slayer = 45,
+			other = '[[Morytania]] access',
+		},
+	},
+	
+	["Moss giants"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 50,
+			slayer = 0,
+		},
+	},
+	
+	["Pyrefiends"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 55,
+			slayer = 30,
+		},
+	},
+
+	["Sanguine crawlers"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 0,
+			slayer = 28,
+		},
+	},
+
+	["Skeletons"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 15,
+			slayer = 0,
+		},
+	},
+
+	["Spiders"] = {
+		min = nil,
+		max = nil,
+		weight = nil,
+		reqs = {
+			combat = 0,
+			slayer = 0,
+		},
 	},
 
 	["Trolls"] = {
-		min = 10,
-		max = 20,
-		weight = 10,
+		min = nil,
+		max = nil,
+		weight = nil,
 		reqs = {
 			combat = 0,
+			slayer = 0,
 		},
 	},
 
 	["Wolves"] = {
-		min = 10,
-		max = 20,
-		weight = 15,
+		min = nil,
+		max = nil,
+		weight = nil,
 		reqs = {
 			combat = 8,
+			slayer = 0,
 		},
-	}
+	},
 	
 }

@@ -107,33 +107,16 @@ p.dxp = {
     affects = "all",
     b = 1,
 }
-p.raf = {
-    affects = "all",
-    b = 0.1,
-}
-p.pulse_core = {
-    affects = "all",
-    b = {
-        ["None"] = 0,
-        ["Buff only"] = 0.1,
-        ["Equipped"] = 0.5,
-        ["Buff and equipped"] = (1.1 * 1.5) - 1,
-    },
-}
 
 -- Additive xp bonus
 p.wisdom = {
     affects = p.all_categories_outside_daemonheim,
     b = 0.025
 }
-p.premier_artefact = {
+
+p.gift_of_friendship = {
     affects = "all",
-    b = 0.1
-}
-p.desert_pantheon = {
-    affects = "all",
-    b = 0.1,
-    -- dxp_disabled = true,
+    b = 0.01,
 }
 p.avatar = {
     affects = p.all_categories_outside_daemonheim,
@@ -161,14 +144,6 @@ p.incense_torstol = {
         -- effect_duration = 10 * 60, -- 10 minutes
         rate = p.mix_potion_rate_base_seconds / (10 * 60),
     }
-}
-p.portable_xp = {
-    affects = {
-        "standard", "juju", "bomb", "powerburst", "adrenaline",
-        "unfinished", "juju_unfinished",
-        "combinations", "primal", "barbarian"
-    },
-    b = 0.1,
 }
 p.perfect_juju_herblore = {
     affects = { "combinations" },
@@ -200,7 +175,6 @@ p.bik_scripture = {
     affects = p.all_categories_outside_daemonheim,
     b = {
         ["None"] = 0,
-        ["Flicking and switching every minute"] = 0.05 / 6,
         ["Always activated"] = 0.05 / 6
     },
     -- active_duration = 45 * 60, -- 45 minutes
@@ -212,16 +186,9 @@ p.bik_scripture = {
         alias = "Manuscript of Bik",
         rate = {
             ["None"] = 0,
-            ["Flicking and switching every minute"] = (p.mix_potion_rate_base_seconds) / (45 * 60) /
-                (60 / p.mix_potion_rate_base_seconds),
             ["Always activated"] = p.mix_potion_rate_base_seconds / (45 * 60)
         },
     }
-}
-p.knowledge_bomb = {
-    affects = "all",
-    b = { ["None"] = 0, ["Small/Medium/Large/Huge/Prime Gaming"] = 0.5, ["Superior"] = 1 },
-    -- dxp_disabled = true,
 }
 
 -- Bonus XP
@@ -229,29 +196,8 @@ p.bxp = {
     affects = "all",
     b = 1,
 }
-p.cinder_core = {
-    affects = "all",
-    b = {
-        ["None"] = 0,
-        ["Buff only"] = 0.1,
-        ["Equipped"] = 1.5,
-        ["Buff and equipped"] = (1 + 0.1) * (1 + 1.5) - 1,
-    },
-}
 
 -- Duplicate product
-p.portable_extra = {
-    affects = {
-        "standard", "juju", "bomb", "powerburst", "adrenaline",
-        "unfinished", "juju_unfinished", "barbarian"
-    },
-    p = 0.05,
-}
-p.brooch = {
-    -- needs portable
-    affects = p.portable_extra.affects,
-    p = p.portable_extra.p,
-}
 p.modified_mask = {
     affects = {
         "standard", "juju", "bomb", "powerburst", "adrenaline",
@@ -297,14 +243,21 @@ p.envenomed = {
     p = 0.1,
 }
 
--- Save ingredient
+-- Scroll of cleansing
 p.soc = {
     affects = {
         "standard", "juju", "bomb", "powerburst", "adrenaline",
         "unfinished", "juju_unfinished",
         "combinations", "barbarian",
     },
+    t = 0.125,
     p = 0.1,
+}
+p.brooch = {
+    -- needs soc
+    affects = p.soc.affects,
+    t = 0.05,
+    p = 0.05,
 }
 
 -- Cleaning herb XP bonus
@@ -6185,6 +6138,30 @@ p.daemonheim = {
             },
         },
     },
+    ["Weak necromancy potion"] = {
+        name = "Weak necromancy potion",
+        level = 9,
+        xp = 41,
+        price = "no",
+        rusty = true,
+        mats = {
+            {
+                name = "Vial of water (Dungeoneering)",
+                qty = 1,
+                price = "10",
+            },
+            {
+                name = "Clean aloe",
+                qty = 1,
+                price = "no",
+            },
+            {
+                name = "Twisted root",
+                qty = 1,
+                price = "dung",
+            },
+        },
+    },
     ["Weak stat restore potion"] = {
         name = "Weak stat restore potion",
         level = 12,
@@ -6473,6 +6450,30 @@ p.daemonheim = {
             },
         },
     },
+    ["Necromancy potion (Dungeoneering)"] = {
+        name = "Necromancy potion (Dungeoneering)",
+        level = 42,
+        xp = 89,
+        price = "no",
+        rusty = true,
+        mats = {
+            {
+                name = "Vial of water (Dungeoneering)",
+                qty = 1,
+                price = "10",
+            },
+            {
+                name = "Clean featherfoil",
+                qty = 1,
+                price = "no",
+            },
+            {
+                name = "Twisted root",
+                qty = 1,
+                price = "dung",
+            },
+        },
+    },
     ["Stat restore potion (Dungeoneering)"] = {
         name = "Stat restore potion (Dungeoneering)",
         level = 45,
@@ -6716,7 +6717,7 @@ p.daemonheim = {
     ["Strong melee potion"] = {
         name = "Strong melee potion",
         level = 73,
-        xp = 163,
+        xp = 164,
         price = "no",
         rusty = true,
         mats = {
@@ -6740,7 +6741,7 @@ p.daemonheim = {
     ["Strong defence potion"] = {
         name = "Strong defence potion",
         level = 75,
-        xp = 164,
+        xp = 170.5,
         price = "no",
         rusty = true,
         mats = {
@@ -6756,6 +6757,30 @@ p.daemonheim = {
             },
             {
                 name = "Void dust",
+                qty = 1,
+                price = "dung",
+            },
+        },
+    },
+    ["Strong necromancy potion"] = {
+        name = "Strong necromancy potion",
+        level = 75,
+        xp = 170.5,
+        price = "no",
+        rusty = true,
+        mats = {
+            {
+                name = "Vial of water (Dungeoneering)",
+                qty = 1,
+                price = "10",
+            },
+            {
+                name = "Clean buckthorn",
+                qty = 1,
+                price = "no",
+            },
+            {
+                name = "Twisted root",
                 qty = 1,
                 price = "dung",
             },
@@ -6788,7 +6813,7 @@ p.daemonheim = {
     ["Strong cure potion"] = {
         name = "Strong cure potion",
         level = 81,
-        xp = 170.5,
+        xp = 178,
         price = "no",
         rusty = true,
         mats = {
@@ -6902,6 +6927,40 @@ p.daemonheim = {
                 name = "Red moss",
                 qty = 1,
                 price = "dung",
+            },
+        },
+    },
+    ["Overload (Dungeoneering)"] = {
+        name = "Overload (Dungeoneering)",
+        level = 96,
+        xp = 279,
+        price = "no",
+        rusty = true,
+        mats = {
+            {
+                name = "Strong melee potion",
+                qty = 1,
+                price = "no",
+            },
+            {
+                name = "Strong magic potion",
+                qty = 1,
+                price = "no",
+            },
+            {
+                name = "Strong ranged potion",
+                qty = 1,
+                price = "no",
+            },
+            {
+                name = "Strong necromancy potion",
+                qty = 1,
+                price = "no",
+            },
+            {
+                name = "Strong defence potion",
+                qty = 1,
+                price = "no",
             },
         },
     },

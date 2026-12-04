@@ -6,7 +6,7 @@ local itemData = mw.loadJsonData('Module:Collection_log/data.json')
 local headers = {
 	item = "Item",
 	collection = "Collections",
-	completion = '<span style="cursor:help; border-bottom:1px dotted;" title="Estimated percentage of players (of those who have used the WikiSync collection log integration) who have collected this item">Comp%</span>'
+	completion = '<span style="cursor:help; border-bottom:1px dotted;" title="Estimated percentage of players (with Wikisync) who have collected this item.">Comp%</span>'
 }
 
 local overrides = {
@@ -236,7 +236,8 @@ local function getOverrides(itemId)
 end
 
 local function makeTable(data, columns)
-	local clogTable = mw.html.create('table'):addClass('wikitable lighttable sortable qc-active collection-log autosort=3,d'):cssText('max-width: 800px')
+	local clogTable = mw.html.create('table'):addClass('wikitable lighttable sortable qc-active collection-log'):cssText('max-width: 800px')
+	if #columns == 3 then clogTable:addClass('autosort=3,d') end
 	
 	local columnValues = {}
 	for _, v in ipairs(columns) do
@@ -298,11 +299,12 @@ function p.list(frame)
 		names[i] = args['cname'..i]
 		i = i + 1
 	end
-	return p._list(args['category'], names)
+	return p._list(args['category'], names, args['completion'] == 'yes')
 end
 
-function p._list(category, names)
-	local columns = {"item", "collection", "completion"}
+function p._list(category, names, showCompletion)
+	local columns = {"item", "collection"}
+	if showCompletion then table.insert(columns, "completion") end
 	local data = getData(category, names)
 	-- table.sort(data, sortByTierAndMonster)
 	local rettbl = tostring( makeTable(data, columns) )

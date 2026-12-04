@@ -19,10 +19,10 @@ local storearg, tradeablearg, disassemblyarg, disassemblybucketarg, weightarg, w
 local calcvalParse, calcvalbucket, calcvalbucketNowiki, calcvalPretty, estvaluearg, estvalueeval, estvaluepretty
 local optionscheckargs, optionsdisparg
 local gemwarg, gemwnamearg, gemwpricearg, gemwpagearg, exchangearg, geparg, gemwgrapharg, buylimitarg, buylimitbucketarg
-local exgvaluearg, valraw, valuearg, volumearg, gemwdisp, deathstatusarg, ikodarg, reclaimvaluearg, keptondeatharg
+local exgvaluearg, valraw, valuearg, thconvertarg, volumearg, gemwdisp, deathstatusarg, ikodarg, reclaimvaluearg, keptondeatharg
 local gemwalchablearg, gemwalchmultiplierarg, alchablearg, multiplierarg, alchvaluesraw, alchvalues
 local yesnodisp, removaldisp, restrictionarg, restrsurfarg, iddisp, idbucket, make_chisel_links, bucketarg, addVersionAnchorVars, addcategories, image_bucket, pageimagearg
-local badarg, plural, killRoundingError
+local badarg, plural, killRoundingError, confignamedisp
 local leaguesArg
 
 local var = mw.ext.VariablesLua
@@ -190,7 +190,8 @@ function p.main(frame)
 		{ name = 'buylimitbucket', func = { name = buylimitbucketarg, params = { 'buylimit' } }, dupes = true },
 		{ name = 'exgvalue', func = { name = exgvaluearg, params = { 'gemwprice', 'gemwname' } }, dupes = true },
 		{ name = 'val', func = { name = valraw, params = { 'value', 'exgvalue' }, flag = { 'p', 'd' } }, dupes = true },
-		{ name = 'value', func = { name = valuearg, params = { 'val', 'convert' }, flag = { 'd', 'p' } } },
+		{ name = 'value', func = { name = valuearg, params = { 'val' }, flag = { 'd', 'p' } } },
+		{ name = 'thconvert', func = { name = thconvertarg, params = { 'convert' }, flag = { 'p' } } },
 		{ name = 'volume', func = { name = volumearg, params = { 'gemwprice', 'gemwname' } }, dupes = true },
 		{ name = 'realtime', func = { name = realtimearg, params = { 'gemwprice', 'gemwname' } }, dupes = true },
 
@@ -229,7 +230,8 @@ function p.main(frame)
 		{ name = 'restriction', func = restrictionarg },
 		{ name = 'restrictionsurface', func = { name = restrsurfarg, params = { 'restriction', 'restriction', 'quest' }, flag = { 'd', 'p', 'd' } } },
 		-- not used; only for categories
-		{ name = 'configname', func = 'has_content' },
+		{ name = 'configname', func = { name = confignamedisp, params = { 'configname' } } },
+		{ name = 'configname_raw', func = { name = 'has_content', params = { 'configname' }, flag = 'p' } },
 		{ name = 'id', func = { name = iddisp, params = { 'id' }, flag = 'p' } },
 		{ name = 'histid', func = { name = iddisp, params = { 'histid' }, flag = 'p' } },
 		{ name = 'id_bucket', func = { name = idbucket, params = { 'id' }, flag = 'p' } },
@@ -238,7 +240,7 @@ function p.main(frame)
 		{ name = 'hist_chisel_links', func = { name = make_chisel_links, params = { 'histid_bucket', 'name' }, flag = { 'd' } } },
 		{ name = 'rscid', func = 'numbers' },
 		{ name = 'bucketarg', func = { name = bucketarg, params = {
-			'name', 'version', 'id', 'histid', 'members', 'release', 'removal', 'examine', 'quest', 'destroy', 'restriction', 'leagueRegion_raw', -- strings
+			'name', 'version', 'id', 'configname_raw', 'histid', 'members', 'release', 'removal', 'examine', 'quest', 'destroy', 'restriction', 'leagueRegion_raw', -- strings
 			'deathstatus', 'ikodvalue', 'reclaimvalue',                                                                                  -- death
 			'tradeable', 'equipable', 'bankable', 'stacksinbank', 'gimstorage', 'lendable', 'stackable', 'disassembly', 'edible', 'noteable', -- generally boolean or tri-lean
 			'val', 'high', 'low', 'weightraw',                                                                                           -- numbers
@@ -270,6 +272,7 @@ function p.main(frame)
 	ret:useBucket('infobox_item', {
 		id_bucket = 'item_id',
 		histid_bucket = 'item_id_historical',
+		configname_raw = 'configname',
 		vanchor = 'version_anchor',
 		name = 'item_name',
 		image_bucket = 'image',
@@ -292,6 +295,7 @@ function p.main(frame)
 		deathstatus = 'kept_on_death',
 		calcvalue_bucket = 'calculated_value',
 		estvalue = 'estimated_market_value',
+		bucketarg = 'json',
 		leagueRegion_raw = 'league_region',
 	})
 	ret:useBucket('item_id', {
@@ -551,6 +555,16 @@ function p.main(frame)
 		}
 		:pad(60, 'advanced-data')
 
+	local has_thconvert = ret:paramDefined('thconvert', 'all')
+	if has_thconvert then
+		ret:addRow {
+			{ tag = 'th', content = 'Cash out', colspan = '20' },
+			{ tag = 'argd', content = 'thconvert', colspan = '40' },
+			meta = { addClass = 'advanced-data' },
+		}
+	end
+
+	ret
 		:addRow {
 			{ tag = 'th', content = 'Config name', colspan = '20' },
 			{ tag = 'argd', content = 'configname', colspan = '40' },
@@ -760,32 +774,31 @@ function valraw(v, ex)
 end
 
 -- value
--- valuearg(value, convert)
+-- valuearg(value)
 -- actual value already parsed
-function valuearg(v, c)
+function valuearg(v)
+	v = tonumber(v, 10)
+
+	if v then
+		return plural('coin', v)
+	else
+		return nil
+	end
+end
+
+-- convert
+-- valuearg(convert)
+function thconvertarg(c)
 	-- replace commas and turn into a number
 	if paramtest.has_content(c) then
 		c = string.gsub(c, ',', '')
 		c = tonumber(c, 10)
+		c = plural('coin', c)
 	else
 		c = nil
 	end
 
-	v = tonumber(v, 10)
-
-	-- if both are defined, show both, value first
-	if v and c then
-		return string.format('%s<br/><b>Cash out:</b><br/>%s', plural('coin', v), plural('coin', c))
-		-- if only value is defined, show just that
-	elseif v and not c then
-		return plural('coin', v)
-		-- if only convert is defined, show just that
-		-- may need to change this so that value is requested
-	elseif c and not v then
-		return string.format('<b>Cash out:</b><br/>%s', plural('coin', c))
-	else
-		return nil
-	end
+	return c
 end
 
 -- ge alchable boolean
@@ -1524,11 +1537,12 @@ function make_chisel_links(id, name)
 end
 
 -- bucket JSON
-function bucketarg(name, version, id, histid, members, release, removal, examine, quest, destroy, restriction, leaguesregion, deathstatus, ikodvalue, reclaimvalue, tradeable, equipable, bankable, stacksinbank, gimstorage, lendable, stackable, disassembly, edible, noteable, value, high, low, weight, gemw, gemwname, buylimit)
+function bucketarg(name, version, id, configname_raw, histid, members, release, removal, examine, quest, destroy, restriction, leaguesregion, deathstatus, ikodvalue, reclaimvalue, tradeable, equipable, bankable, stacksinbank, gimstorage, lendable, stackable, disassembly, edible, noteable, value, high, low, weight, gemw, gemwname, buylimit)
 	local toJSON = {
 		name = name,
 		version = version,
 		id = id,
+		configname = configname_raw,
 		histid = histid,
 		members = string.lower(tostring(members) or ''),
 		examine = examine,
@@ -1624,6 +1638,14 @@ function addVersionAnchorVars(vanchors)
 	end
 end
 
+function confignamedisp(name)
+	if not infobox.isDefined(name) then
+		return nil
+	end
+	
+	return string.gsub(name, "_", "_<wbr>")
+end
+
 -- Categories
 -- oman this is still blatant copy pasta
 function addcategories(ibox, args, catargs)
@@ -1656,7 +1678,7 @@ function addcategories(ibox, args, catargs)
 			kept = 'Items missing death info',
 			disassembly = 'Items missing disassembly info',
 			options = 'Needs options added',
-			configname = 'Needs config name',
+			configname = 'Needs item config name',
 		},
 		-- Parameters that have text
 		-- map a category to a value

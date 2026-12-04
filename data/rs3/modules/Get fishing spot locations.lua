@@ -112,6 +112,8 @@ function p.item(frame)
         .join('dropsline', 'dropsline.page_name_sub', 'fishingspotlocline.page_name_sub')
         .select('fishingspotlocline.page_name', 'fishingspotlocline.json')
         .where(bucket.Or(item_queries))
+        .where(bucket.Not('Category:Historical article'))
+        .where(bucket.Not('Category:Removed content'))
         .limit(5000)
         .run()
 
@@ -121,13 +123,15 @@ end
 function p.spot(frame)
     local args = frame:getParent().args
     local tool_queries = get_name_queries('recipe.uses_tool', args)
-mw.logObject(tool_queries)
+
     local all_spots = bucket('recipe')
         .join('fishingspotlocline', 'fishingspotlocline.page_name_sub', 'recipe.page_name_sub')
         --.join('dropsline', 'dropsline.page_name_sub', 'recipe.page_name_sub')
         .select('fishingspotlocline.page_name', 'fishingspotlocline.json')
         .where(bucket.Or(tool_queries))
         .where(bucket.Not('fishingspotlocline.json', bucket.Null()))
+        .where(bucket.Not('Category:Historical article'))
+        .where(bucket.Not('Category:Removed content'))
         .limit(50000)
         .run()
 

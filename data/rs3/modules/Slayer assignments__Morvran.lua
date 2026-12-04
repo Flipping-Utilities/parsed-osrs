@@ -200,7 +200,7 @@ return {
 		reqs = {
 			combat = 110,
 			slayer = 90,
-			other = '[[File:Dungeoneering.png|24px|link=Dungeoneering]] 115, [[File:Quest.png|24px|link=Plague\'s End]] [[Plague\'s End]]',
+			other = '[[File:Dungeoneering.png|24px|link=Dungeoneering]] 92, [[File:Quest.png|24px|link=Plague\'s End]] [[Plague\'s End]]',
 		},
 	},
 
@@ -220,7 +220,7 @@ return {
 		weight = 7,
 		reqs = {
 			combat = 0,
-			slayer = 95,
+			slayer = 75,
 			other = '[[File:Magic.png|24px|link=Magic]] 60',
 		},
 	},
@@ -421,7 +421,7 @@ return {
 	["Ravenous strigoi"] = {
 		min = 70,
 		max = 110,
-		weight = nil,
+		weight = 12,
 		reqs = {
 			slayer = 104,
 			other = '',
@@ -452,7 +452,7 @@ return {
 	["Sanguine werewolves"] = {
 		min = 40,
 		max = 60,
-		weight = nil,
+		weight = 12,
 		reqs = {
 			combat = 110,
 			slayer = 0,

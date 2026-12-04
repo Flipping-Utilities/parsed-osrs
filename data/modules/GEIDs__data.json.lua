@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1794422221,
-	"%LAST_UPDATE_F%": "11 November 2026 18:37:01 (UTC)",
+	"%LAST_UPDATE%": 1796357746,
+	"%LAST_UPDATE_F%": "04 December 2026 04:15:46 (UTC)",
 	"3rd Age amulet": 10344,
 	"3rd Age axe": 20011,
 	"3rd Age bow": 12424,
@@ -3482,6 +3482,7 @@
 	"Secateurs blade": 28159,
 	"Security book": 9003,
 	"Seed dibber": 5343,
+	"Seed of growth": 34813,
 	"Seeking adamant arrow": 33577,
 	"Seeking amethyst arrow": 33589,
 	"Seeking bronze arrow": 33553,

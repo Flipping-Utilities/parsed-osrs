@@ -3,7 +3,7 @@ return {
 	item      = "Zorya's tome (uncharged)",
 	icon      = "Zorya's tome (uncharged).png",
     alchable  = true,
-	value     = nil,
+	value     = 4000000,
 	limit     = 8,
 	members   = true,
 	category  = nil,

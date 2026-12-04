@@ -38,6 +38,7 @@ local lookup_fixed = {
 	['mark of grace'] = {filename = 'Mark of Grace.png'},
 	['shark'] = {filename = 'Shark.png'},
 	['speedrun points'] = {filename = 'Giant stopwatch.png'},
+	['stymphike feather'] = {filename = 'Stymphike feather.png'},
 	['twisted league points'] = {filename = 'Twisted League icon.png'},
 	['unidentified minerals'] = {filename = 'Unidentified_minerals.png'},
 	['termites'] = {filename = 'Termites.png'},

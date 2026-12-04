@@ -561,6 +561,16 @@
     "leagueRegion": "No"
   },
   {
+    "name": "Ancient asylum",
+    "aliases": [],
+    "type": "",
+    "members": true,
+    "position": {
+      "x": 1375,
+      "y": 4767
+    }
+  },
+  {
     "name": "Ancient Cavern",
     "aliases": [
       "Dragonkin forge",
@@ -643,11 +653,7 @@
     "type": "",
     "members": true,
     "region": "Chasm of Tears",
-    "leagueRegion": "Misthalin",
-    "position": {
-      "x": 4097,
-      "y": 4419
-    }
+    "leagueRegion": "Misthalin"
   },
   {
     "name": "Ancient Pyramid",
@@ -2811,6 +2817,18 @@
     "position": {
       "x": 1680,
       "y": 3106
+    }
+  },
+  {
+    "name": "Bea's farm",
+    "aliases": [],
+    "type": "farm",
+    "members": true,
+    "region": "Misthalin",
+    "leagueRegion": "Misthalin",
+    "position": {
+      "x": 3316,
+      "y": 3380
     }
   },
   {
@@ -6671,7 +6689,7 @@
       "Dog shelter"
     ],
     "type": "",
-    "members": true,
+    "members": false,
     "region": "South of Edgeville Monastery",
     "relativeLocation": {
       "north": "Edgeville Monastery",
@@ -11236,7 +11254,7 @@
     }
   },
   {
-    "name": "Gryphons",
+    "name": "Gryphon Caves",
     "aliases": [
       "Gryphon Caves",
       "Gryphon Cavess",
@@ -12536,7 +12554,7 @@
     "relativeLocation": {
       "north": "Northern Ocean",
       "south": "Etceteria",
-      "east": "Northern Ocean",
+      "east": "The Graveyard (location)",
       "west": "Island of Stone"
     },
     "position": {
@@ -14399,6 +14417,13 @@
       "east": "Kharidian Desert",
       "west": "Karamja"
     }
+  },
+  {
+    "name": "Khazard stronghold",
+    "aliases": [],
+    "type": "building",
+    "members": true,
+    "region": "northeast of Tree Gnome Village"
   },
   {
     "name": "Killerwatt plane",
@@ -16987,102 +17012,6 @@
     "leagueRegion": "No"
   },
   {
-    "name": "Mess",
-    "aliases": [
-      "Mess hall",
-      "Mess Hall",
-      "Food servery",
-      "Hosidius mess",
-      "Hosidius mess hall",
-      "Servery",
-      "Food hall",
-      "Mass hall",
-      "Mes",
-      "Mes hall",
-      "Mesh hall",
-      "Mess hal",
-      "Mess kitchen",
-      "Messhall",
-      "Hosidus mess hall",
-      "The mess",
-      "Hosidious mess hall",
-      "Hosidious mess",
-      "Kourend cooking",
-      "Severy pizza",
-      "Cooking mini game",
-      "Zeah mess"
-    ],
-    "type": "building",
-    "members": true,
-    "region": "Hosidius",
-    "leagueRegion": "Kourend",
-    "polygon": {
-      "raw": "1635,3636,1635,3631,1638,3631,1639,3630,1639,3624,1638,3623,1635,3623,1635,3618,1647,3618,1647,3623,1649,3623,1649,3631,1647,3631,1647,3636",
-      "vertices": [
-        {
-          "x": 1635,
-          "y": 3636
-        },
-        {
-          "x": 1635,
-          "y": 3631
-        },
-        {
-          "x": 1638,
-          "y": 3631
-        },
-        {
-          "x": 1639,
-          "y": 3630
-        },
-        {
-          "x": 1639,
-          "y": 3624
-        },
-        {
-          "x": 1638,
-          "y": 3623
-        },
-        {
-          "x": 1635,
-          "y": 3623
-        },
-        {
-          "x": 1635,
-          "y": 3618
-        },
-        {
-          "x": 1647,
-          "y": 3618
-        },
-        {
-          "x": 1647,
-          "y": 3623
-        },
-        {
-          "x": 1649,
-          "y": 3623
-        },
-        {
-          "x": 1649,
-          "y": 3631
-        },
-        {
-          "x": 1647,
-          "y": 3631
-        },
-        {
-          "x": 1647,
-          "y": 3636
-        }
-      ],
-      "centroid": {
-        "x": 1641,
-        "y": 3627
-      }
-    }
-  },
-  {
     "name": "Mill Lane Mill",
     "aliases": [
       "Lumbridge mill",
@@ -17872,7 +17801,11 @@
     "type": "region",
     "members": true,
     "capital": "Darkmeyer",
-    "leagueRegion": "Morytania"
+    "leagueRegion": "Morytania",
+    "position": {
+      "x": 3560,
+      "y": 3380
+    }
   },
   {
     "name": "Morytania Spider Cave",
@@ -20792,6 +20725,13 @@
     }
   },
   {
+    "name": "Prison of Ræun",
+    "aliases": [],
+    "type": "Agility course",
+    "members": true,
+    "region": "The Graveyard"
+  },
+  {
     "name": "Puro-Puro",
     "aliases": [
       "Puro puro",
@@ -21623,9 +21563,258 @@
       "east": "Port Sarim",
       "west": "Crandor"
     },
-    "position": {
-      "x": 2956,
-      "y": 3232
+    "polygon": {
+      "raw": "2947,3263,2976,3263,2985,3251,2988,3248,2988,3247,2989,3246,2990,3246,2991,3245,2991,3238,2990,3237,2990,3234,2989,3233,2989,3232,2988,3231,2988,3230,2986,3228,2985,3228,2984,3227,2982,3214,2982,3192,2980,3193,2978,3193,2974,3190,2970,3188,2968,3188,2964,3192,2962,3192,2960,3190,2958,3190,2955,3192,2953,3192,2952,3191,2948,3194,2947,3194,2945,3195,2942,3195,2939,3197,2937,3196,2931,3202,2923,3205,2921,3209,2921,3210,2922,3211,2922,3215,2923,3216,2923,3218,2924,3219,2920,3225,2906,3225,2906,3227,2919,3227,2914,3233,2914,3236,2915,3237,2915,3240,2917,3242,2917,3244,2914,3247,2914,3253,2922,3263,2947,3263",
+      "vertices": [
+        {
+          "x": 2947,
+          "y": 3263
+        },
+        {
+          "x": 2976,
+          "y": 3263
+        },
+        {
+          "x": 2985,
+          "y": 3251
+        },
+        {
+          "x": 2988,
+          "y": 3248
+        },
+        {
+          "x": 2988,
+          "y": 3247
+        },
+        {
+          "x": 2989,
+          "y": 3246
+        },
+        {
+          "x": 2990,
+          "y": 3246
+        },
+        {
+          "x": 2991,
+          "y": 3245
+        },
+        {
+          "x": 2991,
+          "y": 3238
+        },
+        {
+          "x": 2990,
+          "y": 3237
+        },
+        {
+          "x": 2990,
+          "y": 3234
+        },
+        {
+          "x": 2989,
+          "y": 3233
+        },
+        {
+          "x": 2989,
+          "y": 3232
+        },
+        {
+          "x": 2988,
+          "y": 3231
+        },
+        {
+          "x": 2988,
+          "y": 3230
+        },
+        {
+          "x": 2986,
+          "y": 3228
+        },
+        {
+          "x": 2985,
+          "y": 3228
+        },
+        {
+          "x": 2984,
+          "y": 3227
+        },
+        {
+          "x": 2982,
+          "y": 3214
+        },
+        {
+          "x": 2982,
+          "y": 3192
+        },
+        {
+          "x": 2980,
+          "y": 3193
+        },
+        {
+          "x": 2978,
+          "y": 3193
+        },
+        {
+          "x": 2974,
+          "y": 3190
+        },
+        {
+          "x": 2970,
+          "y": 3188
+        },
+        {
+          "x": 2968,
+          "y": 3188
+        },
+        {
+          "x": 2964,
+          "y": 3192
+        },
+        {
+          "x": 2962,
+          "y": 3192
+        },
+        {
+          "x": 2960,
+          "y": 3190
+        },
+        {
+          "x": 2958,
+          "y": 3190
+        },
+        {
+          "x": 2955,
+          "y": 3192
+        },
+        {
+          "x": 2953,
+          "y": 3192
+        },
+        {
+          "x": 2952,
+          "y": 3191
+        },
+        {
+          "x": 2948,
+          "y": 3194
+        },
+        {
+          "x": 2947,
+          "y": 3194
+        },
+        {
+          "x": 2945,
+          "y": 3195
+        },
+        {
+          "x": 2942,
+          "y": 3195
+        },
+        {
+          "x": 2939,
+          "y": 3197
+        },
+        {
+          "x": 2937,
+          "y": 3196
+        },
+        {
+          "x": 2931,
+          "y": 3202
+        },
+        {
+          "x": 2923,
+          "y": 3205
+        },
+        {
+          "x": 2921,
+          "y": 3209
+        },
+        {
+          "x": 2921,
+          "y": 3210
+        },
+        {
+          "x": 2922,
+          "y": 3211
+        },
+        {
+          "x": 2922,
+          "y": 3215
+        },
+        {
+          "x": 2923,
+          "y": 3216
+        },
+        {
+          "x": 2923,
+          "y": 3218
+        },
+        {
+          "x": 2924,
+          "y": 3219
+        },
+        {
+          "x": 2920,
+          "y": 3225
+        },
+        {
+          "x": 2906,
+          "y": 3225
+        },
+        {
+          "x": 2906,
+          "y": 3227
+        },
+        {
+          "x": 2919,
+          "y": 3227
+        },
+        {
+          "x": 2914,
+          "y": 3233
+        },
+        {
+          "x": 2914,
+          "y": 3236
+        },
+        {
+          "x": 2915,
+          "y": 3237
+        },
+        {
+          "x": 2915,
+          "y": 3240
+        },
+        {
+          "x": 2917,
+          "y": 3242
+        },
+        {
+          "x": 2917,
+          "y": 3244
+        },
+        {
+          "x": 2914,
+          "y": 3247
+        },
+        {
+          "x": 2914,
+          "y": 3253
+        },
+        {
+          "x": 2922,
+          "y": 3263
+        },
+        {
+          "x": 2947,
+          "y": 3263
+        }
+      ],
+      "centroid": {
+        "x": 2952,
+        "y": 3221
+      }
     }
   },
   {
@@ -24099,7 +24288,7 @@
     "leagueRegion": "No",
     "relativeLocation": {
       "north": "Unknown",
-      "south": "Weissmere",
+      "south": "The Graveyard (location)",
       "east": "Grimstone",
       "west": "Iceberg"
     }
@@ -24310,7 +24499,11 @@
     "type": "building",
     "members": true,
     "region": "Morytania",
-    "leagueRegion": "Morytania"
+    "leagueRegion": "Morytania",
+    "position": {
+      "x": 3429,
+      "y": 3555
+    }
   },
   {
     "name": "Slepe",
@@ -29862,7 +30055,7 @@
       "north": "Grimstone",
       "south": "Frozen Waste Plateau",
       "east": "The Searing Sea",
-      "west": "Iceberg"
+      "west": "The Graveyard (location)"
     }
   },
   {
@@ -29875,7 +30068,7 @@
     "region": "Northern Ocean",
     "leagueRegion": "No",
     "relativeLocation": {
-      "north": "Shiverwake Expanse",
+      "north": "The Graveyard (location)",
       "south": "Trollweiss Mountain",
       "east": "Weiss",
       "west": "Stoneheart Sea"

@@ -75,6 +75,12 @@ local questList = {
 		restrictions = 30
 	},
 	{
+		name = 'A New Leaf',
+		requirements = string.format('%s, %s, %s', SCP('Farming', '45'), SCP('Cooking', '35'), SCP('Herblore', '32')),
+		rewards = { 2500, 1 },
+		restrictions = 'Attack Strength Defence Magic Ranged Hitpoints Prayer'
+	},
+	{
 		name = 'The Great Brain Robbery',
 		requirements = string.format('%s, %s, %s', SCP('Crafting', '16'), SCP('Construction', '30'), SCP('Prayer', '50')),
 		rewards = { 5000, 1 },
@@ -230,6 +236,12 @@ local questList = {
 		requirements = string.format('%s, %s, %s, %s, %s, %s', SCP('Firemaking', '75'), SCP('Magic', '75'), SCP('Thieving', '70'), SCP('Herblore', '62'), SCP('Runecraft', '60'), SCP('Construction', '60')),
 		rewards = { 100000, 3 },
 		restrictions = 'Attack Strength Defence Magic Ranged Hitpoints Prayer'
+	},
+	{
+		name = 'The Graveyard',
+		requirements = string.format('%s, %s, %s, %s', SCP('Agility', '65'), SCP('Fletching', '54'), SCP('Sailing', '65'), SCP('Woodcutting', '56')),
+		rewards = { 75000, 2 },
+		restrictions = 'Attack Strength Defence Hitpoints Prayer'
 	}
 }
 

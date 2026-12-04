@@ -12347,5 +12347,33 @@
 		"tabs": [
 			"The Fractured Archive"
 		]
+	},
+	{
+		"id": 35033,
+		"name": "Sunken treasure",
+		"tabs": [
+			"Prison of Ræun"
+		]
+	},
+	{
+		"id": 35027,
+		"name": "Fremennik graceful ornament kit",
+		"tabs": [
+			"Prison of Ræun"
+		]
+	},
+	{
+		"id": 35029,
+		"name": "Fremennik sail fabric",
+		"tabs": [
+			"Prison of Ræun"
+		]
+	},
+	{
+		"id": 35031,
+		"name": "Ghostly sail fabric",
+		"tabs": [
+			"Sailing Miscellaneous"
+		]
 	}
 ]

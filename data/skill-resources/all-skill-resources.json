@@ -3448,6 +3448,19 @@
     "drops": []
   },
   {
+    "name": "Platform",
+    "skill": "Agility",
+    "aliases": [
+      "Stepping stone in the Tombs of Amascut"
+    ],
+    "level": 60,
+    "xp": 5,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
     "name": "Platform edge",
     "skill": "Agility",
     "aliases": [],
@@ -17724,7 +17737,7 @@
     ],
     "level": 15,
     "xp": 40,
-    "tool": "Small fishing net",
+    "tool": "",
     "time": "",
     "variants": [],
     "drops": []
@@ -17863,7 +17876,7 @@
       {
         "name": "Deep sea trawling",
         "xp": 220.5,
-        "tool": "None"
+        "tool": "Trawling net"
       },
       {
         "name": "Fishing rod",
@@ -17947,7 +17960,7 @@
       "Moons fish"
     ],
     "level": 20,
-    "xp": 20,
+    "xp": 0,
     "tool": "",
     "time": "",
     "variants": [],
@@ -18061,7 +18074,7 @@
     "variants": [
       {
         "name": "Deep sea trawling",
-        "tool": "None"
+        "tool": "Trawling net"
       },
       {
         "name": "Fishing rod",
@@ -18143,7 +18156,7 @@
       {
         "name": "Deep sea trawling",
         "xp": 128.5,
-        "tool": "None"
+        "tool": "Trawling net"
       },
       {
         "name": "Fishing rod",
@@ -18213,7 +18226,7 @@
       {
         "name": "Deep sea trawling",
         "xp": 195.5,
-        "tool": "None"
+        "tool": "Trawling net"
       },
       {
         "name": "Fishing rod",
@@ -18311,7 +18324,7 @@
     ],
     "level": 10,
     "xp": 30,
-    "tool": "Fishing rod",
+    "tool": "",
     "time": "",
     "variants": [],
     "drops": []
@@ -18527,7 +18540,7 @@
       {
         "name": "Deep sea trawling",
         "xp": 265.5,
-        "tool": "None"
+        "tool": "Trawling net"
       },
       {
         "name": "Fishing rod",
@@ -18734,7 +18747,7 @@
     ],
     "level": 5,
     "xp": 20,
-    "tool": "Fishing rod",
+    "tool": "",
     "time": "",
     "variants": [],
     "drops": []
@@ -18806,11 +18819,10 @@
     "time": "",
     "variants": [
       {
-        "name": "Harpoon",
-        "tool": "Harpoon"
+        "name": "Harpoon"
       },
       {
-        "name": "Bare-handed",
+        "name": "Barehanded",
         "tool": "None"
       }
     ],
@@ -18835,7 +18847,7 @@
     ],
     "level": 1,
     "xp": 10,
-    "tool": "Small fishing net",
+    "tool": "",
     "time": "",
     "variants": [],
     "drops": []
@@ -18846,7 +18858,7 @@
     "aliases": [],
     "level": 1,
     "xp": 10,
-    "tool": "Small fishing net",
+    "tool": "",
     "time": "",
     "variants": [],
     "drops": []
@@ -18966,11 +18978,10 @@
     "time": "",
     "variants": [
       {
-        "name": "Harpoon",
-        "tool": "Harpoon"
+        "name": "Harpoon"
       },
       {
-        "name": "Bare-handed",
+        "name": "Barehanded",
         "tool": "None"
       }
     ],
@@ -18982,7 +18993,7 @@
     "aliases": [],
     "level": 52,
     "xp": 55,
-    "tool": "Harpoon + Lantern",
+    "tool": ",",
     "time": "",
     "variants": [],
     "drops": []
@@ -19049,11 +19060,10 @@
     "time": "",
     "variants": [
       {
-        "name": "Harpoon",
-        "tool": "Harpoon"
+        "name": "Harpoon"
       },
       {
-        "name": "Bare-handed",
+        "name": "Barehanded",
         "tool": "None"
       }
     ],
@@ -19085,7 +19095,7 @@
       {
         "name": "Deep sea trawling",
         "xp": 155.5,
-        "tool": "None"
+        "tool": "Trawling net"
       },
       {
         "name": "Fishing rod",
@@ -20983,6 +20993,14 @@
         "itemId": 29221,
         "quantity": "1",
         "rarity": "1/50",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Baby chinchompa",
+        "itemId": 13324,
+        "quantity": "1",
+        "rarity": "Very rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -23049,7 +23067,7 @@
       {
         "name": "Black feather",
         "itemId": 34785,
-        "quantity": "Varies",
+        "quantity": "10-24",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -27159,41 +27177,17 @@
     "drops": [
       {
         "name": "Ascension shards",
+        "itemId": 34669,
+        "quantity": "1",
+        "rarity": "1/2",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Nothing",
         "itemId": null,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut sapphire",
-        "itemId": 1623,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut emerald",
-        "itemId": 1621,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut ruby",
-        "itemId": 1619,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut diamond",
-        "itemId": 1617,
-        "quantity": "1",
-        "rarity": "Rare",
+        "quantity": "",
+        "rarity": "1/2",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -27201,8 +27195,8 @@
         "name": "Rock golem",
         "itemId": 13321,
         "quantity": "1",
-        "rarity": "1/68120",
-        "altRarity": "",
+        "rarity": "1/66120",
+        "altRarity": "1/65645",
         "rarityNotes": ""
       }
     ]
@@ -36758,6 +36752,10 @@
       {
         "name": "Catacombs of Kourend",
         "xp": 23
+      },
+      {
+        "name": "Ancient asylum",
+        "xp": 18
       }
     ],
     "drops": []
@@ -41760,6 +41758,70 @@
     ]
   },
   {
+    "name": "Chest",
+    "skill": "Thieving",
+    "aliases": [],
+    "level": 65,
+    "xp": 150,
+    "tool": "Lockpick",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Sunken treasure",
+        "itemId": 35033,
+        "quantity": "1",
+        "rarity": "80/100",
+        "altRarity": "Always",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Coins",
+        "itemId": 995,
+        "quantity": "10047-19792",
+        "rarity": "20/100",
+        "altRarity": "Never",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Fremennik graceful ornament kit",
+        "itemId": 35027,
+        "quantity": "1",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Fremennik sail fabric",
+        "itemId": 35029,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Chest",
+    "skill": "Thieving",
+    "aliases": [],
+    "level": 65,
+    "xp": 10,
+    "tool": "Lockpick",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Ghostly sail fabric",
+        "itemId": 35031,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
     "name": "Cirdan",
     "skill": "Thieving",
     "aliases": [],
@@ -44359,7 +44421,7 @@
     ]
   },
   {
-    "name": "Gnome Child",
+    "name": "Gnome child",
     "skill": "Thieving",
     "aliases": [
       "Gnome children",
@@ -51818,7 +51880,7 @@
       "Bloodmoon tree"
     ],
     "level": 77,
-    "xp": 1364,
+    "xp": 1360,
     "tool": "Axe",
     "time": "0 seconds",
     "variants": [],
@@ -54151,22 +54213,6 @@
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
-      },
-      {
-        "name": "Clue nest",
-        "itemId": null,
-        "quantity": "1",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Beaver",
-        "itemId": 13322,
-        "quantity": "1",
-        "rarity": "1/70000",
-        "altRarity": "",
-        "rarityNotes": ""
       }
     ]
   },
@@ -55061,10 +55107,26 @@
         "rarityNotes": ""
       },
       {
-        "name": "Bird nest",
-        "itemId": 5074,
+        "name": "Bird nest (egg)",
+        "itemId": null,
         "quantity": "1",
-        "rarity": "1/268",
+        "rarity": "Very Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Bird nest (seeds)",
+        "itemId": null,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Bird nest (ring)",
+        "itemId": null,
+        "quantity": "1",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       }

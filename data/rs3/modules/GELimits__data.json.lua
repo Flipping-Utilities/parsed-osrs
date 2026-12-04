@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1794256581,
-	"%LAST_UPDATE_F%": "09 November 2026 20:36:21 (UTC)",
+	"%LAST_UPDATE%": 1796328472,
+	"%LAST_UPDATE_F%": "03 December 2026 20:07:52 (UTC)",
 	"'Ancient gizmos' blueprint": 2,
 	"'Ancient tools' blueprint": 2,
 	"'Diamond' title scroll": 2,
@@ -5762,7 +5762,7 @@
 	"Scentless potion (2)": 2500,
 	"Scentless potion (3)": 2500,
 	"Scentless potion (4)": 2500,
-	"Sceptre of enchantment (tradeable)": 100,
+	"Sceptre of enchantment token": 100,
 	"Scimitops (unchecked)": 100,
 	"Scimitops blavum (unchecked)": 100,
 	"Scimitops meat": 1000,

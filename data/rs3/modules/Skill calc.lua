@@ -51,7 +51,7 @@ local yn         = require("Module:Yesno");
 local eltGenerator   = require("Module:Skill_calc/eltGenerator")
 local bonusGenerator = require("Module:Skill_calc/bonusGenerator")
 
-local displayExp, remainingExp, calculateBonus, insertAfterNeeded, getSelectedUrn, getUrnTotalXpMultiplier, canUseUrnForItem, calculateUrnsNeeded, calculateUrnUsage, silverhawkFeathers, wildernessAC, findItem, sortTable, getPrice
+local displayExp, remainingExp, calculateBonus, insertAfterNeeded, getSelectedUrn, getUrnTotalXpMultiplier, canUseUrnForItem, calculateUrnsNeeded, calculateUrnUsage, silverhawkFeathers, wildernessAC, findItem, sortTable
 
 local function copySequence(src)
 	checkType("copySequence", 1, src, "table")
@@ -103,10 +103,101 @@ end
 -- Exported for testing
 p._loadSkillData = loadSkillData
 
+local bonusExceptions = { "Dungeoneering", "Blast furnace" }
+local abyssExceptions = {
+	"Impure Runes",
+	"Pouches",
+	"Runespan - Free",
+	"Runespan - Members",
+	"Tiaras",
+}
+local boonExceptions = {
+	"Boons",
+	"Divine locations",
+	"Dungeoneering",
+	"Hall of Memories",
+	"Hall of Memories (2 tick)",
+	"Memory-storage bots",
+	"Milestones",
+	"Other",
+	"Signs and Portents",
+	"Transmutation",
+}
+
+local function abyssActive(args)
+	return (yn(args.abyss) == true or args.abyss == "Demonic Skull")
+		and not findItem(abyssExceptions, args.disp)
+end
+
+--[=[ collectBoosts
+-- Sums all applicable experience boosts.
+-- Inputs:
+--      args		calculator arguments
+-- Returns:
+--      percent experience boost (10% boost -> 0.1)
+--			Exception: when abyssActive the return value is used as the full multiplier
+--      flat experience boost
+--]=]
+local function collectBoosts(args)
+	local pct, flat = 0, 0
+	local function bonus(params)
+		params.skill = args.skill
+		return bonusGenerator(params)
+	end
+
+	if tonumber(args.dxp) == 1 then
+		pct = pct + 1.0
+	end
+	if args.torstol and args.torstol ~= "None" then
+		pct = pct + 0.005 * (tonumber(args.torstol) or 0)
+	end
+	-- args.disp is "Urns" when calculating the XP per urn, rather
+	-- than total XP.
+	if args.avatar ~= nil and args.disp ~= "Urns" then
+		pct = pct + bonus({ object = "avatar", pieces = tonumber(args.avatar) })
+	end
+	if args.elite ~= nil and args.skill == "Dungeoneering" and args.disp ~= "Urns"  then
+		pct = pct + bonus({ object = "elite", pieces = tonumber(args.elite) })
+	end
+	if findItem(bonusExceptions, args.disp) then
+		return pct, flat
+	end
+	if abyssActive(args) then
+		pct = pct + bonus({ category = args.disp, object = "abyss", item = args.abyss })
+	end
+	if args.extra ~= nil
+		and args.abyss == nil
+		and not (args.skill == "Divination" and findItem(boonExceptions, args.disp))
+	then
+		pct = pct + bonus({ category = args.disp, object = "extra", item = args.extra })
+	end
+	if args.outfit ~= nil and args.altar ~= "Ectofuntus" then
+		pct = pct + bonus({ object = "outfit", pieces = tonumber(args.outfit) })
+	end
+	if yn(args.workroom) == true then
+		pct = pct + bonus({ object = "workroom" })
+	end
+	if tonumber(args.custom) ~= nil and (args.abyss == nil or yn(args.abyss) == false) then
+		pct = pct + bonus({ category = args.disp, object = "custom", item = args.custom })
+	end
+	if args.wild ~= nil then
+		pct = pct + bonus({ object = "wild", item = args.wild })
+	end
+	
+	-- The only flat bonuses are from tools, e.g. Dwarven army axe
+	if args.tool ~= nil then
+		flat = flat + bonus({ object = "tool", item = args.tool })
+	end
+
+	return pct, flat
+end
+
+--[=[ p.noValue
+-- Compute skill calculator table outputs.
+--]=]
 function p.noValue(frame)
 	local args         = getArgs(frame)
-	local pctExpBoost  = 0 -- Account for outfits, avatar, tools, etc
-	local flatExpBoost = 0 -- Account for flat experience boosts
+	local pctExpBoost, flatExpBoost = collectBoosts(args)
 	local links, elts
 	local prayerBoost -- This is needed to account for popular methods
 
@@ -117,6 +208,7 @@ function p.noValue(frame)
 	-- These sub-sections have different table elts than their parent skill
 	local exceptions = {
 		"Agility-Other",
+		"Construction-Fort Forinthry - Processing",
 		"Divination-Boons",
 		"Divination-Dungeoneering",
 		"Divination-Hall of Memories",
@@ -165,26 +257,6 @@ function p.noValue(frame)
 	}
 	local exceptionsSlayer   = { "Items", "Masters", "Milestones" }
 	local exceptionsSmithing = { "Kethsian", "Masterwork (unfinished)", "Obsidian" }
-	local bonusExceptions    = { "Dungeoneering", "Blast furnace" }
-	local abyssExceptions    = {
-		"Impure Runes",
-		"Pouches",
-		"Runespan - Free",
-		"Runespan - Members",
-		"Tiaras",
-	}
-	local boonExceptions     = {
-		"Boons",
-		"Divine locations",
-		"Dungeoneering",
-		"Hall of Memories",
-		"Hall of Memories (2 tick)",
-		"Memory-storage bots",
-		"Milestones",
-		"Other",
-		"Signs and Portents",
-		"Transmutation",
-	}
 	local urnExceptions      = { "Urns", }
 	-- These skills have no special considerations in Dungeoneering
 	local basicDungeons      = { "Mining", "Woodcutting" }
@@ -195,151 +267,6 @@ function p.noValue(frame)
 		"Runecrafting-Runespan - Free",
 	}
 	local isEliteSkill = eliteSkills[args.skill] or false
-	
-	-- Hold bonuses and boosts
-	local bonusPct = pctExpBoost
-
-	-- Double Experience Weekend
-	if tonumber(args.dxp) == 1 then
-		pctExpBoost = pctExpBoost + 1.0
-	end
-
-	-- Torstol Incense Sticks (0.5% base XP boost per potency level)
-	if args.torstol and args.torstol ~= "None" then
-		local torstol_potency = tonumber(args.torstol) or 0
-		pctExpBoost = pctExpBoost + (0.005 * torstol_potency)
-	end
-
-	-- Gather all relative experience boosts to find new base experience
-	if not (args.avatar == nil) and not (args.disp == "Urns") then
-		pctExpBoost = pctExpBoost
-			+ bonusGenerator({
-				skill  = args.skill,
-				object = "avatar",
-				pieces = tonumber(args.avatar),
-			})
-	end
-
-	-- Only elite that gives xp boost is dungeoneering
-	if not (args.elite == nil) and not (args.disp == "Urns") and args.skill == "Dungeoneering" then
-		pctExpBoost = pctExpBoost
-			+ bonusGenerator({
-				skill  = args.skill,
-				object = "elite",
-				pieces = tonumber(args.elite),
-			})
-	end
-
-	-- Some bonuses can not be used on some sub-sections (E.G. Dungeoneering)
-	if not findItem(bonusExceptions, args.disp) then
-		if (yn(args.abyss) == true or args.abyss == "Demonic Skull")
-			and not findItem(abyssExceptions, args.disp)
-		then
-			pctExpBoost = pctExpBoost
-				+ bonusGenerator({
-					skill    = args.skill,
-					category = args.disp,
-					object   = "abyss",
-					item     = args.abyss
-				})
-		end
-
-		if not (args.extra == nil) and args.abyss == nil then
-			if not (
-				args.skill == "Divination"
-				and findItem(boonExceptions, args.disp)
-			) then
-				pctExpBoost = pctExpBoost
-					+ bonusGenerator({
-						skill    = args.skill,
-						category = args.disp,
-						object   = "extra",
-						item     = args.extra,
-					})
-			end
-		end
-
-		if not (args.outfit == nil) and not (args.altar=='Ectofuntus') then
-			pctExpBoost = pctExpBoost
-				+ bonusGenerator({
-					skill  = args.skill,
-					object = "outfit",
-					pieces = tonumber(args.outfit),
-				})
-		end
-
-		if yn(args.portable) == true then
-			pctExpBoost = pctExpBoost
-				+ bonusGenerator({
-					skill  = args.skill,
-					object = "portable",
-					pieces = 1,
-				})
-		end
-
-		if yn(args.workroom) == true then
-			pctExpBoost = pctExpBoost
-				+ bonusGenerator({
-					skill  = args.skill,
-					object = "workroom"
-				})
-		end
-
-		if not (args.tool == nil) then
-			flatExpBoost = flatExpBoost
-				+ bonusGenerator({
-					skill  = args.skill,
-					object = "tool",
-					item   = args.tool,
-				})
-		end
-
-		--[=[
-		-- Anachronia spa
-		if not (args.spa == nil) and args.disp == "Courses" then
-			pctExpBoost = pctExpBoost +
-				bonusGenerator
-					{
-						skill       = args.skill,
-						category    = args.disp,
-						object      = "spa",
-						item        = args.spa
-					}
-		end
-		--]=]
-		if not (tonumber(args.custom) == nil) then
-			if args.abyss == nil or yn(args.abyss) == false then
-				pctExpBoost = pctExpBoost
-					+ bonusGenerator({
-						skill    = args.skill,
-						category = args.disp,
-						object   = "custom",
-						item     = args.custom,
-					})
-			end
-		end
-
-		if not (args.wild == nil) then
-			pctExpBoost = pctExpBoost
-				+ bonusGenerator({
-					skill  = args.skill,
-					object = "wild",
-					item   = args.wild,
-				})
-		end
-
-		--[=[
-		if not (args.age == nil) and args.disp == "Curing Animals" then
-			pctExpBoost = bonusGenerator
-					{
-						skill       = args.skill,
-						category    = args.disp,
-						object      = "age",
-						item        = args.age
-					}
-		end
-		--]=]
-	end
 
 	-- Translate goals into experience comparisons
 	-- Calculate iterations to goal
@@ -536,7 +463,7 @@ function p.noValue(frame)
 			and not v.currency
 			and (
 				args.skill    ~= "Agility"
-				and args.skill ~= "Construction"
+				and (args.skill ~= "Construction" or args.disp == "Fort Forinthry - Processing")
 				and args.skill ~= "Farming"
 				and args.skill ~= "Dungeoneering"
 				and not (args.skill == "Prayer" and args.disp ~= "Incense sticks")
@@ -566,15 +493,7 @@ function p.noValue(frame)
 			productCost = productCost * v.multiplier
 		end
 
-		-- If a portable location is being used, multiply the productCost by however many extra products the portable gives
-		local portableBoost       = 0
-		local multiplicativeBoost = 0 -- This boost stacks entirely multiplicatively with everything.  EG factory outfit
-		local additiveBoost       = 0 -- This boost stacks additively with the portable boost. EG modified botanist's mask
-
-		if yn(args.brooch) == true then
-			portableBoost = portableBoost * 2
-		end
-		productCost = math.floor(productCost * (1 + portableBoost + additiveBoost) * (1 + multiplicativeBoost))
+		productCost = math.floor(productCost)
 
 		-- Check for other currencies
 		if (v.currency or v.currency2) and not (args.skill == "Prayer" and args.disp ~= "Incense sticks") then
@@ -619,12 +538,7 @@ function p.noValue(frame)
 		end
 
 		-- Establish any experience boosts
-		local abyss = false
-		if (yn(args.abyss) == true or args.abyss == "Demonic Skull")
-			and not findItem(abyssExceptions, args.disp)
-		then
-			abyss = true
-		end
+		local abyss = abyssActive(args)
 
 		local unitExp = calculateBonus({
 			base      = v.xp,
@@ -706,7 +620,7 @@ function p.noValue(frame)
 			elseif
 				(args.skill    == "Firemaking" and not string.find(args.disp, "Incense"))
 				or (args.skill == "Prayer" and args.disp ~= "Incense sticks")
-				or args.skill  == "Construction"
+				or (args.skill == "Construction" and args.disp ~= "Fort Forinthry - Processing")
 			then
 				elts = eltGenerator.generate_NoProfitLoss({
 					args = { v, unitExp, needed, cost, args, productCost, remaining, currLv, nil, urnsNeeded, urnColumn },
@@ -1361,39 +1275,5 @@ function sortTable(a, b)
 
 	return value
 end
-
---[[
-Modified version of GETotal.
-Will add together the price of a * 4 and b / 4
-Can recognize and parse vulgar fractions
-All fractions and decimals will be truncated off the final price
-Technically unlimited
-
-To use:
-variable 'a' = array of {quantity, value, "item name", etc...}
-variable 'b' = number of unique items to be included
---]]
-function getPrice(a, b)
-	local values = a or {}
-	local count  = b or 0
-	local price  = 0
-	local prices = {}
-
-	for i = 1, (count * 3), 3 do
-		local valuex = a[i + 1]
-		local itemx  = a[i + 2]
-		if itemx then
-			local qtyx   = a[i] or 1
-			local qtyret = tonumber(qtyx) or frac(qtyx) or 1
-			table.insert(prices, math.floor(valuex * qtyret))
-		end
-	end
-
-	for _, v in ipairs(prices) do
-		price = price + v
-	end
-	return price
-end
-
 
 return p

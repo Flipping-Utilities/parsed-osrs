@@ -4319,7 +4319,7 @@
 		false,
 		351
 	],
-	"Butterfly net": [
+	"Insect net": [
 		true,
 		12
 	],

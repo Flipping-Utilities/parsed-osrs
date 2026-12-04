@@ -4,6 +4,7 @@ local tm2 = require('Module:Tilemarkers')
 local map = require('Module:Map')
 local yesno = require('Module:Yesno')
 local fln = require('Module:FloorNumber')._main
+local onmain = require('Module:Mainonly').on_main
 
 local defaultHexColor = '#FF3388FF'
 
@@ -22,18 +23,35 @@ local function splitOnPlane(json)
     return planeTiles
 end
 
+local function onguide()
+	return mw.title.getCurrentTitle().namespace == 3004
+end
+
 local function parseToken(output, args)
     -- common args
     if args.token == nil or args.token == '' then
-        error('[Module:Tile markers] Argument{1} for json page must not be nil.')
+        error('[Module:Tilemarkers map] Argument `token` for the map must not be empty')
     end
     output.token = args.token
 
     local content, decodeError
     content, decodeError = tm2.decodeCodec(args.token)
-    assert(content, decodeError and ('[Module:Tile markers] ' .. decodeError) or '[Module:Tile markers] Unknown internal error.')
+    assert(content, decodeError and ('[Module:Tilemarkers map] ' .. decodeError) or '[Module:Tilemarkers map] Unknown internal error')
 
+    if #content.tiles == 0 then
+        error('[Module:Tilemarkers map] There is no markers in this preset')
+    end
+    
     output.content = content
+end
+
+local function splitStringOnComma(strToSplit)
+	local retList = {}
+	for str in string.gmatch(strToSplit or '', "[^,]+") do
+		local trimmed = str:gsub("^%s*(.-)%s*$", "%1"):lower()
+		table.insert(retList, trimmed)
+	end
+	return retList
 end
 
 local function parseArgs(output, args)
@@ -44,6 +62,13 @@ local function parseArgs(output, args)
     else
         output.preview = true
     end
+    
+    -- ensure bucket is not explicitly disabled
+    if args.usebucket ~= nil then
+    	output.usebucket = yesno(args.usebucket, true)
+    else
+    	output.usebucket = true
+    end
 
     -- ensure caption, if specified, is not blank
     if args.caption ~= nil then
@@ -52,6 +77,15 @@ local function parseArgs(output, args)
         else
             output.caption = args.caption
         end
+    end
+    
+    -- ensure author, if specified, is not blank
+    if args.author ~= nil then
+    	if args.author == '' then
+    		error('[Module:Tile markers] author argument cannot be blank.')
+    	else
+    		output.author = args.author
+    	end
     end
 
     -- ensure width, if specified, is not invalid number
@@ -119,6 +153,22 @@ local function parseArgs(output, args)
 
     if args.preview_all ~= nil then
         output.preview_all = yesno(args.preview_all, true)
+    end
+    
+    if args.description ~= nil then
+    	output.description = args.description
+    end
+    
+    if args.location ~= nil then
+    	output.location = args.location
+    end
+    
+    if args.tags ~= nil then
+    	output.tags = splitStringOnComma(args.tags)
+    end
+    
+    if args.leagueRegion ~= nil then
+    	output.leagueRegion = splitStringOnComma(args.leagueRegion)
     end
 end
 
@@ -287,7 +337,7 @@ local function renderMapPreview(splitTiles, parsedArgs)
 
         if total_plane > 1 then
             table.insert(mapNodes, "<small>''This is a preview of markers on " .. tostring(fln { uk = targetPlane }) ..
-                ". Not all markers are displayed on this map.</small>")
+                ". Not all markers are displayed on this map.''</small>")
         end
     else
         for plane, tiles in pairs(splitTiles) do
@@ -363,6 +413,17 @@ function p._main(args)
         for _, previewNode in ipairs(previewNodes) do
             containerDiv:node(previewNode)
         end
+    end
+    
+    if parsedArgs.usebucket and (onmain() or onguide()) then
+    	-- write to bucket if enabled
+    	bucket("tilemarkerpreset").put({ 
+    		author = parsedArgs.author,
+    		location = parsedArgs.location,
+    		description = parsedArgs.description,
+    		tags = parsedArgs.tags,
+    		token = parsedArgs.token
+    	})
     end
 
     containerDiv:node(tokenPresetDiv)

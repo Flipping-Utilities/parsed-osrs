@@ -3,7 +3,7 @@ return {
 	item      = "Diamond ascension bolts (e)",
 	icon      = "Diamond ascension bolts (e) 5.png",
     alchable  = true,
-	value     = nil,
+	value     = 1030,
 	limit     = 11000,
 	members   = true,
 	category  = nil,

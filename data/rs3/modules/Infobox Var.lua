@@ -6,27 +6,34 @@ local p = {}
 local onmain = require('Module:Mainonly').on_main
 local commas = require('Module:Addcommas')._add
 local infobox = require('Module:Infobox')
+local editbutton = require('Module:Edit button')
 VariablesLua = mw.ext.VariablesLua
 
 local bucketName = ''
+
+local edit = editbutton('? (edit)')
 
 function p._main(args)
 	local ret = infobox.new(args)
 
 	ret:defineParams{
-		{ name = 'type', func = 'has_content' },
-		{ name = 'index', func =  index_arg },
+		{ name = 'type', func = type_arg },
+		{ name = 'index', func = index_arg },
 		{ name = 'index_plugin', func = { name = index_arg_plugin, params = { 'type', 'index' } } },
 		{ name = 'name', func = { name = name_arg, params = { 'name', 'type', 'index' } } },
-		{ name = 'content', func = content_arg },
-		{ name = 'raw_content', func = { name = raw_content_arg, params = { 'content' }, flag = { 'p' } } },
+		{ name = 'base_var', func = page_arg },
+		{ name = 'base_var_raw', func = { name = 'has_content', params = { 'base_var' }, flag = { 'p' } } },
+		{ name = 'content', func = page_arg },
+		{ name = 'content_raw', func = { name = 'has_content', params = { 'content' }, flag = { 'p' } } },
 		{ name = 'class', func = 'has_content' },
         { name = 'usesinfobox', func = { name = tostring, params = { 'Var' }, flag = 'r' } },
 	}
 
 	ret:create()
 	ret:cleanParams()
-
+	
+	local varType = ret:param('type')
+	
 	ret:defineName('Infobox Var')
 	ret:addClass('infobox-var')
 
@@ -38,7 +45,7 @@ function p._main(args)
 	
 	:addRow{
 		{ tag = 'th', content = 'Type', colspan = '10' },
-		{ tag = 'argd', content = 'type', colspan = '20' }
+		{ tag = 'td', content = varType == '' and edit or string.format('[[%s]]', varType), colspan = '20' }
 	}
 	
 	:addRow{
@@ -46,16 +53,23 @@ function p._main(args)
 		{ tag = 'argd', content = 'index', colspan = '20' }
 	}
 	
-	if ret:paramDefined('type') and ret:paramDefined('index') and ret:param('type') == 'Varbit' then
+	if varType == 'VarBit' then
+		if ret:paramDefined('index') then
+			ret:addRow{
+				{ tag = 'th', content = 'Index ([[Plugin]])', colspan = '10' },
+				{ tag = 'argd', content = 'index_plugin', colspan = '20' }
+			}
+		end
+		
 		ret:addRow{
-			{ tag = 'th', content = 'Index ([[Plugin]])', colspan = '10' },
-			{ tag = 'argd', content = 'index_plugin', colspan = '20' }
+			{ tag = 'th', content = 'Base Variable', colspan = '10' },
+			{ tag = 'argd', content = 'base_var_raw', colspan = '20' }
 		}
 	end
 	
 	ret:addRow{
 		{ tag = 'th', content = 'Content', colspan = '10' },
-		{ tag = 'argd', content = 'raw_content', colspan = '20' }
+		{ tag = 'argd', content = 'content_raw', colspan = '20' }
 	}
 	:addRow{
 		{ tag = 'th', content = 'Class', colspan = '10' },
@@ -65,23 +79,77 @@ function p._main(args)
 	ret:pad(30)
 	
 	local content = ret:param('content')
-	local raw_content = ret:param('raw_content')
+	local content_raw = ret:param('content_raw')
 	VariablesLua.vardefine('content_var', content)
-	VariablesLua.vardefine('raw_content_var', raw_content)
+	VariablesLua.vardefine('content_raw', content_raw)
 	
 	local bucket_data = {
 		content = 'content',
 		name = 'name',
 		index = 'index'
 	}
-	ret:useBucket("varbit", bucket_data)
+	
+	local varBucket = string.lower(varType)
+	
+	if varType == 'VarBit' then
+		bucket_data.base_var = 'base_var'
+	end
+	
+	ret:useBucket(varBucket, bucket_data)
+	VariablesLua.vardefine('var_bucket', varBucket)
 
-	return ret:tostring()..'[[Category:Var]]'
+	local cats = {'[[Category:Var]]'}
+	if varType == 'VarBit' and ret:param('base_var') == 'Unknown' then
+		table.insert(cats, '[[Category:Vars with missing base variable]]')
+	end
+	if content == 'Unknown' then
+		table.insert(cats, '[[Category:Vars with missing content]]')
+	end
+	
+	return ret:tostring() .. table.concat(cats, '')
 end
 
 function p.main(frame)
 	local args = frame:getParent().args
-	return p._main(args)
+	
+	local dt = frame:callParserFunction('DISPLAYTITLE', page_title_underscores(mw.title.getCurrentTitle().prefixedText))
+	return p._main(args) .. dt
+end
+
+-- simple function to replace the config name in the page name with underscores
+function page_title_underscores(title)
+	local prefix, last = mw.ustring.match(title, '^(.*/)([^/]*)$')
+    if not prefix then
+        prefix, last = '', title
+    end
+    return prefix .. mw.ustring.gsub(last, ' ', '_')
+end
+
+function type_arg(arg)
+	if infobox.isDefined(arg) then
+		arg = string.lower(arg)
+		if arg == 'varplayer' or arg == 'varp' then
+			return 'VarPlayer'
+		elseif arg == 'varbit' or arg == 'varb' then
+			return 'VarBit'
+		elseif arg == 'varclient' or arg == 'varc' then
+			return 'VarClient'
+		elseif arg == 'varclan' then
+			return 'VarClan'
+		elseif arg == 'varplayergroup' then
+			return 'VarPlayerGroup'
+		elseif arg == 'varclansettings' then
+			return 'VarClanSettings'
+		elseif arg == 'varnpc' or arg == 'varn' then
+			return 'VarNPC'
+		elseif arg == 'varobj' or arg == 'varo' then
+			return 'VarObj'
+		else
+			return arg
+		end
+	else
+		return ''
+	end
 end
 
 function index_arg(ind)
@@ -94,7 +162,7 @@ end
 
 function index_arg_plugin(typ, ind)
 	if infobox.isDefined(ind) then
-		if infobox.isDefined(typ) and typ == 'Varbit' then
+		if infobox.isDefined(typ) and typ == 'VarBit' then
 			return -(tonumber(ind) + 1) or -1
 		else
 			return ind or -1
@@ -104,17 +172,9 @@ function index_arg_plugin(typ, ind)
 	end
 end
 
-function raw_content_arg(content)
-	if infobox.isDefined(content) then
-		return content
-	else
-		return 'Unknown'
-	end
-end
-
-function content_arg(content)
-	if infobox.isDefined(content) then
-		local s, _ = string.gsub(content, '[%[%]]', '')
+function page_arg(arg)
+	if infobox.isDefined(arg) then
+		local s, _ = string.gsub(arg, '[%[%]]', '')
 		return s
 	else
 		return 'Unknown'
@@ -135,14 +195,6 @@ function name_arg(name, typ, ind)
 	end
 	bucketName = newname
 	return newname
-end
-
--- red ERR span with title hover for explanation
-function badarg(argname, argmessage)
-	return '<span '..
-			'title="The parameter «'..argname..'» '..argmessage..'" '..
-			'style="color:red; font-weight:bold; cursor:help; border-bottom:1px dotted red;">'..
-			'ERR</span>'
 end
 
 return p

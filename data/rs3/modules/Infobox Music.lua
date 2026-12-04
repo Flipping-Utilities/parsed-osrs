@@ -61,10 +61,10 @@ function p._main(args)
 				'number_bucket', 'name_bucket', 'hint', 'members', 'duration', 'release', 'file', 'sort_string'
 			}, flag = { 'd', 'd', 'd', 'd', 'd', 'p', 'd', 'p' } } }
 	}
-
 	ret:useBucket('music', {
 		name_bucket = 'display_name',
 		number_bucket = 'music_number',
+		id = 'music_track_id',
 		unlisted_bucket = 'is_unlisted',
 		members = 'is_members_only',
 		sort_string = 'sort_string',
@@ -75,6 +75,7 @@ function p._main(args)
 		jingle = 'is_jingle',
 		unlock_detail = 'unlock_detail',
 		composer = 'composer',
+		location = 'location',
 		bucketarg = 'json'
 	})
 
@@ -480,6 +481,8 @@ function addcategories( ibox, catargs )
 	end
 	if string.lower( args.hint ) == 'not unlockable' then
 		table.insert( ret, 'Unlisted music tracks' )
+	elseif args.hint and not args.unlock_detail then
+		table.insert( ret, 'Missing unlock detail' )	
 	end
 	if yesno( args.vocals ) then
 		table.insert( ret, 'Music tracks with vocals' )
@@ -495,7 +498,6 @@ function addcategories( ibox, catargs )
 		table.insert( ret, 'Jingles' )
 		else
 		table.insert( ret, 'Music tracks' )
-		jingle = 'no'
 	end
 	if args.album then
 		table.insert( ret, 'Music included in albums' )

@@ -3,7 +3,7 @@ return {
 	item      = "Rondache",
 	icon      = "Rondache.png",
     alchable  = true,
-	value     = nil,
+	value     = 4000000,
 	limit     = 8,
 	members   = true,
 	category  = nil,

@@ -5123,8 +5123,7 @@
     "quest": "No",
     "location": "Tutorial Island",
     "options": [
-      "Pray at",
-      "Offer"
+      "Pray"
     ],
     "examine": "A shrine to the glory of Saradomin."
   },
@@ -5486,7 +5485,7 @@
     "aliases": [],
     "members": true,
     "quest": "Eclipse of the Heart",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -5549,7 +5548,7 @@
     "aliases": [],
     "members": true,
     "quest": "No",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -5611,7 +5610,7 @@
     "aliases": [],
     "members": true,
     "quest": "Eclipse of the Heart",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -5674,7 +5673,7 @@
     "aliases": [],
     "members": true,
     "quest": "No",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -5745,7 +5744,7 @@
     "aliases": [],
     "members": true,
     "quest": "Eclipse of the Heart",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -5808,7 +5807,7 @@
     "aliases": [],
     "members": true,
     "quest": "No",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -5935,7 +5934,7 @@
     "aliases": [],
     "members": true,
     "quest": "Eclipse of the Heart",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -5998,7 +5997,7 @@
     "aliases": [],
     "members": true,
     "quest": "No",
-    "location": "Amascut, the Devourer's arena",
+    "location": "Amascut, the Devourer's throne room",
     "options": [
       "Examine"
     ],
@@ -6046,7 +6045,8 @@
     "location": "Player-owned house",
     "options": [
       "Restore",
-      "Move"
+      "Move",
+      "Examine"
     ],
     "examine": "Exudes a restorative energy."
   },
@@ -6253,6 +6253,23 @@
     "examine": "A reward from the gods."
   },
   {
+    "id": 133750,
+    "ids": [
+      133750,
+      133752
+    ],
+    "name": "Amascut, the Devourer's Treasure",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Amascut, the Devourer's arena, Menaphos Imperial district",
+    "options": [
+      "Search",
+      "Examine"
+    ],
+    "examine": "A reward from the gods."
+  },
+  {
     "id": 138902,
     "ids": [
       138902
@@ -6265,9 +6282,10 @@
     "options": [
       "Admire",
       "Take",
-      "Move"
+      "Move",
+      "Examine"
     ],
-    "examine": "He won't be missing this!"
+    "examine": "For display purposes only."
   },
   {
     "id": 138910,
@@ -6282,9 +6300,10 @@
     "options": [
       "Admire",
       "Take",
-      "Move"
+      "Move",
+      "Examine"
     ],
-    "examine": "He won't be missing this!"
+    "examine": "For display purposes only."
   },
   {
     "id": 120950,
@@ -6716,7 +6735,7 @@
     "quest": "No",
     "location": "Anachronia",
     "options": [
-      "Info"
+      "Examine"
     ],
     "examine": "Destination for the Home Teleport spell to Anachronia."
   },
@@ -7538,7 +7557,7 @@
     "ids": [
       11324
     ],
-    "name": "Ancient Pillar",
+    "name": "Ancient pillar",
     "aliases": [],
     "members": true,
     "quest": "None",
@@ -8945,6 +8964,22 @@
     "examine": "It's locked tight. What could be hidden inside?"
   },
   {
+    "id": 141043,
+    "ids": [
+      141043
+    ],
+    "name": "Anya's chest",
+    "aliases": [],
+    "members": true,
+    "quest": "Heralds of Crimson",
+    "location": "Anya's tent",
+    "options": [
+      "Track",
+      "Examine"
+    ],
+    "examine": "It's locked tight. What could be hidden inside?"
+  },
+  {
     "id": 141032,
     "ids": [
       141032,
@@ -9811,7 +9846,41 @@
     "ids": [
       73759
     ],
-    "name": "Arcane bookcase",
+    "name": "Arcane bookcase (1)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Read",
+      "Move",
+      "Examine"
+    ],
+    "examine": "Stores a mass of magic manuals."
+  },
+  {
+    "id": 73765,
+    "ids": [
+      73765
+    ],
+    "name": "Arcane bookcase (2)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Read",
+      "Move",
+      "Examine"
+    ],
+    "examine": "Stores a mass of magic manuals."
+  },
+  {
+    "id": 73766,
+    "ids": [
+      73766
+    ],
+    "name": "Arcane bookcase (3)",
     "aliases": [],
     "members": false,
     "quest": "No",
@@ -10917,7 +10986,7 @@
     "aliases": [
       "Ardougne Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -10926,7 +10995,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Ardougne."
   },
   {
     "id": 138297,
@@ -10937,7 +11006,7 @@
     "aliases": [
       "Ardougne Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -10946,7 +11015,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Ardougne."
   },
   {
     "id": 138305,
@@ -10957,7 +11026,7 @@
     "aliases": [
       "Ardougne Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -10966,7 +11035,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Ardougne."
   },
   {
     "id": 13619,
@@ -11252,6 +11321,8 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Pray",
+      "Offer",
       "Move",
       "Examine"
     ],
@@ -13134,7 +13205,12 @@
     "members": true,
     "quest": "No",
     "location": "Invention Guild",
-    "options": [],
+    "options": [
+      "Manage",
+      "Withdraw products",
+      "Modify",
+      "Remove"
+    ],
     "examine": "Automatically ensures tanners are never found."
   },
   {
@@ -13760,7 +13836,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Champions' Guild, Wendlewick lighthouse",
+    "location": "Various",
     "options": [
       "Examine"
     ],
@@ -15398,6 +15474,8 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Pray",
+      "Offer",
       "Move",
       "Examine"
     ],
@@ -16865,7 +16943,7 @@
       "Bank chest havenhythe",
       "Havenhythe chest"
     ],
-    "members": false,
+    "members": true,
     "quest": "No",
     "location": "Wendlewick",
     "options": [
@@ -17584,7 +17662,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "A sign for the city's bank."
   },
   {
     "id": 590,
@@ -17660,9 +17738,9 @@
     "examine": "This is where the banker lives."
   },
   {
-    "id": 73665,
+    "id": 117750,
     "ids": [
-      73665
+      117750
     ],
     "name": "Banner",
     "aliases": [
@@ -17671,13 +17749,15 @@
     "members": false,
     "quest": "No",
     "location": "",
-    "options": [],
+    "options": [
+      "None"
+    ],
     "examine": "An elaborate banner."
   },
   {
-    "id": 73666,
+    "id": 117751,
     "ids": [
-      73666
+      117751
     ],
     "name": "Banner",
     "aliases": [
@@ -17686,7 +17766,9 @@
     "members": false,
     "quest": "No",
     "location": "",
-    "options": [],
+    "options": [
+      "None"
+    ],
     "examine": "An elaborate banner."
   },
   {
@@ -18222,7 +18304,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can make a banner with your logo on here."
   },
   {
     "id": 129834,
@@ -18256,7 +18338,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A grand meal! Dig in!"
   },
   {
     "id": 12314,
@@ -20019,7 +20101,7 @@
     "options": [
       "None"
     ],
-    "examine": "N/A"
+    "examine": "Could probably fit an average sized person in here."
   },
   {
     "id": 12215,
@@ -20036,7 +20118,7 @@
     "options": [
       "None"
     ],
-    "examine": "N/A"
+    "examine": "Could probably fit an average sized dwarf in here."
   },
   {
     "id": 113530,
@@ -20053,7 +20135,7 @@
     "options": [
       "None"
     ],
-    "examine": "N/A"
+    "examine": "Could probably fit an average sized dwarf in here."
   },
   {
     "id": 113532,
@@ -20070,7 +20152,7 @@
     "options": [
       "None"
     ],
-    "examine": "N/A"
+    "examine": "Could probably fit an average sized person in here."
   },
   {
     "id": 113534,
@@ -20087,7 +20169,7 @@
     "options": [
       "None"
     ],
-    "examine": "N/A"
+    "examine": "Could probably fit an average sized gnome in here."
   },
   {
     "id": 113536,
@@ -20104,7 +20186,7 @@
     "options": [
       "None"
     ],
-    "examine": "N/A"
+    "examine": "It's empty."
   },
   {
     "id": 113538,
@@ -20121,7 +20203,7 @@
     "options": [
       "None"
     ],
-    "examine": "N/A"
+    "examine": "Lots of room for goods."
   },
   {
     "id": 113540,
@@ -24170,7 +24252,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Amberfell, Marigold Farm",
+    "location": "Amberfell, Marigold Farm, Tutorial Island, Tutorial Island Underground",
     "options": [
       "Examine"
     ],
@@ -24685,7 +24767,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Pirates' Cove, Rimmington",
+    "location": "See Locations section",
     "options": [
       "Examine"
     ],
@@ -24702,7 +24784,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Kitchen",
+    "location": "kitchen",
     "options": [],
     "examine": "You can build a barrel of beer here."
   },
@@ -25885,7 +25967,7 @@
     "aliases": [],
     "members": true,
     "quest": "Heralds of Crimson",
-    "location": "Wendlewick lighthouse, Burnt Lobster Tavern",
+    "location": "Burnt Lobster Tavern, Hollow Hill, Wendlewick lighthouse",
     "options": [
       "Examine"
     ],
@@ -25900,7 +25982,7 @@
     "aliases": [],
     "members": true,
     "quest": "Heralds of Crimson",
-    "location": "Wendlewick lighthouse, Burnt Lobster Tavern",
+    "location": "Wendlewick lighthouse",
     "options": [
       "Repair",
       "Examine"
@@ -26548,7 +26630,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cauldron you can fill with potions."
   },
   {
     "id": 13483,
@@ -30554,7 +30636,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A plant."
   },
   {
     "id": 117377,
@@ -30612,6 +30694,38 @@
       "Examine"
     ],
     "examine": "A shrine to Bandos."
+  },
+  {
+    "id": 73778,
+    "ids": [
+      73778
+    ],
+    "name": "Big pile of presents (1)",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73779,
+    "ids": [
+      73779
+    ],
+    "name": "Big pile of presents (2)",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
   },
   {
     "id": 15373,
@@ -31529,9 +31643,9 @@
     "examine": "A destructive hooligan has vandalised this!"
   },
   {
-    "id": 73693,
+    "id": 141604,
     "ids": [
-      73693
+      141604
     ],
     "name": "Black rocks",
     "aliases": [
@@ -31546,9 +31660,9 @@
     "examine": "This rock contains black ore worth 5 resource points."
   },
   {
-    "id": 73694,
+    "id": 141605,
     "ids": [
-      73694
+      141605
     ],
     "name": "Black rocks",
     "aliases": [
@@ -31563,9 +31677,9 @@
     "examine": "This rock contains black ore worth 5 resource points."
   },
   {
-    "id": 73695,
+    "id": 141606,
     "ids": [
-      73695
+      141606
     ],
     "name": "Black rocks",
     "aliases": [
@@ -32051,7 +32165,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Mansion of Death",
+    "location": "Death's mansion",
     "options": [],
     "examine": "Seems choked by all those webs."
   },
@@ -33072,7 +33186,7 @@
       "Inspect",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Suspicious looking stains."
   },
   {
     "id": 141050,
@@ -33088,7 +33202,7 @@
       "Track",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Suspicious looking stains."
   },
   {
     "id": 141051,
@@ -33504,7 +33618,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cluster of candles burning with a cool blue flame."
   },
   {
     "id": 138658,
@@ -33520,7 +33634,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cluster of candles burning with a cool blue flame."
   },
   {
     "id": 138660,
@@ -33536,7 +33650,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cluster of candles burning with a cool blue flame."
   },
   {
     "id": 80423,
@@ -34339,9 +34453,9 @@
     "examine": "A door with blue rectangle markings."
   },
   {
-    "id": 73687,
+    "id": 141598,
     "ids": [
-      73687
+      141598
     ],
     "name": "Blue rocks",
     "aliases": [
@@ -34356,9 +34470,9 @@
     "examine": "This rock contains blue ore worth 1 resource point."
   },
   {
-    "id": 73688,
+    "id": 141599,
     "ids": [
-      73688
+      141599
     ],
     "name": "Blue rocks",
     "aliases": [
@@ -34373,9 +34487,9 @@
     "examine": "This rock contains blue ore worth 1 resource point."
   },
   {
-    "id": 73689,
+    "id": 141600,
     "ids": [
-      73689
+      141600
     ],
     "name": "Blue rocks",
     "aliases": [
@@ -34976,7 +35090,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "The bluebells are coming!"
   },
   {
     "id": 112896,
@@ -38916,6 +39030,51 @@
     "examine": "These books have been strewn all over the place."
   },
   {
+    "id": 119110,
+    "ids": [
+      119110
+    ],
+    "name": "Books",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Closure's study, Entrana",
+    "options": [
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 119111,
+    "ids": [
+      119111
+    ],
+    "name": "Books",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Closure's study, Entrana",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Looks like some in-depth research."
+  },
+  {
+    "id": 119112,
+    "ids": [
+      119112
+    ],
+    "name": "Books",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Closure's study, Entrana",
+    "options": [
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
     "id": 135452,
     "ids": [
       135452
@@ -39025,51 +39184,6 @@
       "Examine"
     ],
     "examine": "They've been walled."
-  },
-  {
-    "id": 119110,
-    "ids": [
-      119110
-    ],
-    "name": "Bookss",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Closure's study, Entrana",
-    "options": [
-      "Examine"
-    ],
-    "examine": ""
-  },
-  {
-    "id": 119111,
-    "ids": [
-      119111
-    ],
-    "name": "Bookss",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Closure's study, Entrana",
-    "options": [
-      "Examine"
-    ],
-    "examine": ""
-  },
-  {
-    "id": 119112,
-    "ids": [
-      119112
-    ],
-    "name": "Bookss",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Closure's study, Entrana",
-    "options": [
-      "Examine"
-    ],
-    "examine": ""
   },
   {
     "id": 132781,
@@ -39558,7 +39672,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "Wine, rum, and everything in-between."
   },
   {
     "id": 135451,
@@ -39573,7 +39687,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "Strawberry, grape, and apple flavoured?"
   },
   {
     "id": 94266,
@@ -40168,7 +40282,7 @@
     ],
     "members": true,
     "quest": "",
-    "location": "Daemonheim",
+    "location": "Sinkholes",
     "options": [],
     "examine": "It's some kind of subterranean tree."
   },
@@ -40814,6 +40928,45 @@
       "None"
     ],
     "examine": "A tree like structure made from elven crystal."
+  },
+  {
+    "id": 104730,
+    "ids": [
+      104730
+    ],
+    "name": "Brazier",
+    "aliases": [
+      "Braizer",
+      "Light braziers",
+      "Light braziers on uncharted isles"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Uncharted Isles",
+    "options": [
+      "Light",
+      "Examine"
+    ],
+    "examine": "A simple charcoal-burning brazier."
+  },
+  {
+    "id": 104731,
+    "ids": [
+      104731
+    ],
+    "name": "Brazier",
+    "aliases": [
+      "Braizer",
+      "Light braziers",
+      "Light braziers on uncharted isles"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Uncharted Isles",
+    "options": [
+      "None"
+    ],
+    "examine": "N/A"
   },
   {
     "id": 110339,
@@ -42465,9 +42618,9 @@
     "examine": "Pre-loved transportation."
   },
   {
-    "id": 140907,
+    "id": 140908,
     "ids": [
-      140907
+      140908
     ],
     "name": "Broken ladder",
     "aliases": [],
@@ -44579,7 +44732,7 @@
     "aliases": [],
     "members": false,
     "quest": "Carnillean Rising",
-    "location": "Carnillean Mansion cellar",
+    "location": "Carnillean Mansion cellar, Wizard Tower",
     "options": [],
     "examine": "Lots of buckets."
   },
@@ -46399,7 +46552,9 @@
     "members": true,
     "quest": "No",
     "location": "Wanderer's tent, north of Sophanem",
-    "options": [],
+    "options": [
+      "None"
+    ],
     "examine": "N/A"
   },
   {
@@ -46922,6 +47077,23 @@
     "examine": "Rabbit food."
   },
   {
+    "id": 90311,
+    "ids": [
+      90311
+    ],
+    "name": "Cabbage cauldron",
+    "aliases": [
+      "Cabbage Cauldron"
+    ],
+    "members": false,
+    "quest": "None",
+    "location": "Cabbage Facepunch Bonanza arena",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Brassica's Cauldron of Infinite Cabbages!"
+  },
+  {
     "id": 90301,
     "ids": [
       90301
@@ -47359,9 +47531,9 @@
     "quest": "No",
     "location": "Diango's Workshop",
     "options": [
-      "Examine"
+      "None"
     ],
-    "examine": "N/A (cannot be examined)"
+    "examine": "N/A"
   },
   {
     "id": 22568,
@@ -48825,7 +48997,7 @@
     "aliases": [
       "Camelot Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -48835,7 +49007,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Camelot."
   },
   {
     "id": 138296,
@@ -48846,7 +49018,7 @@
     "aliases": [
       "Camelot Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -48856,7 +49028,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Camelot."
   },
   {
     "id": 138304,
@@ -48867,7 +49039,7 @@
     "aliases": [
       "Camelot Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -48877,7 +49049,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Camelot."
   },
   {
     "id": 13618,
@@ -49587,8 +49759,8 @@
     "name": "Campfire",
     "aliases": [],
     "members": false,
-    "quest": "",
-    "location": "Hollow Hill, Iron Enclave",
+    "quest": "No",
+    "location": "Hollow Hill, Iron Enclave, Tutorial Island Underground",
     "options": [
       "Examine"
     ],
@@ -49633,7 +49805,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Anya's tent",
+    "location": "Anya's tent, Harvest Hollow",
     "options": [
       "Examine"
     ],
@@ -49906,7 +50078,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "It really knows how to lighten the mood."
   },
   {
     "id": 138470,
@@ -49922,7 +50094,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "It really knows how to lighten the mood."
   },
   {
     "id": 63979,
@@ -51067,7 +51239,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A simple cluster of candles."
   },
   {
     "id": 138657,
@@ -51083,7 +51255,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A simple cluster of candles."
   },
   {
     "id": 138659,
@@ -51099,7 +51271,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A simple cluster of candles."
   },
   {
     "id": 125302,
@@ -51334,7 +51506,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Kharyrll."
   },
   {
     "id": 138299,
@@ -51356,7 +51528,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Kharyrll."
   },
   {
     "id": 138307,
@@ -51378,7 +51550,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Kharyrll."
   },
   {
     "id": 115201,
@@ -51389,7 +51561,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Deserted Mine, Hollow Hill",
+    "location": "Deserted Mine, Hollow Hill, Warforge Dig Site, The Zamorakian Undercity",
     "options": [
       "Examine"
     ],
@@ -51857,7 +52029,7 @@
     "options": [
       "Examine"
     ],
-    "examine": "Who needs a canoe when you ahve your own personal vampyre bat mobile?"
+    "examine": "Who needs a canoe when you have your own personal vampyre bat mobile?"
   },
   {
     "id": 125163,
@@ -53453,9 +53625,60 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Kitchen",
+    "location": "kitchen",
     "options": [],
     "examine": "You can build a cat basket here."
+  },
+  {
+    "id": 138951,
+    "ids": [
+      138951
+    ],
+    "name": "Catalyst dragon trophy",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move"
+    ],
+    "examine": "A dragon trophy for competing in Leagues: CATALYST."
+  },
+  {
+    "id": 138958,
+    "ids": [
+      138958
+    ],
+    "name": "Catalyst dragon trophy",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move"
+    ],
+    "examine": "A dragon trophy for competing in Leagues: CATALYST."
+  },
+  {
+    "id": 139531,
+    "ids": [
+      139531
+    ],
+    "name": "Catalyst dragon trophy",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move"
+    ],
+    "examine": "A dragon trophy for competing in Leagues: CATALYST."
   },
   {
     "id": 64650,
@@ -57941,7 +58164,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A certificate of qualification certifying you as an Archaeology Associate."
   },
   {
     "id": 116451,
@@ -58058,7 +58281,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A certificate of qualification certifying you as an Archaeology Professor."
   },
   {
     "id": 31652,
@@ -59178,6 +59401,36 @@
       104129
     ],
     "name": "Chandler banner",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Waiko",
+    "options": [
+      "None"
+    ],
+    "examine": "Buy supplies here."
+  },
+  {
+    "id": 104121,
+    "ids": [
+      104121
+    ],
+    "name": "Chandler stall",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Waiko",
+    "options": [
+      "None"
+    ],
+    "examine": "Supplies necessary for long voyages to uncharted territories can be purchased here."
+  },
+  {
+    "id": 104207,
+    "ids": [
+      104207
+    ],
+    "name": "Chandler's house",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -60350,17 +60603,9 @@
     "examine": "Not to be used in conjunction with strong drinks."
   },
   {
-    "id": 55345,
+    "id": 55344,
     "ids": [
-      55345,
-      55346,
-      55347,
-      55348,
-      55349,
-      55350,
-      55351,
-      55356,
-      55357
+      55344
     ],
     "name": "Chest",
     "aliases": [
@@ -60368,14 +60613,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55372,
+    "id": 101912,
     "ids": [
-      55372
+      101912
     ],
     "name": "Chest",
     "aliases": [
@@ -60383,14 +60628,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55373,
+    "id": 101913,
     "ids": [
-      55373
+      101913
     ],
     "name": "Chest",
     "aliases": [
@@ -60398,14 +60643,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55374,
+    "id": 101914,
     "ids": [
-      55374
+      101914
     ],
     "name": "Chest",
     "aliases": [
@@ -60413,14 +60658,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55375,
+    "id": 101915,
     "ids": [
-      55375
+      101915
     ],
     "name": "Chest",
     "aliases": [
@@ -60428,14 +60673,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55376,
+    "id": 101916,
     "ids": [
-      55376
+      101916
     ],
     "name": "Chest",
     "aliases": [
@@ -60443,14 +60688,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55377,
+    "id": 101917,
     "ids": [
-      55377
+      101917
     ],
     "name": "Chest",
     "aliases": [
@@ -60458,14 +60703,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55378,
+    "id": 101918,
     "ids": [
-      55378
+      101918
     ],
     "name": "Chest",
     "aliases": [
@@ -60473,14 +60718,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55379,
+    "id": 101919,
     "ids": [
-      55379
+      101919
     ],
     "name": "Chest",
     "aliases": [
@@ -60488,14 +60733,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55380,
+    "id": 101920,
     "ids": [
-      55380
+      101920
     ],
     "name": "Chest",
     "aliases": [
@@ -60503,14 +60748,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55381,
+    "id": 101921,
     "ids": [
-      55381
+      101921
     ],
     "name": "Chest",
     "aliases": [
@@ -60518,14 +60763,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55382,
+    "id": 101922,
     "ids": [
-      55382
+      101922
     ],
     "name": "Chest",
     "aliases": [
@@ -60533,14 +60778,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 55383,
+    "id": 101923,
     "ids": [
-      55383
+      101923
     ],
     "name": "Chest",
     "aliases": [
@@ -60548,14 +60793,14 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
   {
-    "id": 109342,
+    "id": 109343,
     "ids": [
-      109342
+      109343
     ],
     "name": "Chest",
     "aliases": [
@@ -60563,7 +60808,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Next to beacons",
+    "location": "Next to Beacons",
     "options": [],
     "examine": "A chest for storing logs."
   },
@@ -60862,7 +61107,9 @@
     "members": true,
     "quest": "No",
     "location": "Senntisten",
-    "options": [],
+    "options": [
+      "Investigate"
+    ],
     "examine": "A small ornate chest"
   },
   {
@@ -63082,6 +63329,36 @@
     "examine": "A chest enforced with metal edges."
   },
   {
+    "id": 113547,
+    "ids": [
+      113547
+    ],
+    "name": "Chest",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Harvest Hollow",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A rickety storage chest."
+  },
+  {
+    "id": 113553,
+    "ids": [
+      113553
+    ],
+    "name": "Chest",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Harvest Hollow, Tutorial Island Underground",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A basic storage chest."
+  },
+  {
     "id": 90946,
     "ids": [
       90946
@@ -63615,7 +63892,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "It reminds me of my fluffy little friend..."
   },
   {
     "id": 136913,
@@ -64638,6 +64915,22 @@
     "examine": "O Christmas sapling, O Christmas sapling!"
   },
   {
+    "id": 73774,
+    "ids": [
+      73774
+    ],
+    "name": "Christmas tree",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "O Christmas tree, O Christmas tree!"
+  },
+  {
     "id": 110325,
     "ids": [
       110325
@@ -64740,6 +65033,38 @@
     "examine": "A portal that leads to the Christmas Village in the Land of Snow!"
   },
   {
+    "id": 142313,
+    "ids": [
+      142313
+    ],
+    "name": "Christmas Wreath",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "The antithesis of wrath."
+  },
+  {
+    "id": 142314,
+    "ids": [
+      142314
+    ],
+    "name": "Christmas Wreath (lights)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "The antithesis of wrath."
+  },
+  {
     "id": 101717,
     "ids": [
       101717
@@ -64768,7 +65093,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Lovely flowers."
   },
   {
     "id": 119759,
@@ -64967,7 +65292,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "Ding, dong."
   },
   {
     "id": 416,
@@ -65258,7 +65583,6 @@
     "quest": "Necromancy!",
     "location": "City of Um",
     "options": [
-      "Info",
       "Examine"
     ],
     "examine": "Destination for the Home Teleport spell to City of Um."
@@ -67984,6 +68308,22 @@
     "examine": "Hope there are no spiders hiding!"
   },
   {
+    "id": 141231,
+    "ids": [
+      141231
+    ],
+    "name": "Cobweb trellis archway",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Users may experience tickling."
+  },
+  {
     "id": 13482,
     "ids": [
       13482
@@ -69470,9 +69810,9 @@
     "examine": "A statue of Vorkath, in honor of the Battle of Forinthry."
   },
   {
-    "id": 73855,
+    "id": 141494,
     "ids": [
-      73855
+      141494
     ],
     "name": "Commentator booth",
     "aliases": [
@@ -69484,7 +69824,9 @@
     "members": false,
     "quest": "No",
     "location": "Varies",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "A booth containing commentators."
   },
   {
@@ -69499,36 +69841,6 @@
     "location": "Behind the Scenes",
     "options": [],
     "examine": "A booth containing commentators."
-  },
-  {
-    "id": 113036,
-    "ids": [
-      113036,
-      113037
-    ],
-    "name": "Common gem rock",
-    "aliases": [
-      "Beta:Common gem rock",
-      "Common gemstone rock",
-      "Common gem rocks",
-      "Common gem",
-      "Common gems",
-      "Common gemrock",
-      "Common rock",
-      "Topaz mine",
-      "Semi precious gems",
-      "Comon gem rock",
-      "Common gemstone"
-    ],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "Mine",
-      "Prospect",
-      "Examine"
-    ],
-    "examine": "This rock contains gems."
   },
   {
     "id": 118993,
@@ -80348,6 +80660,21 @@
     "examine": "For storage."
   },
   {
+    "id": 135549,
+    "ids": [
+      135549
+    ],
+    "name": "Crate (rotten tomatoes)",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Globin Village",
+    "options": [
+      "None"
+    ],
+    "examine": "N/A"
+  },
+  {
     "id": 136797,
     "ids": [
       136797
@@ -80615,7 +80942,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Lumbridge furnace",
+    "location": "Lumbridge furnace, Heathervein",
     "options": [],
     "examine": "Plenty of hammers here..."
   },
@@ -82342,6 +82669,27 @@
     "examine": "This leads to the Crimson Throne."
   },
   {
+    "id": 141254,
+    "ids": [
+      141254
+    ],
+    "name": "Crimson Gate",
+    "aliases": [
+      "Crimson gate"
+    ],
+    "members": null,
+    "quest": "No",
+    "location": "Shuruk-Ba",
+    "options": [
+      "Enter",
+      "Private encounter",
+      "Join private encounter",
+      "Rejoin last private encounter",
+      "Examine"
+    ],
+    "examine": "This leads to the Crimson Throne."
+  },
+  {
     "id": 50259,
     "ids": [
       50259
@@ -83196,7 +83544,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "It's not the best chair but you think it would take your weight."
   },
   {
     "id": 138056,
@@ -84238,7 +84586,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Sit here and rule all you survey."
   },
   {
     "id": 87535,
@@ -85822,7 +86170,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Lonely as a cloud."
   },
   {
     "id": 13376,
@@ -87121,10 +87469,23 @@
     "examine": "Bullseye!"
   },
   {
-    "id": 119465,
+    "id": 119934,
     "ids": [
-      119465,
-      119934,
+      119934
+    ],
+    "name": "Davendale village sign",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Davendale",
+    "options": [
+      "Climb over"
+    ],
+    "examine": "Davendale? Where in Gielinor is Davendale?"
+  },
+  {
+    "id": 119935,
+    "ids": [
       119935
     ],
     "name": "Davendale village sign",
@@ -87132,8 +87493,10 @@
     "members": false,
     "quest": "No",
     "location": "Davendale",
-    "options": [],
-    "examine": "Davendale? Where in Gielinor is Davendale?"
+    "options": [
+      "Climb over"
+    ],
+    "examine": "A sign of things to come."
   },
   {
     "id": 2659,
@@ -91044,7 +91407,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Anya's tent",
+    "location": "Various",
     "options": [
       "Examine"
     ],
@@ -91582,8 +91945,11 @@
     "members": true,
     "quest": "No",
     "location": "Player-owned house",
-    "options": [],
-    "examine": ""
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "A decorative floor covering."
   },
   {
     "id": 138505,
@@ -91597,8 +91963,11 @@
     "members": true,
     "quest": "No",
     "location": "Player-owned house",
-    "options": [],
-    "examine": ""
+    "options": [
+      "Move",
+      "Examine."
+    ],
+    "examine": "A decorative floor covering."
   },
   {
     "id": 138504,
@@ -91616,8 +91985,11 @@
     "members": true,
     "quest": "No",
     "location": "Player-owned house",
-    "options": [],
-    "examine": ""
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "A decorative floor covering."
   },
   {
     "id": 138506,
@@ -91631,8 +92003,11 @@
     "members": true,
     "quest": "No",
     "location": "Player-owned house",
-    "options": [],
-    "examine": ""
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "A decorative floor covering."
   },
   {
     "id": 13311,
@@ -91665,8 +92040,11 @@
     "members": true,
     "quest": "No",
     "location": "Player-owned house",
-    "options": [],
-    "examine": ""
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "A decorative floor covering."
   },
   {
     "id": 138508,
@@ -91683,7 +92061,7 @@
     "options": [
       "Move"
     ],
-    "examine": ""
+    "examine": "A decorative floor covering."
   },
   {
     "id": 138073,
@@ -91805,7 +92183,10 @@
     "members": true,
     "quest": "No",
     "location": "Player-owned house",
-    "options": [],
+    "options": [
+      "Move",
+      "Examine"
+    ],
     "examine": "A decorative floor covering."
   },
   {
@@ -92967,6 +93348,23 @@
       "Examine"
     ],
     "examine": "I can store my items here."
+  },
+  {
+    "id": 140912,
+    "ids": [
+      140912
+    ],
+    "name": "Deposit box",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Exalted Quarry",
+    "options": [
+      "Deposit",
+      "Deposit All",
+      "Examine"
+    ],
+    "examine": "Workers will transport any items stored here to your bank."
   },
   {
     "id": 15985,
@@ -98041,7 +98439,10 @@
     "members": true,
     "quest": "No",
     "location": "Aquarium",
-    "options": [],
+    "options": [
+      "Build",
+      "Examine"
+    ],
     "examine": "Construct your diving suit in this location. You must have a diving suit to access your aquarium."
   },
   {
@@ -98126,7 +98527,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A plant."
   },
   {
     "id": 13434,
@@ -100321,36 +100722,13 @@
     "name": "Door",
     "aliases": [],
     "members": true,
-    "quest": "None",
+    "quest": "No",
     "location": "Anachronia Swamp Fortress",
-    "options": [],
+    "options": [
+      "Enter",
+      "Examine"
+    ],
     "examine": "This leads into part of this temple."
-  },
-  {
-    "id": 118553,
-    "ids": [
-      118553
-    ],
-    "name": "Door",
-    "aliases": [],
-    "members": true,
-    "quest": "Raksha, the Shadow Colossus (quest)",
-    "location": "Anachronia Swamp Fortress",
-    "options": [],
-    "examine": "This leads deeper into the temple."
-  },
-  {
-    "id": 118554,
-    "ids": [
-      118554
-    ],
-    "name": "Door",
-    "aliases": [],
-    "members": true,
-    "quest": "Raksha, the Shadow Colossus (quest)",
-    "location": "Anachronia Swamp Fortress",
-    "options": [],
-    "examine": "This leads deeper into the temple."
   },
   {
     "id": 102090,
@@ -100551,7 +100929,7 @@
       "Pass",
       "Examine"
     ],
-    "examine": "Open says you."
+    "examine": "Open says a you."
   },
   {
     "id": 37738,
@@ -107553,7 +107931,9 @@
     "id": 87508,
     "ids": [
       87508,
-      87509
+      87509,
+      125584,
+      125585
     ],
     "name": "Elder tree",
     "aliases": [
@@ -109564,7 +109944,7 @@
     ],
     "members": true,
     "quest": "",
-    "location": "Daemonheim",
+    "location": "Sinkholes",
     "options": [],
     "examine": "It's some kind of subterranean tree."
   },
@@ -109717,6 +110097,57 @@
       "Examine"
     ],
     "examine": "A strand of spidere silk hands from the cage into the darkness below."
+  },
+  {
+    "id": 139552,
+    "ids": [
+      139552
+    ],
+    "name": "Equilibrium adamant trophy",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move"
+    ],
+    "examine": "An adamant trophy for competing in Leagues: Equilibrium."
+  },
+  {
+    "id": 139582,
+    "ids": [
+      139582
+    ],
+    "name": "Equilibrium adamant trophy",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move"
+    ],
+    "examine": "An adamant trophy for competing in Leagues: Equilibrium."
+  },
+  {
+    "id": 140259,
+    "ids": [
+      140259
+    ],
+    "name": "Equilibrium adamant trophy",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move"
+    ],
+    "examine": "An adamant trophy for competing in Leagues: Equilibrium."
   },
   {
     "id": 139554,
@@ -110195,7 +110626,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For writing on."
   },
   {
     "id": 138407,
@@ -110279,7 +110710,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "One day hopes to be a queen."
   },
   {
     "id": 138402,
@@ -110328,7 +110759,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "One day hopes to be a queen."
   },
   {
     "id": 138446,
@@ -110603,6 +111034,22 @@
       "Examine"
     ],
     "examine": "For playing Peek-a-boo."
+  },
+  {
+    "id": 142304,
+    "ids": [
+      142304
+    ],
+    "name": "Eternal side table",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "For putting small things on."
   },
   {
     "id": 138441,
@@ -110948,12 +111395,9 @@
     "examine": "Information about Manor Farm."
   },
   {
-    "id": 54778,
+    "id": 91223,
     "ids": [
-      54778,
-      54787,
-      57934,
-      57964
+      91223
     ],
     "name": "Evergreen",
     "aliases": [
@@ -110964,7 +111408,26 @@
     "quest": "",
     "location": "",
     "options": [
-      "Chop down"
+      "Examine"
+    ],
+    "examine": "A hardy evergreen tree."
+  },
+  {
+    "id": 100759,
+    "ids": [
+      100759
+    ],
+    "name": "Evergreen",
+    "aliases": [
+      "Evergreen tree",
+      "Evergreen trees"
+    ],
+    "members": false,
+    "quest": "",
+    "location": "",
+    "options": [
+      "Decorate",
+      "Examine"
     ],
     "examine": "A hardy evergreen tree."
   },
@@ -111814,6 +112277,38 @@
     "examine": "Because you never know when you'll need some."
   },
   {
+    "id": 142312,
+    "ids": [
+      142312
+    ],
+    "name": "Extra Large fairylight garland (multicoloured)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
+    "id": 142308,
+    "ids": [
+      142308
+    ],
+    "name": "Extra Large fairylight garland (white/yellow)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
     "id": 104665,
     "ids": [
       104665,
@@ -112554,8 +113049,9 @@
     "quest": "No",
     "location": "Ardougne Zoo, Haunted Woods, Mudskipper Point, Polypore Dungeon",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -112962,8 +113458,7 @@
   {
     "id": 12128,
     "ids": [
-      12128,
-      14094
+      12128
     ],
     "name": "Fairy ring",
     "aliases": [
@@ -113351,9 +113846,10 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Zanaris, Fairy Resistance Hideout",
+    "location": "Zanaris",
     "options": [
-      "Use",
+      "Configure",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -113757,12 +114253,13 @@
       "Zanaris fairy code",
       "Varrok fairy ring"
     ],
-    "members": false,
+    "members": true,
     "quest": "No",
     "location": "Piscatoris Hunter area, Myreque Hideout, McGrubor's Wood, Wizards' Tower, Poison Waste, Edgeville, Kethsi, Outside Tower of Life, west of Sinclair Mansion, north-west of Yanille, south of Tai Bwo Wannai, Legends' Guild, Fisher Realm",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -114161,8 +114658,9 @@
     "quest": "No",
     "location": "South of Witchaven, Hazelmere's island",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -114560,8 +115058,9 @@
     "quest": "No",
     "location": "Abyss",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -114959,8 +115458,9 @@
     "quest": "No",
     "location": "Feldip Hunter area, Enchanted Valley",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -115358,8 +115858,9 @@
     "quest": "No",
     "location": "Penguins island near Miscellania",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -115758,8 +116259,9 @@
     "quest": "No",
     "location": "Outside Fremennik Slayer Dungeon, Kharazi Jungle",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -116157,8 +116659,9 @@
     "quest": "No",
     "location": "Gorak Plane",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -116559,8 +117062,9 @@
     "quest": "No",
     "location": "North of Nardah, Naragun, near Kalphite Hive, south of Musa Point, TzHaar City",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -116958,8 +117462,9 @@
     "quest": "No",
     "location": "Rellekka Hunter area",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -117360,8 +117865,9 @@
     "quest": "No",
     "location": "Miscellania, Canifis, south of Castle Wars, Mort Myre Swamp",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -117759,8 +118265,9 @@
     "quest": "No",
     "location": "South of Draynor Village, Prifddinas",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -118158,8 +118665,9 @@
     "quest": "No",
     "location": "Cosmic Entity plane",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -118557,8 +119065,9 @@
     "quest": "No",
     "location": "Ancient Cavern",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -118956,8 +119465,9 @@
     "quest": "No",
     "location": "Dorgesh-Kaan Agility Course",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -119355,8 +119865,9 @@
     "quest": "No",
     "location": "Dorgesh-Kaan Agility Course",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -119754,7 +120265,9 @@
     "quest": "No",
     "location": "Sparse Plane",
     "options": [
-      "Use",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -120153,8 +120666,9 @@
     "quest": "No",
     "location": "Mos Le'Harmless, ScapeRune, Shredflesh's Cave",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -120162,7 +120676,8 @@
   {
     "id": 52673,
     "ids": [
-      52673
+      52673,
+      14094
     ],
     "name": "Fairy ring",
     "aliases": [
@@ -120550,9 +121065,11 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Ork's Rift",
+    "location": "Ork's Rift, Fairy Resistance Hideout",
     "options": [
-      "Use",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -120950,8 +121467,9 @@
     "quest": "No",
     "location": "Ape Atoll",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -121349,8 +121867,9 @@
     "quest": "No",
     "location": "Glacor Cave",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -121748,8 +122267,9 @@
     "quest": "No",
     "location": "The Lost Grove",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -122147,8 +122667,9 @@
     "quest": "No",
     "location": "Menaphos Imperial district",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -122542,12 +123063,13 @@
       "Zanaris fairy code",
       "Varrok fairy ring"
     ],
-    "members": false,
+    "members": true,
     "quest": "No",
     "location": "Fort Forinthry",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -122945,8 +123467,9 @@
     "quest": "No",
     "location": "Shrine of Inanna",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -123344,8 +123867,9 @@
     "quest": "No",
     "location": "Amberfell",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Examine"
     ],
     "examine": "Better not eat them!"
@@ -123386,8 +123910,9 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
-      "Use",
-      "Select destination",
+      "Configure",
+      "Zanaris",
+      "Last-destination",
       "Move",
       "Examine"
     ],
@@ -123432,7 +123957,7 @@
     "aliases": [
       "Falador masacre painting"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -123451,7 +123976,7 @@
     "aliases": [
       "Falador Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -123460,7 +123985,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Falador."
   },
   {
     "id": 138295,
@@ -123471,7 +123996,7 @@
     "aliases": [
       "Falador Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -123480,7 +124005,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Falador."
   },
   {
     "id": 138303,
@@ -123491,7 +124016,7 @@
     "aliases": [
       "Falador Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -123500,7 +124025,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Falador."
   },
   {
     "id": 13617,
@@ -123961,7 +124486,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Like a living wall."
   },
   {
     "id": 138450,
@@ -126091,6 +126616,29 @@
     "ids": [
       114764
     ],
+    "name": "Fateful portal (Ghrazi Blood Knights)",
+    "aliases": [
+      "Fateful Portal",
+      "Fatefull portal",
+      "Fateful portal (The Gate of Elidinis)",
+      "Fateful portal (Osseous)",
+      "Fateful portal (Zemouregal & Vorkath)",
+      "Fateful portal (Ivar)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "War's Retreat",
+    "options": [
+      "Enter",
+      "Examine"
+    ],
+    "examine": "A portal to Lord and Lady Ghrazi, the blood knights. Dissonant whispers call to you."
+  },
+  {
+    "id": 114764,
+    "ids": [
+      114764
+    ],
     "name": "Fateful portal (Ivar)",
     "aliases": [
       "Fateful Portal",
@@ -128066,22 +128614,6 @@
     "examine": "A plant."
   },
   {
-    "id": 52794,
-    "ids": [
-      52794
-    ],
-    "name": "Fern",
-    "aliases": [],
-    "members": true,
-    "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
-    "options": [
-      "Remove",
-      "Examine"
-    ],
-    "examine": "A plant."
-  },
-  {
     "id": 1298,
     "ids": [
       1298
@@ -129044,7 +129576,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "The frontmost part of a Wushanko ship."
   },
   {
     "id": 120407,
@@ -129311,7 +129843,7 @@
     "quest": "No",
     "location": "Fenmoor",
     "options": [
-      "Fletch",
+      "Complete",
       "Examine"
     ],
     "examine": "A finished totem awaiting collection."
@@ -130418,7 +130950,7 @@
     "aliases": [
       "Fire (wyverns)"
     ],
-    "members": true,
+    "members": false,
     "quest": "No",
     "location": "Asgarnian Ice Dungeon, Frozen Waste Plateau",
     "options": [
@@ -131006,7 +131538,7 @@
     "aliases": [
       "Fire (wyverns)"
     ],
-    "members": true,
+    "members": false,
     "quest": "No",
     "location": "Asgarnian Ice Dungeon, Frozen Waste Plateau",
     "options": [
@@ -132124,9 +132656,9 @@
     "examine": "A place to build a bird hide?"
   },
   {
-    "id": 73676,
+    "id": 141406,
     "ids": [
-      73676
+      141406
     ],
     "name": "First-place podium",
     "aliases": [],
@@ -132646,7 +133178,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "There are plenty more fish in the sea."
   },
   {
     "id": 126650,
@@ -134622,7 +135154,10 @@
     "members": false,
     "quest": "No",
     "location": "Daemonheim",
-    "options": [],
+    "options": [
+      "Read",
+      "Examine"
+    ],
     "examine": "A scoreboard with personal and global statistics for Dungeoneering."
   },
   {
@@ -136350,7 +136885,7 @@
       "Take",
       "Examine"
     ],
-    "examine": ""
+    "examine": "An expertly arranged bouquet of orange flowers."
   },
   {
     "id": 136630,
@@ -136365,7 +136900,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "An expertly arranged bouquet of orange flowers."
   },
   {
     "id": 96435,
@@ -137920,7 +138455,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Mansion of Death",
+    "location": "Death's mansion",
     "options": [],
     "examine": "An undead tree? Surely not."
   },
@@ -142070,7 +142605,7 @@
       "Construction bank",
       "Furnature storage"
     ],
-    "members": null,
+    "members": false,
     "quest": "There's No Place Like Home...",
     "location": "Rimmington",
     "options": [
@@ -142096,8 +142631,32 @@
       "Furniture tool"
     ],
     "members": true,
-    "quest": "There's No Place Like Home...",
+    "quest": "No",
     "location": "Rimmington",
+    "options": [
+      "Construct",
+      "Examine"
+    ],
+    "examine": "You can make furniture here."
+  },
+  {
+    "id": 139586,
+    "ids": [
+      139586
+    ],
+    "name": "Furniture workbench",
+    "aliases": [
+      "Construction workbench",
+      "Furniture Workbench",
+      "Furniture table",
+      "Furniture Table",
+      "Furniture bench",
+      "Furniture builder",
+      "Furniture tool"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Lumbridge",
     "options": [
       "Construct",
       "Examine"
@@ -143256,7 +143815,7 @@
       "Exit",
       "Examine"
     ],
-    "examine": "Leads back to the safety of Burthorpe."
+    "examine": "Leads back to the safety of Gielinor."
   },
   {
     "id": 131375,
@@ -145030,68 +145589,81 @@
     "examine": "A labelled jar with a head in it. It's got a dagger in its teeth and a taste for intestines."
   },
   {
-    "id": 73661,
+    "id": 141529,
     "ids": [
-      73661
+      141529
     ],
     "name": "Gielinor Games food cart",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Varrock Square",
-    "options": [],
+    "options": [
+      "No"
+    ],
     "examine": "A cart of raw food for the Gielinor Games cooks."
   },
   {
-    "id": 73664,
+    "id": 141532,
     "ids": [
-      73664
+      141532
     ],
     "name": "Gielinor Games forge",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Varrock Square",
-    "options": [],
+    "options": [
+      "Smelt"
+    ],
     "examine": "A mobile forge and kiln."
   },
   {
-    "id": 73663,
+    "id": 141531,
     "ids": [
-      73663
+      141531
     ],
     "name": "Gielinor Games kitchen",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Varrock Square",
-    "options": [],
+    "options": [
+      "Prep food"
+    ],
     "examine": "A mobile kitchen."
   },
   {
-    "id": 73772,
+    "id": 141411,
     "ids": [
-      73772
+      141411
     ],
     "name": "Gielinor Games portal",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Varrock Square",
-    "options": [],
+    "options": [
+      "Select Game",
+      "Head to Head",
+      "Cheesewheel",
+      "Resource Race"
+    ],
     "examine": "A portal leading to the various Gielinor Games events."
   },
   {
-    "id": 73662,
+    "id": 141530,
     "ids": [
-      73662
+      141530
     ],
     "name": "Gielinor Games scrap pile",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Varrock Square",
-    "options": [],
+    "options": [
+      "Mine"
+    ],
     "examine": "A pile of repurposed resources to be used for the Gielinor Games."
   },
   {
@@ -145174,7 +145746,7 @@
       "Move",
       "Examine"
     ],
-    "examine": "A gilded marble altar with a symbol of Saradomin."
+    "examine": "An altar you can pray at."
   },
   {
     "id": 13306,
@@ -146787,7 +147359,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "The smoke goes up to the gods."
   },
   {
     "id": 29402,
@@ -147434,17 +148006,413 @@
   {
     "id": 113059,
     "ids": [
-      113059,
-      113060,
-      113061,
-      113119,
-      113120,
-      113121,
-      113182,
-      113183,
-      113184,
-      113221,
-      113222,
+      113059
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113060,
+    "ids": [
+      113060
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113061,
+    "ids": [
+      113061
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113119,
+    "ids": [
+      113119
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113120,
+    "ids": [
+      113120
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113121,
+    "ids": [
+      113121
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113182,
+    "ids": [
+      113182
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113183,
+    "ids": [
+      113183
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113184,
+    "ids": [
+      113184
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113221,
+    "ids": [
+      113221
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113222,
+    "ids": [
+      113222
+    ],
+    "name": "Gold rock",
+    "aliases": [
+      "Gold mine",
+      "Gold deposit",
+      "Gold mines",
+      "Mining gold",
+      "Gold ore locations",
+      "Where to mine gold rocks",
+      "Where to mine gold rocks?",
+      "Where to mine gold ore",
+      "Where to mine gold ore?",
+      "Where to mine gold",
+      "Where to mine gold?",
+      "Gold ore rocks",
+      "Gold rocks",
+      "Beta:Gold ore rock",
+      "Gold ore rock",
+      "Gold stone",
+      "Gold ore location",
+      "Gold vein",
+      "Goldmine"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Mine",
+      "Prospect",
+      "Examine"
+    ],
+    "examine": "This rock contains gold."
+  },
+  {
+    "id": 113223,
+    "ids": [
       113223
     ],
     "name": "Gold rock",
@@ -147480,9 +148448,9 @@
     "examine": "This rock contains gold."
   },
   {
-    "id": 73690,
+    "id": 141601,
     "ids": [
-      73690
+      141601
     ],
     "name": "Gold rocks",
     "aliases": [],
@@ -147495,9 +148463,9 @@
     "examine": "This rock contains gold ore worth 3 resource points."
   },
   {
-    "id": 73691,
+    "id": 141602,
     "ids": [
-      73691
+      141602
     ],
     "name": "Gold rocks",
     "aliases": [],
@@ -147510,9 +148478,9 @@
     "examine": "This rock contains gold ore worth 3 resource points."
   },
   {
-    "id": 73692,
+    "id": 141603,
     "ids": [
-      73692
+      141603
     ],
     "name": "Gold rocks",
     "aliases": [],
@@ -148674,7 +149642,9 @@
     "members": true,
     "quest": "No",
     "location": "Tai Bwo Wannai Cleanup",
-    "options": [],
+    "options": [
+      "Dig"
+    ],
     "examine": "Many plants such as this usually have exotic tubers."
   },
   {
@@ -152881,9 +153851,9 @@
     "examine": "A door with green rectangle markings."
   },
   {
-    "id": 73696,
+    "id": 141607,
     "ids": [
-      73696
+      141607
     ],
     "name": "Green rocks",
     "aliases": [
@@ -152898,9 +153868,9 @@
     "examine": "This rock contains green ore worth 7 resource points."
   },
   {
-    "id": 73697,
+    "id": 141608,
     "ids": [
-      73697
+      141608
     ],
     "name": "Green rocks",
     "aliases": [
@@ -152915,9 +153885,9 @@
     "examine": "This rock contains green ore worth 7 resource points."
   },
   {
-    "id": 73698,
+    "id": 141609,
     "ids": [
-      73698
+      141609
     ],
     "name": "Green rocks",
     "aliases": [
@@ -154864,6 +155834,8 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Pray",
+      "Offer",
       "Move",
       "Examine"
     ],
@@ -156414,11 +157386,11 @@
     "examine": "A representation of anima attuned to the needle, I cannot change this one."
   },
   {
-    "id": 94331,
+    "id": 94343,
     "ids": [
-      94331
+      94343
     ],
-    "name": "Harmony pillar (Attack)",
+    "name": "Harmony pillar (Ranged)",
     "aliases": [
       "Harmony monolith",
       "Harmony pillars",
@@ -156474,11 +157446,11 @@
     "examine": "You can plant harmony moss seeds here."
   },
   {
-    "id": 94332,
+    "id": 94344,
     "ids": [
-      94332
+      94344
     ],
-    "name": "Harmony pillar (Attack)",
+    "name": "Harmony pillar (Ranged)",
     "aliases": [
       "Harmony monolith",
       "Harmony pillars",
@@ -156531,14 +157503,14 @@
     "quest": "No",
     "location": "Prifddinas",
     "options": [],
-    "examine": "Harmony moss is growing here. It's attuned to Attack."
+    "examine": "Harmony moss is growing here. It's attuned to Ranged."
   },
   {
-    "id": 94333,
+    "id": 94345,
     "ids": [
-      94333
+      94345
     ],
-    "name": "Harmony pillar (Attack)",
+    "name": "Harmony pillar (Ranged)",
     "aliases": [
       "Harmony monolith",
       "Harmony pillars",
@@ -156591,14 +157563,14 @@
     "quest": "No",
     "location": "Prifddinas",
     "options": [],
-    "examine": "Harmony moss is growing here. It's attuned to Attack."
+    "examine": "Harmony moss is growing here. It's attuned to Ranged."
   },
   {
-    "id": 94334,
+    "id": 94346,
     "ids": [
-      94334
+      94346
     ],
-    "name": "Harmony pillar (Attack)",
+    "name": "Harmony pillar (Ranged)",
     "aliases": [
       "Harmony monolith",
       "Harmony pillars",
@@ -156651,14 +157623,14 @@
     "quest": "No",
     "location": "Prifddinas",
     "options": [],
-    "examine": "Harmony moss is growing here. It's attuned to Attack."
+    "examine": "Harmony moss is growing here. It's attuned to Ranged."
   },
   {
-    "id": 94335,
+    "id": 94347,
     "ids": [
-      94335
+      94347
     ],
-    "name": "Harmony pillar (Attack)",
+    "name": "Harmony pillar (Ranged)",
     "aliases": [
       "Harmony monolith",
       "Harmony pillars",
@@ -156711,14 +157683,14 @@
     "quest": "No",
     "location": "Prifddinas",
     "options": [],
-    "examine": "Harmony moss is growing here. It's attuned to Attack."
+    "examine": "Harmony moss is growing here. It's attuned to Ranged."
   },
   {
-    "id": 94336,
+    "id": 94348,
     "ids": [
-      94336
+      94348
     ],
-    "name": "Harmony pillar (Attack)",
+    "name": "Harmony pillar (Ranged)",
     "aliases": [
       "Harmony monolith",
       "Harmony pillars",
@@ -156771,7 +157743,7 @@
     "quest": "No",
     "location": "Prifddinas",
     "options": [],
-    "examine": "Harmony moss has finished growing here, and is ready to be harvested. It's attuned to Attack."
+    "examine": "Harmony moss has finished growing here, and is ready to be harvested. It's attuned to Ranged."
   },
   {
     "id": 102210,
@@ -157060,14 +158032,14 @@
     ],
     "name": "Harvest Hollow portal",
     "aliases": [],
-    "members": true,
+    "members": false,
     "quest": "No",
     "location": "Grand Exchange",
     "options": [
       "Teleport",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A portal to the Land of Harvest's Harvest Hollow."
   },
   {
     "id": 16691,
@@ -157318,7 +158290,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Just plain creepy."
   },
   {
     "id": 93710,
@@ -157366,7 +158338,23 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Do not the cat."
+  },
+  {
+    "id": 141216,
+    "ids": [
+      141216
+    ],
+    "name": "Haunted painting (Bob)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Do not the cat."
   },
   {
     "id": 141218,
@@ -157382,7 +158370,23 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Don't stare too long."
+  },
+  {
+    "id": 141218,
+    "ids": [
+      141218
+    ],
+    "name": "Haunted painting (Lady)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Don't stare too long."
   },
   {
     "id": 141217,
@@ -157398,7 +158402,23 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Don't stare too long."
+  },
+  {
+    "id": 141217,
+    "ids": [
+      141217
+    ],
+    "name": "Haunted painting (Lord)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Don't stare too long."
   },
   {
     "id": 141222,
@@ -157936,6 +158956,23 @@
     "examine": "I bet there's a needle in it somewhere."
   },
   {
+    "id": 131151,
+    "ids": [
+      131151
+    ],
+    "name": "Hay bales",
+    "aliases": [
+      "Haybales (Harvest Hollow)"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Harvest Hollow",
+    "options": [
+      "Examine"
+    ],
+    "examine": "The perfect place to hide a needle."
+  },
+  {
     "id": 52841,
     "ids": [
       52841
@@ -157976,22 +159013,6 @@
     "members": false,
     "quest": "None",
     "location": "Blooming Burrow, Burthorpe, Lumbridge Crater",
-    "options": [
-      "Examine"
-    ],
-    "examine": "The perfect place to hide a needle."
-  },
-  {
-    "id": 131152,
-    "ids": [
-      131152,
-      131153
-    ],
-    "name": "Haybale",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Harvest Hollow",
     "options": [
       "Examine"
     ],
@@ -158071,23 +159092,6 @@
     "members": false,
     "quest": "None",
     "location": "Blooming Burrow, Burthorpe, Lumbridge Crater",
-    "options": [
-      "Examine"
-    ],
-    "examine": "The perfect place to hide a needle."
-  },
-  {
-    "id": 131151,
-    "ids": [
-      131151
-    ],
-    "name": "Haybales",
-    "aliases": [
-      "Haybales (Harvest Hollow)"
-    ],
-    "members": false,
-    "quest": "No",
-    "location": "Harvest Hollow",
     "options": [
       "Examine"
     ],
@@ -158179,31 +159183,6 @@
       "Examine"
     ],
     "examine": "The hat of a recently deceased Hazelmere."
-  },
-  {
-    "id": 138883,
-    "ids": [
-      138883
-    ],
-    "name": "Head of the Ambassador",
-    "aliases": [
-      "Head of the Ambassador (stuffed)",
-      "Ambi trophy",
-      "Ambassador trophy",
-      "The ambassador trophy",
-      "Ambassador head",
-      "Ambi head"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house",
-    "options": [
-      "Admire",
-      "Take",
-      "Move",
-      "Examine"
-    ],
-    "examine": "Smells like fish."
   },
   {
     "id": 87080,
@@ -159136,7 +160115,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can add a plume to your helmet here."
   },
   {
     "id": 106678,
@@ -159840,9 +160819,10 @@
     "options": [
       "Admire",
       "Take",
-      "Move"
+      "Move",
+      "Examine"
     ],
-    "examine": ""
+    "examine": "That won't fit you."
   },
   {
     "id": 138907,
@@ -159857,9 +160837,10 @@
     "options": [
       "Admire",
       "Take",
-      "Move"
+      "Move",
+      "Examine"
     ],
-    "examine": ""
+    "examine": "That won't fit you."
   },
   {
     "id": 112746,
@@ -160937,7 +161918,11 @@
     "members": true,
     "quest": "No",
     "location": "Vinesweeper",
-    "options": [],
+    "options": [
+      "Dig",
+      "Flag",
+      "Inspect"
+    ],
     "examine": "I wonder what's buried here."
   },
   {
@@ -160950,7 +161935,11 @@
     "members": true,
     "quest": "No",
     "location": "Vinesweeper",
-    "options": [],
+    "options": [
+      "Dig",
+      "Flag",
+      "Inspect"
+    ],
     "examine": "I wonder what's buried here."
   },
   {
@@ -160963,7 +161952,11 @@
     "members": true,
     "quest": "No",
     "location": "Vinesweeper",
-    "options": [],
+    "options": [
+      "Dig",
+      "Flag",
+      "Inspect"
+    ],
     "examine": "I wonder what's buried here."
   },
   {
@@ -160976,7 +161969,9 @@
     "members": true,
     "quest": "No",
     "location": "Vinesweeper",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "So small only a rabbit could squeeze down."
   },
   {
@@ -161806,7 +162801,7 @@
     ],
     "members": false,
     "quest": "No",
-    "location": "Christmas Village",
+    "location": "Christmas Village, Harvest Hollow",
     "options": [
       "Examine"
     ],
@@ -161823,7 +162818,7 @@
     ],
     "members": false,
     "quest": "No",
-    "location": "Christmas Village",
+    "location": "Christmas Village, Harvest Hollow",
     "options": [
       "Examine"
     ],
@@ -162949,19 +163944,6 @@
     "examine": "N/A"
   },
   {
-    "id": 107731,
-    "ids": [
-      107731
-    ],
-    "name": "House portal",
-    "aliases": [],
-    "members": true,
-    "quest": "The Jack of Spades",
-    "location": "Menaphos",
-    "options": [],
-    "examine": "Obviously located in the Ports district."
-  },
-  {
     "id": 138057,
     "ids": [
       138057
@@ -163028,9 +164010,9 @@
     "examine": "Home sweet home!"
   },
   {
-    "id": 15477,
+    "id": 139150,
     "ids": [
-      15477
+      139150
     ],
     "name": "House portal",
     "aliases": [
@@ -163075,9 +164057,9 @@
     "examine": "Home sweet home!"
   },
   {
-    "id": 15479,
+    "id": 139152,
     "ids": [
-      15479
+      139152
     ],
     "name": "House portal",
     "aliases": [
@@ -163122,9 +164104,9 @@
     "examine": "Home sweet home!"
   },
   {
-    "id": 15480,
+    "id": 139153,
     "ids": [
-      15480
+      139153
     ],
     "name": "House portal",
     "aliases": [
@@ -163169,9 +164151,9 @@
     "examine": "Home sweet home!"
   },
   {
-    "id": 15481,
+    "id": 139154,
     "ids": [
-      15481
+      139154
     ],
     "name": "House portal",
     "aliases": [
@@ -163216,9 +164198,9 @@
     "examine": "Home sweet home!"
   },
   {
-    "id": 15482,
+    "id": 139155,
     "ids": [
-      15482
+      139155
     ],
     "name": "House portal",
     "aliases": [
@@ -163263,9 +164245,9 @@
     "examine": "Home sweet home!"
   },
   {
-    "id": 107731,
+    "id": 139158,
     "ids": [
-      107731
+      139158
     ],
     "name": "House portal",
     "aliases": [
@@ -163330,19 +164312,6 @@
       "Examine"
     ],
     "examine": "Use this to leave the house."
-  },
-  {
-    "id": 93284,
-    "ids": [
-      93284
-    ],
-    "name": "House Portal",
-    "aliases": [],
-    "members": true,
-    "quest": "Plague's End",
-    "location": "Prifddinas",
-    "options": [],
-    "examine": "Home sweet home?"
   },
   {
     "id": 139156,
@@ -163529,22 +164498,9 @@
     "examine": "N/A"
   },
   {
-    "id": 98247,
+    "id": 139157,
     "ids": [
-      98247
-    ],
-    "name": "Housing tent",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Otot",
-    "options": [],
-    "examine": "Home sweet home?"
-  },
-  {
-    "id": 98247,
-    "ids": [
-      98247
+      139157
     ],
     "name": "Housing tent",
     "aliases": [
@@ -163638,30 +164594,11 @@
     "examine": "An enormous pile of gold on display."
   },
   {
-    "id": 139471,
-    "ids": [
-      139471
-    ],
-    "name": "Huge marble pedestal",
-    "aliases": [
-      "Huge pedestal (marble)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house",
-    "options": [
-      "Check",
-      "Move",
-      "Examine"
-    ],
-    "examine": "For displaying a trophy."
-  },
-  {
     "id": 138584,
     "ids": [
       138584
     ],
-    "name": "Huge pedestal",
+    "name": "Huge mahogany pedestal",
     "aliases": [
       "Huge pedestal (mahogany)"
     ],
@@ -163675,13 +164612,13 @@
     "examine": "For displaying a trophy."
   },
   {
-    "id": 138581,
+    "id": 139471,
     "ids": [
-      138581
+      139471
     ],
-    "name": "Huge pedestal",
+    "name": "Huge marble pedestal",
     "aliases": [
-      "Huge pedestal (limestone)"
+      "Huge pedestal (marble)"
     ],
     "members": true,
     "quest": "No",
@@ -163779,6 +164716,25 @@
       "Remove"
     ],
     "examine": "No spider could get that big! It's unrealistic!"
+  },
+  {
+    "id": 138581,
+    "ids": [
+      138581
+    ],
+    "name": "Huge stone pedestal",
+    "aliases": [
+      "Huge pedestal (limestone)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Check",
+      "Move",
+      "Examine"
+    ],
+    "examine": "For displaying a trophy."
   },
   {
     "id": 112441,
@@ -164885,6 +165841,43 @@
     "examine": "You could chisel this into an ice sculpture."
   },
   {
+    "id": 3476,
+    "ids": [
+      3476
+    ],
+    "name": "Ice block",
+    "aliases": [
+      "Hooded Man",
+      "Grondaban",
+      "Hooded man",
+      "Frozen figure",
+      "Story teller",
+      "Scaldrun",
+      "Skaldron",
+      "Skaldrum",
+      "Skaldun",
+      "Skalldrun",
+      "Hooded Man (Dungeoneering)",
+      "Skuldrun",
+      "Skauldron",
+      "Skaldurn",
+      "Skalrun",
+      "Melt frozen figure",
+      "Skadrun",
+      "Rescue skaldrun",
+      "Free skaldrun",
+      "Shaldrun"
+    ],
+    "members": true,
+    "quest": "Thok It To 'Em (saga)",
+    "location": "Daemonheim",
+    "options": [
+      "Look-at",
+      "Examine"
+    ],
+    "examine": "Block of ice look strange."
+  },
+  {
     "id": 47131,
     "ids": [
       47131
@@ -165656,22 +166649,6 @@
     "location": "Kharidian Desert",
     "options": [],
     "examine": "Made of sandstone and granite."
-  },
-  {
-    "id": 128627,
-    "ids": [
-      128627
-    ],
-    "name": "Icy fishing spot",
-    "aliases": [],
-    "members": false,
-    "quest": "",
-    "location": "Christmas Village",
-    "options": [
-      "Catch",
-      "Examine"
-    ],
-    "examine": "It looks like there might be fish swimming in the water."
   },
   {
     "id": 98953,
@@ -170543,7 +171520,8 @@
     "options": [
       "Admire",
       "Take",
-      "Move"
+      "Move",
+      "Examine"
     ],
     "examine": "He won't be missing this!"
   },
@@ -170560,7 +171538,8 @@
     "options": [
       "Admire",
       "Take",
-      "Move"
+      "Move",
+      "Examine"
     ],
     "examine": "He won't be missing this!"
   },
@@ -171437,67 +172416,67 @@
     "examine": "Those leaves look useful!"
   },
   {
-    "id": 81884,
+    "id": 81886,
     "ids": [
-      81884
+      81886
     ],
     "name": "Kennel",
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Falador and Varrock",
+    "location": "Draynor Village",
     "options": [],
     "examine": "A basic dog kennel."
   },
   {
-    "id": 81888,
+    "id": 81896,
     "ids": [
-      81888
+      81896
     ],
     "name": "Kennel",
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Falador and Varrock",
+    "location": "Draynor Village",
     "options": [],
     "examine": "A kennel with Saradominist stylings."
   },
   {
-    "id": 81889,
+    "id": 81897,
     "ids": [
-      81889
+      81897
     ],
     "name": "Kennel",
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Falador and Varrock",
+    "location": "Draynor Village",
     "options": [],
     "examine": "A kennel with Zarosian stylings."
   },
   {
-    "id": 81890,
+    "id": 81898,
     "ids": [
-      81890
+      81898
     ],
     "name": "Kennel",
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Falador and Varrock",
+    "location": "Draynor Village",
     "options": [],
     "examine": "A kennel with Zamorakian stylings."
   },
   {
-    "id": 81891,
+    "id": 81899,
     "ids": [
-      81891
+      81899
     ],
     "name": "Kennel",
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Falador and Varrock",
+    "location": "Draynor Village",
     "options": [],
     "examine": "A kennel with Guthixian stylings."
   },
@@ -172475,7 +173454,10 @@
     "members": true,
     "quest": "No",
     "location": "N/A",
-    "options": [],
+    "options": [
+      "Load",
+      "Pick-up"
+    ],
     "examine": "An inventive variation of the multicannon for meleeing enemies."
   },
   {
@@ -172505,7 +173487,10 @@
     "members": true,
     "quest": "No",
     "location": "N/A",
-    "options": [],
+    "options": [
+      "Fire",
+      "Pick-up"
+    ],
     "examine": "An inventive variation of the multicannon for meleeing enemies."
   },
   {
@@ -172597,6 +173582,43 @@
     "location": "Player-owned house",
     "options": [],
     "examine": "A trophy of a mighty dragon-slayer!"
+  },
+  {
+    "id": 138965,
+    "ids": [
+      138965
+    ],
+    "name": "King Black Dragon head",
+    "aliases": [
+      "Left head",
+      "Right head",
+      "Middle head",
+      "King Black Dragon heads (mounted)",
+      "KBD heads (mounted)",
+      "KBD head (mounted)",
+      "King black dragon head (Mounted)",
+      "King black dragon Head (mounted)",
+      "King black dragon Head (Mounted)",
+      "King black Dragon head (mounted)",
+      "King black Dragon head (Mounted)",
+      "King black Dragon Head (mounted)",
+      "King black Dragon Head (Mounted)",
+      "King Black dragon head (mounted)",
+      "King Black dragon head (Mounted)",
+      "King Black dragon Head (mounted)",
+      "King Black dragon Head (Mounted)",
+      "King Black Dragon head (Mounted)",
+      "King Black Dragon Head (mounted)",
+      "King Black Dragon Head (Mounted)",
+      "King black dragon head (mounted",
+      "King black dragon head (mounted)",
+      "King Black Dragon head (mounted)"
+    ],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [],
+    "examine": "A trophy of a mighty dragon slayer!"
   },
   {
     "id": 92266,
@@ -173451,6 +174473,24 @@
       "Examine"
     ],
     "examine": "This leads Armadyl's Eyrie in the God Wars Dungeon, near Kree'arra's room."
+  },
+  {
+    "id": 138879,
+    "ids": [
+      138879
+    ],
+    "name": "Kree'arra's head",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move",
+      "Examine"
+    ],
+    "examine": "The biggest taxidermy bird you've ever seen."
   },
   {
     "id": 13484,
@@ -174797,6 +175837,38 @@
     "examine": "I can climb down this."
   },
   {
+    "id": 140909,
+    "ids": [
+      140909
+    ],
+    "name": "Ladder",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Exalted Quarry",
+    "options": [
+      "Climb",
+      "Examine"
+    ],
+    "examine": "Up or down?"
+  },
+  {
+    "id": 140910,
+    "ids": [
+      140910
+    ],
+    "name": "Ladder",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Exalted Quarry",
+    "options": [
+      "Climb",
+      "Examine"
+    ],
+    "examine": "I prefer stairs, or even better a gentle incline."
+  },
+  {
     "id": 15356,
     "ids": [
       15356
@@ -175914,7 +176986,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Kitchen",
+    "location": "kitchen",
     "options": [],
     "examine": "You can build a larder here."
   },
@@ -176507,6 +177579,22 @@
     "examine": "A large chopping board."
   },
   {
+    "id": 141232,
+    "ids": [
+      141232
+    ],
+    "name": "Large cobweb trellis archway",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Users may experience tickling."
+  },
+  {
     "id": 117199,
     "ids": [
       117199
@@ -176916,6 +178004,38 @@
     "examine": "This rock is empty."
   },
   {
+    "id": 142311,
+    "ids": [
+      142311
+    ],
+    "name": "Large fairylight garland (multicoloured)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
+    "id": 142307,
+    "ids": [
+      142307
+    ],
+    "name": "Large fairylight garland (white/yellow)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
     "id": 3009,
     "ids": [
       3009
@@ -177059,7 +178179,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A large pile of gold on display."
   },
   {
     "id": 138649,
@@ -177109,6 +178229,25 @@
       "Examine"
     ],
     "examine": "A plant."
+  },
+  {
+    "id": 138583,
+    "ids": [
+      138583
+    ],
+    "name": "Large mahogany pedestal",
+    "aliases": [
+      "Large pedestal (mahogany)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Check",
+      "Move",
+      "Examine"
+    ],
+    "examine": "For displaying a trophy."
   },
   {
     "id": 138191,
@@ -177328,44 +178467,6 @@
       "Examine"
     ],
     "examine": "You can keep large animals in this paddock. Maximum of 3 animals."
-  },
-  {
-    "id": 138583,
-    "ids": [
-      138583
-    ],
-    "name": "Large pedestal",
-    "aliases": [
-      "Large pedestal (mahogany)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house",
-    "options": [
-      "Check",
-      "Move",
-      "Examine"
-    ],
-    "examine": "For displaying a trophy."
-  },
-  {
-    "id": 138580,
-    "ids": [
-      138580
-    ],
-    "name": "Large pedestal",
-    "aliases": [
-      "Large pedestal (limestone)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house",
-    "options": [
-      "Check",
-      "Move",
-      "Examine"
-    ],
-    "examine": "For displaying a trophy."
   },
   {
     "id": 109464,
@@ -177625,6 +178726,25 @@
       "Examine"
     ],
     "examine": "Saradomin, Lord of Light."
+  },
+  {
+    "id": 138580,
+    "ids": [
+      138580
+    ],
+    "name": "Large stone pedestal",
+    "aliases": [
+      "Large pedestal (limestone)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Check",
+      "Move",
+      "Examine"
+    ],
+    "examine": "For displaying a trophy."
   },
   {
     "id": 100640,
@@ -179144,6 +180264,25 @@
       "Examine"
     ],
     "examine": "Zandar Horfyre is definitely compensating for something."
+  },
+  {
+    "id": 61296,
+    "ids": [
+      61296
+    ],
+    "name": "Letter",
+    "aliases": [
+      "Letter (Branches of Darkmeyer)",
+      "Letter (The Branches of Darkmeyer"
+    ],
+    "members": true,
+    "quest": "The Branches of Darkmeyer",
+    "location": "Cave",
+    "options": [
+      "Take",
+      "Examine"
+    ],
+    "examine": "It has Safalaan's name on it."
   },
   {
     "id": 129419,
@@ -183084,7 +184223,7 @@
     "aliases": [
       "Log balance (Highweald forest waterfall)"
     ],
-    "members": true,
+    "members": false,
     "quest": "None",
     "location": "Highweald Forest",
     "options": [
@@ -184304,7 +185443,7 @@
     "aliases": [
       "Lumbridge Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -184313,7 +185452,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Lumbridge."
   },
   {
     "id": 138294,
@@ -184324,7 +185463,7 @@
     "aliases": [
       "Lumbridge Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -184333,7 +185472,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Lumbridge."
   },
   {
     "id": 138302,
@@ -184344,7 +185483,7 @@
     "aliases": [
       "Lumbridge Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -184353,7 +185492,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Lumbridge."
   },
   {
     "id": 13616,
@@ -188518,7 +189657,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cape rack for you to hang your capes on."
   },
   {
     "id": 138417,
@@ -188534,7 +189673,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Not very ergonomic."
   },
   {
     "id": 138161,
@@ -188547,6 +189686,7 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Read",
       "Move",
       "Examine"
     ],
@@ -188582,7 +189722,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing things."
   },
   {
     "id": 138157,
@@ -188614,7 +189754,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138480,
@@ -188630,7 +189770,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 138439,
@@ -188646,7 +189786,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138455,
@@ -188678,7 +189818,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138436,
@@ -188795,7 +189935,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Great for sleeping in."
   },
   {
     "id": 138153,
@@ -188811,7 +189951,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Great for sleeping in."
   },
   {
     "id": 138434,
@@ -188848,7 +189988,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 138468,
@@ -188972,7 +190112,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138454,
@@ -188989,6 +190129,22 @@
       "Examine"
     ],
     "examine": "For playing Peek-a-boo."
+  },
+  {
+    "id": 142303,
+    "ids": [
+      142303
+    ],
+    "name": "Mahogany side table",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "For putting small things on."
   },
   {
     "id": 138433,
@@ -189069,7 +190225,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138220,
@@ -189140,7 +190296,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Stores holiday items."
   },
   {
     "id": 138240,
@@ -189159,7 +190315,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Stores your precious belongings."
   },
   {
     "id": 13782,
@@ -189516,7 +190672,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 44300,
@@ -190983,10 +192139,12 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Pray",
+      "Offer",
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "An altar you can pray at."
   },
   {
     "id": 18770,
@@ -191022,7 +192180,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cape rack for you to hang your capes on."
   },
   {
     "id": 13613,
@@ -191069,7 +192227,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A fire burns cosily in the grate."
   },
   {
     "id": 138276,
@@ -191089,7 +192247,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "The smoke goes up to the gods."
   },
   {
     "id": 138276,
@@ -191109,7 +192267,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "The smoke goes up to the gods."
   },
   {
     "id": 138481,
@@ -191130,7 +192288,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 138300,
@@ -192188,6 +193346,22 @@
       "Examine"
     ],
     "examine": "I wonder what's under here."
+  },
+  {
+    "id": 73775,
+    "ids": [
+      73775
+    ],
+    "name": "Massive pile of presents",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
   },
   {
     "id": 44348,
@@ -194740,6 +195914,38 @@
     "examine": "You can raise medium dinosaurs here."
   },
   {
+    "id": 142310,
+    "ids": [
+      142310
+    ],
+    "name": "Medium fairylight garland (multicoloured)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
+    "id": 142306,
+    "ids": [
+      142306
+    ],
+    "name": "Medium fairylight garland (white/yellow)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
     "id": 9028,
     "ids": [
       9028
@@ -194784,7 +195990,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A respectable pile of gold on display."
   },
   {
     "id": 9015,
@@ -195609,7 +196815,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A diving suit that allows you to open mermaids purses and oysters in the aquarium."
   },
   {
     "id": 96684,
@@ -197057,6 +198263,37 @@
     "examine": "For mind size: mini."
   },
   {
+    "id": 96746,
+    "ids": [
+      96746
+    ],
+    "name": "Minigame Spotlight Podium",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Open Shop",
+      "Examine"
+    ],
+    "examine": "Venue for Stanley Limelight the Minigame Spotlight vendor."
+  },
+  {
+    "id": 96747,
+    "ids": [
+      96747
+    ],
+    "name": "Minigame Spotlight Podium",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Venue for Stanley Limelight the Minigame Spotlight vendor."
+  },
+  {
     "id": 92334,
     "ids": [
       92334,
@@ -197445,11 +198682,14 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
-      "Open",
+      "Manage",
+      "Kingdom Map",
+      "Check Approval",
+      "Collect",
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can access Miscellania from here."
   },
   {
     "id": 138180,
@@ -198751,7 +199991,23 @@
   {
     "id": 104773,
     "ids": [
-      104773,
+      104773
+    ],
+    "name": "Moon Tower",
+    "aliases": [
+      "Moon tower"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Cyclosis",
+    "options": [
+      "Examine"
+    ],
+    "examine": "This is where the dark and edgy cyclopes hang out."
+  },
+  {
+    "id": 104774,
+    "ids": [
       104774
     ],
     "name": "Moon Tower",
@@ -198761,7 +200017,9 @@
     "members": true,
     "quest": "No",
     "location": "Cyclosis",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "Entrance to the temple of the moon."
   },
   {
@@ -198777,7 +200035,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "The moon is trying its best to look friendly."
   },
   {
     "id": 134329,
@@ -198893,6 +200151,21 @@
     "examine": "Pristine shards of moonlight."
   },
   {
+    "id": 131015,
+    "ids": [
+      131015
+    ],
+    "name": "Moonstone conduit",
+    "aliases": [],
+    "members": true,
+    "quest": "Ode of the Devourer",
+    "location": "On top of the Sanctum of Rebirth",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A conduit that powers the barrier."
+  },
+  {
     "id": 140944,
     "ids": [
       140944
@@ -198904,7 +200177,8 @@
     "location": "Berylbrook",
     "options": [
       "Enter",
-      "Pass through"
+      "Pass through",
+      "Examine"
     ],
     "examine": "Try not to get too lost..."
   },
@@ -198920,7 +200194,8 @@
     "location": "Fenmoor",
     "options": [
       "Enter",
-      "Pass through"
+      "Pass through",
+      "Examine"
     ],
     "examine": "Try not to get too lost..."
   },
@@ -199223,6 +200498,222 @@
       "Examine"
     ],
     "examine": "Looks slippery!"
+  },
+  {
+    "id": 73694,
+    "ids": [
+      73694
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73695,
+    "ids": [
+      73695
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73696,
+    "ids": [
+      73696
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73697,
+    "ids": [
+      73697
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73698,
+    "ids": [
+      73698
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73699,
+    "ids": [
+      73699
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73703,
+    "ids": [
+      73703
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "A carved tribute to the rummertum."
+  },
+  {
+    "id": 73704,
+    "ids": [
+      73704
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "A what now?"
+  },
+  {
+    "id": 73705,
+    "ids": [
+      73705
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Bogolin naming conventions are very odd."
+  },
+  {
+    "id": 73700,
+    "ids": [
+      73700
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73701,
+    "ids": [
+      73701
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73702,
+    "ids": [
+      73702
+    ],
+    "name": "Mossy totems",
+    "aliases": [
+      "Moss totem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
   },
   {
     "id": 22836,
@@ -199970,8 +201461,13 @@
     "members": true,
     "quest": "",
     "location": "Player-owned house",
-    "options": [],
-    "examine": ""
+    "options": [
+      "Admire",
+      "Take",
+      "Move",
+      "Examine"
+    ],
+    "examine": "A trophy of a master fisher."
   },
   {
     "id": 126708,
@@ -200632,7 +202128,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Bogolin naming conventions are very odd."
   },
   {
     "id": 131257,
@@ -205265,22 +206761,6 @@
     "examine": "My Arm could grow something here."
   },
   {
-    "id": 125128,
-    "ids": [
-      125128
-    ],
-    "name": "New Foundations",
-    "aliases": [],
-    "members": true,
-    "quest": "New Foundations",
-    "location": "Varrock Palace",
-    "options": [
-      "Start Quest",
-      "Examine"
-    ],
-    "examine": "You hear voices from the throne room."
-  },
-  {
     "id": 125131,
     "ids": [
       125131
@@ -205289,7 +206769,7 @@
     "aliases": [],
     "members": true,
     "quest": "New Foundations",
-    "location": "Varrock Palace",
+    "location": "Fort Forinthry",
     "options": [
       "Continue",
       "Examine"
@@ -207491,10 +208971,9 @@
     "examine": "This is what is left of an oak tree."
   },
   {
-    "id": 8466,
+    "id": 8462,
     "ids": [
-      8466,
-      51675
+      8462
     ],
     "name": "Oak",
     "aliases": [
@@ -207509,13 +208988,12 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A fully grown Oak tree."
+    "examine": "An Oak sapling has been planted in this tree patch."
   },
   {
-    "id": 8467,
+    "id": 8463,
     "ids": [
-      8467,
-      51675
+      8463
     ],
     "name": "Oak",
     "aliases": [
@@ -207530,7 +209008,47 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A fully grown Oak tree."
+    "examine": "An Oak tree is growing in this tree patch."
+  },
+  {
+    "id": 8464,
+    "ids": [
+      8464
+    ],
+    "name": "Oak",
+    "aliases": [
+      "Oak tree farming",
+      "Oak tree stump",
+      "Diseased Oak",
+      "Oak tree (Farming)",
+      "Oak Tree (Farming)",
+      "Oak farming"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "An Oak tree is growing in this tree patch."
+  },
+  {
+    "id": 8465,
+    "ids": [
+      8465
+    ],
+    "name": "Oak",
+    "aliases": [
+      "Oak tree farming",
+      "Oak tree stump",
+      "Diseased Oak",
+      "Oak tree (Farming)",
+      "Oak Tree (Farming)",
+      "Oak farming"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "An Oak tree is growing in this tree patch."
   },
   {
     "id": 138263,
@@ -207574,7 +209092,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A comfortable seat."
   },
   {
     "id": 138243,
@@ -207596,7 +209114,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A case for you to keep your armour in."
   },
   {
     "id": 138146,
@@ -207616,7 +209134,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Great for sleeping in."
   },
   {
     "id": 13301,
@@ -207651,7 +209169,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A basic oak dining bench."
   },
   {
     "id": 136854,
@@ -207727,7 +209245,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A good source of books!"
   },
   {
     "id": 18766,
@@ -207763,7 +209281,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cape rack for you to hang your capes on."
   },
   {
     "id": 138083,
@@ -207784,7 +209302,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A comfortable seat."
   },
   {
     "id": 13285,
@@ -207838,10 +209356,11 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Read",
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "No little mouse to be seen."
   },
   {
     "id": 73722,
@@ -207909,7 +209428,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing things."
   },
   {
     "id": 138259,
@@ -207927,7 +209446,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A box for you to keep clothing."
   },
   {
     "id": 138274,
@@ -208042,7 +209561,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Great for sleeping in."
   },
   {
     "id": 138209,
@@ -208082,7 +209601,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138477,
@@ -208102,7 +209621,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 138466,
@@ -208187,7 +209706,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138452,
@@ -208267,6 +209786,22 @@
     "examine": "Shelves full of kitchen utensils."
   },
   {
+    "id": 142301,
+    "ids": [
+      142301
+    ],
+    "name": "Oak side table",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "For putting small things on."
+  },
+  {
     "id": 138426,
     "ids": [
       138426
@@ -208280,7 +209815,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138473,
@@ -208312,7 +209847,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A basic oak dining table."
   },
   {
     "id": 13294,
@@ -208413,7 +209948,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Stores holiday items."
   },
   {
     "id": 138238,
@@ -208433,7 +209968,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Stores your precious belongings."
   },
   {
     "id": 13413,
@@ -208481,26 +210016,6 @@
     "location": "Player-owned house",
     "options": [],
     "examine": "A lovely addition to the garden."
-  },
-  {
-    "id": 8468,
-    "ids": [
-      8468
-    ],
-    "name": "Oak tree stump",
-    "aliases": [
-      "Oak tree farming",
-      "Oak tree stump",
-      "Diseased Oak",
-      "Oak tree (Farming)",
-      "Oak Tree (Farming)",
-      "Oak farming"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "You can uproot this stump with a spade."
   },
   {
     "id": 13798,
@@ -208853,7 +210368,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 125560,
@@ -209669,7 +211184,7 @@
     "ids": [
       138497
     ],
-    "name": "Obelisk (furniture)",
+    "name": "Obelisk",
     "aliases": [
       "Obelisk (player-owned housing)",
       "Obelisk (player-owned house)",
@@ -211814,7 +213329,10 @@
     "members": true,
     "quest": "No",
     "location": "N/A",
-    "options": [],
+    "options": [
+      "Load",
+      "Pick-up"
+    ],
     "examine": "This contraption needs cannonballs to function."
   },
   {
@@ -211886,7 +213404,10 @@
     "members": true,
     "quest": "No",
     "location": "N/A",
-    "options": [],
+    "options": [
+      "Fire",
+      "Pick-up"
+    ],
     "examine": "An inventive variation of the multicannon for zapping enemies."
   },
   {
@@ -211907,7 +213428,11 @@
     "members": true,
     "quest": "Mogre (lore activity)",
     "location": "Mudskipper Point",
-    "options": [],
+    "options": [
+      "Lure",
+      "Bait",
+      "Examine"
+    ],
     "examine": "It looks like an ordinary fishing spot, just infinitely more sinister..."
   },
   {
@@ -211928,7 +213453,10 @@
     "members": true,
     "quest": "Mogre (lore activity)",
     "location": "Mudskipper Point",
-    "options": [],
+    "options": [
+      "Explode!",
+      "Examine"
+    ],
     "examine": "It looks like an ordinary fishing spot, just infinitely more sinister..."
   },
   {
@@ -212894,7 +214422,12 @@
     "members": true,
     "quest": "No",
     "location": "Invention Guild",
-    "options": [],
+    "options": [
+      "Manage",
+      "Withdraw products",
+      "Modify",
+      "Remove"
+    ],
     "examine": "Automatically ensures tanners are never found."
   },
   {
@@ -212991,7 +214524,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cluster of warm orange candles."
   },
   {
     "id": 138652,
@@ -213007,7 +214540,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cluster of warm orange candles."
   },
   {
     "id": 138653,
@@ -213023,7 +214556,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cluster of warm orange candles."
   },
   {
     "id": 138654,
@@ -213039,7 +214572,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cluster of warm orange candles."
   },
   {
     "id": 50212,
@@ -216647,7 +218180,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A diving suit that allows you to open oysters in the aquarium."
   },
   {
     "id": 96207,
@@ -220804,28 +222337,6 @@
     "examine": "A pedestal with a small pile of pure essence on top."
   },
   {
-    "id": 52843,
-    "ids": [
-      52843
-    ],
-    "name": "Pedestal (lesser lost things)",
-    "aliases": [
-      "Pedestal (ensoul trumpet)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "City of Um",
-    "options": [
-      "Replace focus",
-      "Remove focus",
-      "Repair all",
-      "Check durability all",
-      "Clear site",
-      "Examine"
-    ],
-    "examine": "A pedestal with lost keepsakes on top."
-  },
-  {
     "id": 127320,
     "ids": [
       127320
@@ -221017,28 +222528,6 @@
       "Examine"
     ],
     "examine": "A pedestal with a powerful memento on top."
-  },
-  {
-    "id": 52844,
-    "ids": [
-      52844
-    ],
-    "name": "Pedestal (powerful lost things)",
-    "aliases": [
-      "Pedestal (ensoul trumpet)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "City of Um",
-    "options": [
-      "Replace focus",
-      "Remove focus",
-      "Repair all",
-      "Check durability all",
-      "Clear site",
-      "Examine"
-    ],
-    "examine": "A pedestal with lost keepsakes on top."
   },
   {
     "id": 127322,
@@ -221526,9 +223015,9 @@
     "quest": "No",
     "location": "Fenmoor",
     "options": [
-      "None"
+      "Examine"
     ],
-    "examine": "N/A"
+    "examine": "The tree appears to be inactive."
   },
   {
     "id": 20250,
@@ -221603,9 +223092,9 @@
     "quest": "No",
     "location": "Fenmoor",
     "options": [
-      "None"
+      "Examine"
     ],
-    "examine": "N/A"
+    "examine": "The tree appears to be inactive."
   },
   {
     "id": 140863,
@@ -221658,9 +223147,9 @@
     "quest": "No",
     "location": "Fenmoor",
     "options": [
-      "None"
+      "Examine"
     ],
-    "examine": "N/A"
+    "examine": "The tree appears to be inactive."
   },
   {
     "id": 121012,
@@ -221673,7 +223162,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Senntisten",
+    "location": "Nodon Front",
     "options": [],
     "examine": "A special-looking feather."
   },
@@ -223172,6 +224661,38 @@
       "Examine"
     ],
     "examine": "A space that's been prepared for a workbench."
+  },
+  {
+    "id": 73776,
+    "ids": [
+      73776
+    ],
+    "name": "Pile of presents (1)",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 73777,
+    "ids": [
+      73777
+    ],
+    "name": "Pile of presents (2)",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
   },
   {
     "id": 50305,
@@ -227739,7 +229260,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A plant."
   },
   {
     "id": 110566,
@@ -230475,84 +231996,6 @@
     "examine": "There's cake through here, apparently."
   },
   {
-    "id": 15478,
-    "ids": [
-      15478
-    ],
-    "name": "Portal",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Rimmington",
-    "options": [],
-    "examine": "Home sweet home?"
-  },
-  {
-    "id": 15477,
-    "ids": [
-      15477
-    ],
-    "name": "Portal",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Taverley",
-    "options": [],
-    "examine": "Home sweet home?"
-  },
-  {
-    "id": 15479,
-    "ids": [
-      15479
-    ],
-    "name": "Portal",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Pollnivneach",
-    "options": [],
-    "examine": "Home sweet home?"
-  },
-  {
-    "id": 15480,
-    "ids": [
-      15480
-    ],
-    "name": "Portal",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Rellekka",
-    "options": [],
-    "examine": "Home sweet home?"
-  },
-  {
-    "id": 15481,
-    "ids": [
-      15481
-    ],
-    "name": "Portal",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Brimhaven",
-    "options": [],
-    "examine": "Home sweet home?"
-  },
-  {
-    "id": 15482,
-    "ids": [
-      15482
-    ],
-    "name": "Portal",
-    "aliases": [],
-    "members": true,
-    "quest": "No",
-    "location": "Yanille",
-    "options": [],
-    "examine": "Home sweet home?"
-  },
-  {
     "id": 23095,
     "ids": [
       23095
@@ -231739,6 +233182,50 @@
       "Examine"
     ],
     "examine": "A portal to General Graardor. Cold to the touch."
+  },
+  {
+    "id": 141251,
+    "ids": [
+      141251
+    ],
+    "name": "Portal (Ghrazi Blood Knights)",
+    "aliases": [
+      "Unlocked boss portal",
+      "Boss teleport",
+      "Shadow portal",
+      "Ed3 portal",
+      "Portal (Commander Zilyana)",
+      "Wars portal",
+      "Portal (Fort Forinthry)",
+      "War portals",
+      "Boss portals",
+      "Wars retreat portal",
+      "War's hub portal",
+      "Wars hub portal",
+      "War retreat portal",
+      "War hub portal",
+      "War's portal",
+      "War's retreat portal",
+      "Wars retreat portals",
+      "Boss portal (War's Retreat)",
+      "Wars portals",
+      "Portal (Amascut)",
+      "Portal (Ivar)",
+      "Portal (Silverquill)",
+      "Portal (The Gate of Elidinis)",
+      "Portal (Rasial's Citadel)",
+      "Portal (TzKal-Zuk)",
+      "Portal (Croesus)"
+    ],
+    "members": false,
+    "quest": "",
+    "location": "War's Retreat",
+    "options": [
+      "Enter",
+      "Reattune",
+      "Examine"
+    ],
+    "examine": "A portal to Lord and Lady Ghrazi, the blood knights. Dissonant whispers call to you."
   },
   {
     "id": 114766,
@@ -233937,11 +235424,12 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
-      "Open",
+      "Manage",
+      "Teleport",
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can access your port from here."
   },
   {
     "id": 13309,
@@ -238190,7 +239678,7 @@
     "ids": [
       138667
     ],
-    "name": "Pride of padosan painting (furniture)",
+    "name": "Pride of Padosan",
     "aliases": [
       "Pride of padosan painting poh",
       "Pride of padosan painting (player-owned housing)"
@@ -238339,7 +239827,7 @@
     "ids": [
       138673
     ],
-    "name": "Prima legio painting (furniture)",
+    "name": "Prima Legio",
     "aliases": [
       "Prima legio painting poh"
     ],
@@ -239135,7 +240623,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "A sign for the city's pub, the Last Call."
   },
   {
     "id": 126785,
@@ -240355,6 +241843,130 @@
     "examine": "A fully built pylon."
   },
   {
+    "id": 116957,
+    "ids": [
+      116957
+    ],
+    "name": "Pylon",
+    "aliases": [
+      "Shield pylon",
+      "Pylon (Archaeology)",
+      "Shield pylons",
+      "Plyon",
+      "Pilon",
+      "Ancient pylon",
+      "Pylon charge",
+      "Charged pylon",
+      "Kharid-et pylon",
+      "Power pylon",
+      "Kharid et pylon",
+      "Active pylon",
+      "Python",
+      "Zaros protection",
+      "Archeology pylon",
+      "Shadow realm archaeology",
+      "Pylon active",
+      "Pylon buff",
+      "Archaeology pylon",
+      "Arch pylon",
+      "Al kharid pylon",
+      "Pulon",
+      "Zarosian pylon",
+      "Kharid pylon",
+      "Kharid et pylons",
+      "Zaros pylon",
+      "Pyon",
+      "Sheild pylon",
+      "Sheild pylons",
+      "Kharid-et pylons",
+      "Pylon kharid et",
+      "Karid et pylon",
+      "Pyton",
+      "Pylone",
+      "Pylom",
+      "Pylon power",
+      "Pylon event",
+      "Pylons active",
+      "Active pylons",
+      "Pylonm",
+      "Shadow pilon",
+      "Your protection of zaros has faded",
+      "The shield pylons"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Kharid-et Dig Site",
+    "options": [
+      "Charge",
+      "Check charge",
+      "Charge all",
+      "Examine"
+    ],
+    "examine": "An ancient pylon, used to power the shield dome surrounding Kharid-et."
+  },
+  {
+    "id": 116958,
+    "ids": [
+      116958
+    ],
+    "name": "Pylon",
+    "aliases": [
+      "Shield pylon",
+      "Pylon (Archaeology)",
+      "Shield pylons",
+      "Plyon",
+      "Pilon",
+      "Ancient pylon",
+      "Pylon charge",
+      "Charged pylon",
+      "Kharid-et pylon",
+      "Power pylon",
+      "Kharid et pylon",
+      "Active pylon",
+      "Python",
+      "Zaros protection",
+      "Archeology pylon",
+      "Shadow realm archaeology",
+      "Pylon active",
+      "Pylon buff",
+      "Archaeology pylon",
+      "Arch pylon",
+      "Al kharid pylon",
+      "Pulon",
+      "Zarosian pylon",
+      "Kharid pylon",
+      "Kharid et pylons",
+      "Zaros pylon",
+      "Pyon",
+      "Sheild pylon",
+      "Sheild pylons",
+      "Kharid-et pylons",
+      "Pylon kharid et",
+      "Karid et pylon",
+      "Pyton",
+      "Pylone",
+      "Pylom",
+      "Pylon power",
+      "Pylon event",
+      "Pylons active",
+      "Active pylons",
+      "Pylonm",
+      "Shadow pilon",
+      "Your protection of zaros has faded",
+      "The shield pylons"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Kharid-et Dig Site",
+    "options": [
+      "Charge",
+      "Check charge",
+      "Charge all",
+      "Examine"
+    ],
+    "examine": "An ancient pylon, used to power the shield dome surrounding Kharid-et."
+  },
+  {
     "id": 22663,
     "ids": [
       22663,
@@ -240903,11 +242515,11 @@
     "ids": [
       19751
     ],
-    "name": "Quest Noticeboard",
+    "name": "Quest noticeboard",
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "May's Quest Caravan",
+    "location": "Grand Exchange",
     "options": [],
     "examine": "A list of recently completed quests."
   },
@@ -241272,7 +242884,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Crafting Guild, Crafting Guild Mine",
+    "location": "See Locations section",
     "options": [
       "Examine"
     ],
@@ -241803,7 +243415,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Kitchen (Fort Forinthry)",
+    "location": "Fort Forinthry kitchen",
     "options": [],
     "examine": "Ideal for cooking on."
   },
@@ -241830,7 +243442,7 @@
     ],
     "members": true,
     "quest": "Battle of Forinthry",
-    "location": "Kitchen (Fort Forinthry)",
+    "location": "Fort Forinthry kitchen",
     "options": [],
     "examine": "Ideal for cooking on."
   },
@@ -243093,9 +244705,9 @@
     "examine": "This rock contains an unfamiliar ore."
   },
   {
-    "id": 73699,
+    "id": 141610,
     "ids": [
-      73699
+      141610
     ],
     "name": "Red rocks",
     "aliases": [],
@@ -243108,9 +244720,9 @@
     "examine": "This rock contains red ore worth 10 resource points."
   },
   {
-    "id": 73700,
+    "id": 141611,
     "ids": [
-      73700
+      141611
     ],
     "name": "Red rocks",
     "aliases": [],
@@ -243123,9 +244735,9 @@
     "examine": "This rock contains red ore worth 10 resource points."
   },
   {
-    "id": 73701,
+    "id": 141612,
     "ids": [
-      73701
+      141612
     ],
     "name": "Red rocks",
     "aliases": [],
@@ -244647,7 +246259,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can repair broken staffs and arrows here."
   },
   {
     "id": 128531,
@@ -251693,25 +253305,6 @@
       139601
     ],
     "name": "Rose bench",
-    "aliases": [
-      "Rose bench"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house",
-    "options": [
-      "Sit on",
-      "Move",
-      "Examine"
-    ],
-    "examine": "Sit down and smell the flowers."
-  },
-  {
-    "id": 139601,
-    "ids": [
-      139601
-    ],
-    "name": "Rose bench",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -252709,7 +254302,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "They smell lovely."
   },
   {
     "id": 141039,
@@ -256592,6 +258185,21 @@
     "examine": "Made from woven material."
   },
   {
+    "id": 113576,
+    "ids": [
+      113576
+    ],
+    "name": "Sack",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Various, see",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A brown sack."
+  },
+  {
     "id": 12396,
     "ids": [
       12396
@@ -258332,7 +259940,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A diving suit that allows you to open treasure chests, mermaids purses and oysters in the aquarium."
   },
   {
     "id": 49930,
@@ -259432,6 +261040,22 @@
     "examine": "It's still warm!"
   },
   {
+    "id": 73780,
+    "ids": [
+      73780
+    ],
+    "name": "Santa's chair",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
     "id": 128609,
     "ids": [
       128609
@@ -259576,6 +261200,9 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Pray",
+      "Offer",
+      "Switch",
       "Move",
       "Examine"
     ],
@@ -260343,7 +261970,7 @@
       "Swamill",
       "Sawmill workbench"
     ],
-    "members": null,
+    "members": false,
     "quest": "There's No Place Like Home...",
     "location": "Rimmington",
     "options": [],
@@ -261828,7 +263455,12 @@
     "members": true,
     "quest": "",
     "location": "Player-owned house",
-    "options": [],
+    "options": [
+      "Scry",
+      "Direct-portal",
+      "Remove",
+      "Examine"
+    ],
     "examine": "It harnesses the power of something or other!"
   },
   {
@@ -261839,7 +263471,7 @@
     "name": "Scrying pool",
     "aliases": [],
     "members": true,
-    "quest": "Dimension of Disaster",
+    "quest": "Dimension of Disaster: Defender of Varrock",
     "location": "New Varrock Palace",
     "options": [],
     "examine": "Onlookers beware, for what is seen in the Scrying Pool may not be unseen. Added in honour of Team Scrying Pool (2014 Clan Cup)."
@@ -262454,16 +264086,18 @@
     "examine": "This seaweed has been harvested. Replenishes every week."
   },
   {
-    "id": 73677,
+    "id": 141407,
     "ids": [
-      73677
+      141407
     ],
     "name": "Second-place podium",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Varrock Square",
-    "options": [],
+    "options": [
+      "Mount"
+    ],
     "examine": "A podium to celebrate the great."
   },
   {
@@ -262841,9 +264475,9 @@
     "quest": "No",
     "location": "Asuran Arsenal",
     "options": [
-      "Examine"
+      "None"
     ],
-    "examine": ""
+    "examine": "N/A"
   },
   {
     "id": 103629,
@@ -262874,9 +264508,9 @@
     "examine": "The bird collector needs plenty of these to keep his energy levels up."
   },
   {
-    "id": 73737,
+    "id": 141568,
     "ids": [
-      73737
+      141568
     ],
     "name": "Seed sacks",
     "aliases": [
@@ -262886,7 +264520,9 @@
     "members": true,
     "quest": "No",
     "location": "Resource Race",
-    "options": [],
+    "options": [
+      "Get Seeds"
+    ],
     "examine": "A selection of seeds."
   },
   {
@@ -263112,7 +264748,7 @@
     ],
     "members": true,
     "quest": "",
-    "location": "Daemonheim",
+    "location": "Sinkholes",
     "options": [],
     "examine": "It's some kind of subterranean tree."
   },
@@ -264170,7 +265806,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Stick your head in and impress your mates."
   },
   {
     "id": 138206,
@@ -264186,7 +265822,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "All mouth and no trousers."
   },
   {
     "id": 97793,
@@ -266824,7 +268460,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can paint your logo onto your heraldic shield here."
   },
   {
     "id": 70465,
@@ -267129,7 +268765,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A place to keep your shoes."
   },
   {
     "id": 38523,
@@ -267524,9 +269160,9 @@
     "quest": "No",
     "location": "City of Um",
     "options": [
-      "None"
+      "Examine"
     ],
-    "examine": "N/A"
+    "examine": "A sign for the city's general store, Soul Supplies."
   },
   {
     "id": 20757,
@@ -271300,7 +272936,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Running water in your own home! Luxury!"
   },
   {
     "id": 15404,
@@ -271313,7 +272949,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Kitchen",
+    "location": "kitchen",
     "options": [],
     "examine": "You can build a sink here."
   },
@@ -272250,7 +273886,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Black Knights' Fortress",
+    "location": "Black Knights' Fortress, Slayer Tower Mausoleum, Barendir, Tomb of the Fallen",
     "options": [
       "Examine"
     ],
@@ -272265,7 +273901,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Black Knights' Fortress",
+    "location": "Black Knights' Fortress, Slayer Tower Mausoleum, Barendir, Tomb of the Fallen",
     "options": [
       "Examine"
     ],
@@ -272280,7 +273916,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Black Knights' Fortress",
+    "location": "Black Knights' Fortress, Slayer Tower Mausoleum, Barendir, Tomb of the Fallen",
     "options": [
       "Examine"
     ],
@@ -272295,7 +273931,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Black Knights' Fortress",
+    "location": "Black Knights' Fortress, Slayer Tower Mausoleum, Barendir, Tomb of the Fallen",
     "options": [
       "Examine"
     ],
@@ -272310,7 +273946,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Black Knights' Fortress",
+    "location": "Black Knights' Fortress, Barendir, Tomb of the Fallen",
     "options": [
       "Examine"
     ],
@@ -272416,7 +274052,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Mansion of Death",
+    "location": "Death's mansion",
     "options": [],
     "examine": "Maybe that's his mum?"
   },
@@ -272480,7 +274116,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272520,7 +274159,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272560,7 +274202,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272600,7 +274245,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272640,7 +274288,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272680,7 +274331,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272720,7 +274374,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272760,7 +274417,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272800,7 +274460,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272840,7 +274503,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272880,7 +274546,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272920,7 +274589,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -272960,7 +274632,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273000,7 +274675,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273040,7 +274718,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273080,7 +274761,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273120,7 +274804,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273160,7 +274847,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273200,7 +274890,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273240,7 +274933,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273280,7 +274976,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273320,7 +275019,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273360,7 +275062,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273400,7 +275105,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273440,7 +275148,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273480,7 +275191,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273520,7 +275234,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273560,7 +275277,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273600,7 +275320,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273640,7 +275363,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -273680,7 +275406,10 @@
     "members": true,
     "quest": "No",
     "location": "Anachronia base camp - Player Lodge (tier 3)",
-    "options": [],
+    "options": [
+      "Check",
+      "Examine"
+    ],
     "examine": "A skillcape with a passive effect can be stored here. Doing so provides the skillcape perk without you needing to equip it."
   },
   {
@@ -274885,6 +276614,38 @@
     "examine": "Something has caused a small dune to appear within Gielinor."
   },
   {
+    "id": 142309,
+    "ids": [
+      142309
+    ],
+    "name": "Small fairylight garland (multicoloured)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
+    "id": 142305,
+    "ids": [
+      142305
+    ],
+    "name": "Small fairylight garland (white/yellow)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "No fairies were harmed in the making of these garlands."
+  },
+  {
     "id": 13432,
     "ids": [
       13432
@@ -274895,6 +276656,22 @@
     "quest": "",
     "location": "Player-owned house",
     "options": [],
+    "examine": "A plant."
+  },
+  {
+    "id": 52794,
+    "ids": [
+      52794
+    ],
+    "name": "Small fern",
+    "aliases": [],
+    "members": true,
+    "quest": "Love Story",
+    "location": "Wise Old Man's Player Owned House",
+    "options": [
+      "Remove",
+      "Examine"
+    ],
     "examine": "A plant."
   },
   {
@@ -275038,6 +276815,25 @@
       "Examine"
     ],
     "examine": ""
+  },
+  {
+    "id": 138582,
+    "ids": [
+      138582
+    ],
+    "name": "Small mahogany pedestal",
+    "aliases": [
+      "Small pedestal (mahogany)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Check",
+      "Move",
+      "Examine"
+    ],
+    "examine": "For displaying a trophy."
   },
   {
     "id": 138189,
@@ -275386,44 +277182,6 @@
     "examine": "You can keep small animals in this paddock. Maximum of 6 animals."
   },
   {
-    "id": 138582,
-    "ids": [
-      138582
-    ],
-    "name": "Small pedestal",
-    "aliases": [
-      "Small pedestal (mahogany)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house",
-    "options": [
-      "Check",
-      "Move",
-      "Examine"
-    ],
-    "examine": "For displaying a trophy."
-  },
-  {
-    "id": 138579,
-    "ids": [
-      138579
-    ],
-    "name": "Small pedestal",
-    "aliases": [
-      "Small pedestal (limestone)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house",
-    "options": [
-      "Check",
-      "Move",
-      "Examine"
-    ],
-    "examine": "For displaying a trophy."
-  },
-  {
     "id": 15375,
     "ids": [
       15375
@@ -275589,6 +277347,25 @@
       "Examine"
     ],
     "examine": "A saint of Saradomin from the days of old."
+  },
+  {
+    "id": 138579,
+    "ids": [
+      138579
+    ],
+    "name": "Small stone pedestal",
+    "aliases": [
+      "Small pedestal (limestone)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Check",
+      "Move",
+      "Examine"
+    ],
+    "examine": "For displaying a trophy."
   },
   {
     "id": 138617,
@@ -275914,7 +277691,7 @@
     "aliases": [],
     "members": false,
     "quest": "None",
-    "location": "Lumbridge and Lunar Isle",
+    "location": "Lumbridge, Lunar Isle, Tutorial Island Underground",
     "options": [
       "Examine"
     ],
@@ -278317,6 +280094,60 @@
       "Examine"
     ],
     "examine": "This leads to the depths of The lost grove, where Solak awaits."
+  },
+  {
+    "id": 138901,
+    "ids": [
+      138901
+    ],
+    "name": "Solak's core",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move",
+      "Examine"
+    ],
+    "examine": "A core of pure anima, once corrupted by Erethdor's dark magic."
+  },
+  {
+    "id": 138909,
+    "ids": [
+      138909
+    ],
+    "name": "Solak's core",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move",
+      "Examine"
+    ],
+    "examine": "A core of pure anima, once corrupted by Erethdor's dark magic."
+  },
+  {
+    "id": 139499,
+    "ids": [
+      139499
+    ],
+    "name": "Solak's core",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Take",
+      "Move",
+      "Examine"
+    ],
+    "examine": "A core of pure anima, once corrupted by Erethdor's dark magic."
   },
   {
     "id": 138672,
@@ -281292,57 +283123,6 @@
     "examine": "A mysterious power emanates from this altar."
   },
   {
-    "id": 68973,
-    "ids": [
-      68973
-    ],
-    "name": "Spirit tree",
-    "aliases": [
-      "Spirit trees",
-      "Tree teleport",
-      "Sprit tree",
-      "Spirt tree",
-      "Spirit tre",
-      "Spirit tree farming",
-      "Spirit tree locations",
-      "Spirit treee",
-      "Spirittree",
-      "Spiritual tree",
-      "Baum des Seins",
-      "Arbre spirituel",
-      "Árvore espiritual",
-      "Spirit Tree",
-      "Spriit tree",
-      "Spirit tree teleport",
-      "Spirit tree network",
-      "Grand tree teleport",
-      "Spirirt tree",
-      "Spirit tree location",
-      "Spirit tree rs3",
-      "Tree network",
-      "Tree transport",
-      "Spririt tree",
-      "The gnome tree",
-      "Spitit tree",
-      "Tree travel",
-      "Spirit tree prif",
-      "Spirit tree priff",
-      "Spirt trees",
-      "Spirtit tree",
-      "Teleport tree",
-      "Sirit tree",
-      "Apirit tree",
-      "Sprite tree",
-      "Spirit tree map",
-      "Spirrit tree"
-    ],
-    "members": true,
-    "quest": "",
-    "location": "Tree Gnome Stronghold",
-    "options": [],
-    "examine": "An ancient sentient tree."
-  },
-  {
     "id": 68974,
     "ids": [
       68974
@@ -281390,6 +283170,57 @@
     "members": true,
     "quest": "",
     "location": "Tree Gnome Village",
+    "options": [],
+    "examine": "An ancient sentient tree."
+  },
+  {
+    "id": 68973,
+    "ids": [
+      68973
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Spirit trees",
+      "Tree teleport",
+      "Sprit tree",
+      "Spirt tree",
+      "Spirit tre",
+      "Spirit tree farming",
+      "Spirit tree locations",
+      "Spirit treee",
+      "Spirittree",
+      "Spiritual tree",
+      "Baum des Seins",
+      "Arbre spirituel",
+      "Árvore espiritual",
+      "Spirit Tree",
+      "Spriit tree",
+      "Spirit tree teleport",
+      "Spirit tree network",
+      "Grand tree teleport",
+      "Spirirt tree",
+      "Spirit tree location",
+      "Spirit tree rs3",
+      "Tree network",
+      "Tree transport",
+      "Spririt tree",
+      "The gnome tree",
+      "Spitit tree",
+      "Tree travel",
+      "Spirit tree prif",
+      "Spirit tree priff",
+      "Spirt trees",
+      "Spirtit tree",
+      "Teleport tree",
+      "Sirit tree",
+      "Apirit tree",
+      "Sprite tree",
+      "Spirit tree map",
+      "Spirrit tree"
+    ],
+    "members": true,
+    "quest": "",
+    "location": "Tree Gnome Stronghold",
     "options": [],
     "examine": "An ancient sentient tree."
   },
@@ -282385,6 +284216,22 @@
     "examine": "Maybe it's apple flavoured?"
   },
   {
+    "id": 141233,
+    "ids": [
+      141233
+    ],
+    "name": "Spooky green torch",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Lime light."
+  },
+  {
     "id": 125739,
     "ids": [
       125739
@@ -282464,6 +284311,22 @@
     "examine": "Probably fine to drink..."
   },
   {
+    "id": 141234,
+    "ids": [
+      141234
+    ],
+    "name": "Spooky purple torch",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "Purple flames are probably safe."
+  },
+  {
     "id": 120908,
     "ids": [
       120908
@@ -282515,7 +284378,7 @@
     "ids": [
       141226
     ],
-    "name": "Spooky tombstone (rip)",
+    "name": "Spooky tombstone (RIP)",
     "aliases": [],
     "members": false,
     "quest": "No",
@@ -283386,7 +285249,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Amberfell, Marigold Farm, Wendlewick",
+    "location": "Various",
     "options": [
       "Examine"
     ],
@@ -283401,7 +285264,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Marigold Farm, Wendlewick",
+    "location": "Various",
     "options": [
       "Examine"
     ],
@@ -283416,7 +285279,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Amberfell, Marigold Farm, Wendlewick",
+    "location": "Various",
     "options": [
       "Examine"
     ],
@@ -283431,7 +285294,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Amberfell, Marigold Farm",
+    "location": "Various",
     "options": [
       "Examine"
     ],
@@ -285700,7 +287563,7 @@
     "aliases": [],
     "members": false,
     "quest": "None",
-    "location": "Lumbridge Church",
+    "location": "Lumbridge Church, Tutorial Island",
     "options": [
       "Examine"
     ],
@@ -292614,7 +294477,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "The smoke goes up to the gods."
   },
   {
     "id": 4119,
@@ -292782,7 +294645,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can make furniture here."
   },
   {
     "id": 24823,
@@ -292844,7 +294707,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "You can cook here."
   },
   {
     "id": 138270,
@@ -292860,7 +294723,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "The smoke goes up to the gods."
   },
   {
     "id": 18256,
@@ -297508,7 +299371,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "A wooden stool."
   },
   {
     "id": 138472,
@@ -298263,6 +300126,23 @@
     "examine": "An active Stormguard portal."
   },
   {
+    "id": 73770,
+    "ids": [
+      73770
+    ],
+    "name": "Story arcs diorama",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Admire",
+      "Move",
+      "Examine"
+    ],
+    "examine": "A diorama of your daring adventures across Gielinor. It looks as if more can be added to this in future adventures..."
+  },
+  {
     "id": 126529,
     "ids": [
       126529
@@ -298303,7 +300183,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Kitchen",
+    "location": "kitchen",
     "options": [],
     "examine": "You can build a stove here."
   },
@@ -300451,7 +302331,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Mansion of Death",
+    "location": "Death's mansion",
     "options": [],
     "examine": "In dire need of a tree surgeon."
   },
@@ -300931,7 +302811,21 @@
   {
     "id": 104771,
     "ids": [
-      104771,
+      104771
+    ],
+    "name": "Sun Tower",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Cyclosis",
+    "options": [
+      "Examine"
+    ],
+    "examine": "This is where the light and happy cyclopes catch some rays."
+  },
+  {
+    "id": 104772,
+    "ids": [
       104772
     ],
     "name": "Sun Tower",
@@ -300939,7 +302833,9 @@
     "members": true,
     "quest": "No",
     "location": "Cyclosis",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "Entrance to the temple of the sun."
   },
   {
@@ -301360,7 +303256,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A great big sunny flower."
   },
   {
     "id": 12228,
@@ -302546,7 +304442,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Not the safest of interior decorations."
   },
   {
     "id": 136830,
@@ -305589,7 +307485,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Kitchen",
+    "location": "kitchen",
     "options": [],
     "examine": "You can build a table here."
   },
@@ -307073,7 +308969,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A comfortable seat."
   },
   {
     "id": 138244,
@@ -307096,7 +308992,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A case for you to keep your armour in."
   },
   {
     "id": 138148,
@@ -307118,7 +309014,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Great for sleeping in."
   },
   {
     "id": 138124,
@@ -307134,7 +309030,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A teak dining bench."
   },
   {
     "id": 136860,
@@ -307205,7 +309101,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Holds books."
   },
   {
     "id": 18767,
@@ -307240,7 +309136,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A cape rack for you to hang your capes on."
   },
   {
     "id": 138085,
@@ -307256,7 +309152,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A comfortable seat."
   },
   {
     "id": 13287,
@@ -307323,10 +309219,11 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Read",
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "No little mouse to be seen."
   },
   {
     "id": 73723,
@@ -307381,7 +309278,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For writing on."
   },
   {
     "id": 13303,
@@ -307434,7 +309331,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing things."
   },
   {
     "id": 138155,
@@ -307455,7 +309352,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "To help you do your hair."
   },
   {
     "id": 138212,
@@ -307496,7 +309393,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A box for you to keep clothing."
   },
   {
     "id": 138546,
@@ -307582,7 +309479,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Great for sleeping in."
   },
   {
     "id": 138430,
@@ -307598,7 +309495,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138478,
@@ -307619,7 +309516,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 138467,
@@ -307726,7 +309623,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138453,
@@ -307804,6 +309701,22 @@
     "examine": "Shelves full of kitchen utensils."
   },
   {
+    "id": 142302,
+    "ids": [
+      142302
+    ],
+    "name": "Teak side table",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "For putting small things on."
+  },
+  {
     "id": 138429,
     "ids": [
       138429
@@ -307817,7 +309730,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138474,
@@ -307933,7 +309846,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A nice teak dining table."
   },
   {
     "id": 138219,
@@ -307998,7 +309911,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Stores holiday items."
   },
   {
     "id": 138239,
@@ -308017,7 +309930,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Stores your precious belongings."
   },
   {
     "id": 13814,
@@ -308375,7 +310288,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For storing clothes."
   },
   {
     "id": 102692,
@@ -308887,6 +310800,45 @@
       "Examine"
     ],
     "examine": "This leads to Telos, ready for you to challenge it!"
+  },
+  {
+    "id": 138929,
+    "ids": [
+      138929
+    ],
+    "name": "Telos' sword",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [],
+    "examine": "Once used to protect the Anima."
+  },
+  {
+    "id": 138942,
+    "ids": [
+      138942
+    ],
+    "name": "Telos' sword",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [],
+    "examine": "Once used to protect the Anima."
+  },
+  {
+    "id": 139522,
+    "ids": [
+      139522
+    ],
+    "name": "Telos' sword",
+    "aliases": [],
+    "members": true,
+    "quest": "",
+    "location": "Player-owned house",
+    "options": [],
+    "examine": "Once used to protect the Anima."
   },
   {
     "id": 137388,
@@ -309936,14 +311888,14 @@
     "aliases": [],
     "members": true,
     "quest": "No",
-    "location": "Player-owned house",
+    "location": "player-owned house",
     "options": [
       "Admire",
       "Take",
       "Move",
       "Examine"
     ],
-    "examine": "It's a good thing the sculptor made a smaller spare. Displaying the real thing would be way too big!"
+    "examine": "It's a good thing the sculptor made a smaller spare."
   },
   {
     "id": 138935,
@@ -309954,14 +311906,14 @@
     "aliases": [],
     "members": true,
     "quest": "No",
-    "location": "Player-owned house",
+    "location": "player-owned house",
     "options": [
       "Admire",
       "Take",
       "Move",
       "Examine"
     ],
-    "examine": "It's a good thing the sculptor made a smaller spare. Displaying the real thing would be way too big!"
+    "examine": "It's a good thing the sculptor made a smaller spare."
   },
   {
     "id": 129407,
@@ -310170,7 +312122,7 @@
     "quest": "The Needle Skips, Desperate Times, Desperate Measures",
     "location": "Kerapac's laboratory",
     "options": [],
-    "examine": "The elder artefact's new home."
+    "examine": "This elder artefact's new home."
   },
   {
     "id": 120998,
@@ -310788,16 +312740,18 @@
     "examine": "Looks dangerous."
   },
   {
-    "id": 73678,
+    "id": 141408,
     "ids": [
-      73678
+      141408
     ],
     "name": "Third-place podium",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Varrock Square",
-    "options": [],
+    "options": [
+      "Mount"
+    ],
     "examine": "A podium to celebrate those with impressive skills."
   },
   {
@@ -312014,7 +313968,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A modest pile of gold on display."
   },
   {
     "id": 93472,
@@ -315092,7 +317046,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -315107,7 +317061,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -315122,7 +317076,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -315137,7 +317091,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -315152,7 +317106,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -315167,7 +317121,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -315182,7 +317136,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -315197,7 +317151,7 @@
     "aliases": [],
     "members": true,
     "quest": "Deadliest Catch",
-    "location": "Northern Seas",
+    "location": "Northern Sea",
     "options": [
       "Examine"
     ],
@@ -319383,6 +321337,82 @@
     "examine": "One of the most common trees in Gielinor."
   },
   {
+    "id": 54778,
+    "ids": [
+      54778
+    ],
+    "name": "Tree",
+    "aliases": [
+      "Evergreen tree",
+      "Evergreen trees"
+    ],
+    "members": false,
+    "quest": "",
+    "location": "",
+    "options": [
+      "Chop down",
+      "Examine"
+    ],
+    "examine": "A hardy evergreen tree."
+  },
+  {
+    "id": 54787,
+    "ids": [
+      54787
+    ],
+    "name": "Tree",
+    "aliases": [
+      "Evergreen tree",
+      "Evergreen trees"
+    ],
+    "members": false,
+    "quest": "",
+    "location": "",
+    "options": [
+      "Chop down",
+      "Examine"
+    ],
+    "examine": "A hardy evergreen tree."
+  },
+  {
+    "id": 57934,
+    "ids": [
+      57934
+    ],
+    "name": "Tree",
+    "aliases": [
+      "Evergreen tree",
+      "Evergreen trees"
+    ],
+    "members": false,
+    "quest": "",
+    "location": "",
+    "options": [
+      "Chop down",
+      "Examine"
+    ],
+    "examine": "A hardy evergreen tree."
+  },
+  {
+    "id": 57964,
+    "ids": [
+      57964
+    ],
+    "name": "Tree",
+    "aliases": [
+      "Evergreen tree",
+      "Evergreen trees"
+    ],
+    "members": false,
+    "quest": "",
+    "location": "",
+    "options": [
+      "Chop down",
+      "Examine"
+    ],
+    "examine": "A hardy evergreen tree."
+  },
+  {
     "id": 17857,
     "ids": [
       17857,
@@ -323195,7 +325225,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "When one anchor simply won't do."
   },
   {
     "id": 125757,
@@ -324123,17 +326153,33 @@
     "examine": "The symbol of a unicorn is engraved on it."
   },
   {
+    "id": 101927,
+    "ids": [
+      101927
+    ],
+    "name": "Unicorn's head",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Canifis",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Alas poor unicorn, I knew him."
+  },
+  {
     "id": 903,
     "ids": [
-      903,
-      101927
+      903
     ],
     "name": "Unicorn's head",
     "aliases": [],
     "members": false,
     "quest": "No",
     "location": "Various",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "Alas poor unicorn, I knew him."
   },
   {
@@ -324146,7 +326192,9 @@
     "members": true,
     "quest": "The Fremennik Trials",
     "location": "Rellekka",
-    "options": [],
+    "options": [
+      "Study"
+    ],
     "examine": "Alas poor unicorn, I knew him well."
   },
   {
@@ -325530,7 +327578,7 @@
     "aliases": [
       "Varrock Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -325540,7 +327588,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Varrock."
   },
   {
     "id": 138293,
@@ -325551,7 +327599,7 @@
     "aliases": [
       "Varrock Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -325561,7 +327609,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Varrock."
   },
   {
     "id": 138301,
@@ -325572,7 +327620,7 @@
     "aliases": [
       "Varrock Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -325582,7 +327630,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to Varrock."
   },
   {
     "id": 13615,
@@ -325873,7 +327921,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Keeps thieves out."
   },
   {
     "id": 103261,
@@ -327675,7 +329723,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Heavy duty."
   },
   {
     "id": 138933,
@@ -327693,7 +329741,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Heavy duty."
   },
   {
     "id": 118255,
@@ -328757,7 +330805,7 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "It's a regular torch that has eaten one too many blue blubber jellyfish."
   },
   {
     "id": 115115,
@@ -330224,7 +332272,7 @@
     "aliases": [
       "Watchtower Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -330234,7 +332282,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to the Yanille watchtower."
   },
   {
     "id": 138298,
@@ -330245,7 +332293,7 @@
     "aliases": [
       "Watchtower Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -330255,7 +332303,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to the Yanille watchtower."
   },
   {
     "id": 138306,
@@ -330266,7 +332314,7 @@
     "aliases": [
       "Watchtower Portal"
     ],
-    "members": null,
+    "members": true,
     "quest": "",
     "location": "Player-owned house",
     "options": [
@@ -330276,7 +332324,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A gateway to the Yanille watchtower."
   },
   {
     "id": 43,
@@ -333455,24 +335503,6 @@
     "examine": "It doesn't look like water in there..."
   },
   {
-    "id": 32024,
-    "ids": [
-      32024
-    ],
-    "name": "Well",
-    "aliases": [
-      "Well (Underground Pass)",
-      "Well (Underground path, door)"
-    ],
-    "members": true,
-    "quest": "Underground Pass",
-    "location": "Underground Pass",
-    "options": [
-      "Climb-down"
-    ],
-    "examine": "A well of nastiness."
-  },
-  {
     "id": 5086,
     "ids": [
       5086
@@ -333952,6 +335982,42 @@
     "examine": "Well, a well constructed well..."
   },
   {
+    "id": 130194,
+    "ids": [
+      130194
+    ],
+    "name": "Well",
+    "aliases": [
+      "Well (Havenhythe)"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Wendlewick",
+    "options": [
+      "Fill",
+      "Examine"
+    ],
+    "examine": "Water you getting so pumped up over?"
+  },
+  {
+    "id": 131480,
+    "ids": [
+      131480
+    ],
+    "name": "Well",
+    "aliases": [
+      "Well (Havenhythe)"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Wendlewick",
+    "options": [
+      "Fill",
+      "Examine"
+    ],
+    "examine": "Water you getting so pumped up over?"
+  },
+  {
     "id": 136014,
     "ids": [
       136014
@@ -333961,7 +336027,7 @@
       "Well (Havenhythe)"
     ],
     "members": false,
-    "quest": "None",
+    "quest": "No",
     "location": "Wendlewick",
     "options": [
       "Fill",
@@ -334034,7 +336100,7 @@
     "aliases": [],
     "members": true,
     "quest": "No",
-    "location": "Amberfell",
+    "location": "Amberfell, Heathervein",
     "options": [
       "Fill",
       "Examine"
@@ -334083,11 +336149,29 @@
     ],
     "members": false,
     "quest": "No",
-    "location": "South of Grand Exchange (Varrock)",
+    "location": "South of Grand Exchange",
     "options": [
       "Open Bank"
     ],
     "examine": "Donate coins, items or Bonds for a worthy cause."
+  },
+  {
+    "id": 73764,
+    "ids": [
+      73764
+    ],
+    "name": "Well of Restoration",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "South of Grand Exchange",
+    "options": [
+      "Donate Items",
+      "Open Bank",
+      "View Donation List",
+      "Examine"
+    ],
+    "examine": "Donate your old MTX items in return for coins and rewards."
   },
   {
     "id": 127273,
@@ -334228,7 +336312,11 @@
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
-    "options": [],
+    "options": [
+      "Water",
+      "Inspect",
+      "Guide"
+    ],
     "examine": "Wendlewick Hop seeds have been planted in this farming patch."
   },
   {
@@ -334241,7 +336329,11 @@
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
-    "options": [],
+    "options": [
+      "Water",
+      "Inspect",
+      "Guide"
+    ],
     "examine": "Wendlewick Hops are growing in this farming patch."
   },
   {
@@ -334254,7 +336346,11 @@
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
-    "options": [],
+    "options": [
+      "Water",
+      "Inspect",
+      "Guide"
+    ],
     "examine": "Wendlewick Hops are growing in this farming patch."
   },
   {
@@ -334267,7 +336363,11 @@
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
-    "options": [],
+    "options": [
+      "Water",
+      "Inspect",
+      "Guide"
+    ],
     "examine": "Wendlewick Hops are growing in this farming patch."
   },
   {
@@ -334280,7 +336380,11 @@
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
-    "options": [],
+    "options": [
+      "Water",
+      "Inspect",
+      "Guide"
+    ],
     "examine": "Wendlewick Hops are growing in this farming patch."
   },
   {
@@ -334313,10 +336417,28 @@
       "Wendlewick loadstone"
     ],
     "members": false,
+    "quest": "No",
+    "location": "Wendlewick",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Destination for the Home Teleport spell to Wendlewick."
+  },
+  {
+    "id": 136457,
+    "ids": [
+      136457
+    ],
+    "name": "Wendlewick lodestone",
+    "aliases": [
+      "Lodestone hotspot",
+      "Havenhythe lodestone",
+      "Wendlewick loadstone"
+    ],
+    "members": false,
     "quest": "Visions of Havenhythe",
     "location": "Wendlewick",
     "options": [
-      "Info",
       "Examine"
     ],
     "examine": "Destination for the Home Teleport spell to Wendlewick."
@@ -334757,7 +336879,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Marigold Farm, Wendlewick",
+    "location": "Harvest Hollow, Marigold Farm, Wendlewick, Zanaris shed",
     "options": [
       "Examine"
     ],
@@ -337676,21 +339798,6 @@
     "examine": "A woad plant is growing in this patch."
   },
   {
-    "id": 7923,
-    "ids": [
-      7923
-    ],
-    "name": "Woad plant",
-    "aliases": [
-      "Diseased woad plant"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Flower patch",
-    "options": [],
-    "examine": "A fully grown woad plant."
-  },
-  {
     "id": 140658,
     "ids": [
       140658,
@@ -338304,7 +340411,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Great for sleeping in."
   },
   {
     "id": 13300,
@@ -338739,7 +340846,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 28645,
@@ -338907,7 +341014,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 138110,
@@ -338977,6 +341084,22 @@
     "examine": "Shelves full of kitchen utensils."
   },
   {
+    "id": 142300,
+    "ids": [
+      142300
+    ],
+    "name": "Wooden side table",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Player-owned house",
+    "options": [
+      "Move",
+      "Examine"
+    ],
+    "examine": "For putting small things on."
+  },
+  {
     "id": 138096,
     "ids": [
       138096
@@ -338990,7 +341113,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "For putting things on."
   },
   {
     "id": 13293,
@@ -339025,7 +341148,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A basic wooden dining table."
   },
   {
     "id": 13577,
@@ -340250,7 +342373,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Mansion of Death",
+    "location": "Death's mansion",
     "options": [],
     "examine": "I wouldn't expect anything less from Grim's garden."
   },
@@ -342620,10 +344743,12 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Pray",
+      "Offer",
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "An altar dedicated to Zamorak."
   },
   {
     "id": 26286,
@@ -342970,10 +345095,13 @@
     "quest": "No",
     "location": "Player-owned house",
     "options": [
+      "Pray",
+      "Offer",
+      "Switch",
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "An altar dedicated to Zaros."
   },
   {
     "id": 138515,
@@ -342999,8 +345127,8 @@
     "name": "Zarosian helmet",
     "aliases": [],
     "members": true,
-    "quest": "City of Senntisten",
-    "location": "Senntisten",
+    "quest": "No",
+    "location": "Nodon Front",
     "options": [],
     "examine": "Someone's walking around without head protection!"
   },
@@ -343468,7 +345596,7 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Mansion of Death",
+    "location": "Death's mansion",
     "options": [],
     "examine": "One of death's buddies, perhaps? Or maybe his Mrs Reaper? Oh dear."
   },

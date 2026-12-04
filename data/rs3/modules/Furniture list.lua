@@ -318,6 +318,12 @@ local function get_table_top()
 
     ret:tag('tr')
         :th {
+            'Show/hide table',
+            attr = { colspan = '7' }
+        }
+    	:done()
+    	:tag('tr')  
+        :th {
             'Furniture',
             attr = { colspan = '2' }
         }

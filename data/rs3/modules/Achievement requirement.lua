@@ -1,5 +1,6 @@
 local p = {}
 
+local getArgs = require("Module:Arguments").getArgs;
 local yesno = require('Module:Yesno')
 local arr_insert = require('Module:Array').insert
 local has_content = require('Module:Paramtest').has_content
@@ -111,7 +112,7 @@ end
 
 local function query_achievement(cheevo)
 	local query = bucket("achievement")
-		.select('page_name', 'name', 'icon')
+		.select('page_name', 'name', 'icon', 'id')
 		.where(bucket.Or({ 'page_name', cheevo }, { 'name', cheevo }))
 
 	local bucketdata = query.run()
@@ -132,6 +133,7 @@ local function achievement_unit(cheevo, partial, notes)
 		type = 'achievement',
 		name = achievement.name,
 		page_name = achievement.page_name,
+		id = achievement.id,
 		icon = achievement.icon,
 		partial = partial,
 		notes = has_content(notes) and mw.text.trim(notes) or nil
@@ -588,6 +590,7 @@ local function display_requirement_content(unit)
 		local content = mw.html.create('span')
 			:addClass('achievement-req-achievement')
 			:attr('data-achievement', unit.name)
+			:attr('data-achievementid', unit.id)
 			:wikitext(link)
 
 		if unit.partial or unit.notes then
@@ -670,7 +673,7 @@ local function should_qc_active_for_content(unit)
 	elseif unit.type == 'quest' then
 		return true
 	elseif unit.type == 'achievement' then
-		return false
+		return true
 	elseif unit.type == 'intangible' then
 		return false
 	elseif unit.type == 'error' then
@@ -701,6 +704,46 @@ function p.should_qc_active(arg)
 	else
 		return should_qc_active_for_content(arg)
 	end
+end
+
+function p.format_requirements(frame)
+	local args = getArgs(frame);
+	return p._format_requirements(args[1])
+end
+
+-- see [[Module:Infobox Achievement#requirements_arg]]
+local function parse_requirements(arg)
+	if not has_content(arg) then
+		return nil;
+	end
+
+	arg = string.gsub(mw.text.trim(arg), ' +', ' ');
+	local req = arg:lower()
+	if req == 'no' or req == 'none' or req == '* none' then
+		return nil;
+	end
+
+	return p._get_units_from_string(arg);
+end
+
+function p._format_requirements(reqs)
+	local req = parse_requirements(reqs);
+
+	local req_type = type(req);
+	if (req_type ~= "table") then
+		-- 'None' or something else
+		return req;
+	end
+
+	local ret
+	if (req_type ~= "table") then
+		ret = mw.html.create();
+		ret:tag('ul'):tag('li'):wikitext('None');
+	else
+		ret = p.display_top_level_requirement(req);
+	end
+
+	return ret;
 end
 
 return p

@@ -191,6 +191,11 @@ local p = {
 	['Cosmetic chest'] = { 'N/A', 'Cosmetic chest.png' },
 	['Small dwarven toolbox'] = { 'N/A', 'Small dwarven toolbox.png' },
 	['Large dwarven toolbox'] = { 'N/A', 'Large dwarven toolbox.png' },
+	['Tiny portable skilling pack'] = { 'N/A', 'Tiny portable skilling pack.png' },
+	['Small portable skilling pack'] = { 'N/A', 'Small portable skilling pack.png' },
+	['Medium portable skilling pack'] = { 'N/A', 'Medium portable skilling pack.png' },
+	['Large portable skilling pack'] = { 'N/A', 'Large portable skilling pack.png' },
+	['Huge portable skilling pack'] = { 'N/A', 'Huge portable skilling pack.png' },
 	-- Events
 	['Ancient relic (Smashing Relics)'] = { 'N/A', 'Ancient relic (Smashing Relics).png' },
 	['Small parcel'] = { 'N/A', 'Small parcel.png' },
@@ -332,6 +337,7 @@ local p = {
 	['Box of stroopwafels'] = { 'N/A', 'Box of stroopwafels.png' },
 	['Bursting trick or treat bag'] = { 'N/A', 'Bursting trick or treat bag.png' },
 	['Bursting trick or treat bag#Ironman Mode'] = { 'N/A', 'Bursting trick or treat bag.png' },
+	['Anniversary Celebration Pack item box'] = { 'N/A', 'Anniversary Celebration Pack item box.png' },
 	-- Impling jars
 	['Baby impling jar'] = { 'N/A', 'Baby impling jar.png' },
 	['Young impling jar'] = { 'N/A', 'Young impling jar.png' },

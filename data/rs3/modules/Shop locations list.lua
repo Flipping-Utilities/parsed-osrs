@@ -582,7 +582,7 @@ local function convertStoreLine(idx, itemName, storeLine, itemIsMembers)
     }
 end
 
-function p.makeTable(item, shops, historical, vers, header)
+function p.makeTable(item, shops, historical, vers, header, collapse)
     local res = mw.html.create()
     local restbl = res:tag('table')
     if header then
@@ -594,6 +594,10 @@ function p.makeTable(item, shops, historical, vers, header)
     else
         restbl:addClass('wikitable sortable autosort=1-a align-center-3 align-right-4 align-right-5 align-center-6 sticky-header')
     end
+    
+    if collapse then
+        restbl:addClass('mw-collapsible mw-collapsed')
+	end
 
     -- Header Row
     local headerRow = restbl:tag('tr')
@@ -781,7 +785,7 @@ function p.main(frame)
         end
 
         if #shopsHistorical > 0 then
-            local historicalTbl, historicalHasRefs = p.makeTable(cleanedName, shopsHistorical, historical, '1h', 'Historical stocks in the shops')
+            local historicalTbl, historicalHasRefs = p.makeTable(cleanedName, shopsHistorical, historical, '1h', 'Historical stocks in the shops', true)
             content = content .. historicalTbl .. getHistoricalNote(cleanedName)
             hasRefs = hasRefs or historicalHasRefs
         end

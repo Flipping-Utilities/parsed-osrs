@@ -15,9 +15,6 @@ function p.main(frame)
 	local ret = mw.html.create('tr')
 		:css('text-align', 'center')
 	
-	-- Title
-	ret:tag('td')
-	
 	-- Location
 	ret:tag('td')
 		:wikitext(args.location)
@@ -29,10 +26,6 @@ function p.main(frame)
 	-- Tags
 	ret:tag('td')
 		:wikitext(args.tags)
-	
-	-- League Region
-	ret:tag('td')
-		:wikitext(args.leagueRegion)
 	
 	-- Author
 	ret:tag('td')

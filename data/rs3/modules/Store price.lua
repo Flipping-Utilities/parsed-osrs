@@ -26,9 +26,8 @@ end
 function p._main(item, store, img)
 	-- Bucket
 	local b = bucket('storeline')
-		.select('page_name_sub', 'store_sell_price', 'store_currency')
+		.select('page_name_sub', 'store_sell_price', 'store_currency', 'is_historical')
 		.where('sold_item', item)
-		.limit(1)
 		
 	if store and store ~= '' then
 		b.where('page_name_sub', store)
@@ -43,9 +42,17 @@ function p._main(item, store, img)
 		end
 	end
 	
-	local price = data[1]['store_sell_price']
-	local curr = data[1]['store_currency'][1]
-	local pstore = data[1]['page_name_sub']
+	local selected = data[1]
+	for _, d in ipairs(data) do
+		if not d['is_historical'] then
+			selected = d
+			break
+		end
+	end
+	
+	local price = selected['store_sell_price']
+	local curr = selected['store_currency'][1]
+	local pstore = selected['page_name_sub']
 	
 	if not tonumber(price, 10) then
 		error('The price "' .. price .. '" found is not a number', 0)

@@ -10,6 +10,8 @@ local yesno = require('Module:Yesno')
 local paramtest = require('Module:Paramtest')
 local cleanimg = require('Module:Clean image').clean
 local infobox = require('Module:Infobox')
+local isDefined = infobox.isDefined
+
 
 local imgarg, imgback, txtarg, sizearg, sizedisp, examinearg, optionarg, optionbucket, maparg, mapdisp, mapmarkerarg
 local restrictionarg, restrsurfarg, iddisp, idbucket, addcategories, mainiddisp, image_bucket, leaguesArg
@@ -54,8 +56,8 @@ function p.main(frame)
         { name = 'length',             func = { name = sizearg, params = { 'length' }, flag = 'p' } },
         { name = 'size',               func = { name = sizedisp, params = { 'width', 'length' }, flag = 'p' } },
         { name = 'location',           func = { name = txtarg, params = { 'location' }, flag = 'd' } },
-        { name = 'leagueRegion', func = leaguesArg },
-		{ name = 'leagueRegion_raw', func = { name = 'has_content', params = { 'leagueRegion' }, flag = 'p' } },
+        { name = 'leagueRegion',       func = leaguesArg },
+		{ name = 'leagueRegion_raw',   func = { name = 'has_content', params = { 'leagueRegion' }, flag = 'p' } },
         { name = 'examine',            func = { name = examinearg, params = { 'examine' }, flag = { 'd' } } },
         { name = 'options',            func = { name = optionarg, params = { 'options', 'actions', 'examine' }, flag = 'd' } },
         { name = 'options_bucket',     func = { name = optionbucket, params = { 'options', 'actions', 'examine' }, flag = { 'p', 'p', 'd' } },                                    dupes = true },
@@ -64,7 +66,9 @@ function p.main(frame)
         { name = 'map_marker',         func = { name = mapmarkerarg, params = { 'marker' }, flag = { 'd' } } },
         { name = 'restriction',        func = restrictionarg },
         { name = 'restrictionsurface', func = { name = restrsurfarg, params = { 'restriction', 'restriction', 'quest' }, flag = { 'd', 'p', 'd' } } },
-        { name = 'id',                 func = { name = mainiddisp, params = { 'id', 'histid' }, flag = 'p' } },
+		{ name = 'configname',         func = { name = configname_disp, params = { 'configname' } } },
+		{ name = 'configname_raw',     func = { name = 'has_content', params = { 'configname' }, flag = 'p' } },
+		{ name = 'id',                 func = { name = mainiddisp, params = { 'id', 'histid' }, flag = 'p' } },
         { name = 'npcid',              func = { name = iddisp, params = { 'npcid' }, flag = 'p' } },
         { name = 'histid',             func = { name = iddisp, params = { 'histid' }, flag = 'p' } },
         { name = 'id_bucket',          func = { name = idbucket, params = { 'id' }, flag = 'p' },                                                                                 dupes = true },
@@ -89,6 +93,7 @@ function p.main(frame)
         restriction = 'location_restriction',
         options_bucket = 'options',
         examine = 'examine',
+        configname_raw = 'configname',
         leagueRegion_raw = 'league_region'
     })
     ret:useBucket('npc_id', {
@@ -224,6 +229,12 @@ function p.main(frame)
         { tag = 'th', content = 'Advanced data', class = 'infobox-subheader', colspan = '20' },
         meta = { addClass = 'advanced-data' } }
         :pad(20, 'advanced-data')
+        
+    ret:addRow {
+		{ tag = 'th', content = 'Config name', colspan = '8' },
+		{ tag = 'argd', content = 'configname', colspan = '12' },
+		meta = { addClass = 'advanced-data' },
+	}
 
     local has_id = ret:paramGrep('id', function(x) return string.lower(x or 'none') ~= 'none' end)
     if has_id then
@@ -552,6 +563,14 @@ function idbucket(id)
     return nil
 end
 
+function configname_disp(name)
+	if not isDefined(name) then
+		return nil
+	end
+	
+	return string.gsub(name, "_", "_<wbr>")
+end
+
 -- Categories
 function addcategories(args, catargs)
     local ret = {}
@@ -668,6 +687,7 @@ function addcategories(args, catargs)
             examine = 'Needs scenery examine added',
             map = 'Needs map',
             location = 'Needs location',
+            configname = 'Needs scenery config name',
         },
     }
 

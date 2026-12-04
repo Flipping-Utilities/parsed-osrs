@@ -105,9 +105,14 @@ function p.main(frame)
 		{ name = 'grants emote', func = yes_only },
 		{ name = 'grants cosmetic override', func = yes_only },
 		{ name = 'grants xp lamp', func = yes_only },
+		{ name = 'grants pet', func = yes_only },
 
 		{ name = 'image', func = { name = img_arg, params = { 'image', 'combat mastery' }, flag = 'd' } },
 		{ name = 'image disp', func = { name = img_disp, params = { 'image' }, flag = 'd' } },
+		
+		{ name = 'configname', func = { name = configname_disp, params = { 'configname' } } },
+		{ name = 'configname_raw', func = { name = 'has_content', params = { 'configname' }, flag = 'p' } },
+		
 		{ name = 'id', func = { name = iddisp, params = { 'id' }, flag = 'p' } },
 		{ name = 'achievementlink', func = { name = achievementlink, params = { 'id' } } },
 		{ name = 'bucketarg', func = { name = bucketarg, params = {
@@ -116,7 +121,7 @@ function p.main(frame)
 			'difficulty', 'storymode', 'ironmanrestricted',
 			'mqc', 'comp', 'trimmed',
 			'milestone', 'score', 'combat mastery bucket', 'combat score', 'hidden type', 'active',
-			'id', 'graceperiod', 'gracestart',
+			'id', 'configname_raw', 'graceperiod', 'gracestart',
 		}, flag = 'd' } },
 	}
 
@@ -131,6 +136,7 @@ function p.main(frame)
 		score = 'runescore',
 		bucketarg = 'json',
 		id = 'id',
+		configname_raw = 'configname',
 		leagueRegion_raw = 'league_region',
 	})
 
@@ -161,7 +167,7 @@ function p.main(frame)
 
 	-- PARAMETER: name
 	ret:addRow {
-		{ tag = 'argh', content = 'name', class = 'infobox-header', colspan = full_width },
+		{ tag = 'argh', content = 'name', class = 'infobox-header', colspan = full_width, attr = { ['data-achievementid'] = tonumber(ret:param('id')) } },
 	}
 
 	ret:pad(full_width)
@@ -333,6 +339,13 @@ function p.main(frame)
 		meta = { addClass = 'advanced-data' },
 	}
 	ret:pad(full_width, 'advanced-data')
+	
+	ret:addRow {
+		{ tag = 'th', content = 'Config name', colspan = left_width },
+		{ tag = 'argd', content = 'configname', colspan = right_width },
+		meta = { addClass = 'advanced-data' },
+	}
+	
 	local has_id = ret:paramGrep('id', function(x) return string.lower(x or 'none') ~= 'none' end)
 	if has_id then
 		ret:addRow {
@@ -653,6 +666,14 @@ function requirements_disp(req, ironman_req, cgim_req)
 	return { content = tostring(ret), class = shouldQcActive and 'qc-active' or '' }
 end
 
+function configname_disp(name)
+	if not isDefined(name) then
+		return nil
+	end
+	
+	return string.gsub(name, "_", "_<wbr>")
+end
+
 function gather_requirement_name(ret, arg)
 	if arg.type == 'skill' then
 		table.insert(ret.skill, arg.name)
@@ -739,7 +760,7 @@ function bucketarg(
 	difficulty, storymode, ironmanrestricted,
 	mqc, comp, trimmed,
 	milestone, score, combat_mastery, combat_score, hidden_type, active,
-	id, graceperiod, gracestart)
+	id, configname_raw, graceperiod, gracestart)
 	local toJSON = {
 		['name'] = name,
 		['name plain'] = nosic(name),
@@ -762,6 +783,7 @@ function bucketarg(
 		['hidden type'] = hidden_type,
 		['active'] = active,
 		['id'] = id,
+		['configname'] = configname_raw,
 		['graceperiod'] = graceperiod,
 		['gracestart'] = gracestart,
 	}
@@ -856,6 +878,7 @@ function addcategories(args, catargs)
 			id = 'Achievements without ID',
 			score = 'Achievements without score',
 			requirements = 'Achievements with unknown requirements',
+			configname = 'Needs achievement config name',
 		},
 		['true'] = {
 			storymode = 'Achievements that can be done in story mode',
@@ -870,6 +893,7 @@ function addcategories(args, catargs)
 			['grants emote'] = 'Achievements that grant emotes',
 			['grants cosmetic override'] = 'Achievements that grant cosmetic overrides',
 			['grants xp lamp'] = 'Achievements that grant XP lamps',
+			['grants pet'] = 'Achievements that grant pets',
 			['ironmanrestricted'] = 'Achievements that cannot be completed by ironmen',
 		},
 		['false'] = {

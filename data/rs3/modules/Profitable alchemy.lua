@@ -42,7 +42,16 @@ function p.makeTable(data, options)
 	tr_h:tag('th'):wikitext('&nbsp;'):addClass('unsortable'):done()
 		:tag('th'):wikitext('Item'):done()
 		:tag('th'):wikitext('GE price'):done()
-		:tag('th'):wikitext(options.alch_type.is_gen_store and 'Store price' or '[['..(options.alch_type.is_low_alch and 'Low' or 'High')..' Alch]]'):done()
+	
+	local alch_tag
+	if options.alch_type.is_gen_store then
+		alch_tag = 'Store price'
+	elseif options.alch_type.is_low_alch then 
+		alch_tag = '[[Low Level Alchemy|Low Alch]]'
+	else
+		alch_tag = '[[High Level Alchemy|High Alch]]'
+	end
+	tr_h:tag('th'):wikitext(alch_tag):done()
 		:tag('th'):wikitext('Profit'):done()
 		:tag('th'):wikitext('[[wikipedia:Return on investment|ROI%]]'):done()
 		:tag('th'):wikitext('[[Grand Exchange#Trade restrictions|Limit]]'):done()
@@ -96,7 +105,6 @@ function p.makeTable(data, options)
 			memb_str = '?'
 		end
 		
-		
 		tr	:tag('td'):wikitext(string.format('[[File:%s.png|link=%s]]', item, item)):done()
 			:tag('td'):wikitext(string.format('[[%s]]', item)):attr('data-sort-value', item):done()
 			:tag('td'):wikitext(fnum(price)):attr('data-sort-value', price):done()
@@ -149,8 +157,8 @@ local alch_type_map = {
 	['fire staff'] = {0, txt='with a fire staff', cost=natureRune, per_num=1200, lim_adjust=true},
 	['no staff'] = {-2, txt='without a staff', cost=natureRune+5*fireRune, per_num=1200, lim_adjust=true},
 	['nature staff'] = {-1, txt='with a nature staff', cost=natureRune*0.9+5*fireRune, per_num=1200, lim_adjust=true},
-	['alchemiser machine'] = {1, txt='with an alchemiser machine', cost=natureRune+5*fireRune+divineChargeEach*5.6, per_num=32, is_machine=true, hide_membs=true},
-	['alchemiser mk. ii machine'] = {2, txt='with an alchemiser mk. II machine', cost=natureRune+divineChargeEach*6, per_num=100, is_machine=true, hide_membs=true}
+	['alchemiser machine'] = {1, txt='with an alchemiser machine', cost=natureRune+5*fireRune+divineChargeEach*8.1, per_num=32, is_machine=true, hide_membs=true},
+	['alchemiser mk. ii machine'] = {2, txt='with an alchemiser mk. II machine', cost=natureRune+divineChargeEach*10, per_num=60, is_machine=true, hide_membs=true}
 }
 
 function p._main(args)

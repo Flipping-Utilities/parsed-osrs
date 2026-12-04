@@ -1173,7 +1173,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -5910,6 +5910,58 @@
     "leagueRegion": "No"
   },
   {
+    "id": 16634,
+    "name": "Archie",
+    "aliases": [
+      "Cole",
+      "Mimi",
+      "Xari",
+      "Chubbles",
+      "Dork",
+      "Ocellus pet",
+      "Orion pet",
+      "Tfa pet",
+      "Fractured archive pet"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Your protector."
+  },
+  {
+    "id": 16658,
+    "name": "Archive Guardian",
+    "aliases": [
+      "Dungeon guardian",
+      "Archie",
+      "Archivist",
+      "Archive gaurdian",
+      "Archive guardina",
+      "Archive guaridan",
+      "Archived guardian",
+      "Archieve guardian",
+      "Fractured guardian",
+      "Archival guardian",
+      "Guardian archive"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "And now the watch is ended.",
+    "position": {
+      "x": 4127,
+      "y": 5599
+    }
+  },
+  {
     "id": 11432,
     "name": "Archmage Sedridor",
     "aliases": [
@@ -5932,7 +5984,7 @@
     "members": false,
     "race": "Human",
     "location": "Wizards' Tower",
-    "quest": "* Rune Mysteries * Temple of the Eye",
+    "quest": "* Rune Mysteries * Temple of the Eye * Rag and Bone Man III",
     "gender": "Male",
     "options": [
       "Talk-to",
@@ -6373,6 +6425,22 @@
       "x": 3340,
       "y": 2965
     }
+  },
+  {
+    "id": 16696,
+    "name": "Armacus Selles",
+    "aliases": [
+      "Armacus"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "Male",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "A high ranking Guardian of Armadyl."
   },
   {
     "id": 1088,
@@ -6823,29 +6891,6 @@
     }
   },
   {
-    "id": 8665,
-    "name": "Arthur the Clue Hunter",
-    "aliases": [
-      "Arthur the clue hunter",
-      "Clue tutor",
-      "Arthur the Clue Hunter"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Lumbridge",
-    "quest": "",
-    "gender": "Male",
-    "options": [
-      "Talk-to"
-    ],
-    "examine": "A man who likes to talk about clue scrolls.",
-    "leagueRegion": "Misthalin",
-    "position": {
-      "x": 3230,
-      "y": 3238
-    }
-  },
-  {
     "id": 13342,
     "name": "Artima",
     "aliases": [],
@@ -6883,6 +6928,27 @@
     "position": {
       "x": 3441,
       "y": 2902
+    }
+  },
+  {
+    "id": 16424,
+    "name": "Artsi",
+    "aliases": [
+      "Samoyed (Dog)",
+      "Artsi"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Fluffiness on another level.",
+    "position": {
+      "x": 2795,
+      "y": 3095
     }
   },
   {
@@ -10195,7 +10261,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -13881,35 +13947,13 @@
     ],
     "members": true,
     "race": "Dog",
-    "location": "Northeast of Relleka",
+    "location": "North-east of Relleka",
     "quest": "",
     "gender": "",
     "options": [
       "Rescue"
     ],
     "examine": "Enjoying the cold weather.",
-    "position": {
-      "x": 2710,
-      "y": 3700
-    }
-  },
-  {
-    "id": 16426,
-    "name": "Bernese Mountain Dog",
-    "aliases": [
-      "Bernese mountain dog (wandering)",
-      "Bernese Mountain Dog (Wandering)",
-      "Timber"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "His boof is mighty.",
     "position": {
       "x": 2710,
       "y": 3700
@@ -14542,14 +14586,14 @@
     "leagueRegion": "Fremennik"
   },
   {
-    "id": 16880,
+    "id": 16881,
     "name": "Black Honey Buzzard",
     "aliases": [
       "Black honey buzzard"
     ],
     "members": true,
     "race": "",
-    "location": "North west of Exam Centre",
+    "location": "Bea's farm",
     "quest": "",
     "gender": "",
     "options": [],
@@ -15758,7 +15802,7 @@
     "members": true,
     "race": "",
     "location": "Silvarea",
-    "quest": "* Rag and Bone Man I * Rag and Bone Man II * Bone Voyage",
+    "quest": "* Rag and Bone Man I * Rag and Bone Man II * Rag and Bone Man III * Bone Voyage",
     "gender": "",
     "options": [
       "None"
@@ -15841,26 +15885,6 @@
       "Rescue"
     ],
     "examine": "Wonder where the shepard has gotten to.",
-    "position": {
-      "x": 2920,
-      "y": 3300
-    }
-  },
-  {
-    "id": 16418,
-    "name": "Border Collie",
-    "aliases": [
-      "Victor (dog)"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "He loves a good ear scratch.",
     "position": {
       "x": 2920,
       "y": 3300
@@ -17432,7 +17456,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -17454,7 +17478,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -17766,9 +17790,11 @@
     "members": true,
     "race": "Human",
     "location": "Rellekka Longhall Bar",
-    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles",
+    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles * The Graveyard",
     "gender": "Male",
-    "options": [],
+    "options": [
+      "Talk-to"
+    ],
     "examine": "The Fremennik tribe's chieftain.",
     "leagueRegion": "Fremennik",
     "position": {
@@ -17791,7 +17817,7 @@
     "members": true,
     "race": "Human",
     "location": "Rellekka Longhall Bar",
-    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles",
+    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles * The Graveyard",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -17818,7 +17844,7 @@
     "members": true,
     "race": "Human",
     "location": "Rellekka Longhall Bar",
-    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles",
+    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles * The Graveyard",
     "gender": "Male",
     "options": [],
     "examine": "The Fremennik tribe's chieftain.",
@@ -17843,7 +17869,7 @@
     "members": true,
     "race": "Human",
     "location": "Rellekka Longhall Bar",
-    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles",
+    "quest": "*The Fremennik Trials * Mountain Daughter * Lunar Diplomacy * Dragon Slayer II * The Fremennik Exiles * The Graveyard",
     "gender": "Male",
     "options": [],
     "examine": "The Fremennik tribe's chieftain.",
@@ -21098,7 +21124,7 @@
     ],
     "members": true,
     "race": "",
-    "location": "Locus Oasis, Hunter Guild",
+    "location": "Locus Oasis, Hunter Guild, Kastori",
     "quest": "",
     "gender": "",
     "options": [
@@ -22746,6 +22772,18 @@
       "x": 2565,
       "y": 2244
     }
+  },
+  {
+    "id": 16649,
+    "name": "Cauldron",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Bubble bubble."
   },
   {
     "id": 482,
@@ -24434,7 +24472,7 @@
     "id": 16487,
     "name": "Chase",
     "aliases": [],
-    "members": true,
+    "members": false,
     "race": "Human",
     "location": "South-West of Edgeville Monastery",
     "quest": "A Ruff Situation",
@@ -24818,26 +24856,6 @@
       "Rescue"
     ],
     "examine": "Enjoying some nice sunbathing.",
-    "position": {
-      "x": 3507,
-      "y": 3050
-    }
-  },
-  {
-    "id": 16416,
-    "name": "Chihuahua",
-    "aliases": [
-      "Leo (dog)"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "Spicy.",
     "position": {
       "x": 3507,
       "y": 3050
@@ -26038,6 +26056,28 @@
       "x": 3044,
       "y": 2722
     }
+  },
+  {
+    "id": 16635,
+    "name": "Chubbles",
+    "aliases": [
+      "Cole",
+      "Mimi",
+      "Xari",
+      "Chubbles",
+      "Dork",
+      "Ocellus pet",
+      "Orion pet",
+      "Tfa pet",
+      "Fractured archive pet"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "A gelatinous nightmare that will dissolve anyone or anything that stands in its way."
   },
   {
     "id": 3303,
@@ -28663,6 +28703,28 @@
     }
   },
   {
+    "id": 16636,
+    "name": "Cole",
+    "aliases": [
+      "Cole",
+      "Mimi",
+      "Xari",
+      "Chubbles",
+      "Dork",
+      "Ocellus pet",
+      "Orion pet",
+      "Tfa pet",
+      "Fractured archive pet"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "He's not a wizard."
+  },
+  {
     "id": 8377,
     "name": "Collapsing Pillar",
     "aliases": [
@@ -28853,7 +28915,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -31822,8 +31884,8 @@
     "examine": "Human is his specialty.",
     "leagueRegion": "Asgarnia",
     "position": {
-      "x": 2909,
-      "y": 10088
+      "x": 2842,
+      "y": 10056
     }
   },
   {
@@ -31839,8 +31901,8 @@
     "examine": "Human is his specialty.",
     "leagueRegion": "Asgarnia",
     "position": {
-      "x": 2909,
-      "y": 10088
+      "x": 2842,
+      "y": 10056
     }
   },
   {
@@ -31856,8 +31918,8 @@
     "examine": "Human is his specialty.",
     "leagueRegion": "Asgarnia",
     "position": {
-      "x": 2909,
-      "y": 10088
+      "x": 2842,
+      "y": 10056
     }
   },
   {
@@ -32016,27 +32078,6 @@
       "Rescue"
     ],
     "examine": "Such a long fella.",
-    "position": {
-      "x": 2613,
-      "y": 3316
-    }
-  },
-  {
-    "id": 16420,
-    "name": "Corgi",
-    "aliases": [
-      "Wandering corgi",
-      "Loot (dog)"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "Down to earth.",
     "position": {
       "x": 2613,
       "y": 3316
@@ -33178,7 +33219,7 @@
       "Crimsom swift"
     ],
     "members": true,
-    "race": "",
+    "race": "Bird",
     "location": "Varies",
     "quest": "",
     "gender": "",
@@ -35192,7 +35233,11 @@
     "location": "Death's Office",
     "quest": "",
     "gender": "Male",
-    "options": [],
+    "options": [
+      "Talk-to",
+      "Collect",
+      "Shop"
+    ],
     "examine": "Death, the inexorable, comes to us all. When he's not doing that, he sits here.",
     "leagueRegion": "No",
     "position": {
@@ -35616,6 +35661,18 @@
     ],
     "examine": "Larva of pure evil.",
     "leagueRegion": "Varlamore"
+  },
+  {
+    "id": 16651,
+    "name": "Demonic rift",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Spewing forth demonic creatures."
   },
   {
     "id": 5255,
@@ -36376,6 +36433,21 @@
     }
   },
   {
+    "id": 16888,
+    "name": "Dishop Dennis",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "South east of Farming Guild",
+    "quest": "A New Leaf",
+    "gender": "Male",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "Eats his food in diagonal lines across his plate, whilst contemplating the divinity of its deliciousness.",
+    "leagueRegion": "Kourend"
+  },
+  {
     "id": 7013,
     "name": "Dobwinkle",
     "aliases": [],
@@ -36643,6 +36715,22 @@
     ],
     "examine": "Maybe it's not that scary after all.",
     "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 16941,
+    "name": "Dolly",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "Prison of Ræun",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Some friendships last beyond a lifetime.",
+    "position": {
+      "x": 2732,
+      "y": 10576
+    }
   },
   {
     "id": 15235,
@@ -36987,7 +37075,7 @@
     "options": [
       "Talk-to",
       "Toggle warnings",
-      "Remove PvP Protection"
+      "Remove-protection"
     ],
     "examine": "Cheerful, helpful and optimistic, I'll bet.",
     "leagueRegion": "Misthalin",
@@ -37141,6 +37229,28 @@
       "x": 3079,
       "y": 3492
     }
+  },
+  {
+    "id": 16639,
+    "name": "Dork",
+    "aliases": [
+      "Cole",
+      "Mimi",
+      "Xari",
+      "Chubbles",
+      "Dork",
+      "Ocellus pet",
+      "Orion pet",
+      "Tfa pet",
+      "Fractured archive pet"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Most intelligent ork."
   },
   {
     "id": 3629,
@@ -38026,10 +38136,12 @@
     "aliases": [],
     "members": true,
     "race": "Human",
-    "location": "",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
+    "gender": "Male",
+    "options": [
+      "None"
+    ],
     "examine": "Loves nature. And is willing to fight to defend it"
   },
   {
@@ -38038,10 +38150,12 @@
     "aliases": [],
     "members": true,
     "race": "Human",
-    "location": "",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
+    "gender": "Female",
+    "options": [
+      "None"
+    ],
     "examine": "Loves nature. And is willing to fight to defend it"
   },
   {
@@ -46150,12 +46264,12 @@
     "leagueRegion": "Misthalin"
   },
   {
-    "id": 3216,
+    "id": 3218,
     "name": "Farmer Bea",
     "aliases": [],
     "members": true,
     "race": "Human",
-    "location": "North west of Exam Centre",
+    "location": "Bea's farm",
     "quest": "The Birds and the Wasps",
     "gender": "Female",
     "options": [
@@ -50148,7 +50262,7 @@
     "members": true,
     "race": "Ghost",
     "location": "South-west of Rellekka",
-    "quest": "The Fremennik Trials",
+    "quest": "* The Fremennik Trials * The Fremennik Exiles * The Graveyard",
     "gender": "Female",
     "options": [
       "Talk-to"
@@ -50585,6 +50699,114 @@
     "position": {
       "x": 2454,
       "y": 2851
+    }
+  },
+  {
+    "id": 16968,
+    "name": "Fremennik captain",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Graveyard",
+    "quest": "The Graveyard",
+    "gender": "",
+    "options": [],
+    "examine": "So, even the skeletons have a command structure."
+  },
+  {
+    "id": 16969,
+    "name": "Fremennik captain",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Graveyard",
+    "quest": "The Graveyard",
+    "gender": "",
+    "options": [],
+    "examine": "So, even the skeletons have a command structure."
+  },
+  {
+    "id": 16970,
+    "name": "Fremennik captain",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Graveyard",
+    "quest": "The Graveyard",
+    "gender": "",
+    "options": [],
+    "examine": "So, even the skeletons have a command structure."
+  },
+  {
+    "id": 16773,
+    "name": "Fremennik warrior",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Rellekka, The Graveyard, Boat cutscene",
+    "quest": "The Graveyard",
+    "gender": "Male",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "The warband stands ready to live or die fighting.",
+    "leagueRegion": "Fremennik",
+    "position": {
+      "x": 2632,
+      "y": 3704
+    }
+  },
+  {
+    "id": 16774,
+    "name": "Fremennik warrior",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Rellekka, The Graveyard, Boat cutscene",
+    "quest": "The Graveyard",
+    "gender": "Male",
+    "options": [],
+    "examine": "The warband stands ready to live or die fighting.",
+    "leagueRegion": "Fremennik",
+    "position": {
+      "x": 2632,
+      "y": 3704
+    }
+  },
+  {
+    "id": 16775,
+    "name": "Fremennik warrior",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Rellekka, The Graveyard, Boat cutscene",
+    "quest": "The Graveyard",
+    "gender": "Male",
+    "options": [],
+    "examine": "The warband stands ready to live or die fighting.",
+    "leagueRegion": "Fremennik",
+    "position": {
+      "x": 2632,
+      "y": 3704
+    }
+  },
+  {
+    "id": 16943,
+    "name": "Fremennik warrior",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Rellekka, The Graveyard, Boat cutscene",
+    "quest": "The Graveyard",
+    "gender": "Male",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "The warband stands ready to live or die fighting.",
+    "leagueRegion": "Fremennik",
+    "position": {
+      "x": 2632,
+      "y": 3704
     }
   },
   {
@@ -54341,6 +54563,24 @@
     }
   },
   {
+    "id": 16921,
+    "name": "Ghost",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "Ancient asylum",
+    "quest": "Rag and Bone Man III",
+    "gender": "",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "A mysterious ghost.",
+    "position": {
+      "x": 1365,
+      "y": 4756
+    }
+  },
+  {
     "id": 3008,
     "name": "Ghost (?)",
     "aliases": [],
@@ -55133,7 +55373,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes, Rag and Bone Man III",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -55156,7 +55396,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -56728,8 +56968,8 @@
       "Golden warble"
     ],
     "members": true,
-    "race": "",
-    "location": "Uzer Hunter area",
+    "race": "Bird",
+    "location": "Varies",
     "quest": "",
     "gender": "",
     "options": [],
@@ -57548,7 +57788,7 @@
     "leagueRegion": "No",
     "position": {
       "x": 2648,
-      "y": 2247
+      "y": 2246
     }
   },
   {
@@ -57983,26 +58223,6 @@
       "Rescue"
     ],
     "examine": "Requires a quick hand to catch.",
-    "position": {
-      "x": 1627,
-      "y": 3465
-    }
-  },
-  {
-    "id": 16422,
-    "name": "Greyhound",
-    "aliases": [
-      "Wrigley"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "Requires lots of space to run.",
     "position": {
       "x": 1627,
       "y": 3465
@@ -60596,7 +60816,7 @@
     "members": true,
     "race": "Human",
     "location": "Farming Guild",
-    "quest": "",
+    "quest": "A New Leaf",
     "gender": "Female",
     "options": [
       "Talk-to",
@@ -64391,14 +64611,14 @@
     }
   },
   {
-    "id": 16878,
+    "id": 16879,
     "name": "Honey Buzzard",
     "aliases": [
       "Honey buzzard"
     ],
     "members": true,
     "race": "",
-    "location": "North west of Exam Centre",
+    "location": "Bea's farm",
     "quest": "",
     "gender": "",
     "options": [],
@@ -64766,6 +64986,24 @@
     "position": {
       "x": 1639,
       "y": 3815
+    }
+  },
+  {
+    "id": 16914,
+    "name": "Horrifying Creature",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "Ancient asylum",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "An abomination of flesh and eyes.",
+    "position": {
+      "x": 1359,
+      "y": 4785
     }
   },
   {
@@ -65260,7 +65498,7 @@
     "id": 2785,
     "name": "Hura",
     "aliases": [],
-    "members": true,
+    "members": false,
     "race": "Dwarf",
     "location": "Dwarven Mine",
     "quest": "",
@@ -65293,28 +65531,6 @@
       "Rescue"
     ],
     "examine": "Loves the snow.",
-    "position": {
-      "x": 1699,
-      "y": 3945
-    }
-  },
-  {
-    "id": 16430,
-    "name": "Husky",
-    "aliases": [
-      "Husky(Dog)",
-      "Husky (Dog Variant)",
-      "Zoey"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "A bundle of joy waited to be adopted.",
     "position": {
       "x": 1699,
       "y": 3945
@@ -66636,7 +66852,19 @@
   {
     "id": 16657,
     "name": "Inert Guardian",
-    "aliases": [],
+    "aliases": [
+      "Dungeon guardian",
+      "Archie",
+      "Archivist",
+      "Archive gaurdian",
+      "Archive guardina",
+      "Archive guaridan",
+      "Archived guardian",
+      "Archieve guardian",
+      "Fractured guardian",
+      "Archival guardian",
+      "Guardian archive"
+    ],
     "members": true,
     "race": "",
     "location": "The Fractured Archive",
@@ -66649,6 +66877,38 @@
     "position": {
       "x": 4127,
       "y": 5599
+    }
+  },
+  {
+    "id": 16661,
+    "name": "Inert Guardian",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Looks inactive, but holding a lot of power.",
+    "position": {
+      "x": 4114,
+      "y": 5605
+    }
+  },
+  {
+    "id": 16663,
+    "name": "Inert Guardian",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "No longer holding a lot of power.",
+    "position": {
+      "x": 4114,
+      "y": 5605
     }
   },
   {
@@ -72101,6 +72361,26 @@
     }
   },
   {
+    "id": 16428,
+    "name": "Keanna",
+    "aliases": [
+      "Keanna"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Looking for a loving owner.",
+    "position": {
+      "x": 1626,
+      "y": 2980
+    }
+  },
+  {
     "id": 14873,
     "name": "Kebba",
     "aliases": [],
@@ -72580,7 +72860,7 @@
       "Kharidian scorpion",
       "Kharid scorpion"
     ],
-    "members": false,
+    "members": true,
     "race": "Scorpion",
     "location": "Taverley Dungeon",
     "quest": "Scorpion Catcher",
@@ -72602,7 +72882,7 @@
       "Kharidian scorpion",
       "Kharid scorpion"
     ],
-    "members": false,
+    "members": true,
     "race": "Scorpion",
     "location": "Barbarian Outpost",
     "quest": "Scorpion Catcher",
@@ -73280,7 +73560,7 @@
     "members": false,
     "race": "Human",
     "location": "Varrock Palace",
-    "quest": "Shield of Arrav, Priest in Peril, Darkness of Hallowvale, What Lies Below, Garden of Tranquillity",
+    "quest": "Shield of Arrav, Priest in Peril, Darkness of Hallowvale, What Lies Below, Garden of Tranquillity, Rag and Bone Man III",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -74658,7 +74938,7 @@
     "members": true,
     "race": "Kahlith",
     "location": "Mount Karuulm",
-    "quest": "",
+    "quest": "A New Leaf",
     "gender": "Female",
     "options": [
       "Talk-to",
@@ -76792,7 +77072,7 @@
     ],
     "members": true,
     "race": "Human",
-    "location": "Lumbridge",
+    "location": "Grand Exchange",
     "quest": "",
     "gender": "Male",
     "options": [
@@ -76803,8 +77083,8 @@
     "examine": "He can tell you all about Leagues.",
     "leagueRegion": "No",
     "position": {
-      "x": 3226,
-      "y": 3215
+      "x": 3155,
+      "y": 3512
     }
   },
   {
@@ -77192,6 +77472,26 @@
     "position": {
       "x": 1680,
       "y": 3107
+    }
+  },
+  {
+    "id": 16416,
+    "name": "Leo",
+    "aliases": [
+      "Leo (dog)"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Spicy.",
+    "position": {
+      "x": 3507,
+      "y": 3050
     }
   },
   {
@@ -78784,6 +79084,27 @@
     "options": [],
     "examine": "That's a big shadow...",
     "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 16420,
+    "name": "Loot",
+    "aliases": [
+      "Wandering corgi",
+      "Loot (dog)"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Down to earth.",
+    "position": {
+      "x": 2613,
+      "y": 3316
+    }
   },
   {
     "id": 9717,
@@ -80817,36 +81138,6 @@
     "leagueRegion": "Morytania"
   },
   {
-    "id": 3218,
-    "name": "Magic combat tutor",
-    "aliases": [
-      "Magic tutor",
-      "Mikasi",
-      "Mage tutor",
-      "Magic combat guide",
-      "Lumbridge magic tutor",
-      "Magic tutor lumbridge",
-      "Mage combat tutor",
-      "Magic tutor,",
-      "Magic combat tutor"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Lumbridge",
-    "quest": "",
-    "gender": "Female",
-    "options": [
-      "Talk-to",
-      "Claim"
-    ],
-    "examine": "Mikasi looks ready to teach you about magic.",
-    "leagueRegion": "Misthalin",
-    "position": {
-      "x": 3218,
-      "y": 3238
-    }
-  },
-  {
     "id": 3309,
     "name": "Magic Instructor",
     "aliases": [
@@ -80856,7 +81147,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -80878,7 +81169,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -82929,7 +83220,7 @@
     "members": true,
     "race": "Human",
     "location": "Farm south of Farming Guild",
-    "quest": "Getting Ahead",
+    "quest": "Getting Ahead, A New Leaf",
     "gender": "Female",
     "options": [
       "Talk-to"
@@ -82951,7 +83242,7 @@
     "members": true,
     "race": "Human",
     "location": "Farm south of Farming Guild",
-    "quest": "Getting Ahead",
+    "quest": "Getting Ahead, A New Leaf",
     "gender": "Female",
     "options": [
       "Talk-to",
@@ -82989,7 +83280,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -86405,6 +86696,35 @@
     }
   },
   {
+    "id": 16804,
+    "name": "Mikasi",
+    "aliases": [
+      "Magic tutor",
+      "Mikasi",
+      "Mage tutor",
+      "Magic combat guide",
+      "Lumbridge magic tutor",
+      "Magic tutor lumbridge",
+      "Mage combat tutor",
+      "Magic tutor,",
+      "Magic combat tutor"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Lumbridge",
+    "quest": "",
+    "gender": "Female",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "A master of tasks.",
+    "leagueRegion": "Misthalin",
+    "position": {
+      "x": 3233,
+      "y": 3214
+    }
+  },
+  {
     "id": 4022,
     "name": "Mike",
     "aliases": [
@@ -86539,6 +86859,28 @@
       "x": 2011,
       "y": 4762
     }
+  },
+  {
+    "id": 16638,
+    "name": "Mimi",
+    "aliases": [
+      "Cole",
+      "Mimi",
+      "Xari",
+      "Chubbles",
+      "Dork",
+      "Ocellus pet",
+      "Orion pet",
+      "Tfa pet",
+      "Fractured archive pet"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Who needs friends when you can have minions."
   },
   {
     "id": 2565,
@@ -87016,7 +87358,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -87038,7 +87380,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -87048,30 +87390,6 @@
     "position": {
       "x": 3081,
       "y": 9504
-    }
-  },
-  {
-    "id": 3222,
-    "name": "Mining tutor",
-    "aliases": [
-      "Mining Tutor",
-      "Monlum",
-      "Mine tutor",
-      "Mining tutor"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Lumbridge Swamp training mine",
-    "quest": "",
-    "gender": "Male",
-    "options": [
-      "Talk-to"
-    ],
-    "examine": "Monlum surveying the rocks.",
-    "leagueRegion": "Misthalin",
-    "position": {
-      "x": 3227,
-      "y": 3146
     }
   },
   {
@@ -91997,7 +92315,7 @@
     "aliases": [],
     "members": false,
     "race": "Human",
-    "location": "Varrock Square",
+    "location": "Grand Exchange",
     "quest": "",
     "gender": "Female",
     "options": [
@@ -92006,8 +92324,8 @@
     "examine": "She's around at the right time, and the right place.",
     "leagueRegion": "Misthalin",
     "position": {
-      "x": 3209,
-      "y": 3435
+      "x": 3154,
+      "y": 3514
     }
   },
   {
@@ -92016,7 +92334,7 @@
     "aliases": [],
     "members": false,
     "race": "Human",
-    "location": "Varrock Square",
+    "location": "Grand Exchange",
     "quest": "",
     "gender": "Female",
     "options": [
@@ -92026,8 +92344,8 @@
     "examine": "She's around at the right time, and the right place.",
     "leagueRegion": "Misthalin",
     "position": {
-      "x": 3209,
-      "y": 3435
+      "x": 3154,
+      "y": 3514
     }
   },
   {
@@ -92360,7 +92678,7 @@
     ],
     "members": false,
     "race": "Human",
-    "location": "Lumbridge graveyard",
+    "location": "Grand Exchange",
     "quest": "",
     "gender": "Male",
     "options": [
@@ -92370,8 +92688,8 @@
     "examine": "Looks like a guy not to be messed with.",
     "leagueRegion": "No",
     "position": {
-      "x": 3245,
-      "y": 3200
+      "x": 3152,
+      "y": 3512
     }
   },
   {
@@ -92396,8 +92714,8 @@
     "examine": "Looks like a guy not to be messed with.",
     "leagueRegion": "No",
     "position": {
-      "x": 3245,
-      "y": 3200
+      "x": 3152,
+      "y": 3512
     }
   },
   {
@@ -93852,12 +94170,72 @@
     "members": true,
     "race": "Human",
     "location": "Silvarea",
-    "quest": "* Rag and Bone Man I * Rag and Bone Man II * Bone Voyage",
+    "quest": "* Rag and Bone Man I * Rag and Bone Man II \n* Rag and Bone Man III * Bone Voyage",
     "gender": "Male",
     "options": [
       "Talk-to"
     ],
     "examine": "That's a lot of bones on his back...",
+    "leagueRegion": "Misthalin",
+    "position": {
+      "x": 3360,
+      "y": 3504
+    }
+  },
+  {
+    "id": 16894,
+    "name": "Odd Old Man",
+    "aliases": [
+      "Odd old man",
+      "Archibald Paldock",
+      "Land Doomd",
+      "Land doomd",
+      "Land doomed",
+      "Rat and bone man",
+      "Odd man",
+      "Old odd man",
+      "Crazy old man",
+      "Old old man"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Silvarea",
+    "quest": "* Rag and Bone Man I * Rag and Bone Man II \n* Rag and Bone Man III * Bone Voyage",
+    "gender": "Male",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "His load is a lot lighter now.",
+    "leagueRegion": "Misthalin",
+    "position": {
+      "x": 3360,
+      "y": 3504
+    }
+  },
+  {
+    "id": 16915,
+    "name": "Odd Old Man",
+    "aliases": [
+      "Odd old man",
+      "Archibald Paldock",
+      "Land Doomd",
+      "Land doomd",
+      "Land doomed",
+      "Rat and bone man",
+      "Odd man",
+      "Old odd man",
+      "Crazy old man",
+      "Old old man"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Silvarea",
+    "quest": "* Rag and Bone Man I * Rag and Bone Man II \n* Rag and Bone Man III * Bone Voyage",
+    "gender": "Male",
+    "options": [
+      "None"
+    ],
+    "examine": "His load is a lot lighter now.",
     "leagueRegion": "Misthalin",
     "position": {
       "x": 3360,
@@ -94313,7 +94691,7 @@
     "members": true,
     "race": "Human",
     "location": "North-east of Rellekka",
-    "quest": "Olaf's Quest",
+    "quest": "* Olaf's Quest * The Graveyard",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -95159,11 +95537,7 @@
     "location": "The Fractured Archive",
     "quest": "",
     "gender": "",
-    "options": [
-      "Talk-to",
-      "Pick-up",
-      "Emote"
-    ],
+    "options": [],
     "examine": "Reality trembles with their mere presence."
   },
   {
@@ -95185,11 +95559,7 @@
     "location": "The Fractured Archive",
     "quest": "",
     "gender": "",
-    "options": [
-      "Talk-to",
-      "Pick-up",
-      "Emote"
-    ],
+    "options": [],
     "examine": "Reality trembles with their mere presence."
   },
   {
@@ -103820,7 +104190,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -103852,7 +104222,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -105665,7 +106035,7 @@
     ],
     "members": true,
     "race": "Human",
-    "location": "Edgeville",
+    "location": "Edgeville, Wilderness Wars lobby",
     "quest": "",
     "gender": "Male",
     "options": [
@@ -106128,6 +106498,18 @@
     }
   },
   {
+    "id": 16776,
+    "name": "Reflection",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "Vision of the Endless Snowfield during The Graveyard quest.",
+    "quest": "The Graveyard",
+    "gender": "",
+    "options": [],
+    "examine": "Is that me?"
+  },
+  {
     "id": 10383,
     "name": "Refugee",
     "aliases": [],
@@ -106140,8 +106522,8 @@
     "examine": "Trying to live a life in these savage lands.",
     "leagueRegion": "Wilderness",
     "position": {
-      "x": 3137,
-      "y": 3623
+      "x": 3133,
+      "y": 3624
     }
   },
   {
@@ -106157,8 +106539,8 @@
     "examine": "Trying to live a life in these savage lands.",
     "leagueRegion": "Wilderness",
     "position": {
-      "x": 3137,
-      "y": 3623
+      "x": 3133,
+      "y": 3624
     }
   },
   {
@@ -106174,8 +106556,8 @@
     "examine": "Trying to live a life in these savage lands.",
     "leagueRegion": "Wilderness",
     "position": {
-      "x": 3137,
-      "y": 3623
+      "x": 3133,
+      "y": 3624
     }
   },
   {
@@ -111699,7 +112081,7 @@
       "Ruby harvet"
     ],
     "members": true,
-    "race": "Butterfly",
+    "race": "Insect",
     "location": "Piscatoris Hunter area",
     "quest": "",
     "gender": "",
@@ -111707,7 +112089,7 @@
       "Catch"
     ],
     "examine": "It's a ruby harvest butterfly.",
-    "leagueRegion": "Kourend,Kandarin,Varlamore"
+    "leagueRegion": "Kourend,Kandarin,Varlamore,Asgarnia"
   },
   {
     "id": 6478,
@@ -113374,27 +113756,6 @@
       "Rescue"
     ],
     "examine": "Vibing.",
-    "position": {
-      "x": 2795,
-      "y": 3095
-    }
-  },
-  {
-    "id": 16424,
-    "name": "Samoyed",
-    "aliases": [
-      "Samoyed (Dog)",
-      "Artsi"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "Fluffiness on another level.",
     "position": {
       "x": 2795,
       "y": 3095
@@ -115167,7 +115528,7 @@
     "members": true,
     "race": "Human",
     "location": "Kebos Lowlands",
-    "quest": "Getting Ahead, A Kingdom Divided",
+    "quest": "Getting Ahead, A Kingdom Divided, A New Leaf",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -115611,6 +115972,35 @@
     "leagueRegion": "No"
   },
   {
+    "id": 16918,
+    "name": "Shadow",
+    "aliases": [],
+    "members": true,
+    "race": "Unknown",
+    "location": "Ancient asylum",
+    "quest": "Rag and Bone Man III",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Some sort of shadowy entity."
+  },
+  {
+    "id": 764,
+    "name": "Shadow",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Something nasty this way comes...",
+    "leagueRegion": "No"
+  },
+  {
     "id": 12341,
     "name": "Shadow Totem",
     "aliases": [],
@@ -115867,7 +116257,9 @@
     "location": "Zemouregal's Base",
     "quest": "Defender of Varrock, The Curse of Arrav",
     "gender": "",
-    "options": [],
+    "options": [
+      "None"
+    ],
     "examine": "Very ugly, but then he is a gargoyle.",
     "leagueRegion": "No"
   },
@@ -116371,26 +116763,6 @@
       "Rescue"
     ],
     "examine": "On the hunt.",
-    "position": {
-      "x": 1626,
-      "y": 2980
-    }
-  },
-  {
-    "id": 16428,
-    "name": "Shiba",
-    "aliases": [
-      "Keanna"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "Looking for a loving owner.",
     "position": {
       "x": 1626,
       "y": 2980
@@ -121289,6 +121661,26 @@
     }
   },
   {
+    "id": 16432,
+    "name": "Smoky",
+    "aliases": [
+      "Smoky"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Quite the yapper.",
+    "position": {
+      "x": 3124,
+      "y": 2412
+    }
+  },
+  {
     "id": 12767,
     "name": "Smol Heredit",
     "aliases": [
@@ -122466,6 +122858,24 @@
     "position": {
       "x": 2896,
       "y": 3538
+    }
+  },
+  {
+    "id": 7743,
+    "name": "Soldier",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "Lizardman Canyon",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "He doesn't look happy.",
+    "position": {
+      "x": 1302,
+      "y": 9970
     }
   },
   {
@@ -126476,7 +126886,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes, Rag and Bone Man III",
     "gender": "Female",
     "options": [
       "Talk-to"
@@ -126500,7 +126910,7 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "",
+    "quest": "Learning the Ropes",
     "gender": "Female",
     "options": [
       "Talk-to"
@@ -126995,38 +127405,15 @@
     ],
     "members": true,
     "race": "Insect",
-    "location": "Brimhaven",
+    "location": "Varies",
     "quest": "",
     "gender": "",
     "options": [],
     "examine": "A swarm of insects.",
-    "leagueRegion": "Karamja",
-    "position": {
-      "x": 2745,
-      "y": 3174
-    }
+    "leagueRegion": "Karamja,Kourend"
   },
   {
-    "id": 11156,
-    "name": "Swarm",
-    "aliases": [
-      "Swarms"
-    ],
-    "members": true,
-    "race": "Insect",
-    "location": "Port Piscarilius",
-    "quest": "",
-    "gender": "",
-    "options": [],
-    "examine": "A swarm of insects.",
-    "leagueRegion": "Kourend",
-    "position": {
-      "x": 2745,
-      "y": 3174
-    }
-  },
-  {
-    "id": 16478,
+    "id": 5523,
     "name": "Swarm of killer wasps",
     "aliases": [
       "Swarm of killer wasps (furious)",
@@ -127035,7 +127422,7 @@
     ],
     "members": true,
     "race": "",
-    "location": "North west of Exam Centre",
+    "location": "Bea's farm",
     "quest": "",
     "gender": "",
     "options": [
@@ -127045,7 +127432,7 @@
     "leagueRegion": "Misthalin"
   },
   {
-    "id": 16478,
+    "id": 8665,
     "name": "Swarm of killer wasps (furious)",
     "aliases": [
       "Swarm of killer wasps (furious)",
@@ -127054,7 +127441,7 @@
     ],
     "members": true,
     "race": "",
-    "location": "North west of Exam Centre",
+    "location": "Bea's farm",
     "quest": "",
     "gender": "",
     "options": [
@@ -127064,14 +127451,14 @@
     "leagueRegion": "Misthalin"
   },
   {
-    "id": 16476,
+    "id": 3226,
     "name": "Swarm of wasps",
     "aliases": [
       "Swarm of wasps (furious)"
     ],
     "members": true,
     "race": "",
-    "location": "North west of Exam Centre",
+    "location": "Bea's farm",
     "quest": "",
     "gender": "",
     "options": [
@@ -127081,14 +127468,14 @@
     "leagueRegion": "Misthalin"
   },
   {
-    "id": 16476,
+    "id": 3227,
     "name": "Swarm of wasps (furious)",
     "aliases": [
       "Swarm of wasps (furious)"
     ],
     "members": true,
     "race": "",
-    "location": "North west of Exam Centre",
+    "location": "Bea's farm",
     "quest": "",
     "gender": "",
     "options": [
@@ -127159,6 +127546,18 @@
       "x": 2647,
       "y": 3660
     }
+  },
+  {
+    "id": 16656,
+    "name": "Sword",
+    "aliases": [],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Once owned by a powerful warrior."
   },
   {
     "id": 5118,
@@ -128635,73 +129034,85 @@
     "id": 16710,
     "name": "Temple Knight",
     "aliases": [],
-    "members": false,
-    "race": "",
-    "location": "",
+    "members": true,
+    "race": "Human",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
-    "examine": ""
+    "gender": "Female",
+    "options": [
+      "None"
+    ],
+    "examine": "A Temple Knight guard."
   },
   {
     "id": 16711,
     "name": "Temple Knight",
     "aliases": [],
-    "members": false,
-    "race": "",
-    "location": "",
+    "members": true,
+    "race": "Human",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
-    "examine": ""
+    "gender": "Male",
+    "options": [
+      "None"
+    ],
+    "examine": "A Temple Knight guard."
   },
   {
     "id": 16712,
     "name": "Temple Knight",
     "aliases": [],
-    "members": false,
-    "race": "",
-    "location": "",
+    "members": true,
+    "race": "Human",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
-    "examine": ""
+    "gender": "Female",
+    "options": [
+      "None"
+    ],
+    "examine": "A Temple Knight guard."
   },
   {
     "id": 16713,
     "name": "Temple Knight",
     "aliases": [],
-    "members": false,
-    "race": "",
-    "location": "",
+    "members": true,
+    "race": "Human",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
-    "examine": ""
+    "gender": "Male",
+    "options": [
+      "None"
+    ],
+    "examine": "A Temple Knight guard."
   },
   {
     "id": 16714,
     "name": "Temple Knight",
     "aliases": [],
-    "members": false,
-    "race": "",
-    "location": "",
+    "members": true,
+    "race": "Human",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
-    "examine": ""
+    "gender": "Male",
+    "options": [
+      "None"
+    ],
+    "examine": "A Temple Knight soldier."
   },
   {
     "id": 16715,
     "name": "Temple Knight",
     "aliases": [],
-    "members": false,
-    "race": "",
-    "location": "",
+    "members": true,
+    "race": "Human",
+    "location": "The Fractured Archive",
     "quest": "",
-    "gender": "",
-    "options": [],
-    "examine": ""
+    "gender": "Female",
+    "options": [
+      "None"
+    ],
+    "examine": "A Temple Knight soldier."
   },
   {
     "id": 10572,
@@ -131114,6 +131525,28 @@
     "position": {
       "x": 3159,
       "y": 2844
+    }
+  },
+  {
+    "id": 16426,
+    "name": "Timber",
+    "aliases": [
+      "Bernese mountain dog (wandering)",
+      "Bernese Mountain Dog (Wandering)",
+      "Timber"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "His boof is mighty.",
+    "position": {
+      "x": 2710,
+      "y": 3700
     }
   },
   {
@@ -134897,146 +135330,6 @@
     }
   },
   {
-    "id": 16778,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're on the hunt for candy."
-  },
-  {
-    "id": 16779,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're on the hunt for candy."
-  },
-  {
-    "id": 16780,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're on the hunt for candy."
-  },
-  {
-    "id": 16781,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're on the hunt for candy."
-  },
-  {
-    "id": 16782,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're on the hunt for candy."
-  },
-  {
-    "id": 16794,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're a bit old for all this, really."
-  },
-  {
-    "id": 16795,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're a bit old for all this, really."
-  },
-  {
-    "id": 16796,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're a bit old for all this, really."
-  },
-  {
-    "id": 16797,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're a bit old for all this, really."
-  },
-  {
-    "id": 16798,
-    "name": "Trick or treater",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Rimmington",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "Spook"
-    ],
-    "examine": "They're a bit old for all this, really."
-  },
-  {
     "id": 8122,
     "name": "Tristan",
     "aliases": [
@@ -135309,7 +135602,7 @@
       "Wigtail"
     ],
     "members": true,
-    "race": "",
+    "race": "Bird",
     "location": "Feldip Hunter area",
     "quest": "",
     "gender": "",
@@ -136762,7 +137055,7 @@
       "Draynor tree",
       "Nasty tree"
     ],
-    "members": false,
+    "members": true,
     "race": "Plant",
     "location": "Draynor Manor",
     "quest": "Animal Magnetism",
@@ -138064,7 +138357,7 @@
     "members": true,
     "race": "Human",
     "location": "Edgeville Dungeon",
-    "quest": "",
+    "quest": "No",
     "gender": "Male",
     "options": [
       "Talk-to",
@@ -139096,6 +139389,26 @@
     }
   },
   {
+    "id": 16418,
+    "name": "Victor",
+    "aliases": [
+      "Victor (dog)"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "He loves a good ear scratch.",
+    "position": {
+      "x": 2920,
+      "y": 3300
+    }
+  },
+  {
     "id": 14945,
     "name": "Victoria Kebbit-Monkfish",
     "aliases": [
@@ -139732,10 +140045,33 @@
     "members": true,
     "race": "Human",
     "location": "Rellekka",
-    "quest": "Olaf's Quest",
+    "quest": "* Olaf's Quest * The Graveyard",
     "gender": "Male",
     "options": [
       "Talk-to"
+    ],
+    "examine": "One of the inhabitants of the camp.",
+    "leagueRegion": "Fremennik",
+    "position": {
+      "x": 2665,
+      "y": 3693
+    }
+  },
+  {
+    "id": 16983,
+    "name": "Volf Olafson",
+    "aliases": [
+      "Volf",
+      "Volf olafson"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Rellekka",
+    "quest": "The Graveyard",
+    "gender": "Male",
+    "options": [
+      "Talk-to",
+      "Exchange-all"
     ],
     "examine": "One of the inhabitants of the camp.",
     "leagueRegion": "Fremennik",
@@ -143172,7 +143508,7 @@
     "members": false,
     "race": "Human",
     "location": "Wizards' Tower",
-    "quest": "* Demon Slayer * Recipe for Disaster * Temple of the Eye",
+    "quest": "* Demon Slayer * Recipe for Disaster * Temple of the Eye * Rag and Bone Man III",
     "gender": "Male",
     "options": [
       "Talk-to"
@@ -145148,6 +145484,26 @@
     }
   },
   {
+    "id": 16422,
+    "name": "Wrigley",
+    "aliases": [
+      "Wrigley"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "Requires lots of space to run.",
+    "position": {
+      "x": 1627,
+      "y": 3465
+    }
+  },
+  {
     "id": 2572,
     "name": "Wurbel",
     "aliases": [],
@@ -145412,6 +145768,28 @@
     "options": [],
     "examine": "If evil had a look, this would be it.",
     "leagueRegion": "Kourend"
+  },
+  {
+    "id": 16633,
+    "name": "Xari",
+    "aliases": [
+      "Cole",
+      "Mimi",
+      "Xari",
+      "Chubbles",
+      "Dork",
+      "Ocellus pet",
+      "Orion pet",
+      "Tfa pet",
+      "Fractured archive pet"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Been through the fire and the flames."
   },
   {
     "id": 10766,
@@ -145883,7 +146261,7 @@
     "race": "",
     "location": "Yama's Domain",
     "quest": "",
-    "gender": "",
+    "gender": "N/A",
     "options": [
       "None"
     ],
@@ -146223,26 +146601,6 @@
       "Rescue"
     ],
     "examine": "Not all those that wander are lost.",
-    "position": {
-      "x": 3124,
-      "y": 2412
-    }
-  },
-  {
-    "id": 16432,
-    "name": "Yorkie",
-    "aliases": [
-      "Smoky"
-    ],
-    "members": true,
-    "race": "Dog",
-    "location": "Dog Shelter, southwest of Edgeville Monastery",
-    "quest": "",
-    "gender": "",
-    "options": [
-      "None"
-    ],
-    "examine": "Quite the yapper.",
     "position": {
       "x": 3124,
       "y": 2412
@@ -147212,6 +147570,28 @@
     }
   },
   {
+    "id": 16637,
+    "name": "Zeke",
+    "aliases": [
+      "Cole",
+      "Mimi",
+      "Xari",
+      "Chubbles",
+      "Dork",
+      "Ocellus pet",
+      "Orion pet",
+      "Tfa pet",
+      "Fractured archive pet"
+    ],
+    "members": true,
+    "race": "",
+    "location": "The Fractured Archive",
+    "quest": "",
+    "gender": "",
+    "options": [],
+    "examine": "Lives and dies by the sword."
+  },
+  {
     "id": 13655,
     "name": "Zembo",
     "aliases": [
@@ -147472,6 +147852,28 @@
     "position": {
       "x": 2209,
       "y": 2858
+    }
+  },
+  {
+    "id": 16430,
+    "name": "Zoey",
+    "aliases": [
+      "Husky(Dog)",
+      "Husky (Dog Variant)",
+      "Zoey"
+    ],
+    "members": true,
+    "race": "Dog",
+    "location": "Dog Shelter, south-west of Edgeville Monastery",
+    "quest": "",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "A bundle of joy waited to be adopted.",
+    "position": {
+      "x": 1699,
+      "y": 3945
     }
   },
   {

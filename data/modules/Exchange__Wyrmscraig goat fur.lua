@@ -5,7 +5,7 @@ return {
     value      = 10,
     alchable   = true,
     limit      = nil,
-    members    = true,
+    members    = false,
     category   = nil,
     examine    = 'You have a strange urge to clothe a golem in this.'
 }

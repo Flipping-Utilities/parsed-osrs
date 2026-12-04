@@ -2647,7 +2647,7 @@
 	"Large XP lamp (Runecrafting) (Meg)": false,
 	"Large XP lamp (Slayer) (Meg)": false,
 	"Large XP lamp (Thieving) (Meg)": false,
-	"Large XP lamp (event)": false,
+	"Large XP lamp": false,
 	"Large bag of components": false,
 	"Large bladed adamant salvage": 8000,
 	"Large bladed rune salvage": 32000,

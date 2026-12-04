@@ -18,11 +18,11 @@ return {
 -- Quests
 	['quests'] = {
 		'the total amount of quests',
-		'189'
+		'192'
 	},
 	['quests p2p'] = {
 		'the total amount of quests exclusive for members',
-		'164'
+		'167'
 	},
 	['quests f2p'] = {
 		'the total amount of free-to-play quests',
@@ -34,7 +34,7 @@ return {
 	},
 	['quest points'] = {
 		'the total amount of quest points',
-		'349'
+		'357'
 	},
 	['quest points f2p'] = {
 		'the total amount of quest points obtained with free-to-play quests',
@@ -42,11 +42,11 @@ return {
 	},
 	['quest points p2p'] = {
 		'the total amount of quest points obtained with pay-to-play quests',
-		'302'
+		'310'
 	},
 	['latest quest'] = {
 		'the name of the latest released quest',
-		'[[A Shell of a Friend]]'
+		'[[The Graveyard]]'
 	},
 	['latest quest f2p'] = {
 		'the name of the latest released free-to-play quest',
@@ -54,11 +54,11 @@ return {
 	},
 	['latest quest p2p'] = {
 		'the name of the latest released quest exclusive for members',
-		'[[A Shell of a Friend]]'
+		'[[The Graveyard]]'
 	},
 	['latest quest release date'] = {
 		'the date of the latest released quest',
-		'[[11 November]] [[2026]]'
+		'[[25 November]] [[2026]]'
 	},
 	['latest quest release date f2p'] = {
 		'the date of the latest released free-to-play quest',
@@ -68,11 +68,11 @@ return {
 -- Music tracks
 	['music tracks'] = {
 		'the total amount of music tracks',
-		'864'
+		'868'
 	},
 	['latest music release date'] = {
 		'the date of when the latest music track was released',
-		'[[3 November]] [[2026]]'
+		'[[18 November]] [[2026]]'
 	},
 
 -- Combat achievements
@@ -190,7 +190,7 @@ return {
 -- Collection log
     ['collection log slots'] = {
     	'the total amount of Collection Log slots',
-    	'1734'
+    	'1738'
     },
 
 -- Skills

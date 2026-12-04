@@ -25,7 +25,7 @@ function p.main(frame)
 		dtype = 'reward'
 	end
 	
-	local adjusted = getAdjustedRarity(rarity, altrarity)
+	local adjusted = getAdjustedRarity(rarity, altrarity, approx)
 	local ret = mw.html.create('tr')
 	local altnote = altrarity ~= nil and adjusted ~= nil and string.format('%s%s', altraritydash ~= nil and '–' or '; ', adjusted.alt) or ''
 	
@@ -77,7 +77,7 @@ function p.main(frame)
 	return dropsLine._main(dropsLine_args, dropsLine_frameArgs)
 end
 
-function getAdjustedRarity(rarity, altrarity)
+function getAdjustedRarity(rarity, altrarity, approx)
 	local modifier = 0.05
 	local rv1, rv2 = string.match(rarity, '([%d%.]+)/([%d%.]+)')
 	--Return early if rarity is "Always", "Rare", etc.
@@ -86,21 +86,25 @@ function getAdjustedRarity(rarity, altrarity)
 	end
 	local arv1, arv2
 	local adjustedrarity, adjustedaltrarity
+	local tilde = ''
+	if approx then
+		tilde = '~'
+	end
 	if altrarity then
 		arv1, arv2 = string.match(altrarity, '([%d%.]+)/([%d%.]+)')
 		if tonumber(arv1) > 1 then
 			local reduced = arv2 / arv1
-			adjustedaltrarity = string.format('%s/%s', 1, commas(math.floor((reduced - (reduced * modifier)))))
+			adjustedaltrarity = string.format('%s%s/%s', tilde, 1, commas(math.floor((reduced - (reduced * modifier)))))
 		else
-			adjustedaltrarity = string.format('%s/%s', arv1, commas(math.floor((arv2 - (arv2 * modifier)))))
+			adjustedaltrarity = string.format('%s%s/%s', tilde, arv1, commas(math.floor((arv2 - (arv2 * modifier)))))
 		end
 	end
 	
 	if tonumber(rv1) > 1 then
 		local reduced = rv2 / rv1
-		adjustedrarity = string.format('%s/%s', 1, commas(math.floor((reduced - (reduced * modifier)))))
+		adjustedrarity = string.format('%s%s/%s', tilde, 1, commas(math.floor((reduced - (reduced * modifier)))))
 	else
-		adjustedrarity = string.format('%s/%s', rv1, commas(math.floor((rv2 - (rv2 * modifier)))))
+		adjustedrarity = string.format('%s%s/%s', tilde, rv1, commas(math.floor((rv2 - (rv2 * modifier)))))
 	end
 	
 	return { original = adjustedrarity, alt = adjustedaltrarity }

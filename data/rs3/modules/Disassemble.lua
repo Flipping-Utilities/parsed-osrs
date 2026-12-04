@@ -9,7 +9,6 @@ local infobox = require('Module:Infobox')
 local onmain = require('Module:Mainonly').on_main
 local tooltips = require('Module:Tooltip')
 local yesno = require('Module:Yesno')
-local commas = require('Module:Addcommas')._add
 local userError = require('Module:User error')
 local formatCalcvalue = require('Module:Calcvalue formatter').main
 local geprice = require('Module:ExchangeLite').price
@@ -49,8 +48,10 @@ local function augmentorPrice()
     return _augmentorPrice
 end
 
-local getCategory, getCategoryNames, getCategoryLink, getNormalMatChances, getNormalMatList, getX10, getXP, getJunk, getJunkDisp, getCompQty, getItemQty, getSpecialMats, getSpecialMatList, getSpecialMatsGuaranteed, getAugmented, augmentedDisp
-local getReturnedItems, getReturnedItemsCost, getBaseCost, estcostarg, estcostperarg, estcosteval, estcostpretty, calcvalueStr, getRecurcost, getRecurcostPer, recurcostEval, recurcostPretty, getSimplifiedPriceForCalculator
+local getCategory, getCategoryNames, getCategoryLink, getNormalMatChances, getNormalMatList
+local getX10, getXP, getJunk, getJunkDisp, getCompQty, getItemQty, parseMatString, getSpecialMats, getSpecialMatList, getSpecialMatsGuaranteed
+local getAugmented, augmentedDisp, getReturnedItems, getReturnedItemsCost, getBaseCost
+local estcostarg, estcostperarg, estcosteval, estcostpretty, calcvalueStr, getRecurcost, getRecurcostPer, recurcostEval, recurcostPretty, getSimplifiedPriceForCalculator
 local allspecsarg, bucketarg, sigfig, addCategories
 
 -- {item level, 1/1000}
@@ -258,7 +259,7 @@ function p.main(frame)
         ---
         --- normal chance
         ---
-        { name = 'mat_chances', func = { name = getNormalMatChances, params = { 'category', 'often', 'sometimes', 'rarely' }, flag = { 'd', 'd', 'd', 'd' } }, dupes = true },
+        { name = 'mat_chances', func = { name = getNormalMatChances, params = { 'category', 'often', 'sometimes', 'rarely', 'normal' }, flag = { 'd', 'd', 'd', 'd', 'd' } }, dupes = true },
         { name = 'normal_mat_list', func = { name = getNormalMatList, params = { 'mat_chances' } }, dupes = true },
 
         ---
@@ -337,9 +338,9 @@ function p.main(frame)
     ret:customButtonPlacement(true)
 
     ret:defineLinks { links = {
-    	{ 'Template:%s', '[view]' }, 
-    	{ 'Template talk:%s', '[talk]' }, 
-    	{ 'Template:Disassembly/FAQ', '[FAQ]' }
+        { 'Template:%s', '[view]' },
+        { 'Template talk:%s', '[talk]' },
+        { 'Template:Disassembly/FAQ', '[FAQ]' },
     } }
 
     -- Unique anchor for linking from Infobox Item
@@ -443,7 +444,7 @@ function p.main(frame)
 
     -- only add row if specials are there
     if spec[1] then
-    	local spec_help = ' <sup class="hover-text noprint" style="border: 0;" title="The number of materials received (if any are received); the number of special materials received is independent of the total materials and junk chance listed below. See FAQ for more information.">[?]</sup>'
+        local spec_help = ' <sup class="hover-text noprint" style="border: 0;" title="The number of materials received (if any are received); the number of special materials received is independent of the total materials and junk chance listed below. See FAQ for more information.">[?]</sup>'
         ret:addRow {
             { tag = 'th', content = 'Special chance' .. spec_help, colspan = full, class = 'infobox-subheader' },
         }
@@ -687,7 +688,15 @@ local function parseMats(arg)
     return ret
 end
 
-local function mergeChances(often, sometimes, rarely, source)
+local function parseNormalChances(arg)
+    if not isDefined(arg) then
+        return {}
+    end
+
+    return parseMatString(arg)
+end
+
+local function mergeChances(often, sometimes, rarely, normal, source)
     local target = {}
 
     for k, v in pairs(often) do
@@ -709,6 +718,22 @@ local function mergeChances(often, sometimes, rarely, source)
         -- assuming (0/100, 10/100]
         v.chance = 'Rarely'
         v.sort = 0
+    end
+
+    for k, v in pairs(normal) do
+        target[k] = v
+
+        local approx, chance, denominator = v.approx, v.chance, v.denominator
+        if type(chance) == 'number' and type(denominator) == 'number' then
+            v.chance = chance .. '/' .. denominator
+            v.sort = chance / denominator
+            if approx then
+                v.chance = '~' .. v.chance
+            end
+        elseif denominator == nil then
+            v.chance = chance
+            v.sort = 0
+        end
     end
 
     for k, v in pairs(source) do
@@ -772,28 +797,30 @@ local function mergeChances(often, sometimes, rarely, source)
 end
 
 -- material chances
-function getNormalMatChances(cat_name, often_arg, sometimes_arg, rarely_arg)
+function getNormalMatChances(cat_name, often_arg, sometimes_arg, rarely_arg, normal_arg)
     local ret = {}
 
     if not isDefined(cat_name) then
         return ret
     end
 
-    local often_mats, sometimes_mats, rarely_mats, chances
+    local often_mats, sometimes_mats, rarely_mats, normal_mats, chances
     if cat_name == 'custom' then
         often_mats = parseMats(often_arg)
         sometimes_mats = parseMats(sometimes_arg)
         rarely_mats = parseMats(rarely_arg)
+        normal_mats = parseNormalChances(normal_arg)
         chances = {}
     else
         local parent = dis_cat_data[cat_name]
         often_mats = parseMats(parent.often)
         sometimes_mats = parseMats(parent.sometimes)
         rarely_mats = parseMats(parent.rarely)
+        normal_mats = parseNormalChances(parent.normal)
         chances = mat_chance_data[parent.cat or ''] or {}
     end
 
-    return mergeChances(often_mats, sometimes_mats, rarely_mats, chances)
+    return mergeChances(often_mats, sometimes_mats, rarely_mats, normal_mats, chances)
 end
 
 function getNormalMatList(mats)
@@ -882,7 +909,7 @@ local function parseEachMatString(ret, raw_mat, approx_set)
     table.insert(ret, { name = mat_name, quantity = quantity, chance = chance, denominator = denominator, approx = maybe_approx })
 end
 
-local function parseMatString(raw_mats)
+function parseMatString(raw_mats)
     local ret = {}
 
     if not raw_mats then
@@ -1589,18 +1616,18 @@ function addCategories(args, catargs)
     -- see if switches exist
     -- if any switch isn't defined and default isn't, add maintenance cat
     -- if switches don't exist, and default isn't defined, add maintenance cat
-	if not isDefined(args.level.d) then
-		if args.level.switches then
-			for _, v in ipairs(args.level.switches) do
-				if not isDefined(v) then
-					table.insert(ret, 'Missing Invention disassembly level')
-					break
-				end
-			end
-		else
-			table.insert(ret, 'Missing Invention disassembly level')
-		end
-	end
+    if not isDefined(args.level.d) then
+        if args.level.switches then
+            for _, v in ipairs(args.level.switches) do
+                if not isDefined(v) then
+                    table.insert(ret, 'Missing Invention disassembly level')
+                    break
+                end
+            end
+        else
+            table.insert(ret, 'Missing Invention disassembly level')
+        end
+    end
 
     foreach_switched_args(args.base_cost, function(base_cost)
         if isDefined(base_cost) and base_cost.error == 'mismatch_version' then

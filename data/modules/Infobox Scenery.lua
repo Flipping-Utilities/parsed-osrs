@@ -49,6 +49,7 @@ function p.main(frame)
 		id_bucket = 'object_id',
 		leagueRegion_raw = 'league_region',
 		default_version = 'default_version',
+		examine = 'examine',
 	})
 
 	ret:useBucket('object_id', {

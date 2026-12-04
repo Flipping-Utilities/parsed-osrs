@@ -11,7 +11,7 @@ local cleanimg = require('Module:Clean image').clean
 
 local npcrace = mw.loadData('Module:NPC races')
 local imgarg, imgback, questarg, txtarg, numargcommas, genderarg, pronounsarg, optionarg, optionbucket, maparg, mapdisp, mapmarkerarg, racearg, sizearg, sizedisp, iddisp, idbucket, addcategories, leaguesArg
-local badarg, image_bucket, racedisp, is_default_version
+local badarg, image_bucket, racedisp, is_default_version, configname_disp
 
 function p.main(frame)
 	local args = frame:getParent().args
@@ -43,6 +43,8 @@ function p.main(frame)
 		{ name = 'map_marker', func = { name = mapmarkerarg, params = { 'marker' }, flag = { 'd' } } },
 		{ name = 'race_parsed', func = { name = racearg, params = { 'race' } } },
 		{ name = 'race', func = { name = racedisp, params = { 'race_parsed', 'race' } } },
+		{ name = 'configname', func = { name = configname_disp, params = { 'configname' } } },
+		{ name = 'configname_raw', func = { name = 'has_content', params = { 'configname' }, flag = 'p' } },
 		{ name = 'id', func = { name = iddisp, params = { 'id' }, flag = 'p' } },
 		{ name = 'objectid', func = { name = iddisp, params = { 'objectid' }, flag = 'p' } },
 		{ name = 'histid', func = { name = iddisp, params = { 'histid' }, flag = 'p' } },
@@ -64,6 +66,7 @@ function p.main(frame)
 
 	ret:useBucket('infobox_npc', {
 		image_bucket = 'image',
+		configname_raw = 'configname',
 		id_bucket = 'npc_id',
 		objectid_bucket = 'object_id',
 		members = 'is_members_only',
@@ -244,6 +247,13 @@ function p.main(frame)
 		meta = { addClass = 'advanced-data' }
 	}
 		:pad(20, 'advanced-data')
+		
+	ret:addRow {
+		{ tag = 'th', content = 'Config name', colspan = '8' },
+		{ tag = 'argd', content = 'configname', colspan = '12' },
+		meta = { addClass = 'advanced-data' },
+	}
+	
 	if ret:paramDefined('id', 'all') or not ret:paramDefined('histid', 'all') then
 		ret:addRow {
 			{ tag = 'th', content = 'NPC ID', colspan = '8' },
@@ -622,6 +632,14 @@ function optionbucket(arg, arg_old)
 	return nil
 end
 
+function configname_disp(name)
+	if not infobox.isDefined(name) then
+		return nil
+	end
+	
+	return string.gsub(name, "_", "_<wbr>")
+end
+
 function addcategories(args, catargs)
 	local ret = { 'Non-player characters' }
 
@@ -715,6 +733,7 @@ function addcategories(args, catargs)
 			race = 'Needs race',
 			map = 'Needs map',
 			leagueRegion = 'Needs League region/NPC',
+			configname = 'Needs non-player character config name',
 		},
 	}
 

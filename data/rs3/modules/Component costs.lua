@@ -532,11 +532,6 @@ function p._main(compArg)
 			price = 1,
 			note = note,
 		}
-	elseif compName == 'Offcut components' then
-		return {
-			price = 130 * 1/(2 * 1/20), -- rough estimate based on: mahogany table, buy price 130, 2x comps, 1/20 chance,
-			note = 'Temporary static price until furniture prices stabilise',
-		}
 	elseif compName == 'Refined components' then
 		local price = geprices['Junk refiner']
 		if not price then

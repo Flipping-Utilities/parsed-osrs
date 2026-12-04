@@ -189,7 +189,7 @@ local categoryTypes = { 'maincategory', 'subcategory', 'subsubcategory' }
 
 -- if the sequence number column is included, the data param must be sorted in the correct order
 local function makeTable(achievements, columns, noGroup, autosort)
-	local ret = mw.html.create('table'):addClass('wikitable sortable sticky-header lighttable'):attr('data-tableid',
+	local ret = mw.html.create('table'):addClass('wikitable sortable achievements-table qc-active sticky-header lighttable'):attr('data-tableid',
 		'Achievements list')
 	local header = {}
 
@@ -449,7 +449,9 @@ function p._list(args)
 	if (args.mastery_tier_column or ''):lower() == 'yes' then
 		table.insert(columns, "combat_mastery")
 	end
-	table.insert(columns, "combat_score")
+	if (args.combatscore_column or ''):lower() ~= 'no' then
+		table.insert(columns, "combat_score")
+	end
 	if (args.runescore_column or ''):lower() ~= 'no' then
 		table.insert(columns, "score")
 	end

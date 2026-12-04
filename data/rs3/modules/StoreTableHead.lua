@@ -193,6 +193,9 @@ function p.main(frame)
     var.vardefine('sellmods', table.concat(sellmods, ';'))
     var.vardefine('sellmodRoundings', table.concat(sellmodRoundings, ';'))
     var.vardefine('sellmodMiscs', table.concat(sellmodMiscs, ';'))
+	for i = 1, sellmodCols do
+		table.insert(classes, "align-right-" .. (cols + i));
+	end
     cols = cols + sellmodCols;
 
     -- Buy price

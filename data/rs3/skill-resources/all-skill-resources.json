@@ -902,7 +902,7 @@
     "skill": "Agility",
     "aliases": [],
     "level": 1,
-    "xp": 49.5,
+    "xp": 0,
     "tool": "",
     "time": "",
     "variants": [],
@@ -1111,7 +1111,7 @@
     "skill": "Agility",
     "aliases": [],
     "level": 1,
-    "xp": 49.5,
+    "xp": 0,
     "tool": "",
     "time": "",
     "variants": [],
@@ -1197,7 +1197,7 @@
     "skill": "Agility",
     "aliases": [],
     "level": 1,
-    "xp": 49.5,
+    "xp": 0,
     "tool": "",
     "time": "",
     "variants": [],
@@ -1366,6 +1366,17 @@
     "aliases": [],
     "level": 56,
     "xp": 3,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
+    "name": "Ladder",
+    "skill": "Agility",
+    "aliases": [],
+    "level": 1,
+    "xp": 0,
     "tool": "",
     "time": "",
     "variants": [],
@@ -1622,11 +1633,20 @@
     "aliases": [
       "Log balance (Highweald forest waterfall)"
     ],
-    "level": 35,
+    "level": null,
     "xp": 0,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Upper",
+        "level": 35
+      },
+      {
+        "name": "Lower",
+        "level": 1
+      }
+    ],
     "drops": []
   },
   {
@@ -3943,6 +3963,50 @@
     "drops": []
   },
   {
+    "name": "Pasty jogre bones (burnt, cooked)",
+    "skill": "Cooking",
+    "aliases": [
+      "Pasty jogre bones (burnt, cooked"
+    ],
+    "level": 30,
+    "xp": 0,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Ashes",
+        "itemId": 592,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Pasty jogre bones (cooked)",
+    "skill": "Cooking",
+    "aliases": [
+      "Pasty jogre bones (cooked"
+    ],
+    "level": 30,
+    "xp": 0,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Ashes",
+        "itemId": 592,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
     "name": "Broken staff",
     "skill": "Crafting",
     "aliases": [
@@ -4509,6 +4573,35 @@
     ]
   },
   {
+    "name": "Manifest shadow core",
+    "skill": "Divination",
+    "aliases": [
+      "Manifest core",
+      "Manifest shadow cores",
+      "Manifest shadowcore",
+      "Mainfest shadow core",
+      "Manifest cores",
+      "Shadow manifest core",
+      "Manifested shadow core",
+      "Manafest shadow core"
+    ],
+    "level": 91,
+    "xp": 650,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Light core",
+        "itemId": 32609,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
     "name": "Restricted memory",
     "skill": "Divination",
     "aliases": [],
@@ -4564,35 +4657,6 @@
     ],
     "level": 71,
     "xp": 325,
-    "tool": "",
-    "time": "",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Light core",
-        "itemId": 32609,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Truthful shadow core",
-    "skill": "Divination",
-    "aliases": [
-      "Manifest core",
-      "Manifest shadow cores",
-      "Manifest shadowcore",
-      "Mainfest shadow core",
-      "Manifest cores",
-      "Shadow manifest core",
-      "Manifested shadow core",
-      "Manafest shadow core"
-    ],
-    "level": 91,
-    "xp": 650,
     "tool": "",
     "time": "",
     "variants": [],
@@ -5126,6 +5190,20 @@
         "rarityNotes": ""
       }
     ]
+  },
+  {
+    "name": "Devil's snare seed",
+    "skill": "Farming",
+    "aliases": [
+      "Devil snare seed",
+      "Devils snare seed"
+    ],
+    "level": 70,
+    "xp": 200,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
   },
   {
     "name": "Divine herb patch I",
@@ -5815,7 +5893,7 @@
       "Bloodweed farming",
       "Herb patch wildy"
     ],
-    "level": 1,
+    "level": 9,
     "xp": 4,
     "tool": "Rake",
     "time": "",
@@ -5911,7 +5989,7 @@
       {
         "name": "Hollyhocks",
         "itemId": 52810,
-        "quantity": "6-17",
+        "quantity": "6-20",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -6182,6 +6260,35 @@
     ]
   },
   {
+    "name": "Lampenflora seed",
+    "skill": "Farming",
+    "aliases": [
+      "Lampenflora seeds",
+      "Lampfloran seed",
+      "Lapenflora seed"
+    ],
+    "level": 82,
+    "xp": 200,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
+    "name": "Luminous snaggler seed",
+    "skill": "Farming",
+    "aliases": [
+      "Snaggler seed",
+      "Luminous straggler seed"
+    ],
+    "level": 75,
+    "xp": 200,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
     "name": "Manure",
     "skill": "Farming",
     "aliases": [
@@ -6265,6 +6372,14 @@
         "itemId": 34775,
         "quantity": "1",
         "rarity": "1/10000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Mimic kill token",
+        "itemId": 36814,
+        "quantity": "1",
+        "rarity": "Very rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -6838,6 +6953,85 @@
         "rarityNotes": ""
       }
     ]
+  },
+  {
+    "name": "Supercompost",
+    "skill": "Farming",
+    "aliases": [
+      "Super compost",
+      "Super Compost",
+      "Supercomposts",
+      "Superkompost",
+      "Superadubo",
+      "Supercompst",
+      "Supercomost",
+      "Super compst",
+      "Supercompsot",
+      "Supercomp",
+      "Supercom",
+      "Bucket of supercompost",
+      "Super compost rs3",
+      "Super comp",
+      "Super compos",
+      "Super compose",
+      "Superc",
+      "Supercompos",
+      "Superocmpost",
+      "Supercompose",
+      "Super com",
+      "Super composte",
+      "Supercomposty",
+      "How to make super compost",
+      "Super compsot",
+      "How to make supercompost",
+      "Supper compost"
+    ],
+    "level": 1,
+    "xp": 26,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
+    "name": "Supercompost",
+    "skill": "Farming",
+    "aliases": [
+      "Ultra compost",
+      "Dragon compost",
+      "Ultacompost",
+      "Ultimate compost",
+      "Ultraconpost",
+      "Extreme compost",
+      "Ultracompst",
+      "Ultracomp",
+      "Ultracom",
+      "Ultracompos",
+      "Ultracompsot",
+      "Ultracompost\\",
+      "Ultra compose",
+      "Ultracomost",
+      "Utlracompost",
+      "Ultra comp",
+      "Ultrcompost",
+      "Ulta compost",
+      "Ultra compst",
+      "Untracompost",
+      "Ultra compos",
+      "How to make ultra compost",
+      "Utracompost",
+      "Ulracompost",
+      "Ultracompose",
+      "Unltra compost",
+      "Ultracompostr",
+      "Hypercompost"
+    ],
+    "level": 1,
+    "xp": 34,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
   },
   {
     "name": "Tree patch",
@@ -10530,6 +10724,46 @@
         "rarity": "30/300000",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -10600,6 +10834,46 @@
         "itemId": 42007,
         "quantity": "1",
         "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -10692,14 +10966,6 @@
         "rarityNotes": ""
       },
       {
-        "name": "Compacted vines",
-        "itemId": 47933,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Sealed clue scroll (easy)",
         "itemId": 42006,
         "quantity": "1",
@@ -10712,6 +10978,54 @@
         "itemId": 42007,
         "quantity": "1",
         "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Compacted vines",
+        "itemId": 47933,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -10884,6 +11198,46 @@
         "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -11027,6 +11381,46 @@
         "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -11158,11 +11552,20 @@
     "name": "Fishing spot",
     "skill": "Fishing",
     "aliases": [],
-    "level": 5,
+    "level": null,
     "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Shrimps",
+        "level": 1
+      },
+      {
+        "name": "Karambwanji",
+        "level": 5
+      }
+    ],
     "drops": [
       {
         "name": "Raw shrimps",
@@ -11679,7 +12082,7 @@
       "Claret crab (fishing spot)"
     ],
     "level": 56,
-    "xp": null,
+    "xp": 144,
     "tool": "",
     "time": "",
     "variants": [],
@@ -11699,7 +12102,7 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 69,
-    "xp": null,
+    "xp": 170,
     "tool": "",
     "time": "",
     "variants": [],
@@ -11709,6 +12112,923 @@
         "itemId": 64011,
         "quantity": "1",
         "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Feather",
+        "level": 20,
+        "xp": 0
+      },
+      {
+        "name": "Stripy feather",
+        "level": 38,
+        "xp": 80
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw trout",
+        "itemId": 335,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw salmon",
+        "itemId": 331,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw rainbow fish",
+        "itemId": 10138,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden trout eggs",
+        "itemId": 34692,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden salmon eggs",
+        "itemId": 34691,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden rainbow fish eggs",
+        "itemId": 34693,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Compacted vines",
+        "itemId": 47933,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 25,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "xp": 60
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw pike",
+        "itemId": 349,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Compacted vines",
+        "itemId": 47933,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Shrimps",
+        "level": 1
+      },
+      {
+        "name": "Anchovies",
+        "level": 15
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw shrimps",
+        "itemId": 317,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw anchovies",
+        "itemId": 321,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 5,
+    "xp": 0,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Raw sardine",
+        "itemId": 327,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw herring",
+        "itemId": 345,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 40,
+    "xp": 90,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Raw lobster",
+        "itemId": 377,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden lobster eggs",
+        "itemId": 34704,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Tuna",
+        "level": 35
+      },
+      {
+        "name": "Swordfish",
+        "level": 50
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw tuna",
+        "itemId": 359,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw swordfish",
+        "itemId": 371,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Big swordfish",
+        "itemId": 7991,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden tuna eggs",
+        "itemId": 34697,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden swordfish eggs",
+        "itemId": 34699,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Mackerel",
+        "level": 16
+      },
+      {
+        "name": "Cod",
+        "level": 23
+      },
+      {
+        "name": "Bass",
+        "level": 46
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw mackerel",
+        "itemId": 353,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw cod",
+        "itemId": 341,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw bass",
+        "itemId": 363,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Oyster",
+        "itemId": 407,
+        "quantity": "1",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Seaweed",
+        "itemId": 401,
+        "quantity": "1",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Leather gloves",
+        "itemId": 1059,
+        "quantity": "1",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Leather boots",
+        "itemId": 1061,
+        "quantity": "1",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Casket",
+        "itemId": 405,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Big bass",
+        "itemId": 7989,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Shark",
+        "level": 76
+      },
+      {
+        "name": "Great white shark",
+        "level": 80
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw shark",
+        "itemId": 383,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw baron shark",
+        "itemId": 19947,
+        "quantity": "1",
+        "rarity": "1/3",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw great white shark",
+        "itemId": 34727,
+        "quantity": "1",
+        "rarity": "1/2",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Big shark",
+        "itemId": 7993,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden shark eggs",
+        "itemId": 34698,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 33,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Frog spawn"
+      },
+      {
+        "name": "Swamp weed"
+      }
+    ],
+    "drops": [
+      {
+        "name": "Frog spawn",
+        "itemId": 5004,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Swamp weed",
+        "itemId": 10978,
+        "quantity": "1",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 28,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Slimy eel"
+      },
+      {
+        "name": "Cave eel"
+      }
+    ],
+    "drops": [
+      {
+        "name": "Slimy eel",
+        "itemId": 3379,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw cave eel",
+        "itemId": 5001,
+        "quantity": "1",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -11909,6 +13229,46 @@
         "itemId": 60684,
         "quantity": "2",
         "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -12236,7 +13596,7 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 45,
-    "xp": null,
+    "xp": 180,
     "tool": "",
     "time": "",
     "variants": [],
@@ -12246,6 +13606,14 @@
         "itemId": 377,
         "quantity": "2",
         "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden lobster eggs",
+        "itemId": 34704,
+        "quantity": "1",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -12836,7 +14204,7 @@
       "Shellfish"
     ],
     "level": 56,
-    "xp": null,
+    "xp": 144,
     "tool": "",
     "time": "",
     "variants": [],
@@ -14137,7 +15505,7 @@
       "Shark farm"
     ],
     "level": 79,
-    "xp": null,
+    "xp": 220,
     "tool": "",
     "time": "",
     "variants": [],
@@ -14146,7 +15514,23 @@
         "name": "Raw shark",
         "itemId": 383,
         "quantity": "2",
-        "rarity": "Always",
+        "rarity": "4999/5000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Big shark",
+        "itemId": 7993,
+        "quantity": "1",
+        "rarity": "1/5000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden shark eggs",
+        "itemId": 34698,
+        "quantity": "1",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -14689,7 +16073,7 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 55,
-    "xp": null,
+    "xp": 200,
     "tool": "",
     "time": "",
     "variants": [],
@@ -14699,6 +16083,22 @@
         "itemId": 371,
         "quantity": "2",
         "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden swordfish eggs",
+        "itemId": 34699,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Big swordfish",
+        "itemId": 7991,
+        "quantity": "1",
+        "rarity": "1/2500",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -14717,7 +16117,8 @@
         "name": "Daemonheim"
       },
       {
-        "name": "Sinkholes"
+        "name": "Sinkholes",
+        "tool": "N/A"
       }
     ],
     "drops": [
@@ -15190,7 +16591,7 @@
       "Akadien-Vogelhäuschen"
     ],
     "level": 51,
-    "xp": 335,
+    "xp": 495,
     "tool": "",
     "time": "",
     "variants": [],
@@ -15458,7 +16859,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -15813,7 +17214,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -16124,7 +17525,7 @@
         "name": "Azure chinchompa (unchecked)",
         "itemId": 43606,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -16457,7 +17858,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -16792,7 +18193,7 @@
       "Bridhouse"
     ],
     "level": 5,
-    "xp": 18,
+    "xp": 35,
     "tool": "",
     "time": "",
     "variants": [],
@@ -17300,7 +18701,7 @@
       {
         "name": "Red chinchompa",
         "itemId": 10034,
-        "quantity": "1–6",
+        "quantity": "1; 2-6",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -17309,7 +18710,7 @@
         "name": "Carnivorous chinchompa (unchecked)",
         "itemId": 43600,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -17515,7 +18916,7 @@
       {
         "name": "Chinchompa",
         "itemId": 10033,
-        "quantity": "1–6",
+        "quantity": "1; 2-6",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -17524,7 +18925,7 @@
         "name": "Grey chinchompa (unchecked)",
         "itemId": 43598,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -17578,7 +18979,7 @@
         "name": "Cobalt chinchompa (unchecked)",
         "itemId": 43602,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -17757,7 +19158,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -18078,7 +19479,7 @@
         "name": "Crimson chinchompa (unchecked)",
         "itemId": 43608,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -18390,7 +19791,7 @@
         "name": "Crystal chinchompa (unchecked)",
         "itemId": 43610,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -20326,7 +21727,7 @@
       "Elder bird house"
     ],
     "level": 91,
-    "xp": 950,
+    "xp": 1688,
     "tool": "",
     "time": "",
     "variants": [],
@@ -20543,7 +21944,7 @@
       "Eternal bird house"
     ],
     "level": 101,
-    "xp": 1255,
+    "xp": 2250,
     "tool": "",
     "time": "",
     "variants": [],
@@ -21067,7 +22468,7 @@
     "skill": "Hunter",
     "aliases": [],
     "level": 1,
-    "xp": 198,
+    "xp": null,
     "tool": "",
     "time": "",
     "variants": [],
@@ -21289,144 +22690,8 @@
       {
         "name": "Big bones",
         "itemId": 532,
-        "quantity": "8-9",
+        "quantity": "8-10",
         "rarity": "Always",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Eternal magic wood spirit",
-        "itemId": 58255,
-        "quantity": "4-5",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Battlestaff",
-        "itemId": 1391,
-        "quantity": "11",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Poison ivy berries",
-        "itemId": 6018,
-        "quantity": "10-11",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut dragonstone",
-        "itemId": 1631,
-        "quantity": "5-6 (noted)",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Crystal key",
-        "itemId": 989,
-        "quantity": "1",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Mud rune",
-        "itemId": 4698,
-        "quantity": "20",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Chinchompa",
-        "itemId": 10033,
-        "quantity": "25",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Unicorn horn",
-        "itemId": 237,
-        "quantity": "10-11 (noted)",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Mystic air staff",
-        "itemId": 1405,
-        "quantity": "1",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Starbloom flower seed",
-        "itemId": 58976,
-        "quantity": "1",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "White berries",
-        "itemId": 239,
-        "quantity": "10-11(noted)",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Raw shark",
-        "itemId": 383,
-        "quantity": "15-16 (noted)",
-        "rarity": "",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut ruby",
-        "itemId": 1619,
-        "quantity": "11-15 (noted)",
-        "rarity": "",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut diamond",
-        "itemId": 1617,
-        "quantity": "10 (noted)",
-        "rarity": "",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Papaya fruit",
-        "itemId": 5972,
-        "quantity": "10-11 (noted)",
-        "rarity": "",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Grey chinchompa (unchecked)",
-        "itemId": 43598,
-        "quantity": "1",
-        "rarity": "Unknown",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Tiny plated rune salvage",
-        "itemId": 47306,
-        "quantity": "1",
-        "rarity": "Unknown",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -21441,7 +22706,7 @@
       "Giant dashing kebit"
     ],
     "level": 110,
-    "xp": 75000,
+    "xp": 45300,
     "tool": "",
     "time": "",
     "variants": [],
@@ -21623,7 +22888,7 @@
       "Dead giant diseased kebbit"
     ],
     "level": 106,
-    "xp": 60000,
+    "xp": 34800,
     "tool": "",
     "time": "",
     "variants": [],
@@ -21631,7 +22896,7 @@
       {
         "name": "Apex hide",
         "itemId": 60776,
-        "quantity": "10-16 (noted)",
+        "quantity": "14-16 (noted)",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -21639,7 +22904,7 @@
       {
         "name": "Raw giant kebbit meat",
         "itemId": 60769,
-        "quantity": "1-5",
+        "quantity": "3-5",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -21656,7 +22921,7 @@
         "name": "Tombshroom spore",
         "itemId": 48766,
         "quantity": "2",
-        "rarity": "",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -21664,15 +22929,15 @@
         "name": "Elder seed",
         "itemId": 31437,
         "quantity": "1",
-        "rarity": "",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       },
       {
         "name": "Magic seed",
         "itemId": 5316,
-        "quantity": "2",
-        "rarity": "",
+        "quantity": "1-2",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -21680,7 +22945,7 @@
         "name": "Fellstalk seed",
         "itemId": 21621,
         "quantity": "2",
-        "rarity": "",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -21688,31 +22953,31 @@
         "name": "Platinum stone spirit",
         "itemId": 59209,
         "quantity": "4-8",
-        "rarity": "",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
       {
         "name": "Primal stone spirit",
         "itemId": 57174,
-        "quantity": "7",
-        "rarity": "",
+        "quantity": "4-7",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
       {
         "name": "Maple plank",
         "itemId": 54862,
-        "quantity": "8 (noted)",
-        "rarity": "",
+        "quantity": "7-8 (noted)",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
       {
         "name": "Yew plank",
         "itemId": 54866,
-        "quantity": "7-8 (noted)",
-        "rarity": "",
+        "quantity": "5-8 (noted)",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -21720,7 +22985,7 @@
         "name": "Medium spiky orikalkum salvage",
         "itemId": 51103,
         "quantity": "1 (noted)",
-        "rarity": "",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -21728,39 +22993,15 @@
         "name": "Small plated rune salvage",
         "itemId": 47308,
         "quantity": "4-5 (noted)",
-        "rarity": "",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Grimy torstol",
-        "itemId": 219,
-        "quantity": "4-6 (noted)",
-        "rarity": "",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Grimy lantadyme",
-        "itemId": 2485,
-        "quantity": "3-6 (noted)",
-        "rarity": "",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
       {
         "name": "Grimy irit",
         "itemId": 209,
-        "quantity": "4-6 (noted)",
-        "rarity": "",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Grimy kwuarm",
-        "itemId": 213,
-        "quantity": "4-6 (noted)",
-        "rarity": "",
+        "quantity": "4-7 (noted)",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -21768,15 +23009,15 @@
         "name": "Grimy avantoe",
         "itemId": 211,
         "quantity": "3-6 (noted)",
-        "rarity": "",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
       {
-        "name": "Grimy dwarf weed",
-        "itemId": 217,
-        "quantity": "3-7 (noted)",
-        "rarity": "",
+        "name": "Grimy kwuarm",
+        "itemId": 213,
+        "quantity": "3-6 (noted)",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -21784,7 +23025,39 @@
         "name": "Grimy cadantine",
         "itemId": 215,
         "quantity": "5-7 (noted)",
-        "rarity": "",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Grimy lantadyme",
+        "itemId": 2485,
+        "quantity": "3-6 (noted)",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Grimy dwarf weed",
+        "itemId": 217,
+        "quantity": "3-7 (noted)",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Grimy torstol",
+        "itemId": 219,
+        "quantity": "3-7 (noted)",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Magic logs",
+        "itemId": 1513,
+        "quantity": "10-14 (noted)",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -22002,7 +23275,7 @@
       "Gaint kebbit"
     ],
     "level": 98,
-    "xp": 25750,
+    "xp": 15450,
     "tool": "",
     "time": "",
     "variants": [],
@@ -22018,7 +23291,7 @@
       {
         "name": "Raw giant kebbit meat",
         "itemId": 60769,
-        "quantity": "1-3",
+        "quantity": "1-4",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -22026,7 +23299,7 @@
       {
         "name": "Big bones",
         "itemId": 532,
-        "quantity": "8",
+        "quantity": "8-10",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -22058,15 +23331,55 @@
       {
         "name": "Grimy cadantine",
         "itemId": 215,
-        "quantity": "4 (noted)",
+        "quantity": "3-4 (noted)",
         "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Grimy avantoe",
+        "itemId": 211,
+        "quantity": "3 (noted)",
+        "rarity": "unknown",
         "altRarity": "",
         "rarityNotes": ""
       },
       {
         "name": "Grimy kwuarm",
         "itemId": 213,
+        "quantity": "3-4 (noted)",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Grimy lantadyme",
+        "itemId": 2485,
         "quantity": "4 (noted)",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Grimy torstol",
+        "itemId": 219,
+        "quantity": "3-4 (noted)",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Grimy dwarf weed",
+        "itemId": 217,
+        "quantity": "3 (noted)",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Magic seed",
+        "itemId": 5316,
+        "quantity": "1",
         "rarity": "Unknown",
         "altRarity": "",
         "rarityNotes": ""
@@ -22083,6 +23396,14 @@
         "name": "Eternal magic wood spirit",
         "itemId": 58255,
         "quantity": "4",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Primal stone spirit",
+        "itemId": 57174,
+        "quantity": "4-5",
         "rarity": "Unknown",
         "altRarity": "",
         "rarityNotes": ""
@@ -22106,7 +23427,15 @@
       {
         "name": "Small plated rune salvage",
         "itemId": 47308,
-        "quantity": "3 (noted)",
+        "quantity": "3-4 (noted)",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Medium spiky rune salvage",
+        "itemId": 47290,
+        "quantity": "2 (noted)",
         "rarity": "Unknown",
         "altRarity": "",
         "rarityNotes": ""
@@ -22126,6 +23455,22 @@
         "rarity": "Unknown",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Maple plank",
+        "itemId": 54862,
+        "quantity": "5 (noted)",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Yew plank",
+        "itemId": 54866,
+        "quantity": "5-6 (noted)",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -22137,7 +23482,7 @@
       "Spiked kebbit"
     ],
     "level": 102,
-    "xp": 33750,
+    "xp": 20250,
     "tool": "",
     "time": "",
     "variants": [],
@@ -23719,7 +25064,7 @@
       "Magie-Vogelhäuschen"
     ],
     "level": 81,
-    "xp": 745,
+    "xp": 1190,
     "tool": "",
     "time": "",
     "variants": [],
@@ -23946,7 +25291,7 @@
       "Mahagoni-Vogelhäuschen"
     ],
     "level": 61,
-    "xp": 485,
+    "xp": 675,
     "tool": "",
     "time": "",
     "variants": [],
@@ -24020,7 +25365,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -24228,7 +25573,7 @@
         "name": "Volcanic fragments",
         "itemId": 48003,
         "quantity": "1",
-        "rarity": "1/1000",
+        "rarity": "1/256",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -24337,7 +25682,7 @@
       "Ahorn-Vogelhäuschen"
     ],
     "level": 41,
-    "xp": 235,
+    "xp": 355,
     "tool": "",
     "time": "",
     "variants": [],
@@ -25061,7 +26406,7 @@
       "Eichen-Vogelhäuschen"
     ],
     "level": 11,
-    "xp": 35,
+    "xp": 85,
     "tool": "",
     "time": "",
     "variants": [],
@@ -25129,7 +26474,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -25337,7 +26682,7 @@
         "name": "Tribal fin",
         "itemId": 48005,
         "quantity": "1",
-        "rarity": "1/1000",
+        "rarity": "1/256",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -25446,16 +26791,18 @@
       "Oily Bakami",
       "Oily"
     ],
-    "level": 90,
+    "level": null,
     "xp": 500,
     "tool": "",
     "time": "",
     "variants": [
       {
-        "name": "Net"
+        "name": "Net",
+        "level": 90
       },
       {
-        "name": "Barehanded"
+        "name": "Barehanded",
+        "level": 95
       }
     ],
     "drops": [
@@ -25754,7 +27101,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -25954,7 +27301,7 @@
         "name": "Superior long bone",
         "itemId": 48001,
         "quantity": "1",
-        "rarity": "1/1000",
+        "rarity": "1/256",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -26982,6 +28329,14 @@
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Sabre-like teeth",
+        "itemId": 15131,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -27023,7 +28378,7 @@
         "name": "Tatty kyatt fur",
         "itemId": 10101,
         "quantity": "1",
-        "rarity": "Always",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -27031,7 +28386,15 @@
         "name": "Kyatt fur",
         "itemId": 10103,
         "quantity": "1",
-        "rarity": "Always",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sabre-like teeth",
+        "itemId": 15131,
+        "quantity": "1",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -27243,7 +28606,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -28215,7 +29578,7 @@
         "name": "Dinosaur hide",
         "itemId": 48022,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "1/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -29216,16 +30579,18 @@
       "Stalking Bakami",
       "Stalking"
     ],
-    "level": 90,
+    "level": null,
     "xp": 575,
     "tool": "",
     "time": "",
     "variants": [
       {
-        "name": "Net"
+        "name": "Net",
+        "level": 90
       },
       {
-        "name": "Barehanded"
+        "name": "Barehanded",
+        "level": 95
       }
     ],
     "drops": [
@@ -29524,7 +30889,7 @@
       "Teak-Vogelhäuschen"
     ],
     "level": 31,
-    "xp": 155,
+    "xp": 258,
     "tool": "",
     "time": "",
     "variants": [],
@@ -29847,7 +31212,7 @@
         "name": "Viridian chinchompa (unchecked)",
         "itemId": 43604,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -29876,7 +31241,7 @@
       {
         "name": "Black chinchompa",
         "itemId": 60791,
-        "quantity": "1-6",
+        "quantity": "1; 2-6",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -29885,7 +31250,7 @@
         "name": "Volatile chinchompa (unchecked)",
         "itemId": 60671,
         "quantity": "1",
-        "rarity": "1/1500",
+        "rarity": "1/250",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -30001,7 +31366,7 @@
       "Weiden-Vogelhäuschen"
     ],
     "level": 21,
-    "xp": 70,
+    "xp": 188,
     "tool": "",
     "time": "",
     "variants": [],
@@ -30140,7 +31505,7 @@
       "Eiben-Vogelhäuschen"
     ],
     "level": 71,
-    "xp": 605,
+    "xp": 888,
     "tool": "",
     "time": "",
     "variants": [],
@@ -30484,7 +31849,7 @@
     "skill": "Hunter",
     "aliases": [],
     "level": 1,
-    "xp": 198,
+    "xp": null,
     "tool": "",
     "time": "",
     "variants": [],
@@ -31453,7 +32818,7 @@
         "name": "Nothing",
         "itemId": null,
         "quantity": "",
-        "rarity": "2/20",
+        "rarity": "1/20",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -31546,14 +32911,6 @@
         "rarityNotes": ""
       },
       {
-        "name": "Vase (Dig Site)",
-        "itemId": null,
-        "quantity": "1",
-        "rarity": "1/20",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Old tooth",
         "itemId": 695,
         "quantity": "1",
@@ -31588,6 +32945,22 @@
       {
         "name": "Broken arrow",
         "itemId": 687,
+        "quantity": "1",
+        "rarity": "1/20",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Ceramic remains",
+        "itemId": 694,
+        "quantity": "1",
+        "rarity": "1/20",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Medium spiky bronze salvage",
+        "itemId": 47090,
         "quantity": "1",
         "rarity": "1/20",
         "altRarity": "",
@@ -34189,14 +35562,6 @@
         "rarityNotes": ""
       },
       {
-        "name": "Clan confections",
-        "itemId": 57591,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Maize Maze entry token (double loot)",
         "itemId": 57605,
         "quantity": "1",
@@ -34359,7 +35724,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -34405,7 +35770,7 @@
       "Pickpocket warrior"
     ],
     "level": 25,
-    "xp": 26,
+    "xp": 14.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -34458,7 +35823,7 @@
       "Amlodd elf"
     ],
     "level": 94,
-    "xp": 140,
+    "xp": 169.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -34647,7 +36012,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -34725,7 +36090,7 @@
       "Arcaeologist"
     ],
     "level": 78,
-    "xp": 168,
+    "xp": 94.8,
     "tool": "",
     "time": "",
     "variants": [],
@@ -37373,7 +38738,7 @@
       "Archaelology professor"
     ],
     "level": 108,
-    "xp": 493.5,
+    "xp": 247.7,
     "tool": "",
     "time": "",
     "variants": [],
@@ -39947,7 +41312,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 85,
-    "xp": 247.3,
+    "xp": 128.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -40333,7 +41698,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "1.8 seconds",
+    "time": "1.2 seconds",
     "variants": [],
     "drops": [
       {
@@ -40384,7 +41749,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "1.8 seconds",
+    "time": "1.2 seconds",
     "variants": [],
     "drops": [
       {
@@ -40420,7 +41785,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7.2 seconds",
+    "time": "1.2 seconds",
     "variants": [],
     "drops": [
       {
@@ -40484,7 +41849,7 @@
       "Polnivnian bandit"
     ],
     "level": 55,
-    "xp": 84.3,
+    "xp": 43.7,
     "tool": "",
     "time": "",
     "variants": [],
@@ -40524,7 +41889,7 @@
       },
       {
         "name": "Pickpocket",
-        "xp": 84.3
+        "xp": 43.7
       }
     ],
     "drops": [
@@ -40551,7 +41916,7 @@
       "Bandit (Kharid Bandit Camp)"
     ],
     "level": 53,
-    "xp": 79.4,
+    "xp": 40.8,
     "tool": "",
     "time": "",
     "variants": [],
@@ -40639,7 +42004,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -40668,7 +42033,7 @@
       "Bearded Pollnivnian bandit"
     ],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -40707,7 +42072,7 @@
       },
       {
         "name": "Pickpocket",
-        "xp": 65
+        "xp": 29.5
       }
     ],
     "drops": [
@@ -40726,7 +42091,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 85,
-    "xp": 247.3,
+    "xp": 128.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -41036,7 +42401,7 @@
       "Cadarn scout"
     ],
     "level": 93,
-    "xp": 135,
+    "xp": 163.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -41181,7 +42546,7 @@
       "Cave goblin lantern"
     ],
     "level": 36,
-    "xp": 40,
+    "xp": 19.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -41365,105 +42730,6 @@
     "name": "Chest",
     "skill": "Thieving",
     "aliases": [
-      "Chest (Rogues' Castle",
-      "Chest (Rogues Castle",
-      "Chest (Rogues Castle)",
-      "Rogue chest",
-      "Rouges chest",
-      "Rogues chest",
-      "Rouge chest",
-      "Rogues castle chest",
-      "Rogue's chest",
-      "Rogue castle chest",
-      "Rogue's castle chest",
-      "Chest rogues castle",
-      "Rouges castle chest",
-      "Rogues castle chests"
-    ],
-    "level": 65,
-    "xp": 809.3,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "509-1491",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut diamond",
-        "itemId": 1617,
-        "quantity": "1-3 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut dragonstone",
-        "itemId": 1631,
-        "quantity": "1 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Red dragon leather",
-        "itemId": 2507,
-        "quantity": "3 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Dragon bones",
-        "itemId": 536,
-        "quantity": "8 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Muddy key",
-        "itemId": 991,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Gold ore",
-        "itemId": 444,
-        "quantity": "8-12 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Sealed clue scroll (hard)",
-        "itemId": 42008,
-        "quantity": "1",
-        "rarity": "Uncommon",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "100",
-        "rarity": "Uncommon",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
       "Blood rune chest",
       "Chest (Chaos Druid Tower)"
     ],
@@ -41551,48 +42817,6 @@
       }
     ],
     "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Rasial's Citadel Chests",
-      "Rasial's citadel chests",
-      "Rasial chest",
-      "Chests in rasial citadel",
-      "Rasial citadel chest",
-      "Rasials citadel chest",
-      "Rasial chests",
-      "Chests in rasial's citadel",
-      "Rasial's citadel chest",
-      "Chest in rasial's citadel",
-      "Chests in rasials citadel",
-      "Chest rasial",
-      "Rasial's chest",
-      "Rasials chest",
-      "Rasiel chest",
-      "Chest in rasial citadel",
-      "Chests rasial citadel",
-      "Chest rasial citadel",
-      "Chests in rasial",
-      "Rasial citadel chests",
-      "Raisal chest"
-    ],
-    "level": 119,
-    "xp": 6420.4,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Ghost impling jar",
-        "itemId": 55195,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
   },
   {
     "name": "Chest",
@@ -41963,14 +43187,6 @@
         "rarityNotes": ""
       },
       {
-        "name": "Clan confections",
-        "itemId": 57591,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Maize Maze entry token (double loot)",
         "itemId": 57605,
         "quantity": "1",
@@ -42029,9 +43245,9 @@
       "Rock cake stall"
     ],
     "level": 15,
-    "xp": 6.5,
+    "xp": 6.4,
     "tool": "",
-    "time": "7 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -42051,7 +43267,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -42087,7 +43303,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -42123,7 +43339,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -42143,7 +43359,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -42182,7 +43398,7 @@
     "level": 49,
     "xp": 52,
     "tool": "",
-    "time": "11 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -42249,7 +43465,7 @@
       "Crux eqal knight pickpocket"
     ],
     "level": 83,
-    "xp": 194.2,
+    "xp": 111.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -42263,18 +43479,18 @@
         "rarityNotes": ""
       },
       {
-        "name": "Catalytic anima stone",
-        "itemId": 54019,
-        "quantity": "1-3",
-        "rarity": "3/80",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Elemental anima stone",
         "itemId": 54018,
         "quantity": "1-10",
         "rarity": "1/10",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Catalytic anima stone",
+        "itemId": 54019,
+        "quantity": "1-3",
+        "rarity": "3/80",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -42287,18 +43503,18 @@
         "rarityNotes": ""
       },
       {
-        "name": "Tarromin seed",
-        "itemId": 5293,
-        "quantity": "1",
-        "rarity": "61/16929",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Marrentill seed",
         "itemId": 5292,
         "quantity": "1",
         "rarity": "92/16929",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Tarromin seed",
+        "itemId": 5293,
+        "quantity": "1",
+        "rarity": "61/16929",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -42319,18 +43535,18 @@
         "rarityNotes": ""
       },
       {
-        "name": "Toadflax seed",
-        "itemId": 5296,
-        "quantity": "1",
-        "rarity": "70/16929",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Spirit weed seed",
         "itemId": 12176,
         "quantity": "1",
         "rarity": "75/16929",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Toadflax seed",
+        "itemId": 5296,
+        "quantity": "1",
+        "rarity": "70/16929",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -42415,14 +43631,6 @@
         "rarityNotes": ""
       },
       {
-        "name": "Supreme growth potion (universal)",
-        "itemId": 44022,
-        "quantity": "1",
-        "rarity": "2/16929",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Sand seed",
         "itemId": 54003,
         "quantity": "1",
@@ -42435,6 +43643,14 @@
         "itemId": 54004,
         "quantity": "1",
         "rarity": "5/16929",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Supreme growth potion (universal)",
+        "itemId": 44022,
+        "quantity": "1",
+        "rarity": "2/16929",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -42451,7 +43667,7 @@
       "Crys worker"
     ],
     "level": 97,
-    "xp": 155,
+    "xp": 187.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -42554,7 +43770,7 @@
       "'Cuffs'"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -42636,7 +43852,7 @@
       "Cyclosis cyclops"
     ],
     "level": 88,
-    "xp": 42.5,
+    "xp": 137.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -42772,7 +43988,7 @@
       "Vyrewatch meat stall"
     ],
     "level": 115,
-    "xp": 1264.5,
+    "xp": 1264.3,
     "tool": "",
     "time": "3.6 seconds",
     "variants": [],
@@ -42829,7 +44045,7 @@
       "Desert phoneix"
     ],
     "level": 25,
-    "xp": 26,
+    "xp": 14.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -43183,7 +44399,7 @@
       "Crux equl druid"
     ],
     "level": 42,
-    "xp": 58,
+    "xp": 23.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -43217,14 +44433,6 @@
         "itemId": 54019,
         "quantity": "1-2",
         "rarity": "1427/21696",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Sand seed",
-        "itemId": 54003,
-        "quantity": "1",
-        "rarity": "100/21696",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -43365,6 +44573,14 @@
         "rarityNotes": ""
       },
       {
+        "name": "Sand seed",
+        "itemId": 54003,
+        "quantity": "1",
+        "rarity": "100/21696",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
         "name": "Mystical sand seed",
         "itemId": 54004,
         "quantity": "1",
@@ -43389,7 +44605,7 @@
       "Drunken Man"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -43514,7 +44730,7 @@
       "Fair trader"
     ],
     "level": 113,
-    "xp": 525,
+    "xp": 277,
     "tool": "",
     "time": "",
     "variants": [],
@@ -43658,7 +44874,7 @@
       "Pickpocket farmers"
     ],
     "level": 10,
-    "xp": 14.5,
+    "xp": 8.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -43958,7 +45174,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 10,
-    "xp": 14.5,
+    "xp": 8.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -44260,7 +45476,7 @@
       "Sharon"
     ],
     "level": 10,
-    "xp": 14.5,
+    "xp": 8.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -44560,7 +45776,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 10,
-    "xp": 14.5,
+    "xp": 8.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -44863,7 +46079,7 @@
       "Rowan"
     ],
     "level": 38,
-    "xp": 43,
+    "xp": 19.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -45178,7 +46394,7 @@
     "level": 42,
     "xp": 42,
     "tool": "",
-    "time": "7.2 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -45249,7 +46465,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7 seconds",
+    "time": "4.8 seconds",
     "variants": [],
     "drops": [
       {
@@ -45270,7 +46486,7 @@
       "Foppish"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -45306,7 +46522,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -45328,7 +46544,7 @@
       "Freygerd (Rellekka"
     ],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -45352,7 +46568,7 @@
     "level": 35,
     "xp": 36,
     "tool": "",
-    "time": "15 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -45372,7 +46588,7 @@
     "level": 35,
     "xp": 36,
     "tool": "",
-    "time": "7.2 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -45527,7 +46743,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7 seconds",
+    "time": "4.8 seconds",
     "variants": [],
     "drops": [
       {
@@ -45566,7 +46782,7 @@
       "Ghostitix"
     ],
     "level": 42,
-    "xp": 58,
+    "xp": 23.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -45639,7 +46855,7 @@
       "Ghome"
     ],
     "level": 75,
-    "xp": 138.8,
+    "xp": 87.2,
     "tool": "",
     "time": "",
     "variants": [],
@@ -45792,7 +47008,7 @@
       "Garden gnome"
     ],
     "level": 75,
-    "xp": 138.8,
+    "xp": 87.2,
     "tool": "",
     "time": "",
     "variants": [],
@@ -45943,7 +47159,7 @@
       "Gnome women"
     ],
     "level": 75,
-    "xp": 138.8,
+    "xp": 87.2,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46124,7 +47340,7 @@
       "Geobie pickpocketing"
     ],
     "level": 102,
-    "xp": 441,
+    "xp": 206.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46200,7 +47416,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 85,
-    "xp": 247.3,
+    "xp": 128.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46382,7 +47598,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 20,
-    "xp": 22.2,
+    "xp": 10.8,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46772,7 +47988,7 @@
       "Guard varrock"
     ],
     "level": 40,
-    "xp": 46.8,
+    "xp": 22.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46808,7 +48024,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 40,
-    "xp": 46.8,
+    "xp": 22.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46846,7 +48062,7 @@
       "Ardougne guard"
     ],
     "level": 40,
-    "xp": 46.8,
+    "xp": 22.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46884,7 +48100,7 @@
       "Guard falador"
     ],
     "level": 40,
-    "xp": 46.8,
+    "xp": 22.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46941,8 +48157,8 @@
       "Guillibe tourist",
       "Gulllible tourist"
     ],
-    "level": 1,
-    "xp": 29.5,
+    "level": 48,
+    "xp": 37.1,
     "tool": "",
     "time": "",
     "variants": [],
@@ -46959,7 +48175,7 @@
         "name": "Menaphite gift offering (small)",
         "itemId": 40304,
         "quantity": "1",
-        "rarity": "Rare",
+        "rarity": "1/300",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -47176,7 +48392,7 @@
       "Ham pickpocketing"
     ],
     "level": 15,
-    "xp": 22.2,
+    "xp": 10.8,
     "tool": "",
     "time": "",
     "variants": [],
@@ -47595,7 +48811,7 @@
       "Ham member female"
     ],
     "level": 15,
-    "xp": 22.2,
+    "xp": 10.8,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48004,7 +49220,7 @@
       "Heflin worker"
     ],
     "level": 96,
-    "xp": 150,
+    "xp": 181.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48112,7 +49328,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48159,7 +49375,7 @@
       "Pickpocket a hero"
     ],
     "level": 80,
-    "xp": 191.3,
+    "xp": 107.8,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48239,7 +49455,7 @@
       "Ikis krum"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48259,7 +49475,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48287,7 +49503,7 @@
       "Iowerth workers"
     ],
     "level": 91,
-    "xp": 125,
+    "xp": 151.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48383,7 +49599,7 @@
       "Ithel workers"
     ],
     "level": 92,
-    "xp": 130,
+    "xp": 157.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48520,7 +49736,7 @@
       "Jeff (thug)"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48558,7 +49774,7 @@
       "Jenella"
     ],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48611,7 +49827,7 @@
       "Lady ithel"
     ],
     "level": 85,
-    "xp": 247.3,
+    "xp": 128.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48790,7 +50006,7 @@
       "Ardounge knight"
     ],
     "level": 55,
-    "xp": 84.3,
+    "xp": 43.7,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48840,7 +50056,7 @@
       },
       {
         "name": "Small XP lamp",
-        "itemId": 23713,
+        "itemId": 28743,
         "quantity": "1",
         "rarity": "Rare",
         "altRarity": "",
@@ -48861,7 +50077,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48883,7 +50099,7 @@
       "Lensa (Rellekka"
     ],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -48967,7 +50183,7 @@
     "level": 65,
     "xp": 100,
     "tool": "",
-    "time": "30 seconds",
+    "time": "28.2 seconds",
     "variants": [],
     "drops": []
   },
@@ -48985,7 +50201,7 @@
       "Pickpocket man"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -49021,7 +50237,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -49057,7 +50273,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -49147,7 +50363,7 @@
     "level": 22,
     "xp": 27,
     "tool": "",
-    "time": "7 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -49213,7 +50429,7 @@
       "Martin master gardener"
     ],
     "level": 38,
-    "xp": 43,
+    "xp": 19.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -49484,7 +50700,7 @@
       "Msater farmer"
     ],
     "level": 38,
-    "xp": 43,
+    "xp": 19.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -49728,7 +50944,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 38,
-    "xp": 43,
+    "xp": 19.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -49974,7 +51190,7 @@
       "Master Farmer Lidiah"
     ],
     "level": 38,
-    "xp": 43,
+    "xp": 19.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -50273,14 +51489,6 @@
         "rarityNotes": ""
       },
       {
-        "name": "Clan confections",
-        "itemId": 57591,
-        "quantity": "1",
-        "rarity": "Rare",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
         "name": "Maize Maze entry token (double loot)",
         "itemId": 57605,
         "quantity": "1",
@@ -50303,7 +51511,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 85,
-    "xp": 247.3,
+    "xp": 128.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -50451,7 +51659,7 @@
       "Meliyr worker"
     ],
     "level": 98,
-    "xp": 170,
+    "xp": 193.7,
     "tool": "",
     "time": "",
     "variants": [],
@@ -50578,7 +51786,7 @@
       "Menaphite pickpocket"
     ],
     "level": 46,
-    "xp": 66.6,
+    "xp": 30.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -50637,7 +51845,7 @@
       "Menaphit thug"
     ],
     "level": 65,
-    "xp": 96.2,
+    "xp": 57.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -50682,7 +51890,7 @@
       },
       {
         "name": "Pickpocket",
-        "xp": 96.2
+        "xp": 57.9
       }
     ],
     "drops": [
@@ -50729,7 +51937,7 @@
       "Menaphos merchant guard"
     ],
     "level": 104,
-    "xp": 462,
+    "xp": 218.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -51055,7 +52263,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -51592,7 +52800,7 @@
       "Paladin pickpocket"
     ],
     "level": 70,
-    "xp": 106.2,
+    "xp": 66.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -51772,7 +52980,7 @@
       "Merchant (Taverley)"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -51810,7 +53018,7 @@
       "Pontak the Farmer"
     ],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -51832,7 +53040,7 @@
       "Port Sarim Guard"
     ],
     "level": 40,
-    "xp": 46.8,
+    "xp": 22.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -51975,7 +53183,7 @@
       "Ranger pickpocket"
     ],
     "level": 40,
-    "xp": 46.8,
+    "xp": 22.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -52239,7 +53447,7 @@
       "Wilderness rogue"
     ],
     "level": 32,
-    "xp": 12,
+    "xp": 17.2,
     "tool": "",
     "time": "",
     "variants": [],
@@ -52283,7 +53491,7 @@
       "Rouge captian"
     ],
     "level": 92,
-    "xp": 125,
+    "xp": 157.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -52354,7 +53562,7 @@
       "Rouge enforcer"
     ],
     "level": 62,
-    "xp": 35,
+    "xp": 53.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -52414,7 +53622,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -53229,7 +54437,7 @@
       "Sassilik (Rellekka)"
     ],
     "level": 45,
-    "xp": 65,
+    "xp": 29.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -53254,7 +54462,7 @@
     "level": 65,
     "xp": 160,
     "tool": "",
-    "time": "30 seconds",
+    "time": "28.2 seconds",
     "variants": [],
     "drops": []
   },
@@ -53693,14 +54901,14 @@
     "level": 27,
     "xp": 10,
     "tool": "",
-    "time": "11 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
         "name": "Potato seed",
         "itemId": 5318,
         "quantity": "1",
-        "rarity": "58/600",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53708,7 +54916,7 @@
         "name": "Onion seed",
         "itemId": 5319,
         "quantity": "1",
-        "rarity": "58/600",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53716,7 +54924,7 @@
         "name": "Cabbage seed",
         "itemId": 5324,
         "quantity": "1",
-        "rarity": "46/600",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53724,7 +54932,7 @@
         "name": "Tomato seed",
         "itemId": 5322,
         "quantity": "1",
-        "rarity": "18/600",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53732,7 +54940,7 @@
         "name": "Sweetcorn seed",
         "itemId": 5320,
         "quantity": "1",
-        "rarity": "22/600",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53740,7 +54948,15 @@
         "name": "Strawberry seed",
         "itemId": 5323,
         "quantity": "1",
-        "rarity": "13/600",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Snape grass seed",
+        "itemId": 28262,
+        "quantity": "1",
+        "rarity": "12/1,000",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53748,7 +54964,7 @@
         "name": "Watermelon seed",
         "itemId": 5321,
         "quantity": "1",
-        "rarity": "8/600",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53756,7 +54972,7 @@
         "name": "Barley seed",
         "itemId": 5305,
         "quantity": "1",
-        "rarity": "66/600",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53764,7 +54980,7 @@
         "name": "Hammerstone seed",
         "itemId": 5307,
         "quantity": "1",
-        "rarity": "76/600",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53772,7 +54988,7 @@
         "name": "Asgarnian seed",
         "itemId": 5308,
         "quantity": "1",
-        "rarity": "46/600",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53780,7 +54996,7 @@
         "name": "Jute seed",
         "itemId": 5306,
         "quantity": "1",
-        "rarity": "29/600",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53788,7 +55004,7 @@
         "name": "Yanillian seed",
         "itemId": 5309,
         "quantity": "1",
-        "rarity": "32/600",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53796,7 +55012,7 @@
         "name": "Krandorian seed",
         "itemId": 5310,
         "quantity": "1",
-        "rarity": "14/600",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53804,7 +55020,7 @@
         "name": "Wildblood seed",
         "itemId": 5311,
         "quantity": "1",
-        "rarity": "4/600",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53812,7 +55028,7 @@
         "name": "Marigold seed",
         "itemId": 5096,
         "quantity": "1",
-        "rarity": "73/600",
+        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53820,7 +55036,7 @@
         "name": "Rosemary seed",
         "itemId": 5097,
         "quantity": "1",
-        "rarity": "22/600",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -53828,7 +55044,15 @@
         "name": "Nasturtium seed",
         "itemId": 5098,
         "quantity": "1",
-        "rarity": "15/600",
+        "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Wendlewick seed",
+        "itemId": 60670,
+        "quantity": "1",
+        "rarity": "Uncommon",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -54066,7 +55290,7 @@
     "level": 20,
     "xp": 24,
     "tool": "",
-    "time": "4 seconds",
+    "time": "3 seconds",
     "variants": [],
     "drops": [
       {
@@ -54088,7 +55312,7 @@
     "level": 20,
     "xp": 24,
     "tool": "",
-    "time": "3.6 seconds",
+    "time": "3 seconds",
     "variants": [],
     "drops": [
       {
@@ -54118,7 +55342,7 @@
     "level": 50,
     "xp": 54,
     "tool": "",
-    "time": "30 seconds",
+    "time": "13.8 seconds",
     "variants": [],
     "drops": [
       {
@@ -54146,14 +55370,22 @@
     "level": 50,
     "xp": 54,
     "tool": "",
-    "time": "7.2 seconds",
+    "time": "13.8 seconds",
     "variants": [],
     "drops": [
       {
         "name": "Silver ore",
         "itemId": 442,
         "quantity": "1",
-        "rarity": "Always",
+        "rarity": "8/10",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Silver stone spirit",
+        "itemId": 44802,
+        "quantity": "1",
+        "rarity": "2/10",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -54246,9 +55478,9 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 65,
-    "xp": 81,
+    "xp": 81.3,
     "tool": "",
-    "time": "28 seconds",
+    "time": "28.2 seconds",
     "variants": [],
     "drops": [
       {
@@ -54358,7 +55590,7 @@
     "level": 5,
     "xp": 16,
     "tool": "",
-    "time": "7 seconds",
+    "time": "3 seconds",
     "variants": [],
     "drops": [
       {
@@ -54749,7 +55981,7 @@
       "Keldagrim traders"
     ],
     "level": 90,
-    "xp": 389.5,
+    "xp": 145.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -54940,7 +56172,7 @@
       "Traehaern worker"
     ],
     "level": 95,
-    "xp": 145,
+    "xp": 175.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -55043,7 +56275,7 @@
       "Archaelogy trainee"
     ],
     "level": 50,
-    "xp": 75,
+    "xp": 35.7,
     "tool": "",
     "time": "",
     "variants": [],
@@ -57767,7 +58999,7 @@
       "Tz hur trader"
     ],
     "level": 111,
-    "xp": 504,
+    "xp": 272.1,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58222,7 +59454,7 @@
     "level": 2,
     "xp": 10,
     "tool": "",
-    "time": "2 seconds",
+    "time": "1.2 seconds",
     "variants": [],
     "drops": []
   },
@@ -58270,7 +59502,7 @@
       },
       {
         "name": "Pickpocket",
-        "xp": 8
+        "xp": 5.5
       }
     ],
     "drops": [
@@ -58289,7 +59521,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58312,7 +59544,7 @@
       "Ladys consumer"
     ],
     "level": 118,
-    "xp": 577.5,
+    "xp": 314.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58431,7 +59663,7 @@
       "Vryelord consumer"
     ],
     "level": 118,
-    "xp": 577.5,
+    "xp": 314.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58543,7 +59775,7 @@
       "Vyrewatch pickpocket"
     ],
     "level": 100,
-    "xp": 422,
+    "xp": 205.7,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58642,7 +59874,7 @@
       "Wako islander"
     ],
     "level": 86,
-    "xp": 40.5,
+    "xp": 129.3,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58861,7 +60093,7 @@
       "Worrior woman"
     ],
     "level": 25,
-    "xp": 26,
+    "xp": 14.6,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58912,7 +60144,7 @@
       "Watchtower guard"
     ],
     "level": 65,
-    "xp": 96.2,
+    "xp": 57.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -58966,7 +60198,7 @@
     "level": 22,
     "xp": 27,
     "tool": "",
-    "time": "7.2 seconds",
+    "time": "6.6 seconds",
     "variants": [],
     "drops": [
       {
@@ -59057,7 +60289,7 @@
       "Mage thieving"
     ],
     "level": 64,
-    "xp": 94.5,
+    "xp": 56.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -59194,7 +60426,7 @@
       "Wizard towers master mage"
     ],
     "level": 106,
-    "xp": 483,
+    "xp": 241.9,
     "tool": "",
     "time": "",
     "variants": [],
@@ -59305,7 +60537,7 @@
       "Women"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -59341,7 +60573,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -59377,7 +60609,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -59453,7 +60685,7 @@
     "skill": "Thieving",
     "aliases": [],
     "level": 85,
-    "xp": 247.3,
+    "xp": 128.4,
     "tool": "",
     "time": "",
     "variants": [],
@@ -59613,7 +60845,7 @@
       "Market spirit stall"
     ],
     "level": 107,
-    "xp": 1025.3,
+    "xp": 1025.9,
     "tool": "",
     "time": "3.6 seconds",
     "variants": [],
@@ -59631,16 +60863,16 @@
       "Zanaris trinket"
     ],
     "level": 116,
-    "xp": 1294.5,
+    "xp": 1294,
     "tool": "",
-    "time": "4.8 seconds",
+    "time": "3.6 seconds",
     "variants": [],
     "drops": [
       {
         "name": "Blue charm",
         "itemId": 18020,
         "quantity": "2",
-        "rarity": "1/8",
+        "rarity": "50/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59648,7 +60880,7 @@
         "name": "Crimson charm",
         "itemId": 18019,
         "quantity": "2",
-        "rarity": "1/8",
+        "rarity": "50/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59656,7 +60888,7 @@
         "name": "Dragon scale dust",
         "itemId": 241,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "40/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59664,7 +60896,7 @@
         "name": "Morchella mushroom",
         "itemId": 21622,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "40/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59672,7 +60904,7 @@
         "name": "Potato cactus",
         "itemId": 3138,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "40/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59680,7 +60912,7 @@
         "name": "Uncut dragonstone",
         "itemId": 1631,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "40/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59688,7 +60920,7 @@
         "name": "Unicorn horn dust",
         "itemId": 235,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "40/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59696,7 +60928,7 @@
         "name": "White berries",
         "itemId": 239,
         "quantity": "1",
-        "rarity": "1/10",
+        "rarity": "40/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59704,7 +60936,7 @@
         "name": "Onyx dust",
         "itemId": 42954,
         "quantity": "1",
-        "rarity": "1/20",
+        "rarity": "20/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59712,7 +60944,7 @@
         "name": "Kwuarm incense sticks",
         "itemId": 47709,
         "quantity": "1",
-        "rarity": "1/40",
+        "rarity": "10/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59720,7 +60952,7 @@
         "name": "Spirit weed incense sticks",
         "itemId": 47705,
         "quantity": "1",
-        "rarity": "1/40",
+        "rarity": "10/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59728,7 +60960,7 @@
         "name": "Torstol incense sticks",
         "itemId": 47715,
         "quantity": "1",
-        "rarity": "1/40",
+        "rarity": "10/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59736,7 +60968,7 @@
         "name": "Coins",
         "itemId": 995,
         "quantity": "3000",
-        "rarity": "3/200",
+        "rarity": "6/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -59744,7 +60976,7 @@
         "name": "Sealed clue scroll (hard)",
         "itemId": 42008,
         "quantity": "1",
-        "rarity": "3/200",
+        "rarity": "6/400",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -61198,6 +62430,14 @@
         "rarity": "10/30000000",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Crystal geode",
+        "itemId": 29558,
+        "quantity": "1",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -61241,6 +62481,46 @@
         "itemId": 60394,
         "quantity": "1",
         "rarity": "Uncommon",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -61587,7 +62867,7 @@
         "name": "Wooden knot",
         "itemId": 21343,
         "quantity": "1",
-        "rarity": "1/6",
+        "rarity": "1/20",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -62090,7 +63370,7 @@
         "name": "Wooden knot",
         "itemId": 21343,
         "quantity": "1",
-        "rarity": "1/6",
+        "rarity": "1/20",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -62338,6 +63618,46 @@
         "rarityNotes": ""
       },
       {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
         "name": "Sealed clue scroll (hard)",
         "itemId": 42008,
         "quantity": "1",
@@ -62442,7 +63762,7 @@
         "name": "Wooden knot",
         "itemId": 21343,
         "quantity": "1",
-        "rarity": "1/6",
+        "rarity": "1/20",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -63169,6 +64489,46 @@
         "rarity": "80/1000",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Crystal geode",
+        "itemId": 29558,
+        "quantity": "1",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "20/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (hard)",
+        "itemId": 42008,
+        "quantity": "1",
+        "rarity": "50/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (elite)",
+        "itemId": 42009,
+        "quantity": "1",
+        "rarity": "2970/30000000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (master)",
+        "itemId": 42010,
+        "quantity": "1",
+        "rarity": "30/30000000",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -63637,6 +64997,14 @@
     "variants": [],
     "drops": [
       {
+        "name": "Tensile vine",
+        "itemId": 58156,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
         "name": "Compacted leaves",
         "itemId": 47934,
         "quantity": "1",
@@ -63656,15 +65024,7 @@
         "name": "Totem of Navigation base",
         "itemId": 48112,
         "quantity": "1",
-        "rarity": "Always",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Tensile vine",
-        "itemId": 58156,
-        "quantity": "1",
-        "rarity": "Rare",
+        "rarity": "Once",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -63711,7 +65071,7 @@
         "name": "Wooden knot",
         "itemId": 21343,
         "quantity": "1",
-        "rarity": "1/6",
+        "rarity": "1/20",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -64198,7 +65558,7 @@
         "name": "Wooden knot",
         "itemId": 21343,
         "quantity": "1",
-        "rarity": "1/6",
+        "rarity": "1/20",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -64428,10 +65788,19 @@
       "Regular trees"
     ],
     "level": 1,
-    "xp": 25,
+    "xp": null,
     "tool": "Hatchet",
     "time": "35.4 - 58.8 seconds",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Normal",
+        "xp": 25
+      },
+      {
+        "name": "With Seer's headband 2",
+        "xp": 50
+      }
+    ],
     "drops": [
       {
         "name": "Logs",
@@ -64445,7 +65814,7 @@
         "name": "Wooden knot",
         "itemId": 21343,
         "quantity": "1",
-        "rarity": "1/6",
+        "rarity": "1/20",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -64967,7 +66336,7 @@
     "level": 70,
     "xp": 187.5,
     "tool": "Hatchet",
-    "time": "15 Seconds",
+    "time": "15 seconds",
     "variants": [],
     "drops": [
       {
@@ -64983,6 +66352,46 @@
         "itemId": 52284,
         "quantity": "7-9",
         "rarity": "60/1000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "20/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (hard)",
+        "itemId": 42008,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (elite)",
+        "itemId": 42009,
+        "quantity": "1",
+        "rarity": "1980/30000000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (master)",
+        "itemId": 42010,
+        "quantity": "1",
+        "rarity": "20/30000000",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -65036,6 +66445,54 @@
         "itemId": 52284,
         "quantity": "7-9",
         "rarity": "60/1000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Crystal geode",
+        "itemId": 29558,
+        "quantity": "1",
+        "rarity": "Unknown",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "20/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (hard)",
+        "itemId": 42008,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (elite)",
+        "itemId": 42009,
+        "quantity": "1",
+        "rarity": "1980/30000000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (master)",
+        "itemId": 42010,
+        "quantity": "1",
+        "rarity": "20/30000000",
         "altRarity": "",
         "rarityNotes": ""
       }

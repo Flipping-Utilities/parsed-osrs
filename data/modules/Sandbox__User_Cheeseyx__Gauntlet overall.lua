@@ -110,9 +110,30 @@ function p.calc(kc, enh, armour)
 	local hasFull = (enh>0) and (armour>5)
 	local hasPartial = (enh>0) and (armour==5)
 	
+	local remainingJustArmour = {35, 84, 134, 184, 234, 284} -- 
+	local remainingJustEnh = 277
+	local remainingBoth = {279, 286, 303, 328, 359, 394}
+	
+	local remainingKills=0
+	if (enh==0)
+	then
+		if(armour > 5)
+		then
+			-- just need enh
+			remainingKills = remainingJustEnh
+		else 
+			remainingKills = remainingBoth[6-armour]
+		end
+	elseif (armour<=5)
+	then
+		remainingKills = remainingJustArmour[6-armour]
+	end
+	
 	
 	local flavour = flavourText(pFull * 100, hasFull)
 	
+	
+	-- Make text
 	local progressText =""
 	if hasFull
 	then
@@ -121,15 +142,18 @@ function p.calc(kc, enh, armour)
 	then
 		progressText = "have a partial Bowfa kit, but still need your helmet. Still pretty good!"
 	else
-		progressText = "still need " .. (enh==0 and "your '''Enh''' seed " or "") .. ((enh==0 and armour<6) and "and " or "") .. (armour<6 and string.format("'''%s Armour seed%s'''", 6-armour,(6-armour>1 and "s" or "")) or "") .. "."
+		progressText = "still need " .. (enh==0 and "your '''Enh''' seed" or "") .. ((enh==0 and armour<6) and " and" or "") .. (armour<6 and string.format(" '''%s Armour seed%s'''", 6-armour,(6-armour>1 and "s" or "")) or "") .. "."
 	end
+	
+	local remainingText =(remainingKills>0) and string.format("\nAt this point, you have a 50%% chance to be done after '''%s''' more kills.\n", remainingKills) or ""
+	
 	
 	local introText = string.format("You defeated the corrupted gauntlet '''%s''' times, and %s\n", kc, progressText)
 	
-	local probabilitiesText = string.format("\nAt that many completions, '''%s%.2f%%''' of players will have their full set complete,\n", (pFull<0.5 and "only " or ""), pFull*100)
+	local probabilitiesText = string.format("\n\nAt %s completions, '''%s%.2f%%''' of players will have their full set complete,\n", kc, (pFull<0.5 and "only " or ""), pFull*100)
 	probabilitiesText = probabilitiesText .. string.format("\nAnd '''%.2f%%''' of players have a Bowfa with at least 5/6 armour seeds.\n\n\n", pPartial*100)
 	
-	return introText .. probabilitiesText .. flavour
+	return introText .. remainingText .. probabilitiesText .. flavour
 end
 
 return p

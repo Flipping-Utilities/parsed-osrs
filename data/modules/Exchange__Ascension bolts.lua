@@ -3,7 +3,7 @@ return {
 	item      = "Ascension bolts",
 	icon      = "Ascension bolts 5.png",
     alchable  = true,
-	value     = nil,
+	value     = 575,
     limit     = 11000,
 	members   = true,
 	category  = nil,

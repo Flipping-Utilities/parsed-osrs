@@ -107,6 +107,7 @@ function p.main(frame)
 		{ name = 'map', func = { name = maparg, params = { 'map', 'intmap' }, flag = { 'd', 'd' } } },
 		{ name = 'mapdisp', func = { name = mapdisp, params = { 'map', 'intmap' }, flag = { 'd', 'd' } }, dupes = true },
 		{ name = 'shopversion', func = { name = shopversionparg, params = { 'shopversion', 'version' }, flag = 'd' } },
+		{ name = 'stockconfigname', func = { name = 'has_content', params = { 'stockconfigname' }, flag = 'd' } },
 		{ name = 'bucketarg', func = { name = bucketarg, params = {
 			'name_bucket', 'members', 'pluralbucket', 'locationbucket', 'ownerbucket', 'requirementsbucket', 'leagueRegion_raw',
 			flag = 'd' } } }
@@ -214,6 +215,23 @@ function p.main(frame)
 			:addRow {
 				{ tag = 'argd', content = 'map', class = 'infobox-image infobox-full-width-content', colspan = '20' } }
 	end
+
+	ret
+		:addRow {
+			{ tag = 'th', content = 'Advanced data', class = 'infobox-subheader', colspan = '20' },
+			meta = { addClass = 'advanced-data' },
+		}
+		:pad(20, 'advanced-data')
+
+	if ret:paramDefined('stockconfigname', 'all') then
+		ret:addRow {
+			{ tag = 'th', content = 'Stock config name', colspan = '8' },
+			{ tag = 'argd', content = 'stockconfigname', colspan = '12' },
+			meta = { addClass = 'advanced-data' },
+		}
+	end
+
+	ret:pad(20, 'advanced-data')
 
 	-- Save vars for use by later templates
 	ret:addVersionBasedVars('ShopInfo_location', 'shopversion', 'location')

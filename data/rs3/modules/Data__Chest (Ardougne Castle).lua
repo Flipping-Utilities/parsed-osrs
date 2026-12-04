@@ -21,4 +21,5 @@ return {
 	{ total = 27, shark = 0, ruby = 2, diamond = 4, rubyRing = 6, rubyNecklace = 7, diamondRing = 4, diamondNecklace = 4, dragonNecklace = 0, dragonAmulet = 0, evidence = '', username = 'null', timestamp = '2026-10-10 14:59:12' },
 	{ total = 28, shark = 8, ruby = 4, diamond = 5, rubyRing = 2, rubyNecklace = 4, diamondRing = 6, diamondNecklace = 5, dragonNecklace = 0, dragonAmulet = 0, evidence = '', username = '~2026-CornBlackWoodsman20773', timestamp = '2026-10-10 15:09:41' },
 	{ total = 28, shark = 0, ruby = 5, diamond = 6, rubyRing = 7, rubyNecklace = 2, diamondRing = 3, diamondNecklace = 3, dragonNecklace = 0, dragonAmulet = 1, evidence = 'https://imgur.com/f8Hv5nP', username = 'Dullahan Kai', timestamp = '2026-10-27 15:56:25' },
+	{ total = 19, shark = 2, ruby = 3, diamond = 3, rubyRing = 3, rubyNecklace = 3, diamondRing = 3, diamondNecklace = 3, dragonNecklace = 0, dragonAmulet = 0, evidence = '', username = 'Kosmok', timestamp = '2026-11-17 07:47:13' },
 }

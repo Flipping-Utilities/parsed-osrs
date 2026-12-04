@@ -13,7 +13,7 @@ local rumours = {
 	},
 	["Sapphire glacialis"] = {
 		level = 25,
-		method = "Butterfly net"
+		method = "Insect net"
 	},
 	["Swamp lizard"] = {
 		level = 29,
@@ -29,7 +29,7 @@ local rumours = {
 	},
 	["Snowy knight"] = {
 		level = 35,
-		method = "Butterfly net"
+		method = "Insect net"
 	},
 	["Prickly kebbit"] = {
 		level = 37,
@@ -49,7 +49,7 @@ local rumours = {
 	},
 	["Black warlock"] = {
 		level = 45,
-		method = "Butterfly net"
+		method = "Insect net"
 	},
 	["Orange salamander"] = {
 		level = 47,
@@ -101,7 +101,7 @@ local rumours = {
 	},
 	["Sunlight Moth"] = {
 		level = 75,
-		method = "Butterfly net"
+		method = "Insect net"
 	},
 	["Tecu salamander"] = {
 		level = 79,
@@ -114,7 +114,7 @@ local rumours = {
 	},
 	["Moonlight moth"] = {
 		level = 85,
-		method = "Butterfly net"
+		method = "Insect net"
 	},
 	["Moonlight antelope"] = {
 		level = 91,
@@ -124,7 +124,7 @@ local rumours = {
 
 method_icons = {
 	["Bird snare"] = "Bird snare",
-	["Butterfly net"] = "Butterfly net",
+	["Insect net"] = "Insect net",
 	["Box trap"] = "Box trap",
 	["Deadfall"] = "Logs",
 	["Falconry"] = "Falconer's glove",

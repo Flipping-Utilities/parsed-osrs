@@ -12,7 +12,7 @@ local infobox = require('Module:Infobox')
 local cleanimg = require('Module:Clean image').clean
 local nameDisp, imgarg, yesnoParam, voiceParam, voiceDisp, difficultyParam, seriesParam, seriesNthParam, seriesDisp
 local seriesBucket, subquestDisp, areaParam, areaDisp, areaBucket, ageParam, ageDisp, timelineParam, timelineDisp, combatParam
-local combatDisp, combatBucket, iconimgarg, questTypeParam, questId, questIdDisp, iddisp, idbucket, make_chisel_links
+local combatDisp, combatBucket, iconimgarg, questTypeParam, questId, questIdDisp, iddisp, idbucket, make_chisel_links, configNameDisp
 
 local difficulties = {
 	["novice"] = { 0, "Novice" },
@@ -320,7 +320,8 @@ function p.defineParams(ret, quest_type)
 		{ name = 'override_seq', func = 'numbers' },
 		{ name = 'quest_id', func = { name = questId, params = { 'quest_id', 'create_id' }, flag = 'p' } },
 		{ name = 'quest_id_disp', func = { name = questIdDisp, params = { 'quest_id', 'create_id' }, flag = 'p' } },
-		{ name = 'configname', func = 'name' },
+		{ name = 'configname', func = { name = configNameDisp, params = { 'configname' } } },
+		{ name = 'configname_raw', func = { name = 'name', params = { 'configname' }, flag = 'p' } },
 		{ name = 'id', func = { name = iddisp, params = { 'id' }, flag = 'p' } },
 		{ name = 'id_bucket', func = { name = idbucket, params = { 'id' }, flag = 'p' } },
 		{ name = 'chisel_links', func = { name = make_chisel_links, params = { 'id_bucket' }, flag = 'd' } },
@@ -337,8 +338,8 @@ end
 function p.useBucket(ret)
 	ret:useBucket('infobox_quest', {
 		id_bucket = 'id',
-		configname = 'config_name',
 		quest_id = 'create_id',
+		configname_raw = 'configname',
 		override_seq = 'override_sequence',
 		name = 'name',
 		members = 'is_members_only',
@@ -854,6 +855,14 @@ function make_chisel_links(id)
 	return string.format('[%s Quests]', link)
 end
 
+function configNameDisp(name)
+	if not infobox.isDefined(name) then
+		return nil
+	end
+	
+	return string.gsub(name, "_", "_<wbr>")
+end
+
 function p.addcategories(args, catargs, quest_type)
 	-- Added if the parameter has no content
 	local cat_map_notdefined = {
@@ -861,7 +870,7 @@ function p.addcategories(args, catargs, quest_type)
 		release = 'Needs quest release date added',
 		age = 'Needs age added',
 		id = 'Quests without ID',
-		configname = 'Needs config name',
+		configname = 'Needs quest config name',
 	}
 
 	local cat_map_defined = {

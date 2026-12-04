@@ -141,7 +141,7 @@ function p._main(args, templateArgs)
 				table.insert(ordered, region)
 			end
 			table.sort(ordered)
-			mw.log('LocLine defining var', varName, table.concat(ordered, ', '))
+			--mw.log('LocLine defining var', varName, table.concat(ordered, ', '))
 			var.vardefine(varName, table.concat(ordered, ','))
 		end
 	else

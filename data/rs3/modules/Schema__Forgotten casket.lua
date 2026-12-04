@@ -243,6 +243,7 @@ return {
 			["page"] = "Forgotten painting",
 			["rarityNotes"] = "{{DropNote|Replaces other items and points to [[Shuruk-Ba]], which leads the player to obtain a casket containing [[Hawthorn's hatchet]].}}",
 			["estimatedRarity"] = "Very rare",
+			["altValue"] = "{{GEP|Hawthorn's hatchet}}",
 		},
 		{
 			["name"] = "evidence",

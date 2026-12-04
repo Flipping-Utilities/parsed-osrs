@@ -6,5 +6,5 @@ return {
     limit      = 4,
     members    = true,
     category   = nil,
-    examine    = 'Don\'t breath in.',
+    examine    = 'Don\'t breathe in.',
 }

@@ -252,7 +252,7 @@ return {
 		weight = 8,
 		reqs = {
 			combat = 75,
-			slayer = 88,
+			slayer = 68,
 			other = '[[File:Magic.png|24px|link=Magic]] 60',
 		},
 	},
@@ -263,7 +263,7 @@ return {
 		weight = 8,
 		reqs = {
 			combat = 75,	
-			slayer = 82,
+			slayer = 62,
 			other = '[[File:Magic.png|24px|link=Magic]] 60',
 		},
 	},

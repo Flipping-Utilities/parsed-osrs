@@ -13,13 +13,15 @@ do
     has_quest_req = _module_questreq.has_reqs
 end
 
+local prereq_skills = require('Module:RecursiveQuestSkillReq')._main
+
 local currentTitle = mw.title.getCurrentTitle()
 local pagename = currentTitle.fullText
 
 local subjectName, iconParam, iconDisp, yearParam, startDisp, membersDisp, lengthParam, requirementDisp, ironmanConcernsDisp, itemsDisp,
 followsEventsDisp, recommendedDisp, fullCompletionDisp, emptyToNone,
 yesnoParam, hasParamDefined, emptyToNil, questBucket, onQuickGuide,
-addcategories, parseReqsSkill, parseReqsSkillLevel, leagueRegionAutoDisp
+addcategories, parseReqsSkill, parseReqsSkillLevel, leagueRegionAutoDisp, prereqSkillsDisp
 
 local p = {}
 
@@ -408,7 +410,12 @@ function requirementDisp(ret)
         req:wikitext(extra):newline()
         has_requirement = true
     end
-
+	
+	local inherited = prereq_skills(name)
+    if inherited ~= '' then
+        req:node(prereqSkillsDisp(inherited)):newline()
+    end
+    
     local ironman_conerns = ret:param('ironman')
     if infobox.isDefined(ironman_conerns) then
         req:node(ironmanConcernsDisp(ironman_conerns)):newline()
@@ -420,6 +427,19 @@ function requirementDisp(ret)
     end
 
     return tostring(req)
+end
+
+function prereqSkillsDisp(prereqs)
+    return mw.html.create()
+        :tag('table')
+        :addClass('mw-collapsible mw-collapsed')
+        :css('background', 'none')
+        :tag('tr'):tag('th')
+        :wikitext('Additional requirements for prerequisite quests:')
+        :done():done()
+        :tag('tr'):tag('td')
+        :wikitext(prereqs)
+        :allDone()
 end
 
 function ironmanConcernsDisp(concerns)
@@ -438,7 +458,7 @@ end
 function itemsDisp(items)
     local node = mw.html.create()
         :tag('i')
-        :wikitext('Items from the [[tool belt]] are not listed unless they do not work or are not automatically added.')
+        :wikitext('Items from the [[tool belt]] are not listed unless specifically required.')
         :done()
 
     if not infobox.isDefined(items) then

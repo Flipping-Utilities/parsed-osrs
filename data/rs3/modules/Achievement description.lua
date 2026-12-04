@@ -1,6 +1,7 @@
 require("strict")
 local yn = require("Module:Yesno")
 local getArgs = require("Module:Arguments").getArgs
+local dt = require("Module:Paramtest").default_to;
 
 local p = {}
 
@@ -32,10 +33,11 @@ end
 function p.link(frame)
 	local args = getArgs(frame)
 	local name = args[1] or ""
+	local text = args[2]
 	local withScore = yn(args.score)
 
-	return p._link(name, { withScore = withScore })
-		or ("[[" .. name .. "]]")
+	return p._link(name, { withScore = withScore, text = text })
+		or ("[[" .. name .. "|" .. dt(text, name) .. "]]")
 end
 
 function p.achievementID(frame)
@@ -87,22 +89,23 @@ local function parseLinkOpts(opts)
 		withDescription	= opts.withDescription
 		withScore   	= opts.withScore
 	end
-	
-	return withDescription, withScore
+
+	return opts, withDescription, withScore
 end
 
 function p._link(name, ...)
-	local withDescription, withScore = parseLinkOpts(...)
+	local opts, withDescription, withScore = parseLinkOpts(...)
 	local data, json = loadData(name)
 	if not json then
 		return nil
 	end
 
 	local unlinkedpage = data.page_name
+	local displayName = dt(opts and opts.text, json.name);
 
 	local ret = mw.html.create("span")
 		:attr("data-achievement-id", json.id or unlinkedpage)
-		:wikitext("[[", unlinkedpage, "|", json.name, "]]")
+		:wikitext("[[", unlinkedpage, "|", displayName, "]]")
 
 	if (withDescription or withScore) then
 		ret:wikitext( " ([[File:RuneScore.png|link=RuneScore|16px]] ", json.score )

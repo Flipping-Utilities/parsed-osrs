@@ -1,0 +1,273 @@
+return {
+	["title"] = "Blue balloon",
+	["sample"] = "balloons popped",
+	["dropsLine"] = "DropsLineRW",
+	["fields"] = {
+		{
+			["name"] = "total",
+			["type"] = "number",
+			["icon"] = nil,
+			["label"] = "Balloons popped",
+			["placeholder"] = "Number of blue balloons popped",
+			["info"] = "The number of times you have received items from popping blue balloons",
+			["required"] = true
+		},
+		{
+			["name"] = "coins",
+			["type"] = "number",
+			["icon"] = "Coins 10000.png",
+			["label"] = "Coins",
+			["placeholder"] = "Number of coins received",
+			["info"] = "The total number of coins you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 100000,
+			["page"] = "Coins"
+		},
+		{
+			["name"] = "oddments",
+			["type"] = "number",
+			["icon"] = "Oddments.png",
+			["label"] = "Oddments",
+			["placeholder"] = "Number of oddments received",
+			["info"] = "The total number of oddments you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 50,
+			["page"] = "Oddments"
+		},
+		{
+			["name"] = "mediumXpLamp",
+			["type"] = "number",
+			["icon"] = "Medium XP lamp.png",
+			["label"] = "Medium XP lamp",
+			["placeholder"] = "Number of medium XP lamps received",
+			["info"] = "The total number of medium XP lamps you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Medium XP lamp"
+		},
+		{
+			["name"] = "bonusXpStar",
+			["type"] = "number",
+			["icon"] = "Bonus XP star (medium).png",
+			["label"] = "Bonus XP star (medium)",
+			["placeholder"] = "Number of bonus XP stars (medium) received",
+			["info"] = "The total number of bonus XP stars (medium) you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Bonus XP star (medium)"
+		},
+		{
+			["name"] = "tightSpring",
+			["type"] = "number",
+			["icon"] = "Tight spring.png",
+			["label"] = "Tight spring",
+			["placeholder"] = "Number of tight springs received",
+			["info"] = "The total number of tight springs you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 50,
+			["page"] = "Tight spring"
+		},
+		{
+			["name"] = "silverhawkDown",
+			["type"] = "number",
+			["icon"] = "Silverhawk down 5.png",
+			["label"] = "Silverhawk down",
+			["placeholder"] = "Number of silverhawk down received",
+			["info"] = "The total number of silverhawk down you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 25,
+			["page"] = "Silverhawk down"
+		},
+		{
+			["name"] = "plainPizza",
+			["type"] = "number",
+			["icon"] = "Plain pizza.png",
+			["label"] = "Plain pizza",
+			["placeholder"] = "Number of plain pizzas received",
+			["info"] = "The total number of plain pizzas you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["noted"] = true,
+			["page"] = "Plain pizza"
+		},
+		{
+			["name"] = "sliceOfCake",
+			["type"] = "number",
+			["icon"] = "Slice of cake.png",
+			["label"] = "Slice of cake",
+			["placeholder"] = "Number of slices of cake received",
+			["info"] = "The total number of slices of cake you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["noted"] = true,
+			["page"] = "Cake#slice"
+		},
+		{
+			["name"] = "chocolateSlice",
+			["type"] = "number",
+			["icon"] = "Chocolate slice.png",
+			["label"] = "Chocolate slice",
+			["placeholder"] = "Number of chocolate slices received",
+			["info"] = "The total number of chocolate slices you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["noted"] = true,
+			["page"] = "Chocolate cake#slice"
+		},
+		{
+			["name"] = "doughnut",
+			["type"] = "number",
+			["icon"] = "Doughnut.png",
+			["label"] = "Doughnut",
+			["placeholder"] = "Number of doughnuts received",
+			["info"] = "The total number of doughnuts you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["noted"] = true,
+			["page"] = "Doughnut"
+		},
+		{
+			["name"] = "triangleSandwich",
+			["type"] = "number",
+			["icon"] = "Triangle sandwich.png",
+			["label"] = "Triangle sandwich",
+			["placeholder"] = "Number of triangle sandwiches received",
+			["info"] = "The total number of triangle sandwiches you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["noted"] = true,
+			["page"] = "Triangle sandwich"
+		},
+		{
+			["name"] = "squareSandwich",
+			["type"] = "number",
+			["icon"] = "Square sandwich.png",
+			["label"] = "Square sandwich",
+			["placeholder"] = "Number of square sandwiches received",
+			["info"] = "The total number of square sandwiches you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["noted"] = true,
+			["page"] = "Square sandwich"
+		},
+		{
+			["name"] = "coolDiscoTop",
+			["type"] = "number",
+			["icon"] = "Cool disco top.png",
+			["label"] = "Cool disco top",
+			["placeholder"] = "Number of cool disco tops received",
+			["info"] = "The total number of cool disco tops you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Cool disco top"
+		},
+		{
+			["name"] = "coolDiscoLegs",
+			["type"] = "number",
+			["icon"] = "Cool disco legs.png",
+			["label"] = "Cool disco legs",
+			["placeholder"] = "Number of cool disco legs received",
+			["info"] = "The total number of cool disco legs you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Cool disco legs"
+		},
+		{
+			["name"] = "coolDiscoHands",
+			["type"] = "number",
+			["icon"] = "Cool disco hands.png",
+			["label"] = "Cool disco hands",
+			["placeholder"] = "Number of cool disco hands received",
+			["info"] = "The total number of cool disco hands you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Cool disco hands"
+		},
+		{
+			["name"] = "coolDiscoFeet",
+			["type"] = "number",
+			["icon"] = "Cool disco feet.png",
+			["label"] = "Cool disco feet",
+			["placeholder"] = "Number of cool disco feet received",
+			["info"] = "The total number of cool disco feet you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Cool disco feet"
+		},
+		{
+			["name"] = "boogieBow",
+			["type"] = "number",
+			["icon"] = "Boogie bow.png",
+			["label"] = "Boogie bow",
+			["placeholder"] = "Number of boogie bows received",
+			["info"] = "The total number of boogie bows you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Boogie bow"
+		},
+		{
+			["name"] = "oneOfTheManyTitleScroll",
+			["type"] = "number",
+			["icon"] = "'One of the Many' title scroll.png",
+			["label"] = "'One of the Many' title scroll",
+			["placeholder"] = "Number of 'One of the Many' title scrolls received",
+			["info"] = "The total number of 'One of the Many' title scrolls you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "'One of the Many' title scroll"
+		},
+		{
+			["name"] = "partyTitleScroll",
+			["type"] = "number",
+			["icon"] = "'Party' title scroll.png",
+			["label"] = "'Party' title scroll",
+			["placeholder"] = "Number of 'Party' title scrolls received",
+			["info"] = "The total number of 'Party' title scrolls you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "'Party' title scroll"
+		},
+		{
+			["name"] = "platinumTorvaArmourToken",
+			["type"] = "number",
+			["icon"] = "Platinum Torva Armour token.png",
+			["label"] = "Platinum Torva Armour token",
+			["placeholder"] = "Number of Platinum Torva Armour tokens received",
+			["info"] = "The total number of Platinum Torva Armour tokens you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Platinum Torva Armour token"
+		},
+		{
+			["name"] = "platinumVirtusArmourToken",
+			["type"] = "number",
+			["icon"] = "Platinum Virtus Armour token.png",
+			["label"] = "Platinum Virtus Armour token",
+			["placeholder"] = "Number of Platinum Virtus Armour tokens received",
+			["info"] = "The total number of Platinum Virtus Armour tokens you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Platinum Virtus Armour token"
+		},
+		{
+			["name"] = "platinumPernixArmourToken",
+			["type"] = "number",
+			["icon"] = "Platinum Pernix Armour token.png",
+			["label"] = "Platinum Pernix Armour token",
+			["placeholder"] = "Number of Platinum Pernix Armour tokens received",
+			["info"] = "The total number of Platinum Pernix Armour tokens you have received from popping blue balloons",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Platinum Pernix Armour token"
+		},
+		{
+			["name"] = "evidence",
+			["type"] = "text",
+			["icon"] = nil,
+			["label"] = "Evidence",
+			["placeholder"] = "Optional",
+			["info"] = "Any notes or a link to an image",
+			["required"] = false
+		}
+	}
+}

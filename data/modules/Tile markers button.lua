@@ -103,7 +103,7 @@ function renderMapPreview(splitJson, parsedArgs)
 			local worldX, worldY = extractCoordsFromTilemarker(tileMarker)
 			local color, opacity = extractColorFromTilemarker(tileMarker)
 			
-			local anonArgsStr = 'mtype:rectangle,rectX:1,rectY:1,'
+			local anonArgsStr = 'mtype:rectangle,rectX:1,rectY:1,stroke-width:1.5,'
 			
 			if parsedArgs['pageName'] ~= nil then
 				-- strip non-alpha chars

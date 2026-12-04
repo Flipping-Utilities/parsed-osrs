@@ -416,6 +416,10 @@ function make_pics(arg, others)
 					weapon_present = true
 					break
 				end
+				if alt == "twinflame staff" and weapon[1].name == "steam battlestaff" and v[3].name ~= "steam battlestaff" then
+                    weapon_present = true
+                    break
+                end
 			end
 			
 			if not weapon_present then 

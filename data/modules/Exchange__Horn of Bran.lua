@@ -3,7 +3,7 @@ return {
 	item      = "Horn of Bran",
 	icon      = "Horn of Bran.png",
     alchable  = true,
-	value     = nil,
+	value     = 3000000,
 	limit     = nil,
 	members   = true,
 	category  = nil,

@@ -53,7 +53,8 @@
     "members": true,
     "location": "",
     "players": "",
-    "skills": []
+    "skills": [],
+    "leagueRegion": "Anachronia"
   },
   {
     "name": "Anachronia base camp tutorial",
@@ -298,19 +299,6 @@
     ],
     "type": "",
     "members": true,
-    "location": "",
-    "players": "",
-    "skills": []
-  },
-  {
-    "name": "Archaeology tutorial",
-    "aliases": [
-      "Kharid-et invitation",
-      "Arch tutorial",
-      "Archeology requirements"
-    ],
-    "type": "",
-    "members": false,
     "location": "",
     "players": "",
     "skills": []
@@ -600,7 +588,11 @@
     "location": "",
     "players": "",
     "skills": [],
-    "leagueRegion": "Havenhythe"
+    "leagueRegion": "Havenhythe",
+    "position": {
+      "x": 4641,
+      "y": 3248
+    }
   },
   {
     "name": "Goblin tasks",
@@ -1439,6 +1431,17 @@
       "Desert safe",
       "Wizard tower safe",
       "Karidian safes"
+    ],
+    "type": "",
+    "members": true,
+    "location": "",
+    "players": "",
+    "skills": []
+  },
+  {
+    "name": "Sandcastle building",
+    "aliases": [
+      "Sandcastle Building"
     ],
     "type": "",
     "members": true,

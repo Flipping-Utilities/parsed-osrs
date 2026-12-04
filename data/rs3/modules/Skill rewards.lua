@@ -326,13 +326,13 @@ function p._main(args, frame)
 	end
 	
 	removeSubquestRewards(skillRewardsByQuestName, parentQuestByQuestName)
-
 	for _, quest in ipairs(questData) do
 		local questName = quest.page_name
 		local reward = skillRewardsByQuestName[questName]
 		if reward and reward.xpValue ~= 0 and reward.xpDisplay then
 			local members, leagueRegion, leagueRegionAuto = extractQuestJson(quest)
 			if not f2pOnly or not members then
+				-- todo: refactor to use [[Module:RecursiveQuestSkillReq]]
 				local directRequirements, prereqRequirements = parseRequirements(quest, questByName)
 				local directPrimary, otherRequirements = splitRequirements(directRequirements, filterSkill)
 				local prereqPrimary, prereqOtherRequirements = splitRequirements(prereqRequirements, filterSkill)

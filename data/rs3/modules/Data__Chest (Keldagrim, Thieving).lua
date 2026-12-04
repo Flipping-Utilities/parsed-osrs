@@ -14,4 +14,5 @@ return {
 	{ total = 20, oriSpirit = 6, drakoSpirit = 14, necriteSpirit = 12, phasmaSpirit = 14, oriBar = 1, necroBar = 2, evidence = 'https://files.catbox.moe/v2td9q.png', username = 'Arty', timestamp = '2026-09-24 17:44:23' },
 	{ total = 145, oriSpirit = 85, drakoSpirit = 70, necriteSpirit = 83, phasmaSpirit = 76, oriBar = 13, necroBar = 10, evidence = '', username = 'null', timestamp = '2026-10-05 17:46:19' },
 	{ total = 18, oriSpirit = 17, drakoSpirit = 13, necriteSpirit = 4, phasmaSpirit = 5, oriBar = 1, necroBar = 0, evidence = '', username = 'PayneTrain', timestamp = '2026-10-09 06:09:42' },
+	{ total = 2, oriSpirit = 0, drakoSpirit = 4, necriteSpirit = 0, phasmaSpirit = 0, oriBar = 0, necroBar = 0, evidence = '', username = 'null', timestamp = '2026-11-12 07:47:15' },
 }

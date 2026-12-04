@@ -9,43 +9,43 @@ local commas = function(n) return lang:formatNum(tonumber(n)) end
 local var = mw.ext.VariablesLua
 
 local images = {
-    combat = '<span style="margin-left:0.3em;">[[File:Multicombat.png|link=Combat level|frameless|20px]]</span>',
+    combat = '<span style="margin-left:0.1em;">[[File:Combat swords.png|link=Combat level|frameless|20px]]</span>',
     -- skills
-    agility = '<span style="margin-left:0.3em;">[[File:Agility-icon.png|link=Agility|frameless|20px]]</span>',
-    archaeology = '<span style="margin-left:0.3em;">[[File:Archaeology-icon.png|link=Archaeology|frameless|20px]]</span>',
-    attack = '<span style="margin-left:0.3em;">[[File:Attack-icon.png|link=Attack|frameless|20px]]</span>',
-    constitution = '<span style="margin-left:0.3em;">[[File:Constitution-icon.png|link=Constitution|frameless|20px]]</span>',
-    construction = '<span style="margin-left:0.3em;">[[File:Construction-icon.png|link=Construction|frameless|20px]]</span>',
-    cooking = '<span style="margin-left:0.3em;">[[File:Cooking-icon.png|link=Cooking|frameless|20px]]</span>',
-    crafting = '<span style="margin-left:0.3em;">[[File:Crafting-icon.png|link=Crafting|frameless|20px]]</span>',
-    defence = '<span style="margin-left:0.3em;">[[File:Defence-icon.png|link=Defence|frameless|20px]]</span>',
-    divination = '<span style="margin-left:0.3em;">[[File:Divination-icon.png|link=Divination|frameless|20px]]</span>',
-    dungeoneering = '<span style="margin-left:0.3em;">[[File:Dungeoneering-icon.png|link=Dungeoneering|frameless|20px]]</span>',
-    farming = '<span style="margin-left:0.3em;">[[File:Farming-icon.png|link=Farming|frameless|20px]]</span>',
-    firemaking = '<span style="margin-left:0.3em;">[[File:Firemaking-icon.png|link=Firemaking|frameless|20px]]</span>',
-    fishing = '<span style="margin-left:0.3em;">[[File:Fishing-icon.png|link=Fishing|frameless|20px]]</span>',
-    fletching = '<span style="margin-left:0.3em;">[[File:Fletching-icon.png|link=Fletching|frameless|20px]]</span>',
-    herblore = '<span style="margin-left:0.3em;">[[File:Herblore-icon.png|link=Herblore|frameless|20px]]</span>',
-    hunter = '<span style="margin-left:0.3em;">[[File:Hunter-icon.png|link=Hunter|frameless|20px]]</span>',
-    invention = '<span style="margin-left:0.3em;">[[File:Invention-icon.png|link=Invention|frameless|20px]]</span>',
-    magic = '<span style="margin-left:0.3em;">[[File:Magic-icon.png|link=Magic|frameless|20px]]</span>',
-    mining = '<span style="margin-left:0.3em;">[[File:Mining-icon.png|link=Mining|frameless|20px]]</span>',
-    necromancy = '<span style="margin-left:0.3em;">[[File:Necromancy-icon.png|link=Necromancy|frameless|20px]]</span>',
-    prayer = '<span style="margin-left:0.3em;">[[File:Prayer-icon.png|link=Prayer|frameless|20px]]</span>',
-    ranged = '<span style="margin-left:0.3em;">[[File:Ranged-icon.png|link=Ranged|frameless|20px]]</span>',
-    runecrafting = '<span style="margin-left:0.3em;">[[File:Runecrafting-icon.png|link=Runecrafting|frameless|20px]]</span>',
-    slayer = '<span style="margin-left:0.3em;">[[File:Slayer-icon.png|link=Slayer|frameless|20px]]</span>',
-    smithing = '<span style="margin-left:0.3em;">[[File:Smithing-icon.png|link=Smithing|frameless|20px]]</span>',
-    strength = '<span style="margin-left:0.3em;">[[File:Strength-icon.png|link=Strength|frameless|20px]]</span>',
-    summoning = '<span style="margin-left:0.3em;">[[File:Summoning-icon.png|link=Summoning|frameless|20px]]</span>',
-    thieving = '<span style="margin-left:0.3em;">[[File:Thieving-icon.png|link=Thieving|frameless|20px]]</span>',
-    woodcutting = '<span style="margin-left:0.3em;">[[File:Woodcutting-icon.png|link=Woodcutting|frameless|20px]]</span>',
+    agility = '<span style="margin-left:0.1em;">[[File:Agility-icon.png|link=Agility|frameless|20px]]</span>',
+    archaeology = '<span style="margin-left:0.1em;">[[File:Archaeology-icon.png|link=Archaeology|frameless|20px]]</span>',
+    attack = '<span style="margin-left:0.1em;">[[File:Attack-icon.png|link=Attack|frameless|20px]]</span>',
+    constitution = '<span style="margin-left:0.1em;">[[File:Constitution-icon.png|link=Constitution|frameless|20px]]</span>',
+    construction = '<span style="margin-left:0.1em;">[[File:Construction-icon.png|link=Construction|frameless|20px]]</span>',
+    cooking = '<span style="margin-left:0.1em;">[[File:Cooking-icon.png|link=Cooking|frameless|20px]]</span>',
+    crafting = '<span style="margin-left:0.1em;">[[File:Crafting-icon.png|link=Crafting|frameless|20px]]</span>',
+    defence = '<span style="margin-left:0.1em;">[[File:Defence-icon.png|link=Defence|frameless|20px]]</span>',
+    divination = '<span style="margin-left:0.1em;">[[File:Divination-icon.png|link=Divination|frameless|20px]]</span>',
+    dungeoneering = '<span style="margin-left:0.1em;">[[File:Dungeoneering-icon.png|link=Dungeoneering|frameless|20px]]</span>',
+    farming = '<span style="margin-left:0.1em;">[[File:Farming-icon.png|link=Farming|frameless|20px]]</span>',
+    firemaking = '<span style="margin-left:0.1em;">[[File:Firemaking-icon.png|link=Firemaking|frameless|20px]]</span>',
+    fishing = '<span style="margin-left:0.1em;">[[File:Fishing-icon.png|link=Fishing|frameless|20px]]</span>',
+    fletching = '<span style="margin-left:0.1em;">[[File:Fletching-icon.png|link=Fletching|frameless|20px]]</span>',
+    herblore = '<span style="margin-left:0.1em;">[[File:Herblore-icon.png|link=Herblore|frameless|20px]]</span>',
+    hunter = '<span style="margin-left:0.1em;">[[File:Hunter-icon.png|link=Hunter|frameless|20px]]</span>',
+    invention = '<span style="margin-left:0.1em;">[[File:Invention-icon.png|link=Invention|frameless|20px]]</span>',
+    magic = '<span style="margin-left:0.1em;">[[File:Magic-icon.png|link=Magic|frameless|20px]]</span>',
+    mining = '<span style="margin-left:0.1em;">[[File:Mining-icon.png|link=Mining|frameless|20px]]</span>',
+    necromancy = '<span style="margin-left:0.1em;">[[File:Necromancy-icon.png|link=Necromancy|frameless|20px]]</span>',
+    prayer = '<span style="margin-left:0.1em;">[[File:Prayer-icon.png|link=Prayer|frameless|20px]]</span>',
+    ranged = '<span style="margin-left:0.1em;">[[File:Ranged-icon.png|link=Ranged|frameless|20px]]</span>',
+    runecrafting = '<span style="margin-left:0.1em;">[[File:Runecrafting-icon.png|link=Runecrafting|frameless|20px]]</span>',
+    slayer = '<span style="margin-left:0.1em;">[[File:Slayer-icon.png|link=Slayer|frameless|20px]]</span>',
+    smithing = '<span style="margin-left:0.1em;">[[File:Smithing-icon.png|link=Smithing|frameless|20px]]</span>',
+    strength = '<span style="margin-left:0.1em;">[[File:Strength-icon.png|link=Strength|frameless|20px]]</span>',
+    summoning = '<span style="margin-left:0.1em;">[[File:Summoning-icon.png|link=Summoning|frameless|20px]]</span>',
+    thieving = '<span style="margin-left:0.1em;">[[File:Thieving-icon.png|link=Thieving|frameless|20px]]</span>',
+    woodcutting = '<span style="margin-left:0.1em;">[[File:Woodcutting-icon.png|link=Woodcutting|frameless|20px]]</span>',
     -- misc
-    store = '<span style="margin-left:0.3em;">[[File:General store storefront icon.png|link=|frameless|20px|Shop]]</span>',
-    reward = '<span style="margin-left:0.3em;">[[File:Casket.png|link=|frameless|20px|Reward]]</span>',
-    search = '<span style="margin-left:0.3em;">[[File:Pickup cursor.png|link=|frameless|20px]]</span>',
-    sof = '<span style="margin-left:0.3em;">[[File:Spin ticket.png|link=|frameless|20px|Squeal of Fortune]]</span>',
-    th = '<span style="margin-left:0.3em;">[[File:Treasure Hunter icon.png|link=|frameless|20px|Treasure Hunter]]</span>',
+    store = '<span style="margin-left:0.1em;">[[File:General store storefront icon.png|link=|frameless|20px|Shop]]</span>',
+    reward = '<span style="margin-left:0.1em;">[[File:Casket.png|link=|frameless|20px|Reward]]</span>',
+    search = '<span style="margin-left:0.1em;">[[File:Pickup cursor.png|link=|frameless|20px]]</span>',
+    sof = '<span style="margin-left:0.1em;">[[File:Spin ticket.png|link=|frameless|20px|Squeal of Fortune]]</span>',
+    th = '<span style="margin-left:0.1em;">[[File:Treasure Hunter icon.png|link=|frameless|20px|Treasure Hunter]]</span>',
     misc = '',
 }
 
@@ -77,6 +77,8 @@ local rarities2 = {
     { 1 / 256, 'table-bg-orange' },
     { 1 / 1024, 'table-bg-red' },
 }
+
+local default_query_limit = 500
 
 local function cmb(level)
     -- if no level is given, return unknown
@@ -227,7 +229,7 @@ local function makeLine(idx, item_name, data, source_currently_unavailable, sour
 end
 
 local function makeTable(item_name, args)
-    local limit = tonumber(args.limit) or 500
+    local limit = tonumber(args.limit) or default_query_limit
     mw.logObject(item_name, "item to look for")
     local query = bucket("dropsline")
         .select("page_name", "page_name_sub", "drop_json", "Category:Events")
@@ -376,11 +378,13 @@ local function makeTable(item_name, args)
         end
     end
 
-    local uri = tostring(mw.uri.fullUrl('RuneScape:Autolists/full')) .. '#' .. mw.uri.buildQueryString { type = 'drops', page = item_name }
-    local text = {
-        "<div class=\"seealso droplistintro\">For an exhaustive list of all known sources for this item, see <span class='plainlinks'>[", uri, " here]</span>.</div>\n",
-        (#bucketdata > tonumber(limit)) and string.format("<div class=\"seealso\">Showing %d out of %d sources.</div>\n", limit, #bucketdata) or "",
-    }
+    local text
+    if #bucketdata >= limit then
+        local uri = tostring(mw.uri.fullUrl('RuneScape:Autolists/full')) .. '#' .. mw.uri.buildQueryString { type = 'drops', page = item_name }
+        text = { "<div class=\"seealso droplistintro\">For an exhaustive list of all known sources for this item, see <span class='plainlinks'>[" .. uri .. " here]</span>.</div>\n" }
+    else
+        text = {}
+    end
 
     local has_main = #ret_main > 0
     if has_main then
@@ -417,7 +421,7 @@ local function makeTable(item_name, args)
     end
 
     if not has_main and not has_source_restricted then
-        table.insert(text, "&#128368;️ '''This item is not currently available from regular drop sources.''' Historical and non-permanent drop sources shown below.\n")
+        table.insert(text, "This item is not currently available from regular drop sources. Historical and non-permanent drop sources shown below.\n")
     end
 
     if has_source_removed or has_source_currently_unavailable then
@@ -426,11 +430,9 @@ local function makeTable(item_name, args)
         t:addClass('wikitable sortable sticky-header item-drops filterable autosort=4,a')
             :css('text-align', 'center')
 
-        if #ret_main > 0 then
-            t:addClass('mw-collapsible mw-collapsed')
-            t:tag('caption'):wikitext('Show historical/non-permanent sources →'):css('text-wrap', 'nowrap')
-        end
-
+        t:addClass('mw-collapsible mw-collapsed')
+        t:tag('caption'):wikitext('Show historical/non-permanent sources →'):css('text-wrap', 'nowrap')
+        
         t:tag('tr')
             :tag('th'):addClass('drop-disp-btn btn-first'):wikitext('Source'):done()
             :tag('th'):wikitext('Level'):done()

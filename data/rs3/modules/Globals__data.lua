@@ -10,7 +10,7 @@ return {
     -- Quests
     ["quests"] = {
         "the total number of quests",
-        "277"
+        "278"
     },
     ["quests p2p"] = {
         "the total number of quests exclusive for members",
@@ -18,23 +18,23 @@ return {
     },
     ["quests f2p"] = {
         "the total amount of free-to-play quests",
-        "45"
+        "46"
     },
     ["quest points"] = {
         "the total amount of quest points",
-        "476"
+        "477"
     },
     ["quest points f2p"] = {
         "the total amount of quest points obtained with free-to-play quests",
-        "76"
+        "77"
     },
     ["latest quest"] = {
         "the name of the latest released quest",
-        "[[Heralds of Crimson]]"
+        "[[Archaeology 101]]"
     },
     ["latest quest f2p"] = {
         "the name of the latest released free-to-play quest",
-        "[[There's No Place Like Home...]]"
+        "[[Archaeology 101]]"
     },
     ["latest quest p2p"] = {
         "the name of the latest released quest exclusive for members",
@@ -42,19 +42,19 @@ return {
     },
     ["latest quest release date"] = {
         "the date of the latest released quest",
-        "[[28 September]] [[2026]]"
+        "[[2 December]] [[2026]]"
     },
     ["latest quest release date f2p"] = {
         "the date of the latest released free-to-play quest",
-        "[[13 July]] [[2026]]"
+        "[[2 December]] [[2026]]"
     },
     ["latest quest/miniquest"] = {
         "the name of the latest released quest or miniquest",
-        "[[Heralds of Crimson]]"
+        "[[Archaeology 101]]"
     },
     ["latest quest/miniquest release date"] = {
         "the date of the latest released quest or miniquest",
-        "[[28 September]] [[2026]]"
+        "[[2 December]] [[2026]]"
     },
     
     -- Music tracks

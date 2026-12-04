@@ -129,4 +129,5 @@ return {
 	{ total = 100, blushroom = 62, honeyfungus = 7, sporcini = 9, inkyCap = 9, arcPuffball = 11, russula = 1, summertwirl = 1, gloomshroomZygomite = 0, evidence = '', username = 'Zalqi', timestamp = '2026-09-02 03:52:07' },
 	{ total = 100, blushroom = 58, honeyfungus = 9, sporcini = 10, inkyCap = 9, arcPuffball = 12, russula = 0, summertwirl = 2, gloomshroomZygomite = 0, evidence = '', username = 'Zalqi', timestamp = '2026-09-02 04:23:27' },
 	{ total = 49, blushroom = 26, honeyfungus = 7, sporcini = 4, inkyCap = 3, arcPuffball = 6, russula = 1, summertwirl = 2, gloomshroomZygomite = 0, evidence = '', username = 'null', timestamp = '2026-10-26 20:18:22' },
+	{ total = 153, blushroom = 82, honeyfungus = 21, sporcini = 18, inkyCap = 9, arcPuffball = 20, russula = 3, summertwirl = 0, gloomshroomZygomite = 0, evidence = '', username = 'Samba37', timestamp = '2026-11-19 03:39:48' },
 }
