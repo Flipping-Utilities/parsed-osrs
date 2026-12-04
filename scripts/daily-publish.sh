@@ -2,7 +2,7 @@
 # Daily wiki refresh: scrape OSRS + RS3 into the persistent SQLite DBs, then
 # commit the extracted JSON under data/ to the repo and push it.
 #
-# Runs inside the `runner` image (see Dockerfile) as a Coolify scheduled task.
+# Runs inside the Dockerfile.cron image, triggered by any external scheduler.
 #
 # Env:
 #   STATE_DIR           persistent volume (default /state):

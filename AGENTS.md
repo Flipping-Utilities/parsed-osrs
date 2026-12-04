@@ -216,18 +216,27 @@ GAME=osrs npm run start
 GAME=rs3 DB_PATH_RS3=data/database-rs3.sqlite npm run start
 ```
 
-## Daily refresh on Coolify
+## Scheduled refresh (`Dockerfile.cron`)
 
-The data in `data/` is refreshed daily by a Coolify app built from `Dockerfile.cron`
-(home Coolify at 10.0.0.169, project "osrs-local", app `wiki-scraper-cron`). The container idles; a Coolify scheduled
-task runs `scripts/daily-publish.sh` at 06:00 UTC, which:
+`Dockerfile.cron` builds a long-running image that keeps `data/` up to date in git. The
+container idles (`sleep infinity`); any external scheduler (cron, a Kubernetes CronJob, a
+PaaS scheduled task, ...) runs `scripts/daily-publish.sh` inside it, e.g. once a day. Each run:
 
-1. syncs a shallow checkout of `main` on the `/state` volume,
-2. runs the OSRS then RS3 pipeline against the SQLite DBs in `/state/db/`
-   (the redirect/alias sweep only runs on Mondays),
-3. commits `data/` as `update - YYYY/MM/DD` and pushes to `main` with a write deploy key
-   (`/state/ssh/deploy_key`, or `GIT_DEPLOY_KEY_B64`).
+1. syncs a shallow checkout of `GIT_BRANCH` (default `main`) of `GIT_REMOTE` under `$STATE_DIR/repo`,
+2. runs the pipeline for each game in `GAMES` (default `osrs rs3`) against the SQLite DBs in
+   `$STATE_DIR/db/` (the redirect/alias sweep only runs on Mondays),
+3. commits `data/` as `update - YYYY/MM/DD` and pushes it.
+
+Setup:
+
+- Mount a persistent volume at `STATE_DIR` (default `/state`, owned by uid 1000). Copying
+  existing `database.sqlite` / `database-rs3.sqlite` into `$STATE_DIR/db/` skips the multi-hour
+  cold dump.
+- Provide an SSH key with push access to `GIT_REMOTE`, either as a file at
+  `$STATE_DIR/ssh/deploy_key` or base64-encoded in `GIT_DEPLOY_KEY_B64`.
+- Set `DISCORD_USERNAME` (or another contact) so the wiki User-Agent identifies you.
+- Allow a generous timeout: a daily run takes roughly 10 min to 1 h per game, longer after a gap.
 
 Each dump re-fetches pages edited on the wiki since the previous dump (`list=recentchanges`,
 see `refresh-changed-pages.ts`); if the previous dump is older than 25 days every page is
-re-fetched instead. To run it by hand, execute the scheduled task from Coolify.
+re-fetched instead. A lock file in `STATE_DIR` stops overlapping runs.
