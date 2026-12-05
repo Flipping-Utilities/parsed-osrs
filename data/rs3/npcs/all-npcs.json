@@ -38515,23 +38515,6 @@
     "examine": "A brutally murdered White Knight."
   },
   {
-    "id": 25816,
-    "name": "Corpse spider",
-    "aliases": [
-      "Corpse spider pof",
-      "Corpse spider (Player-owned farm)",
-      "Pof corpse spider"
-    ],
-    "members": true,
-    "race": "Spider",
-    "location": "Manor Farm",
-    "quest": "No",
-    "gender": "Hide",
-    "options": [],
-    "examine": "A wretched dead soul forced into a spider's shape.",
-    "leagueRegion": "Kandarin"
-  },
-  {
     "id": 31642,
     "name": "Corrupt anima-golem",
     "aliases": [
@@ -49397,7 +49380,9 @@
     "location": "Lumbridge Catacombs",
     "quest": "Tales of Nomad (miniquest)",
     "gender": "Male",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "He proved less than useful.",
     "leagueRegion": "Misthalin"
   },
@@ -132508,7 +132493,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Son of Sir Ceril and Lady Henryeta."
+    "examine": "Son of Sir Ceril and Lady Henryeta.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 15614,
@@ -132558,7 +132544,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "* The family's future lies with this boy.\n* The reluctant adventurer."
+    "examine": "* The family's future lies with this boy.\n* The reluctant adventurer.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 15615,
@@ -132609,7 +132596,8 @@
       "Pickpocket",
       "Examine"
     ],
-    "examine": "* The family's future lies with this boy.\n* The reluctant adventurer."
+    "examine": "* The family's future lies with this boy.\n* The reluctant adventurer.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 15616,
@@ -132659,7 +132647,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "* The family's future lies with this boy.\n* The reluctant adventurer."
+    "examine": "* The family's future lies with this boy.\n* The reluctant adventurer.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 15617,
@@ -132708,7 +132697,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "Nice dress. Shame it's got a boy in it."
+    "examine": "Nice dress. Shame it's got a boy in it.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 15618,
@@ -132758,7 +132748,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "He's not doing so badly with that sword."
+    "examine": "He's not doing so badly with that sword.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 28604,
@@ -132808,7 +132799,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "He's doing pretty well with that sword now."
+    "examine": "He's doing pretty well with that sword now.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 782,
@@ -153694,10 +153686,13 @@
     ],
     "members": false,
     "race": "Human",
-    "location": "Varies",
+    "location": "Port Sarim jail",
     "quest": "No",
     "gender": "Male",
-    "options": [],
+    "options": [
+      "Talk to",
+      "Examine"
+    ],
     "examine": "A retired security guard.",
     "leagueRegion": "Asgarnia"
   },
@@ -203446,6 +203441,26 @@
       "Talk to"
     ],
     "examine": "Sticking it to 'The Man'."
+  },
+  {
+    "id": 25816,
+    "name": "Zombie spider",
+    "aliases": [
+      "Corpse spider pof",
+      "Corpse spider (Player-owned farm)",
+      "Pof corpse spider"
+    ],
+    "members": true,
+    "race": "Spider",
+    "location": "Manor Farm",
+    "quest": "No",
+    "gender": "Hide",
+    "options": [
+      "Check",
+      "Remove"
+    ],
+    "examine": "A wretched dead soul forced into a spider's shape.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 23361,

@@ -2618,7 +2618,7 @@
       },
       {
         "heading": "The beginning",
-        "body": "Stepping on the portal outside the Varrock Palace throne room, the player listens to a short conversation between King Roald, Queen Ellamaria, and a Veteran Adventurer. They are speaking about dealing with a place that the Veteran Adventurer calls cursed. Enter the throne room and speak to the king, and a short cutscene will play. The king asks the player to claim a vale, establish a fort there, and save Bill from an unfortunate fate. After accepting the quest, follow the King's Road (marked on the world map and located east of Varrock). These directions are intended to lead you to the front entrance of Fort Forinthry, where you will find another blue quest portal."
+        "body": "After talking to the throne room guard outside the Varrock Palace throne room, the player listens to a short conversation between King Roald, Queen Ellamaria, and a Veteran Adventurer. They are speaking about dealing with a place that the Veteran Adventurer calls cursed. Enter the throne room and speak to the king, and a short cutscene will play. The king asks the player to claim a vale, establish a fort there, and save Bill from an unfortunate fate. After accepting the quest, follow the King's Road (marked on the world map and located east of Varrock). These directions are intended to lead you to the front entrance of Fort Forinthry, where you will find another blue quest portal."
       },
       {
         "heading": "Saving Bill the architect",
@@ -5821,7 +5821,9 @@
     ],
     "requirements": [
       "{{Skillreq|Mining|70}}",
-      "{{Skillreq|Divination|70}}"
+      "{{Skillreq|Divination|70}}",
+      "{{Skillreq|Archaeology|76}} (boostable) (for Wing Out)",
+      "{{Skillreq|Smithing|40}} (boostable) (for Wing Out)"
     ],
     "enemiesToDefeat": [],
     "questPoints": 2,
@@ -5843,7 +5845,7 @@
       },
       {
         "heading": "Overview",
-        "body": "{{Quest details |icon = Stellar Born icon.png |release_year = 2025 |start = Investigate a mysterious crashed star in Piscatoris. |start_path = {{Maplink|mapID=28|plane=0|x=2288|y=3689|text='Show on map'|mtype=pin}} (via {{Maplink|mapID=28|plane=0|x=2306|y=3664|text=a location|mtype=pin}}) |length = Medium |members = Yes |requirements = * {{Skillreq|Mining|70}} * {{Skillreq|Divination|70}} |items = * 152 cosmic runes * 52 astral runes * Wizard Blizzard or Premade Wizard Blizzard |recommended = * Stardust will teleport you directly to Wizard Rosalina ** Alternatively, wicked hood, fairy ring DIS, or other means of teleporting to the Wizards' Tower * Memory strand, fairy ring AKQ, or other means of teleporting to Piscatoris * 'Chipped' Watchtower teleport or other means of teleporting to the Observatory * Leela's favour will teleport you to Menaphos Merchant district near Desert goebie camp * Shadow's Grace relic power or Mobile on an augmented armour piece (weapons will be unequipped for various parts of the quest) |leagueRegionReq = Kandarin&Misthalin&Desert |leagueRegionAuto = Kandarin }}"
+        "body": "{{Quest details |icon = Stellar Born icon.png |release_year = 2025 |start = Investigate a mysterious crashed star in Piscatoris. |start_path = {{Maplink|mapID=28|plane=0|x=2288|y=3689|text='Show on map'|mtype=pin}} (via {{Maplink|mapID=28|plane=0|x=2306|y=3664|text=a location|mtype=pin}}) |length = Medium |members = Yes |requirements = * {{Skillreq|Mining|70}} * {{Skillreq|Divination|70}} * {{Skillreq|Archaeology|76}} (boostable) (for Wing Out) * {{Skillreq|Smithing|40}} (boostable) (for Wing Out) |items = * 152 cosmic runes * 52 astral runes * Wizard Blizzard or Premade Wizard Blizzard |recommended = * Stardust will teleport you directly to Wizard Rosalina ** Alternatively, wicked hood, fairy ring DIS, or other means of teleporting to the Wizards' Tower * Memory strand, fairy ring AKQ, or other means of teleporting to Piscatoris * 'Chipped' Watchtower teleport or other means of teleporting to the Observatory * Leela's favour will teleport you to Menaphos Merchant district near Desert goebie camp * Shadow's Grace relic power or Mobile on an augmented armour piece (weapons will be unequipped for various parts of the quest) |leagueRegionReq = Kandarin&Misthalin&Desert |leagueRegionAuto = Kandarin }}"
       },
       {
         "heading": "Mysterious star found",
@@ -7305,7 +7307,7 @@
       },
       {
         "heading": "Credits",
-        "body": "{{Switch infobox |text1 = Original |item1 = {{Infobox Credits |name = Demon Slayer |developer = Paul Gower |conversion = Ian Gower |audio = Mod Ian |questhelp = Nishal K }} |text2 = 2010 rework |item2 = {{Infobox Credits |name = Demon Slayer |developer = Mod John A |walkthrough = Mod Michelle |graphics = Mod Damo |qa = Alex P }} }}"
+        "body": "{{Switch infobox |text1 = Original |item1 = {{Infobox Credits |name = Demon Slayer |developer = Paul Gower |conversion = Ian Gower |audio = Mod Ian |questhelp = Nishal K }} |text2 = 2006 rework |item2 = {{Infobox Credits |name = Demon Slayer |developer = Mod John A |walkthrough = Mod Michelle |graphics = Mod Damo |qa = Alex P }} }}"
       },
       {
         "heading": "Update history",
@@ -8031,7 +8033,7 @@
       },
       {
         "heading": "Rubber tube",
-        "body": "Go to the compost heap outside the western side of the manor and search it with a spade to obtain a grimy key. Return inside the manor and go to the room behind the staircase. Unlock the door to the room and take the rubber tube. When you do so, a level 11 skeleton will attack you. You can choose to kill the skeleton or simply leave the room. {{clear}}"
+        "body": "Go to the compost heap outside the western side of the manor and search it with a spade to obtain a grimy key. If you do not have a spade in your tool belt, you can find one in the easternmost room of the manor {{floornumber|1}}. Return inside the manor and go to the room behind the staircase. Unlock the door to the room and take the rubber tube. When you do so, a level 11 skeleton will attack you. You can choose to kill the skeleton or simply leave the room. {{clear}}"
       },
       {
         "heading": "Oil can",
@@ -9581,7 +9583,7 @@
       },
       {
         "heading": "Here be a dragon!",
-        "body": "Food, combat equipment and the anti-dragon shield, or antifire potion antifire/super antifire potions if you are a member When you are ready, board your ship and talk to Ned. Tell him you're ready to sail to Crandor Isle. A short cutscene will play, during which Elvarg flies over your ship in circles and sets it on fire. Cabin Boy Jenkins will panic before catching on fire and dying. <gallery mode=\"packed\" heights=\"200\"> Dragon Slayer Elvarg flies overhead.png|Elvarg flies over the Lady Lumbridge. Dragon Slayer Elvarg flying.png|Elvarg, about to incinerate the Lady Lumbridge. Dragon Slayer Cabin-boy Jenkins fried.png|Cabin boy Jenkins is killed by Elvarg's dragon breath. </gallery> The ship will crash on the shore of Crandor. Make your way across the island to the peak, avoiding the progressively stronger monsters. Run past the lesser demons and enter the hole at the heart of the island. Another cutscene plays, showing Elvarg's lair – full of charred bones, skeletons, and a wall outline of a former warrior that was burnt-down – before moving the camera angle to Elvarg, showing her as if she was slowly moving towards you. Move past the skeletons until you see Elvarg behind a short wall of spikes protruding from the ground on the east. Further south, there is a passage that can be unlocked to provide a shortcut from Karamja in case you die or leave the fight early. If this passage is not unlocked, you will have to repair the Lady Lumbridge again. Equip your anti-dragon shield and climb over the wall of spikes. ===Strategies=== There are no safespots in the cavern and Elvarg can hit up to 1,500 life points worth of damage with her firebreath attack if an anti-dragon shield isn't equipped. On death, a grave will appear inside Elvarg's cave. Players with level 37 Prayer can use Protect from Magic in conjunction with an anti-dragon shield to greatly reduce fire breath damage. Her dragonfire will drain your Prayer points if you plan to use prayers during the fight, and not equipping an anti-dragon shield will drain your combat stats and prayer very swiftly until they are 1 and 0, respectively. Defensive abilities such as Anticipate and Reflect can help reduce incoming damage as well as damage Elvarg in return. The Revenge ability can be used to provide a small buff to your damage output. Although displaying no weakness, Melee has higher hit chance against Elvarg, followed by Ranged, and lastly Magic. * If using melee, rune mace is an effective and cheap option in free-to-play. Members who have level 60 Attack and have completed Lost City are advised to bring a dragon dagger or dragon longsword, as their special attacks can be used alongside other Melee abilities to make short work of Elvarg. * If using Magic, you should use a one-handed weapon, such as a grifolic wand, to leave the off-hand slot free for the shield. Set your autocast spell to the strongest air spell you can use. Gravite wand is the strongest free-to-play option, but a mystic wand should more than suffice. * For a Ranged setup, non-members can make use of one-handed weapons such as rune javelins or a crossbow. * If using prayer, plenty of prayer potions should be brought due to the rapid rate at which Elvarg's dragonfire will drain your prayer points. It is also recommended to stay in Melee range of Elvarg to reduce the frequency of her dragonfire. * For members, using an antifire potion completely negates the damage from Elvarg's dragonfire, when used in combination with an anti-dragon shield. * A cannon can also be used here. Should you be unable to defeat Elvarg or die, you may venture again to Crandor island. The ship will return to Port Sarim in its original damaged state and needs to be repaired again with 90 steel nails and 3 planks. After doing so, talk to Ned on the ship to return to Crandor. Alternatively you can open the wall within the dungeon to allow future access through the Karamja Volcano and complete the Cran Door's Secret achievement."
+        "body": "Food, combat equipment and the anti-dragon shield, or antifire potion antifire/super antifire potions if you are a member When you are ready, board your ship and talk to Ned. Tell him you're ready to sail to Crandor Isle. A short cutscene will play, during which Elvarg flies over your ship in circles and sets it on fire. Cabin Boy Jenkins will panic before catching on fire and dying. <gallery mode=\"packed\" heights=\"200\"> Dragon Slayer Elvarg flies overhead.png|Elvarg flies over the Lady Lumbridge. Dragon Slayer Elvarg flying.png|Elvarg, about to incinerate the Lady Lumbridge. Dragon Slayer Cabin-boy Jenkins fried.png|Cabin boy Jenkins is killed by Elvarg's dragon breath. </gallery> The ship will crash on the shore of Crandor. Make your way across the island to the peak, avoiding the progressively stronger monsters. Run past the lesser demons and enter the hole at the heart of the island. Another cutscene plays, showing Elvarg's lair – full of charred bones, skeletons, and a wall outline of a former warrior that was burnt-down – before moving the camera angle to Elvarg, showing her as if she was slowly moving towards you. Move past the skeletons until you see Elvarg behind a short wall of spikes protruding from the ground on the east. Further south, there is a passage that can be unlocked to provide a shortcut from Karamja in case you die or leave the fight early. If this passage is not unlocked, you will have to repair the Lady Lumbridge again. Equip your anti-dragon shield and climb over the wall of spikes. ===Strategies=== There are no safespots in the cavern and Elvarg can hit up to 1,500 life points worth of damage with her firebreath attack if an anti-dragon shield isn't equipped. On death, a grave will appear inside Elvarg's cave. Players with level 37 Prayer can use Protect from Magic in conjunction with an anti-dragon shield to greatly reduce fire breath damage. Her dragonfire will drain your Prayer points if you plan to use prayers during the fight, and not equipping an anti-dragon shield will drain your combat stats and prayer very swiftly until they are 1 and 0, respectively. Defensive abilities such as Anticipate and Reflect can help reduce incoming damage as well as damage Elvarg in return. The Revenge ability can be used to provide a small buff to your damage output. Elvarg has two special attacks. The first inflicts magic damage over time, and is resisted as normal dragonfire attacks. The second creates flames in a 3x3 area centered on the player. Damage from this attack is not fully mitigated by dragonfire protection, and the player must leave the area to avoid the damage. Although displaying no weakness, Melee has higher hit chance against Elvarg, followed by Ranged, and lastly Magic. * If using melee, rune mace is an effective and cheap option in free-to-play. Members who have level 60 Attack and have completed Lost City are advised to bring a dragon dagger or dragon longsword, as their special attacks can be used alongside other Melee abilities to make short work of Elvarg. * If using Magic, you should use a one-handed weapon, such as a grifolic wand, to leave the off-hand slot free for the shield. Set your autocast spell to the strongest air spell you can use. Gravite wand is the strongest free-to-play option, but a mystic wand should more than suffice. * For a Ranged setup, non-members can make use of one-handed weapons such as rune javelins or a crossbow. * If using prayer, plenty of prayer potions should be brought due to the rapid rate at which Elvarg's dragonfire will drain your prayer points. It is also recommended to stay in Melee range of Elvarg to reduce the frequency of her dragonfire. * For members, using an antifire potion completely negates the damage from Elvarg's dragonfire, when used in combination with an anti-dragon shield. * A cannon can also be used here. Should you be unable to defeat Elvarg or die, you may venture again to Crandor island. The ship will return to Port Sarim in its original damaged state and needs to be repaired again with 90 steel nails and 3 planks. After doing so, talk to Ned on the ship to return to Crandor. Alternatively you can open the wall within the dungeon to allow future access through the Karamja Volcano and complete the Cran Door's Secret achievement."
       },
       {
         "heading": "Delivery to Oziach",
@@ -10338,7 +10340,7 @@
     "start": "Talk to Thormac on the top floor of the Sorcerer's Tower south of Seers' Village, near the Ranging Guild.",
     "description": "",
     "itemRequirements": [
-      "Dusty key (can be obtained during the quest, unnecessary with 70 Agility)"
+      "Dusty key (can be obtained during the quest, unnecessary with level 70 Agility)"
     ],
     "recommendedItems": [
       "Antipoison",
@@ -10349,7 +10351,7 @@
       "{{Skillreq|Prayer|31}}"
     ],
     "enemiesToDefeat": [
-      "Jailer (level 39) (unnecessary with the 70 agility route)"
+      "Jailer (level 39, unnecessary with the level 70 Agility route)"
     ],
     "questPoints": 1,
     "rewards": [
@@ -10364,7 +10366,7 @@
       },
       {
         "heading": "Overview",
-        "body": "{{Quest details |icon = Scorpion Catcher icon.png |release_year = 2002 |release_year_nth = 7 |start = Talk to Thormac on the top floor of the Sorcerer's Tower south of Seers' Village, near the Ranging Guild. |start_path = {{Map|mapID=-1|plane=3|x=2701|y=3405|text='Show on map'|mtype=pin|type=maplink}} (via {{Map|mapID=-1|plane=0|x=2701|y=3407|text=a location|mtype=pin|type=maplink}}) |difficulty = Intermediate |length = Short |members = Yes |requirements = * {{Skillreq|Prayer|31}} |items = * Dusty key (can be obtained during the quest, unnecessary with 70 Agility) |recommended = * Antipoison * Games necklace, combat bracelet and Mask of the Black Demon (to teleport to the Barbarian Outpost, Edgeville Monastery and Taverley Dungeon, respectively) * Activated Edgeville, Ardougne, Seers' Village and Taverley lodestone |kills = * Jailer (level 39) (unnecessary with the 70 agility route) |leagueRegionReq = Kandarin&Asgarnia&Misthalin |leagueRegionAuto = Kandarin }}"
+        "body": "{{Quest details |icon = Scorpion Catcher icon.png |release_year = 2002 |release_year_nth = 7 |start = Talk to Thormac on the top floor of the Sorcerer's Tower south of Seers' Village, near the Ranging Guild. |start_path = {{Map|mapID=-1|plane=3|x=2701|y=3405|text='Show on map'|mtype=pin|type=maplink}} (via {{Map|mapID=-1|plane=0|x=2701|y=3407|text=a location|mtype=pin|type=maplink}}) |difficulty = Intermediate |length = Short |members = Yes |requirements = * {{Skillreq|Prayer|31}} |items = * Dusty key (can be obtained during the quest, unnecessary with level 70 Agility) |recommended = * Antipoison * Games necklace, combat bracelet and Mask of the Black Demon (to teleport to the Barbarian Outpost, Edgeville Monastery and Taverley Dungeon, respectively) * Activated Edgeville, Ardougne, Seers' Village and Taverley lodestone |kills = * Jailer (level 39, unnecessary with the level 70 Agility route) |leagueRegionReq = Kandarin&Asgarnia&Misthalin |leagueRegionAuto = Kandarin }}"
       },
       {
         "heading": "Valued gems",
@@ -22968,7 +22970,7 @@
       "Ava's device (Ava's attractor if your Ranged level is less than {{Skillreq|Ranged|50}} or Ava's accumulator if it is 50 or higher)",
       "If you get Ava's attractor and then later get {{Skillreq|Ranged|50}}, you can talk to Ava, who will upgrade it if you give her 75 steel arrows)",
       "Ava's accumulator ammunition pickup passive effect (requires {{Skillreq|Ranged|50}})",
-      "Access to Ava's Odds and Ends"
+      "Access to Ava's Odds and Ends shop"
     ],
     "requiredFor": [],
     "ironmanConcerns": "* {{Skillreq|Smithing|10}} (to smelt iron bars)",
@@ -26380,8 +26382,8 @@
       "{{Skill XP|Farming|2000}}",
       "{{Skill XP|Summoning|1000}}",
       "Jennica's ring",
-      "A new Spirit Realm to explore",
-      "Ability to fight the level 42 Ghostly warriors at the Spirit realm magic axe hut.",
+      "Access to Spirit Realm",
+      "Ability to fight the level 61 Ghostly warriors at the Spirit realm magic axe hut.",
       "Access to the Cursed Magic Tree",
       "Access to a Goth leprechaun in level 22 wilderness, as well as the flower patch he guards."
     ],
@@ -29098,7 +29100,7 @@
       "{{Skill XP|Prayer|10000}}",
       "{{Skill XP|Skill|23000}} lamp for any chosen skill (level 50+)",
       "Two {{Skill XP|Combat|20000}} lamps for any chosen combat skill (level 50+)",
-      "Access to a new set of prayers, known as the Ancient Curses. You must read the Ancient hymnal, given to you by Azzanadra, in order to activate them.",
+      "Access to Ancient Curses. You must read the Ancient hymnal, given to you by Azzanadra, in order to activate them.",
       "Access to the Altar of Zaros in the Senntisten Temple, located below the Varrock Dig Site. Praying at this altar boosts your prayer points to 15% over your current maximum level.",
       "Access to Ghorrock - an inhospitable and dangerous fortress to reach, but where iron and steel dragons, waterfiends, and icefiends can be found.",
       "Items obtained from the Barrows Chest"
@@ -35438,6 +35440,10 @@
         "body": "* {{Achievement|Heart of Stone (achievement)}} * {{Achievement|Nano to Kipple, Come in Kipple}} * {{Achievement|Claiming Azzanadra's Heart}}"
       },
       {
+        "heading": "Post-quest FAQ",
+        "body": "* Game Update FAQ X 3"
+      },
+      {
         "heading": "Gallery",
         "body": "<gallery mode=\"packed\" heights=\"200\"> File:Heart of Stone head banner.jpg|Heart of Stone head banner File:Heart of Stone noticeboard.png|Uncover the secrets of powerful entities on Gielinor and danger they represent. </gallery>"
       },
@@ -38824,7 +38830,7 @@
       },
       {
         "heading": "Delivering the cheesecake",
-        "body": "Take the cheesecake to each of the three society members. * The first, Mess Sergeant Ramsey, can be found east of the Taverley lodestone, inside The Pick and Lute pub. * The second, the Lumbridge cook, can be found inside the Lumbridge Castle. * The third, the cook of the Jolly Boar Inn can be found in the Jolly Boar Inn, southwest of the Fort Forinthry lodestone. Each member will state the cake is odd, but delicious. Return to the Head Chef once all members have been visited. {{Multimap |title1 = Location of Mess Sergeant Ramsey |map1 = {{NPC map|npcname=Mess Sergeant Ramsey|npcid=14881|x=2896|y=3442}} |title2 = Location of the Lumbridge cook |map2 = {{NPC map|npcname = Cook|npcid = 278|x = 3209|y = 3215}} |title3 = Location of the Jolly Boar Inn cook |map3 = {{NPC map|npcname = Cook|npcid = 5911|mapID = 28|plane = 0|x = 3285|y = 3489}} }} {{Clear}} Congratulations, quest complete!"
+        "body": "Take the cheesecake to each of the three society members. * The first, Cook Ramsey, can be found north of the Varrock lodestone, inside Blue Moon Inn. * The second, the Lumbridge cook, can be found inside the Lumbridge Castle. * The third, the cook of the Jolly Boar Inn can be found in the Jolly Boar Inn, southwest of the Fort Forinthry lodestone. Each member will state the cake is odd, but delicious. Return to the Head Chef once all members have been visited. {{Multimap |title1 = Location of Cook Ramsey |map1 = {{NPC map|npcname=Mess Sergeant Ramsey|npcid=14881|x=3231|y=3398}} |title2 = Location of the Lumbridge cook |map2 = {{NPC map|npcname=Cook|npcid=278|x=3209|y=3215}} |title3 = Location of the Jolly Boar Inn cook |map3 = {{NPC map|npcname=Cook|npcid=5911|x=3285|y=3489}} }} {{Clear}} Congratulations, quest complete!"
       },
       {
         "heading": "Achievements",

@@ -160,13 +160,13 @@ return {
 		{
 			["name"] = "corpseEgg",
 			["type"] = "number",
-			["icon"] = "Corpse spider egg (unchecked).png",
-			["label"] = "Corpse spider egg (unchecked)",
-			["info"] = "The number of unchecked corpse spider eggs you received",
+			["icon"] = "Zombie spider egg (unchecked).png",
+			["label"] = "Zombie spider egg (unchecked)",
+			["info"] = "The number of unchecked zombie spider eggs you received",
 			["required"] = true,
 			["quantity"] = 1,
 			["noted"] = true,
-			["page"] = "Corpse spider egg (unchecked)",
+			["page"] = "Zombie spider egg (unchecked)",
 		},
 		{
 			["name"] = "giantEgg",

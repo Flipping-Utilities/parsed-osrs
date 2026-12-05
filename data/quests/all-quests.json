@@ -9712,7 +9712,7 @@
       "Water rune",
       "Earth rune",
       "Any sword or longsword that you are willing to lose (except rusty sword and prop sword)",
-      "Any arrow (except ogre arrows and training arrows)",
+      "Any arrow (except ogre arrows)",
       "Molten glass",
       "Tinderbox",
       "Hammer",
@@ -9771,7 +9771,7 @@
       },
       {
         "heading": "The door is the key",
-        "body": "One of each elemental runes rune, 1 arrow, and 1 sword Go down the iron ladder into the basement to find the door mentioned in Jossik's journal. You appear in a kind of sea cavern, with further passage blocked by the metal door. It has a monstrous face in its centre surrounded by six icons: the four runes, a sword and an arrow. Use all of your basic elemental runes on the door (fire, water, earth, and air). You may bring a full stack of each, as the door will only use one rune. Use your sword on the door (any type), and then an arrow (any type except ogre and training). Bolts will not work. 'You do not get these back!'"
+        "body": "One of each elemental runes rune, 1 arrow, and 1 sword Go down the iron ladder into the basement to find the door mentioned in Jossik's journal. You appear in a kind of sea cavern, with further passage blocked by the metal door. It has a monstrous face in its centre surrounded by six icons: the four runes, a sword and an arrow. Use all of your basic elemental runes on the door (fire, water, earth, and air). You may bring a full stack of each, as the door will only use one rune. Use your sword on the door (any type), and then an arrow (any type except ogre). Bolts will not work. 'You do not get these back!'"
       },
       {
         "heading": "Horrors from the deep",
@@ -14380,7 +14380,7 @@
       "Ardougne Teleport or its tablet",
       "A teleport crystal",
       "Lots of food, prayer potions (20 doses at 61 prayer), and stamina potions (12+ doses). Summer pies provide an excellent source of food, since they boost 5 Agility levels, restore 10% run energy, and give 22 health per pie. Alternatively, stackable purple sweets, which restore 10% run energy and 2 health, may be used. An explorer's ring can be brought along as well, which can restore 50% run energy multiple times a day, depending on diary progress. (Note: If using protection prayers in the temple, food will only be needed for the agility obstacle in the first and fifth puzzles)",
-      "High Prayer bonus armour (e.g. proselyte or initiate armour, a god book, a holy symbol or dragonbone necklace or bonecrusher necklace, a god blessing, a broodoo shield).",
+      "High Prayer bonus armour (e.g. Sunfire armour, proselyte or initiate armour, a god book, a holy symbol or dragonbone necklace or bonecrusher necklace, a god blessing, a broodoo shield).",
       "A melee weapon that provides a Prayer bonus, such as any mace, Godsword, Zamorakian hasta, ancient mace, silver sickle (b), crozier, dragon mace, Void Knight mace, the Ivandis flail, blisterwood flail, or Wolfbane. The ancient mace's special attack can be useful as it refills prayer points. The Ivandis and blisterwood flails weigh 0 kg.",
       "One pure essence to craft a Death rune once in the Death Altar at the end of the quest (requires Runecraft 65 (boostable), needed for hard Ardougne Diary), can be done easier via the Abyss later but might save time for Ultimate or Hardcore Ironmen"
     ],
@@ -21867,7 +21867,7 @@
       "20,000 coins",
       "4 cut rubies",
       "Access to a cave where you can fight brine rats.",
-      "A piece of parchment telling you of other shipwrecks with more treasure (in the upcoming quest The Graveyard)."
+      "A piece of parchment telling you of other shipwrecks with more treasure. (Used to start The Graveyard quest.)"
     ],
     "requiredFor": [
       "The Graveyard",
@@ -33531,27 +33531,27 @@
     "start": "Pick and eat a cabbage south of Hosidius",
     "description": "Help the Church of Brassica and explore the Farming Guild at the same time.",
     "itemRequirements": [
-      "2 Cabbages (obtainable during the quest, Draynor Manor Cabbages don't work)",
+      "2 cabbages (obtainable during the quest, Draynor Manor cabbages don't work)",
       "Compost (given during the quest)",
       "Vial of water",
       "Spade",
-      "3 Cabbage seeds (given during the quest)",
+      "3 cabbage seeds (given during the quest)",
       "Rosemary seed (given during the quest)",
-      "3 Potato seeds (given during the quest)",
-      "4 Bowls (obtainable during the quest)"
+      "3 potato seeds (given during the quest)",
+      "4 bowls (obtainable during the quest)"
     ],
     "recommendedItems": [
-      "Other Farming tools such as a seed dibber, rake and any compost",
+      "Other Farming tools such as a seed dibber, rake, and any compost",
       "Combat 40",
       "Xeric's talisman",
       "Fast travel to several locations",
-      "Farming Guild (Skills Necklace or Fairy Rings)",
+      "Farming Guild (skills necklace or fairy rings)",
       "Mount Karuulm (Rada's blessing 3 or higher)",
       "Falador",
       "Hosidius",
       "Gnome Stronghold",
-      "Port Phasmatys (Ectophial)",
-      "Al Kharid (Amulet of Glory or Ring of Dueling)",
+      "Port Phasmatys (ectophial)",
+      "Al Kharid (amulet of glory or ring of dueling)",
       "Weapons and armour to kill 5 mid level melee enemies in a multi combat instance",
       "Food or Prayer 43 for Protect from Melee if you have a low combat level"
     ],
@@ -33575,7 +33575,7 @@
       "Farming 10,000 Farming experience",
       "Cooking 2,000 Cooking experience",
       "Herblore 2,000 Herblore experience",
-      "An antique lamp granting 2,500 experience in any combat skill including prayer.",
+      "An antique lamp granting 2,500 experience in any combat skill, including Prayer.",
       "Farming Guild allotment patches are permanently protected from disease.",
       "Seed packs have a 1 in 100 chance of dropping an extra seed of growth every time you take seeds from them."
     ],
@@ -33587,7 +33587,7 @@
     "walkthrough": [
       {
         "heading": "The Brass(ican) tacks",
-        "body": "Rake, spade, seed dibber, 4 bowls (obtainable from crates), a vial of water, compost, six free inventory slots. All other items will be given (assuming you can hold them). The quest will direct you to Keith's farm, found just east of the entrance to the Farming Guild. Curiously, Keith will not be there, replaced with a green-clad Dishop Dennis. 'Ensure you have six free inventory slots, or the items you are supposed to receive will not be given.' Speak to him, and he will share the glory of Brassica Prime, giving you two tasks: spread the name of Brassica and secure the church's name in the area by handing out perfect cabbage stew, and make him a Brassican sentience potion to communicate with the cabbage god Brassica. The tasks can be done in either order but doing the stew first will give you the cabbages and compost needed for the second task. Dishop Dennis will then give you six items, which are noted unless they stack. This will include the potato, cabbage, and rosemary seeds, as well as five buckets of compost, a full sack of onions, and a prayer to Brassica, which allows crops to grow instantly. DO NOT use the prayer until the cabbage, potato, and rosemary have all been planted. Note that you will be given more seeds and compost than you need here; you do not need to use them all. ==== The stew ==== To make the cabbage stew, you need a perfect cabbage, a perfect potato, and some perfect rosemary. These must be grown by hand. The nearby Farming Guild is a convenient place to grow all three of them in the south eastern section simultaneously. Once you plant all three of the seeds and protect them from disease, read the Prayer to Brassica scroll to make the crops all grow instantly. 'NOTE': reading the scroll causes 'all' allotment patches to grow, so players looking to take advantage of it (especially those who have not completed a farming contract yet, as it is required in the next section) may wish to plant seeds in other allotment patches as well. When harvesting the cabbages and potatoes, the first one picked will be the perfect variety and the rest will be normal. If needed, harvest two additional normal cabbages to make the potion in the next section of the quest. After harvesting, go back to the farm east of the guild and place the ingredients into the cooking pot in the fireplace on the west side of the house. Collect 4 bowls from the crates in the north of the room and use each on the pot to fill them with stew. Talk to Dennis again, and he will instruct you to give the soup to various NPC's in the area. Use the bowls of stew on the following NPC's: {| class=\"wikitable lighttable\"!NPCs |- |{{Chatl|Guildmaster Jane}}, in the Farming Guild<ref group=\"NPC\">If you haven't completed a Farming contract before, Jane will offer you one. It is highly recommended to ask for an easy contract, to reduce waiting time for the next portion of the quest.</ref> |- |{{Chatl|Sergeant (Kebos Lowlands)|text=Sergeant}}, near the guild entrance OR in the farm south of the guild |- |{{Chatl|Mary (Kebos Lowlands)|text=Mary}}, in the farm south of the guild |- |{{Chatl|Konar quo Maten}}, on top of Mount Karuulm |} {{Reflist|group=NPC}} After giving out all the bowls of stew, talk to Dishop Dennis again to tell him the stew distribution was a success. ==== The potion ==== With a normal compost in your inventory, talk to Dishop Dennis about communicating with Brassica Prime to continue to the next part of the quest. He will tell you to speak to Allanna, found inside of the Farming Guild near the first fountain. Talk to her and ask about the cabbage potion book, which she will then hand you. If you have not completed a Farming contract for the Guildmaster Jane, she will not hand you the book until you do so. Read the book, then return to Dishop Dennis with a second cabbage, a vial of water, and a bucket of compost (supercompost and ultracompost will 'not' work). Speak to Dishop Dennis about communicating with Brassica Prime, and he will bless your compost bucket, turning it into blessed compost. Add the cabbage to the vial of water to make cabbage water, then use the blessed compost on the cabbage water to complete the Brassican sentience potion."
+        "body": "Rake, spade, seed dibber, 4 bowls (obtainable from crates), a vial of water, compost, six free inventory slots. All other items will be given (assuming you can hold them). The quest will direct you to Keith's farm, found just east of the entrance to the Farming Guild. Curiously, Keith will not be there, replaced with a green-clad Dishop Dennis. 'Ensure you have six free inventory slots, or the items you are supposed to receive will not be given.' Speak to him, and he will share the glory of Brassica Prime, giving you two tasks: spread the name of Brassica and secure the church's name in the area by handing out perfect cabbage stew, and make him a Brassican sentience potion to communicate with the cabbage god Brassica. The tasks can be done in either order but doing the stew first will give you the cabbages and compost needed for the second task. Dishop Dennis will then give you six items, which are noted unless they stack. This will include the potato, cabbage, and rosemary seeds, as well as five buckets of compost, a full sack of onions, and a prayer to Brassica, which allows crops to grow instantly. 'DO NOT' use the prayer until the cabbage, potato, and rosemary have all been planted. Note that you will be given more seeds and compost than you need here; you do not need to use them all. ==== The stew ==== To make the cabbage stew, you need a perfect cabbage, a perfect potato, and some perfect rosemary. These must be grown by hand. The nearby Farming Guild is a convenient place to grow all three of them in the south eastern section simultaneously. Once you plant all three of the seeds and protect them from disease, read the Prayer to Brassica scroll to make the crops all grow instantly. 'NOTE': reading the scroll causes 'all' allotment patches to grow, so players looking to take advantage of it (especially those who have not completed a Farming contract yet, as it is required in the next section) may wish to plant seeds in other allotment patches as well. When harvesting the cabbages and potatoes, the first one picked will be the perfect variety and the rest will be normal. If needed, harvest two additional normal cabbages to make the potion in the next section of the quest. After harvesting, go back to the farm east of the guild and place the ingredients into the cooking pot in the fireplace on the west side of the house. Collect 4 bowls from the crates in the north of the room and use each on the pot to fill them with stew. Talk to Dennis again, and he will instruct you to give the soup to various NPC's in the area. Use the bowls of stew on the following NPC's: {| class=\"wikitable lighttable\"!NPCs |- |{{Chatl|Guildmaster Jane}}, in the Farming Guild<ref group=\"NPC\">If you haven't completed a Farming contract before, Jane will offer you one. It is highly recommended to ask for an easy contract, to reduce waiting time for the next portion of the quest.</ref> |- |{{Chatl|Sergeant (Kebos Lowlands)|text=Sergeant}}, near the guild entrance OR in the farm south of the guild |- |{{Chatl|Mary (Kebos Lowlands)|text=Mary}}, in the farm south of the guild |- |{{Chatl|Konar quo Maten}}, on top of Mount Karuulm |} {{Reflist|group=NPC}} After giving out all the bowls of stew, talk to Dishop Dennis again to tell him the stew distribution was a success. ==== The potion ==== With a cabbage in your inventory, talk to Dishop Dennis about communicating with Brassica Prime to continue to the next part of the quest. He will tell you to speak to Allanna, found inside of the Farming Guild near the first fountain. Talk to her and ask about the cabbage potion book, which she will then hand you. If you have not completed a Farming contract for the Guildmaster Jane, she will not hand you the book until you do so. Read the book, then return to Dishop Dennis with a second cabbage, a vial of water, and a bucket of compost (supercompost and ultracompost will 'not' work). Speak to Dishop Dennis about communicating with Brassica Prime, and he will bless your compost bucket, turning it into blessed compost. Add the cabbage to the vial of water to make cabbage water, then use the blessed compost on the cabbage water to complete the Brassican sentience potion."
       },
       {
         "heading": "Brussel scouts",
@@ -33595,7 +33595,7 @@
       },
       {
         "heading": "Leveling the field",
-        "body": "After completing the third task, talk with Dishop Dennis again. He will speak about defeating some farmers, and give you the option to prepare or begin the fight. After saying you're ready, you will be teleported to the wheat field just south of Dennis' house, where you will be attacked by five melee enemies: the Gardener of Armadyl, the bandit cactus cultivator, the fermenter of chaos, Sir Loin, and the goblin meat tenderiser. They range from level 50-64 combat, and will all attack you at the same time; praying Protect from Melee will negate all damage. You can leave the instance by escaping through the hay bales north of the field. Leaving early will reset the fight and you have to defeat all enemies again, even those you've already defeated. After defeating all five enemies, you will return to Dishop Dennis and be thanked for your help. 'Congratulations, quest complete!'"
+        "body": "After completing the third task, talk with Dishop Dennis again. He will speak about defeating some farmers, and give you the option to prepare or begin the fight. After saying you're ready, you will be teleported to the wheat field just south of Dennis' house, where you will be attacked by five enemies who all use melee: the Gardener of Armadyl, the bandit cactus cultivator, the fermenter of chaos, Sir Loin, and the goblin meat tenderiser. They range from level 50-64 combat, and will all attack you at the same time; praying Protect from Melee will negate all damage. You can leave the instance by escaping through the hay bales north of the field. Leaving early will reset the fight and you have to defeat all enemies again, even those you've already defeated. After defeating all five enemies, you will return to Dishop Dennis and be thanked for your help. 'Congratulations, quest complete!'"
       }
     ],
     "image": "A New Leaf.png",
@@ -33836,7 +33836,7 @@
       },
       {
         "heading": "Grave danger",
-        "body": "7 binding stakes, combat equipment, food Speak with Brundt the Chieftain, and he will begin to assemble an army of Fremennik Warriors. A cutscene will play where he stands at a grave, admitting that he's afraid. Speak with him again after the cutscene ends to tell him you created the stakes, then return to the docks (The longest, widest one to the north), and speak with the warrior at the end. You will depart to Weissmere. The following section will require traversing The Graveyard. <gallery mode=\"packed\" heights=\"250\"> File:The Graveyard - Brundt's quiet place.png|Brundt sharing his concerns. File:The Graveyard - the fearless Fremenniks.png|A group of Fremenniks joins the player on a trip to the Graveyard. </gallery> ''If you haven't brought one, pick up another axe from the crate near the docking point, to open a shortcut for later.'' Make your way through Weissmere. Planting each of the stakes at a Echo of Ræun as you go. Note that the clickboxes in the area are not consistent; some will be very small, some are in the open gap between two places, and others are directly on an object. At each Echo of Ræun, you will have to kill the skeleton captain; doing so will kill all other skeletons. As before, praying against melee is advised, as there are more melee enemies than ranged ones. After killing each captain, place the stake in the echo. Once you've planted three stakes outside, 'before you enter the cave', head slightly west, and chop down the prow of the ship connected to the landing dock. This will create a shortcut back to the cave. Return to the cave and enter. Inside the cave, the path will take you through one full run of the new Agility course. You'll need to plant three more stakes here. For the sections with floating rafts and boards, make sure to only step on the floating rafts (lighter shade), or you will fall. After placing six stakes, it's time for the fight with Ræun."
+        "body": "7 binding stakes, combat equipment, food Speak with Brundt the Chieftain, and he will begin to assemble an army of Fremennik Warriors. A cutscene will play where he stands at a grave, admitting that he's afraid. Speak with him again after the cutscene ends to tell him you created the stakes, then return to the docks (The longest, widest one to the north), and speak with the warrior at the end. You will depart to Weissmere. The following section will require traversing The Graveyard. <gallery mode=\"packed\" heights=\"250\"> File:The Graveyard - Brundt's quiet place.png|Brundt sharing his concerns. File:The Graveyard - the fearless Fremenniks.png|A group of Fremenniks joins the player on a trip to the Graveyard. </gallery> ''If you haven't brought one, pick up another axe from the crate near the docking point, to open a shortcut for later.'' Make your way through Weissmere. Planting each of the stakes at a Echo of Ræun as you go. Note that the clickboxes in the area are not consistent; some will be very small, some are in the open gap between two places, and others are directly on an object. At each Echo of Ræun, you will have to kill the skeleton captain; doing so will kill all other skeletons. As before, praying against melee is advised, as there are more melee enemies than ranged ones. After killing each captain, place the stake in the echo. Once you've planted three stakes outside, 'before you enter the cave', proceed down the path to the northwest across several more ships and chop down the prow of the ship connected to the landing dock. This will create a shortcut back to the cave. Return to the cave and enter. Inside the cave, the path will take you through one full run of the new Agility course. You'll need to plant three more stakes here. For the sections with floating rafts and boards, make sure to only step on the floating rafts (lighter shade), or you will fall. After placing six stakes, it's time for the fight with Ræun."
       },
       {
         "heading": "Ræun for your life!",

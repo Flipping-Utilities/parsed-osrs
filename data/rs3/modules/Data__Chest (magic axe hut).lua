@@ -10,4 +10,5 @@ return {
 	{ total = 3, woodSpirit = 3, oakSpirit = 2, willowSpirit = 1, muddyKey = 0, mithrilHatchet = 0, adamantHatchet = 0, runeHatchet = 0, evidence = '', username = 'null', timestamp = '2026-07-29 14:11:00' },
 	{ total = 242, woodSpirit = 166, oakSpirit = 174, willowSpirit = 157, muddyKey = 33, mithrilHatchet = 18, adamantHatchet = 11, runeHatchet = 14, evidence = 'https://imgur.com/a/zgk9iUY', username = 'NordicRest', timestamp = '2026-08-18 16:33:56' },
 	{ total = 55, woodSpirit = 51, oakSpirit = 56, willowSpirit = 30, muddyKey = 2, mithrilHatchet = 2, adamantHatchet = 2, runeHatchet = 0, evidence = '', username = 'null', timestamp = '2026-08-29 02:44:04' },
+	{ total = 4, woodSpirit = 2, oakSpirit = 0, willowSpirit = 0, muddyKey = 1, mithrilHatchet = 0, adamantHatchet = 0, runeHatchet = 1, evidence = '', username = 'CarrotsPls', timestamp = '2026-12-04 15:50:43' },
 }

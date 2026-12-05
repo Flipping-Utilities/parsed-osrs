@@ -70,48 +70,23 @@ return function(trainMethod,subMethod)
                 icon        = "Man chathead",
                 iconSize    = 21,
                 level       = 1,
-                xp          = 8,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Gullible tourist",
-                icon        = "Gullible tourist",
-                iconSize    = 21,
-                level       = 1,
-                xp          = 29.5,
+                xp          = 5.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Farmer",
                 icon        = "Farmer icon",
                 level       = 10,
-                xp          = 14.5,
+                xp          = 8.9,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "H.A.M. member",
-                title       = "Female H.A.M. member",
+                title       = "Male or Female H.A.M. member",
                 icon        = "H.A.M. Member (female) chathead",
                 iconSize    = 21,
                 level       = 15,
-                xp          = 18.5,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "H.A.M. member",
-                title       = "Male H.A.M. member",
-                icon        = "H.A.M. Member (male) chathead",
-                iconSize    = 21,
-                level       = 20,
-                xp          = 22.2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "H.A.M. Guard",
-                icon        = "H.A.M. Guard chathead",
-                iconSize    = 21,
-                level       = 23,
-                xp          = 22.2,
+                xp          = 10.8,
                 trade       = 0,
                 members     = true
             }, {
@@ -127,21 +102,21 @@ return function(trainMethod,subMethod)
                 icon        = "Desert Phoenix",
                 iconSize    = 21,
                 level       = 25,
-                xp          = 26,
+                xp          = 14.6,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Warrior woman",
                 iconSize    = 21,
                 level       = 25,
-                xp          = 26,
+                xp          = 14.6,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Rogue",
                 iconSize    = 21,
                 level       = 32,
-                xp          = 12,
+                xp          = 17.2,
                 trade       = 0,
                 members     = true
             }, {
@@ -149,14 +124,14 @@ return function(trainMethod,subMethod)
                 icon        = "Cave goblin (Dorgesh-Kaan)",
                 iconSize    = 21,
                 level       = 36,
-                xp          = 40,
+                xp          = 19.6,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Master Farmer",
                 iconSize    = 21,
                 level       = 38,
-                xp          = 43,
+                xp          = 19.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -164,7 +139,7 @@ return function(trainMethod,subMethod)
                 icon        = "Guard (Falador, sword)",
                 iconSize    = 21,
                 level       = 40,
-                xp          = 46.8,
+                xp          = 22.3,
                 trade       = 0,
                 members     = true
             }, {
@@ -172,7 +147,7 @@ return function(trainMethod,subMethod)
                 icon        = "Ghotistix chathead",
                 iconSize    = 21,
                 level       = 42,
-                xp          = 43,
+                xp          = 23.9,
                 trade       = 0,
                 members     = true
             }, {
@@ -180,7 +155,7 @@ return function(trainMethod,subMethod)
                 icon        = "Polletix_chathead",
                 iconSize    = 21,
                 level       = 42,
-                xp          = 58,
+                xp          = 23.9,
                 trade       = 0,
                 members     = true
             }, {
@@ -188,7 +163,7 @@ return function(trainMethod,subMethod)
                 icon        = "Brigand_chathead",
                 iconSize    = 21,
                 level       = 45,
-                xp          = 65,
+                xp          = 29.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -196,14 +171,22 @@ return function(trainMethod,subMethod)
                 icon        = "Pontak",
                 iconSize    = 21,
                 level       = 45,
-                xp          = 65,
+                xp          = 29.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Menaphite marketeer",
                 iconSize    = 21,
                 level       = 46,
-                xp          = 29.5,
+                xp          = 30.9,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Gullible tourist",
+                icon        = "Gullible tourist",
+                iconSize    = 21,
+                level       = 48,
+                xp          = 37.1,
                 trade       = 0,
                 members     = true
             }, {
@@ -211,7 +194,7 @@ return function(trainMethod,subMethod)
                 icon		= "Trainee archaeologist icon",
                 iconSize    = 21,
                 level       = 50,
-                xp          = 75,
+                xp          = 35.7,
                 trade       = 0,
                 members     = true
             }, {
@@ -220,7 +203,7 @@ return function(trainMethod,subMethod)
                 icon        = "Bandit (Kharidian Desert Bandit Camp) icon",
                 iconSize    = 21,
                 level       = 53,
-                xp          = 79.4,
+                xp          = 40.8,
                 trade       = 0,
                 members     = true
             }, {
@@ -229,22 +212,29 @@ return function(trainMethod,subMethod)
                 icon        = "Bandit (Pollnivneach) chathead",
                 iconSize    = 21,
                 level       = 55,
-                xp          = 84.3,
+                xp          = 43.7,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Knight of Ardougne",
                 iconSize    = 21,
                 level       = 55,
-                xp          = 84.3,
+                xp          = 43.7,
                 trade       = 0,
                 members     = true
             }, {
+                name        = "Rogue Enforcer",
+                iconSize    = 21,
+                level       = 62,
+                xp          = 53.6,
+                trade       = 0,
+                members     = true
+            },{
                 name        = "Wizards' Tower mage",
                 icon        = "Wizards' Tower mage icon",
                 iconSize    = 21,
                 level       = 64,
-                xp          = 94.5,
+                xp          = 56.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -253,7 +243,7 @@ return function(trainMethod,subMethod)
                 icon        = "Watchman",
                 iconSize    = 21,
                 level       = 65,
-                xp          = 96.2,
+                xp          = 57.9,
                 trade       = 0,
                 members     = true
             }, {
@@ -268,7 +258,7 @@ return function(trainMethod,subMethod)
                 name        = "Paladin",
                 icon        = "Paladin icon",
                 level       = 70,
-                xp          = 106.2,
+                xp          = 66.6,
                 trade       = 0,
                 members     = true
             }, {
@@ -276,7 +266,7 @@ return function(trainMethod,subMethod)
                 icon        = "Local Gnome chathead",
                 iconSize    = 21,
                 level       = 75,
-                xp          = 138.83,
+                xp          = 87.2,
                 trade       = 0,
                 members     = true
             }, {
@@ -284,21 +274,21 @@ return function(trainMethod,subMethod)
                 icon        = "Archaeologist icon",
                 iconSize    = 21,
                 level       = 78,
-                xp          = 168,
+                xp          = 94.8,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Hero",
                 iconSize    = 21,
                 level       = 80,
-                xp          = 191.3,
+                xp          = 107.8,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Crux Eqal Knight",
                 iconSize    = 21,
                 level       = 83,
-                xp          = 194.2,
+                xp          = 111.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -306,7 +296,7 @@ return function(trainMethod,subMethod)
                 icon        = "Ilfeen chathead",
                 iconSize    = 21,
                 level       = 85,
-                xp          = 247.3,
+                xp          = 128.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -315,7 +305,7 @@ return function(trainMethod,subMethod)
                 icon        = "Trader (Yellow Fortune) 2",
                 iconSize    = 21,
                 level       = 90,
-                xp          = 389.5,
+                xp          = 145.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -323,7 +313,7 @@ return function(trainMethod,subMethod)
                 icon        = "Iorwerth worker icon",
                 iconSize    = 21,
                 level       = 91,
-                xp          = 125,
+                xp          = 151.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -331,14 +321,14 @@ return function(trainMethod,subMethod)
                 icon        = "Ithell worker icon",
                 iconSize    = 21,
                 level       = 92,
-                xp          = 130,
+                xp          = 157.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Rogue Captain",
                 iconSize    = 21,
                 level       = 92,
-                xp          = 125,
+                xp          = 157.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -346,7 +336,7 @@ return function(trainMethod,subMethod)
                 icon        = "Cadarn worker icon",
                 iconSize    = 21,
                 level       = 93,
-                xp          = 135,
+                xp          = 163.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -354,7 +344,7 @@ return function(trainMethod,subMethod)
                 icon        = "Amlodd worker icon",
                 iconSize    = 21,
                 level       = 94,
-                xp          = 140,
+                xp          = 169.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -362,7 +352,7 @@ return function(trainMethod,subMethod)
                 icon        = "Trahaearn worker icon",
                 iconSize    = 21,
                 level       = 95,
-                xp          = 145,
+                xp          = 175.6,
                 trade       = 0,
                 members     = true
             }, {
@@ -370,7 +360,7 @@ return function(trainMethod,subMethod)
                 icon        = "Hefin worker icon",
                 iconSize    = 21,
                 level       = 96,
-                xp          = 150,
+                xp          = 181.6,
                 trade       = 0,
                 members     = true
             }, {
@@ -378,7 +368,7 @@ return function(trainMethod,subMethod)
                 icon        = "Crwys worker icon",
                 iconSize    = 21,
                 level       = 97,
-                xp          = 155,
+                xp          = 187.6,
                 trade       = 0,
                 members     = true
             }, {
@@ -386,7 +376,7 @@ return function(trainMethod,subMethod)
                 icon        = "Meilyr worker icon",
                 iconSize    = 21,
                 level       = 98,
-                xp          = 170,
+                xp          = 193.7,
                 trade       = 0,
                 members     = true
             }, {
@@ -394,7 +384,7 @@ return function(trainMethod,subMethod)
                 icon        = "Vyrewatch tither icon",
                 iconSize    = 21,
                 level       = 100,
-                xp          = 422,
+                xp          = 205.7,
                 trade       = 0,
                 members     = true
             }, {
@@ -402,7 +392,7 @@ return function(trainMethod,subMethod)
                 icon        = "Goebie scavenger icon",
                 iconSize    = 21,
                 level       = 102,
-                xp          = 441,
+                xp          = 206.9,
                 trade       = 0,
                 members     = true
             }, {
@@ -410,7 +400,7 @@ return function(trainMethod,subMethod)
                 icon        = "Menaphos market guard icon",
                 iconSize    = 21,
                 level       = 104,
-                xp          = 462,
+                xp          = 218.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -418,7 +408,7 @@ return function(trainMethod,subMethod)
                 icon        = "Wizards' Tower master mage icon",
                 iconSize    = 21,
                 level       = 106,
-                xp          = 483,
+                xp          = 241.9,
                 trade       = 0,
                 members     = true
             }, {
@@ -426,7 +416,7 @@ return function(trainMethod,subMethod)
                 icon        = "Archaeology professor icon",
                 iconSize    = 21,
                 level       = 108,
-                xp          = 493.5,
+                xp          = 247.7,
                 trade       = 0,
                 members     = true
             }, {
@@ -434,7 +424,7 @@ return function(trainMethod,subMethod)
                 icon        = "TzHaar-Hur trader icon",
                 iconSize    = 21,
                 level       = 111,
-                xp          = 504,
+                xp          = 272.1,
                 trade       = 0,
                 members     = true
             }, {
@@ -442,7 +432,7 @@ return function(trainMethod,subMethod)
                 icon        = "Fairy trader icon",
                 iconSize    = 21,
                 level       = 113,
-                xp          = 525,
+                xp          = 277,
                 trade       = 0,
                 members     = true
             }, {
@@ -450,7 +440,7 @@ return function(trainMethod,subMethod)
                 icon        = "Vyrelord consumer icon",
                 iconSize    = 21,
                 level       = 118,
-                xp          = 577.5,
+                xp          = 314.3,
                 trade       = 0,
                 members     = true
             }
@@ -1182,11 +1172,107 @@ return function(trainMethod,subMethod)
         local methods = 
         {
             {
+                name        = "Simple Chest",
+                title       = "Simple Chest",
+                icon        = "Sapphire necklace",
+                level       = 13,
+                xp          = 80,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Chest (magic axe hut)",
+                title       = "Magic axe hut chest",
+                icon        = "Rune hatchet",
+                level       = 23,
+                xp          = 135,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Secure Chest (nature runes)",
+                title       = "Secure Chest (nature runes)",
+                icon        = "Nature rune",
+                level       = 28,
+                xp          = 160,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Reinforced Chest (East Ardougne)",
+                title       = "Reinforced Chest (East Ardougne)",
+                icon        = "Emerald necklace",
+                level       = 43,
+                xp          = 315,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Robust Chest",
+                title       = "Robust Chest",
+                icon        = "Adamant arrowheads",
+                level       = 47,
+                xp          = 372.5,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Secure chest (Dorgesh-Kaan)",
+                title       = "Secure chest (Dorgesh-Kaan)",
+                icon        = "Empty light orb",
+                level       = 52,
+                xp          = 460,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Secure chest (Zanik)",
+                title       = "Secure chest (Zanik)",
+                icon        = "H.A.M. logo",
+                level       = 52,
+                xp          = 460,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Secure chest (Oldak)",
+                title       = "Secure chest (Oldak)",
+                icon        = "Dorgesh-kaan sphere",
+                level       = 52,
+                xp          = 460,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Chest (Chaos Druid Tower Dungeon)",
+                title       = "Chest (Chaos Druid Tower Dungeon)",
+                icon        = "Blood rune",
+                level       = 59,
+                xp          = 620,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Chest (Rogues' Castle)",
+                title       = "Chest (Rogues' Castle)",
+                icon        = "Uncut diamond",
+                level       = 65,
+                xp          = 810,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Chest (Scabarite Cavern)",
+                title       = "Chest (Scabarite Cavern)",
+                icon        = "Acadia wood spirit",
+                level       = 70,
+                xp          = 1035,
+                trade       = 0,
+                members     = true
+            }, {
                 name        = "Chest (Dwarven mines, Thieving)",
                 title       = "Dwarven mines chest",
                 icon        = "Double ammo mould",
                 level       = 71,
                 xp          = 1078.4,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Chest (Ardougne Castle)",
+                title       = "Chest (Ardougne Castle)",
+                icon        = "Raw shark",
+                level       = 72,
+                xp          = 1130,
                 trade       = 0,
                 members     = true
             }, {
@@ -1203,6 +1289,14 @@ return function(trainMethod,subMethod)
                 icon        = "Mist rune",
                 level       = 77,
                 xp          = 1400,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Reinforced chest (Dorgesh-Kaan)",
+                title       = "Reinforced chest (Dorgesh-Kaan)",
+                icon        = "Light orb",
+                level       = 78,
+                xp          = 1455,
                 trade       = 0,
                 members     = true
             }, {
@@ -1544,88 +1638,104 @@ return function(trainMethod,subMethod)
         {
 		 {
                 name        = "Man",
+                title       = "Man or Woman",
                 icon        = "Man chathead",
                 iconSize    = 21,
                 level       = 1,
-                xp          = 8,
+                xp          = 5.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Farmer",
                 icon        = "Farmer icon",
                 level       = 10,
-                xp          = 14.5,
+                xp          = 8.9,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "H.A.M. member",
-                title       = "Female H.A.M. member",
+                title       = "Male or Female H.A.M. member",
                 icon        = "H.A.M. Member (female) chathead",
                 iconSize    = 21,
                 level       = 15,
-                xp          = 18.5,
+                xp          = 10.8,
                 trade       = 0,
                 members     = true
             }, {
-                name        = "H.A.M. member",
-                title       = "Male H.A.M. member",
-                icon        = "H.A.M. Member (male) chathead",
+                name        = "Dig Site workman",
+                icon        = "Dig Site workman chathead",
                 iconSize    = 21,
-                level       = 20,
-                xp          = 22.2,
+                level       = 25,
+                xp          = 10.4,
                 trade       = 0,
                 members     = true
             }, {
-                name        = "H.A.M. Guard",
-                icon        = "H.A.M. Guard chathead",
+                name        = "Desert Phoenix",
+                icon        = "Desert Phoenix",
                 iconSize    = 21,
-                level       = 23,
-                xp          = 22.2,
+                level       = 25,
+                xp          = 14.6,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Warrior woman",
                 iconSize    = 21,
                 level       = 25,
-                xp          = 26,
+                xp          = 14.6,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Rogue",
                 iconSize    = 21,
                 level       = 32,
-                xp          = 36.5,
+                xp          = 17.2,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Cave goblin",
-                icon        = "Cavegoblin",
+                icon        = "Cave goblin (Dorgesh-Kaan)",
                 iconSize    = 21,
                 level       = 36,
-                xp          = 40,
+                xp          = 19.6,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Master Farmer",
                 iconSize    = 21,
                 level       = 38,
-                xp          = 43,
+                xp          = 19.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Guard",
-                icon        = "Guard (Lvl 21)",
+                icon        = "Guard (Falador, sword)",
                 iconSize    = 21,
                 level       = 40,
-                xp          = 46.8,
+                xp          = 22.3,
                 trade       = 0,
                 members     = true
             }, {
-                name        = "Bearded Pollnivnian bandit",
-                icon        = "Bandit chathead",
+                name        = "Ghotistix",
+                icon        = "Ghotistix chathead",
+                iconSize    = 21,
+                level       = 42,
+                xp          = 23.9,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Druid (Garden of Kharid)",
+                icon        = "Polletix_chathead",
+                iconSize    = 21,
+                level       = 42,
+                xp          = 23.9,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Brigand",
+                icon        = "Brigand_chathead",
                 iconSize    = 21,
                 level       = 45,
-                xp          = 65,
+                xp          = 29.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -1633,63 +1743,79 @@ return function(trainMethod,subMethod)
                 icon        = "Pontak",
                 iconSize    = 21,
                 level       = 45,
-                xp          = 65,
+                xp          = 29.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Menaphite marketeer",
                 iconSize    = 21,
                 level       = 46,
-                xp          = 29.5,
+                xp          = 30.9,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Gullible tourist",
+                icon        = "Gullible tourist",
+                iconSize    = 21,
+                level       = 48,
+                xp          = 37.1,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Trainee archaeologist",
+                icon		= "Trainee archaeologist icon",
+                iconSize    = 21,
+                level       = 50,
+                xp          = 35.7,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Bandit (Kharid Bandit Camp)",
                 title       = "Desert Bandit",
-                icon        = "Bandit Kharid chathead",
+                icon        = "Bandit (Kharidian Desert Bandit Camp) icon",
                 iconSize    = 21,
                 level       = 53,
-                xp          = 79.4,
+                xp          = 40.8,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Bandit (Pollnivneach)",
+                title       = "Pollnivian Bandit",
+                icon        = "Bandit (Pollnivneach) chathead",
+                iconSize    = 21,
+                level       = 55,
+                xp          = 43.7,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Knight of Ardougne",
                 iconSize    = 21,
                 level       = 55,
-                xp          = 84.3,
+                xp          = 43.7,
                 trade       = 0,
                 members     = true
             }, {
-                name        = "Bandit (Pollnivneach)",
-                title       = "Pollnivian Bandit",
-                icon        = "Pollnivneach bandit chathead",
+                name        = "Rogue Enforcer",
                 iconSize    = 21,
-                level       = 55.1,
-                xp          = 84.3,
+                level       = 62,
+                xp          = 53.6,
+                trade       = 0,
+                members     = true
+            },{
+                name        = "Wizards' Tower mage",
+                icon        = "Wizards' Tower mage icon",
+                iconSize    = 21,
+                level       = 64,
+                xp          = 56.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Watchman (Yanille)",
                 title       = "Yanille Watchman",
-                icon        = "Yannile Watchman",
+                icon        = "Watchman",
                 iconSize    = 21,
                 level       = 65,
-                xp          = 137.5,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Menaphite Thug",
-                icon        = "Menaphite thug chathead",
-                iconSize    = 21,
-                level       = 65.1,
-                xp          = 137.5,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Paladin",
-                icon        = "Paladin icon",
-                level       = 70,
-                xp          = 151.8,
+                xp          = 57.9,
                 trade       = 0,
                 members     = true
             }, {
@@ -1701,18 +1827,40 @@ return function(trainMethod,subMethod)
                 trade       = 0,
                 members     = true
             }, {
+                name        = "Paladin",
+                icon        = "Paladin icon",
+                level       = 70,
+                xp          = 66.6,
+                trade       = 0,
+                members     = true
+            }, {
                 name        = "Gnome",
                 icon        = "Local Gnome chathead",
                 iconSize    = 21,
                 level       = 75,
-                xp          = 198.3,
+                xp          = 87.2,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Archaeologist",
+                icon        = "Archaeologist icon",
+                iconSize    = 21,
+                level       = 78,
+                xp          = 94.8,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Hero",
                 iconSize    = 21,
                 level       = 80,
-                xp          = 273.3,
+                xp          = 107.8,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Crux Eqal Knight",
+                iconSize    = 21,
+                level       = 83,
+                xp          = 111.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -1720,16 +1868,16 @@ return function(trainMethod,subMethod)
                 icon        = "Ilfeen chathead",
                 iconSize    = 21,
                 level       = 85,
-                xp          = 353.3,
+                xp          = 128.4,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Trader",
                 title       = "Dwarf trader",
-                icon        = "Trader (dwarf)",
+                icon        = "Trader (Yellow Fortune) 2",
                 iconSize    = 21,
                 level       = 90,
-                xp          = 389.5,
+                xp          = 145.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -1737,7 +1885,7 @@ return function(trainMethod,subMethod)
                 icon        = "Iorwerth worker icon",
                 iconSize    = 21,
                 level       = 91,
-                xp          = 125,
+                xp          = 151.4,
                 trade       = 0,
                 members     = true
             }, {
@@ -1745,14 +1893,14 @@ return function(trainMethod,subMethod)
                 icon        = "Ithell worker icon",
                 iconSize    = 21,
                 level       = 92,
-                xp          = 130,
+                xp          = 157.5,
                 trade       = 0,
                 members     = true
             }, {
                 name        = "Rogue Captain",
                 iconSize    = 21,
                 level       = 92,
-                xp          = 125,
+                xp          = 157.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -1760,7 +1908,7 @@ return function(trainMethod,subMethod)
                 icon        = "Cadarn worker icon",
                 iconSize    = 21,
                 level       = 93,
-                xp          = 135,
+                xp          = 163.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -1768,7 +1916,7 @@ return function(trainMethod,subMethod)
                 icon        = "Amlodd worker icon",
                 iconSize    = 21,
                 level       = 94,
-                xp          = 140,
+                xp          = 169.5,
                 trade       = 0,
                 members     = true
             }, {
@@ -1776,7 +1924,7 @@ return function(trainMethod,subMethod)
                 icon        = "Trahaearn worker icon",
                 iconSize    = 21,
                 level       = 95,
-                xp          = 145,
+                xp          = 175.6,
                 trade       = 0,
                 members     = true
             }, {
@@ -1784,7 +1932,7 @@ return function(trainMethod,subMethod)
                 icon        = "Hefin worker icon",
                 iconSize    = 21,
                 level       = 96,
-                xp          = 150,
+                xp          = 181.6,
                 trade       = 0,
                 members     = true
             }, {
@@ -1792,7 +1940,7 @@ return function(trainMethod,subMethod)
                 icon        = "Crwys worker icon",
                 iconSize    = 21,
                 level       = 97,
-                xp          = 155,
+                xp          = 187.6,
                 trade       = 0,
                 members     = true
             }, {
@@ -1800,7 +1948,71 @@ return function(trainMethod,subMethod)
                 icon        = "Meilyr worker icon",
                 iconSize    = 21,
                 level       = 98,
-                xp          = 170,
+                xp          = 193.7,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Vyrewatch tither",
+                icon        = "Vyrewatch tither icon",
+                iconSize    = 21,
+                level       = 100,
+                xp          = 205.7,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Goebie scavenger",
+                icon        = "Goebie scavenger icon",
+                iconSize    = 21,
+                level       = 102,
+                xp          = 206.9,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Menaphos market guard",
+                icon        = "Menaphos market guard icon",
+                iconSize    = 21,
+                level       = 104,
+                xp          = 218.4,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Wizards' Tower master mage",
+                icon        = "Wizards' Tower master mage icon",
+                iconSize    = 21,
+                level       = 106,
+                xp          = 241.9,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Archaeology professor",
+                icon        = "Archaeology professor icon",
+                iconSize    = 21,
+                level       = 108,
+                xp          = 247.7,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "TzHaar-Hur trader",
+                icon        = "TzHaar-Hur trader icon",
+                iconSize    = 21,
+                level       = 111,
+                xp          = 272.1,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Fairy trader",
+                icon        = "Fairy trader icon",
+                iconSize    = 21,
+                level       = 113,
+                xp          = 277,
+                trade       = 0,
+                members     = true
+            }, {
+                name        = "Vyrelord consumer",
+                icon        = "Vyrelord consumer icon",
+                iconSize    = 21,
+                level       = 118,
+                xp          = 314.3,
                 trade       = 0,
                 members     = true
             }, {

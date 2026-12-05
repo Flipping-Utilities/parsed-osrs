@@ -175,6 +175,7 @@ function p.main(frame)
 	local output = mat_list('output')
 	local materials = mat_list('mat')
 	local skills = skill_list()
+	local ticks = params.default_to(args.ticks, '?')
 
 	local members = ''
 	if params.has_content(args.members) then
@@ -186,7 +187,7 @@ function p.main(frame)
 		useBucket = yesno(args.bucket:lower(), true)
 	end
 
-	return p._main(frame, args, args.tools, skills, members, args.notes, materials, output, args.facilities, args.ticks, args.ticksnote, useBucket, args.totalcost)
+	return p._main(frame, args, args.tools, skills, members, args.notes, materials, output, args.facilities, ticks, args.ticksnote, useBucket, args.totalcost)
 end
 
 --
@@ -247,21 +248,25 @@ local function generate_ticks_cell(frame, ticks, ticks_note)
 		note = frame:extensionTag{ name='ref', content = ticks_note, args = { group='r' } }
 	end
 
-	-- Handle cases where no ticks are added, NA is used, Varies is used, or a number is given (default).
-	-- Breaks if passed a string for ticks since tonumber produces a nil value.
-	if (ticks or '') == '' then
+	-- Handle cases where no ticks are added, ? is used, NA is used, Varies is used, or a number is given (default).
+	-- Prints ERR if passed any other string for ticks.
+	if ticks == '?' then
 		ticks_cell:wikitext(edit):done()
 	elseif string.lower(ticks) == 'na' then
 		ticks_cell:addClass('table-na'):css({ ['text-align'] = center }):wikitext('N/A'):done()
 	elseif string.lower(ticks) == 'varies' then
 		has_ref_tag = true
 		ticks_cell:wikitext('Varies' .. note):done()
-	else
-		local secs = tonumber(ticks, 10) * 0.6
+	elseif tonumber(ticks) ~= nil then
+		local secs = tonumber(ticks) * 0.6
 		if(note ~= '') then
 			has_ref_tag = true
 		end
 		ticks_cell:attr('title', ticks .. ' ticks (' .. secs .. 's) per action'):wikitext(ticks .. ' (' .. secs .. 's)' .. note):done()
+	else
+		ticks_cell:wikitext('<span title="The parameter &quot;ticks&quot; must be ?, NA, Varies, or a number." '..
+		'style="color:red; font-weight:bold; cursor:help; border-bottom:1px dotted red;">'..
+		'ERR</span>')
 	end
 
 	return ticks_cell, has_ref_tag
@@ -749,7 +754,7 @@ function categories(args, skills, unknown_boostable_flag)
 		table.insert(cats, '[[Category:Pages with non-numeric experience quantity]]')
 	end
 
-	if (args.ticks or '') == '' then
+	if params.is_empty(args.ticks) or args.ticks == '?' then
 		table.insert(cats, '[[Category:Recipes missing ticks]]')
 	end
 

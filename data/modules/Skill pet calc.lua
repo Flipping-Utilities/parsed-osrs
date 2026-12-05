@@ -141,6 +141,7 @@ local pets = {
 		['Crashed Star (size 9)'] = { base = 521550, level = 90, link = 'Crashed Star'},
 		['Lead rocks'] = { base = 741600, level = 25, link = 'Lead rocks'},
 		['Nickel rocks'] = { base = 247200, level = 74, link = 'Nickel rocks'},
+		['Ascension rocks'] = { base = 68120, level = 80, link = 'Ascension rocks'},
 	},
 	['Rocky'] = {
 		['Vegetable stall'] = { base = 206777, level = 2, link = 'Veg stall'},

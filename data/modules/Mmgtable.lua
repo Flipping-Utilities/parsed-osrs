@@ -216,14 +216,14 @@ function p._mmgtable(frame, args)
 			:wikitext(', after [[Grand Exchange#Convenience fee and item sink|tax]])')
 	end
 	
-	local inputTR = tbl:tag('tr')
+	local inputTR = tbl:tag('tr'):cssText('vertical-align: top;')
 	local inputTD = inputTR:tag('td')
 	local outputTD = inputTR:tag('td')
 	for i,v in ipairs(parsedInput.spans) do
-		inputTD:node(v)
+		inputTD:node(v.span)
 	end
 	for i,v in ipairs(parsedOutput.spans) do
-		outputTD:node(v)
+		outputTD:node(v.span)
 	end
 	
 	local kph_text = args['kph name'] or 'Kills per hour'
@@ -481,10 +481,12 @@ function handleIteratedArgs(args, prefix, max_iters)
 			span:tag('span'):addClass('mmg-note'):wikitext(' ',args[pri..'note'])
 		end
 		
-		table.insert(textlines, span)
+		table.insert(textlines, {span = span, actual_cost = this_item_value})
 			
 		table.insert(items, {name = name, qty = actual_qty, value = actual_value, isph = is_per_hour, pricetype=pricetype})
 	end
+	
+	table.sort(textlines, function(a,b) return a.actual_cost > b.actual_cost end)
 	
 	return {value = total_item_value, valuepk = value_per_kill, valueph = value_per_hour, spans = textlines, list = items}
 end
@@ -589,14 +591,14 @@ function p._recurringTable(frame, args)
 		timeAsString = numMinutes..' '..lang:plural(numMinutes, 'minute', 'minutes')
 	end
 	local tbl = mw.html.create('table')
-	local inputTR = mw.html.create('tr')
+	local inputTR = mw.html.create('tr'):cssText('vertical-align: top;')
 	local inputTD = inputTR:tag('td')
 	local outputTD = inputTR:tag('td')
 	for i,v in ipairs(parsedInput.spans) do
-		inputTD:node(v)
+		inputTD:node(v.span)
 	end
 	for i,v in ipairs(parsedOutput.spans) do
-		outputTD:node(v)
+		outputTD:node(v.span)
 	end
 
 	
