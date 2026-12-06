@@ -37,6 +37,14 @@ local function plink_pic(x)
     return string.format('[[File:%s.png|link=%s]]', x, x)
 end
 
+local function itemLink(page_name, name)
+    local id = idMap[name]
+    if id then
+        return string.format('[https://prices.runescape.wiki/rs/item/%s %s]', id, name)
+    end
+    return string.format('[[%s|%s]]', page_name, name)
+end
+
 local function nocoins(amt)
     return camt(amt, 'nocoins')
 end
@@ -498,7 +506,7 @@ local function makeRow_normal(context, item, itemVariant, includeUntradeable)
         end
     end
 
-    local displayName = string.format('[[%s|%s]]', item.page_name, name)
+    local displayName = itemLink(item.page_name, name)
 
     if itemQty ~= nil and itemQty > 1 then
         displayName = itemQty .. ' × ' .. displayName
@@ -737,7 +745,7 @@ local function makeRow_special(context, item, itemVariant, includeUntradeable, i
         end
     end
 
-    local displayName = string.format('[[%s|%s]]', item.page_name, name)
+    local displayName = itemLink(item.page_name, name)
     if itemQty ~= nil and itemQty > 1 then
         displayName = itemQty .. ' × ' .. displayName
     end
@@ -913,7 +921,7 @@ local function makeRow_category(context, item, itemVariant, includeUntradeable)
         end
     end
 
-    local displayName = string.format('[[%s|%s]]', item.page_name, name)
+    local displayName = itemLink(item.page_name, name)
     local matQtyStr = matQty
     if matQtyValid and disInfo.augmented then
         displayName = displayName .. ITEM_LEVEL_STR

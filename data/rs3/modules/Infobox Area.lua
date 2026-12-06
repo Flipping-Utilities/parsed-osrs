@@ -163,7 +163,7 @@ function p.main(frame)
 	
 	-- PARAMETER: obelisk
 	ret:addRow{
-		{ tag = 'th', content = '[[Obelisk]]s [[File:Small Summoning obelisk map icon.png|15px|link=Small obelisk]]', colspan = '8' },
+		{ tag = 'th', content = '[[Obelisk]]s [[File:Mini obelisk map icon.png|15px|link=Small obelisk]]', colspan = '8' },
 		{ tag = 'argd', content = 'obelisk', colspan = '12' }
 	}
 	:pad(20)

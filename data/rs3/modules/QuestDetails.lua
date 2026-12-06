@@ -347,9 +347,9 @@ end
 
 function startDisp(start, startPath)
     if infobox.isDefined(startPath) then
-        return '[[File:Quest map icon.png|17px|link=]] ' .. start .. " " .. startPath
+        return '[[File:Quest start map icon.png|17px|link=]] ' .. start .. " " .. startPath
     else
-        return '[[File:Quest map icon.png|17px|link=]] ' .. start
+        return '[[File:Quest start map icon.png|17px|link=]] ' .. start
     end
 end
 

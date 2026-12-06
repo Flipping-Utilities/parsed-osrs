@@ -77,7 +77,7 @@ local bodies = {
 		tirinum = 1
 	},
 	Attuned = {
-		shards = 100,
+		shards = 150,
 		ore = 3,
 		bark = 3,
 		tirinum = 3

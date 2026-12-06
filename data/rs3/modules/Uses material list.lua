@@ -311,7 +311,9 @@ function p._main(frame)
     local material = args[1] or args.material or mw.title.getCurrentTitle().text
 
     --mw.log('[Uses material list] looking for material: ' .. material)
-    local bucket_records = askBucket(material, tonumber(args.limit) or QUERY_LIMIT)
+    local limit = tonumber(args.limit) or QUERY_LIMIT
+    args.limit = limit
+    local bucket_records = askBucket(material, limit)
 
     local verscount = 0
     if args.versions then
@@ -330,7 +332,7 @@ function p._main(frame)
             local versname = prefix .. ' (' .. vers .. ')'
             --mw.log('[Uses material list] looking for material: ' .. versname)
 
-            local ver_data = askBucket(versname, tonumber(args.limit) or QUERY_LIMIT)
+            local ver_data = askBucket(versname, limit)
             -- local verres = p.printTable(args, versname, bucket_data)
 
             variant_recipes[vers] = { portion = tostring(vers), name = versname, data = ver_data }
@@ -721,7 +723,7 @@ function p.printTable(args, material, bucket_data)
     end
 
     local intro = ''
-    if #bucket_data >= QUERY_LIMIT then
+    if #bucket_data >= args.limit then
         intro = string.format(
         "<div class='seealso prodlistintro'>For an exhaustive list of all products, see <span class='plainlinks'>[%s here]</span>.</div>",
         tostring(mw.uri.fullUrl('RuneScape:Autolists/full')) ..

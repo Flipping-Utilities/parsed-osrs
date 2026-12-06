@@ -75,17 +75,20 @@ function p.main(frame)
 		}
 	end
 	
-	-- PARAMETER: banks, altars, obelisks, hotspots
-	if ret:paramDefined('banks') or ret:paramDefined('altars') or ret:paramDefined('obelisks') or ret:paramDefined('hotspots') then
+	-- PARAMETER: banks, bankdeposits, altars, obelisks, hotspots
+	if ret:paramDefined('banks') or ret:paramDefined('bankdeposits') or ret:paramDefined('altars') or ret:paramDefined('obelisks') or ret:paramDefined('hotspots') then
 		local features = {}
 		if ret:paramDefined('banks') then
 			table.insert(features,'[[File:Bank map icon.png|15px|link=Bank]] '..ret:param('banks'))
 		end
-			if ret:paramDefined('altars') then
+		if ret:paramDefined('bankdeposits') then
+			table.insert(features, '[[File:Bank deposit map icon.png|15px|link=Bank deposit box]] ' .. ret:param('bankdeposits'))
+		end
+		if ret:paramDefined('altars') then
 			table.insert(features,'[[File:Altar map icon.png|15px|link=Altar]] '..ret:param('altars'))
-			end
+		end
 		if ret:paramDefined('obelisks') then
-			table.insert(features,'[[File:Small Summoning obelisk map icon.png|15px|link=Obelisk]] '..ret:param('obelisks'))
+			table.insert(features,'[[File:Mini obelisk map icon.png|15px|link=Obelisk]] '..ret:param('obelisks'))
 		end
 			if ret:paramDefined('hotspots') then
 			table.insert(features,'[[File:Excavation site map icon.png|15px|link=Excavation hotspot]] '..ret:param('hotspots'))

@@ -4,6 +4,8 @@
 	alias = {'alias 1', 'alias 2'},
 	icon = 'image.png',
 	iconSize = {10,10}, -- The image size (or size to display on map) x,y
+	
+	-- optional:
 	iconAnchor = {5,10}, -- The anchor location (where the given map coordinates should be on the image) from top left corner,  +x is to right, +y is down
 	popupAnchor = {0, -10}, -- Offset from anchor position to wher popup should anchor, 0,0 is iconAnchor, +x is to right, +y is down
 },
@@ -25,7 +27,7 @@ local icons = {
 },
 ['agility tutor'] = {
 	alias = {},
-	icon = 'Agility Tutor map icon.png',
+	icon = 'Agility tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -88,14 +90,14 @@ local icons = {
 },
 ['archaeological dig site'] = {
 	alias = {'archaeology', 'dig site'},
-	icon = 'Archaeological Dig Site map icon.png',
+	icon = 'Archaeological dig site map icon.png',
 	iconSize = {21,28},
 	iconAnchor = {10.5,28},
 	popupAnchor = {0,-28},
 },
 ['archaeological research'] = {
 	alias = {},
-	icon = 'Archaeological Research map icon.png',
+	icon = 'Archaeological research map icon.png',
 	iconSize = {21,30},
 	iconAnchor = {10.5,30},
 	popupAnchor = {0,-30},
@@ -109,7 +111,7 @@ local icons = {
 },
 ['archaeology tutor'] = {
 	alias = {},
-	icon = 'Archaeology Tutor map icon.png',
+	icon = 'Archaeology tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -165,7 +167,7 @@ local icons = {
 },
 ['bank deposit box'] = {
 	alias = {'deposit box', 'materials cart'},
-	icon = 'Bank Deposit map icon.png',
+	icon = 'Bank deposit map icon.png',
 	iconSize = {21,30},
 	iconAnchor = {10.5,30},
 	popupAnchor = {0,-30},
@@ -193,7 +195,7 @@ local icons = {
 },
 ['boat hire'] = {
 	alias = {'ship hire', 'gondola hire', 'boat rent', 'ship rent', 'gondola rent'},
-	icon = 'Boat Hire map icon.png',
+	icon = 'Boat hire map icon.png',
 	iconSize = {21,26},
 	iconAnchor = {10.5,26},
 	popupAnchor = {0,-26},
@@ -305,7 +307,7 @@ local icons = {
 },
 ['clans portal'] = {
 	alias = {'clan portal', 'clan citadel', 'citadel'},
-	icon = 'Clans - Portal map icon.png',
+	icon = 'Clan portal map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -375,7 +377,7 @@ local icons = {
 },
 ['combat tutor'] = {
 	alias = {},
-	icon = 'Combat Tutor map icon.png',
+	icon = 'Combat tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -424,7 +426,7 @@ local icons = {
 },
 ['construction tutor'] = {
 	alias = {},
-	icon = 'Construction Tutor map icon.png',
+	icon = 'Construction tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -445,7 +447,7 @@ local icons = {
 },
 ['cooking tutor'] = {
 	alias = {},
-	icon = 'Cooking Tutor map icon.png',
+	icon = 'Cooking tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -466,7 +468,7 @@ local icons = {
 },
 ['corrupt altar'] = {
 	alias = {},
-	icon = 'Corrupt Altar map icon.png',
+	icon = 'Corrupt altar map icon.png',
 	iconSize = {21,30},
 	iconAnchor = {10.5,30},
 	popupAnchor = {0,-30},
@@ -494,7 +496,7 @@ local icons = {
 },
 ['crafting tutor'] = {
 	alias = {},
-	icon = 'Crafting Tutor map icon.png',
+	icon = 'Crafting tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -571,7 +573,7 @@ local icons = {
 },
 ['divination tutor'] = {
 	alias = {},
-	icon = 'Divination Tutor map icon.png',
+	icon = 'Divination tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -627,7 +629,7 @@ local icons = {
 },
 ['dungeoneering tutor'] = {
 	alias = {},
-	icon = 'Dungeoneering Tutor map icon.png',
+	icon = 'Dungeoneering tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -697,7 +699,7 @@ local icons = {
 },
 ['fairy ring'] = {
 	alias = {},
-	icon = 'Fairy Ring map icon.png',
+	icon = 'Fairy ring map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -725,7 +727,7 @@ local icons = {
 },
 ['farming tutor'] = {
 	alias = {},
-	icon = 'Farming Tutor map icon.png',
+	icon = 'Farming tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -753,7 +755,7 @@ local icons = {
 },
 ['fired up beacon'] = {
 	alias = {'beacon', 'fired up'},
-	icon = 'Beacon map icon.png',
+	icon = 'Fired Up Beacon map icon.png',
 	iconSize = {21,29},
 	iconAnchor = {10.5,29},
 	popupAnchor = {0,-29},
@@ -788,7 +790,7 @@ local icons = {
 },
 ['firemaking tutor'] = {
 	alias = {},
-	icon = 'Firemaking Tutor map icon.png',
+	icon = 'Firemaking tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -816,7 +818,7 @@ local icons = {
 },
 ['fishing tutor'] = {
 	alias = {},
-	icon = 'Fishing Tutor map icon.png',
+	icon = 'Fishing tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -830,7 +832,7 @@ local icons = {
 },
 ['fletching tutor'] = {
 	alias = {},
-	icon = 'Fletching Tutor map icon.png',
+	icon = 'Fletching tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -962,8 +964,8 @@ local icons = {
 	popupAnchor = {0,0},
 },
 ['gravestone shop'] = {
-	alias = {'grave shop', 'grave store'},
-	icon = 'Gravestone shop map icon.png',
+	alias = {'grave shop', 'grave store', 'gravestore'},
+	icon = 'Gravestones map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -1012,28 +1014,28 @@ local icons = {
 },
 ['herblore tutor'] = {
 	alias = {},
-	icon = 'Herblore Tutor map icon.png',
+	icon = 'Herblore tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
 },
 ['holiday event'] = {
 	alias = {'holiday'},
-	icon = 'Holiday event map icon.png',
+	icon = 'Special event map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
 },
-['holiday event easter'] = {
-	alias = {'easter'},
-	icon = 'Holiday event (Easter) map icon.png',
+['easter event'] = {
+	alias = {'easter', 'holiday event easter'},
+	icon = 'Easter event map icon.png',
 	iconSize = {25,33},
 	iconAnchor = {12.5,33},
 	popupAnchor = {0,-33},
 },
 ['hunter shop'] = {
 	alias = {'hunter store'},
-	icon = 'Hunter shop map icon.png',
+	icon = 'Hunter store map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -1047,7 +1049,7 @@ local icons = {
 },
 ['hunter tutor'] = {
 	alias = {},
-	icon = 'Hunter Tutor map icon.png',
+	icon = 'Hunter tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1110,7 +1112,7 @@ local icons = {
 },
 ['lamp trader'] = {
 	alias = {'lamp store', 'lamp shop'},
-	icon = 'Lamp Trader map icon.png',
+	icon = 'Lamp trader map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -1235,8 +1237,8 @@ local icons = {
 	popupAnchor = {0,0},
 },
 ['menaphos quest'] = {
-	alias = {},
-	icon = 'Menaphos Quest map icon.png',
+	alias = {'city quest'},
+	icon = 'Menaphos quest map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -1250,7 +1252,7 @@ local icons = {
 },
 ['mini obelisk'] = {
 	alias = {'small obelisk', 'small summoning obelisk', 'mini summoning obelisk'},
-	icon = 'Small Summoning obelisk map icon.png',
+	icon = 'Mini obelisk map icon.png',
 	iconSize = {21,30},
 	iconAnchor = {10.5,30},
 	popupAnchor = {0,-30},
@@ -1271,7 +1273,7 @@ local icons = {
 },
 ['mining spot'] = {
 	alias = {},
-	icon = 'Mining spot map icon.png',
+	icon = 'Mining site map icon.png',
 	iconSize = {25,28},
 	iconAnchor = {12.5,28},
 	popupAnchor = {0,-28},
@@ -1292,7 +1294,7 @@ local icons = {
 },
 ['mining tutor'] = {
 	alias = {},
-	icon = 'Mining Tutor map icon.png',
+	icon = 'Mining tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1452,8 +1454,8 @@ local icons = {
 	popupAnchor = {0,-17},
 },
 ['potters wheel'] = {
-	alias = {"potter's wheel"},
-	icon = "Potter's wheel map icon.png",
+	alias = {"potter's wheel", 'pottery wheel'},
+	icon = "Pottery wheel map icon.png",
 	iconSize = {21,29},
 	iconAnchor = {10.5,29},
 	popupAnchor = {0,-29},
@@ -1474,7 +1476,7 @@ local icons = {
 },
 ['prayer tutor'] = {
 	alias = {},
-	icon = 'Prayer Tutor map icon.png',
+	icon = 'Prayer tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1516,7 +1518,7 @@ local icons = {
 },
 ['quest'] = {
 	alias = {'quest start'},
-	icon = 'Quest map icon.png',
+	icon = 'Quest start map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -1537,7 +1539,7 @@ local icons = {
 },
 ['range'] = {
 	alias = {'stove'},
-	icon = 'Range map icon.png',
+	icon = 'Cooking range map icon.png',
 	iconSize = {21,29},
 	iconAnchor = {10.5,29},
 	popupAnchor = {0,-29},
@@ -1551,7 +1553,7 @@ local icons = {
 },
 ['rare tree'] = {
 	alias = {'tree'},
-	icon = 'Rare tree map icon.png',
+	icon = 'Rare trees map icon.png',
 	iconSize = {25,28},
 	iconAnchor = {12.5,28},
 	popupAnchor = {0,-28},
@@ -1600,7 +1602,7 @@ local icons = {
 },
 ['runecrafting tutor'] = {
 	alias = {},
-	icon = 'Runecrafting Tutor map icon.png',
+	icon = 'Runecrafting tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1670,7 +1672,7 @@ local icons = {
 },
 ['screening station'] = {
 	alias = {'screening'},
-	icon = 'Screening Station map icon.png',
+	icon = 'Screening station map icon.png',
 	iconSize = {21,30},
 	iconAnchor = {10.5,30},
 	popupAnchor = {0,-30},
@@ -1733,7 +1735,7 @@ local icons = {
 },
 ['slayer contracts'] = {
 	alias = {},
-	icon = 'Slayer Contracts map icon.png',
+	icon = 'Slayer contracts map icon.png',
 	iconSize = {21,30},
 	iconAnchor = {10.5,30},
 	popupAnchor = {0,-30},
@@ -1754,7 +1756,7 @@ local icons = {
 },
 ['slayer tutor'] = {
 	alias = {},
-	icon = 'Slayer Tutor map icon.png',
+	icon = 'Slayer tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1768,7 +1770,7 @@ local icons = {
 },
 ['smithing tutor'] = {
 	alias = {},
-	icon = 'Smithing Tutor map icon.png',
+	icon = 'Smithing tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1873,7 +1875,7 @@ local icons = {
 },
 ['summoning shop'] = {
 	alias = {'summoning store'},
-	icon = 'Summoning shop map icon.png',
+	icon = 'Summoning store map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -1887,7 +1889,7 @@ local icons = {
 },
 ['summoning tutor'] = {
 	alias = {},
-	icon = 'Summoning Tutor map icon.png',
+	icon = 'Summoning tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1908,7 +1910,7 @@ local icons = {
 },
 ['taskmaster'] = {
 	alias = {'achievements'},
-	icon = 'Task map icon.png',
+	icon = 'Taskmaster map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -1943,7 +1945,7 @@ local icons = {
 },
 ['thieving tutor'] = {
 	alias = {},
-	icon = 'Thieving Tutor map icon.png',
+	icon = 'Thieving tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -1970,8 +1972,8 @@ local icons = {
 	popupAnchor = {0,-29},
 },
 ['tools for games shop'] = {
-	alias = {'games shop', 'game shop'},
-	icon = 'Tools for Games shop map icon.png',
+	alias = {'games shop', 'game shop', 'tools for games'},
+	icon = 'Tools for Games map icon.png',
 	iconSize = {21,25},
 	iconAnchor = {10.5,25},
 	popupAnchor = {0,-25},
@@ -2097,7 +2099,7 @@ local icons = {
 },
 ['woodcutting tutor'] = {
 	alias = {},
-	icon = 'Woodcutting Tutor map icon.png',
+	icon = 'Woodcutting tutor map icon.png',
 	iconSize = {23,29},
 	iconAnchor = {11.5,29},
 	popupAnchor = {0,-29},
@@ -2224,10 +2226,19 @@ local icons = {
 }
 
 local allicons = {}
-for i,v in pairs(icons) do
+for i, v in pairs(icons) do
 	allicons[i] = v
+	
+	-- defaults for optional fields
+	if not v.iconAnchor then
+		allicons[i].iconAnchor = {v.iconSize[1] / 2, v.iconSize[2]}
+	end
+	if not v.popupAnchor then
+		allicons[i].popupAnchor = {0, -1 * v.iconSize[2]}
+	end
+	
 	if v.alias then
-		for _,k in ipairs(v.alias) do
+		for _, k in ipairs(v.alias) do
 			allicons[k] = v
 		end
 	end

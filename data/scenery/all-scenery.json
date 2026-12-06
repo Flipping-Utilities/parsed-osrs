@@ -45146,14 +45146,10 @@
     "examine": "A citizen of Seers' Village."
   },
   {
-    "id": 2786,
+    "id": 2787,
     "ids": [
-      2786,
       2787,
-      2788,
       2789,
-      20087,
-      20088,
       20089,
       20090
     ],
@@ -45168,6 +45164,85 @@
       "Open"
     ],
     "examine": "An entrance to Gu'Tanoth."
+  },
+  {
+    "id": 2786,
+    "ids": [
+      2786,
+      2788,
+      20087,
+      20088
+    ],
+    "name": "City gate",
+    "aliases": [
+      "City Gate"
+    ],
+    "members": true,
+    "quest": "Watchtower",
+    "location": "Gu'Tanoth",
+    "options": [
+      "Open"
+    ],
+    "examine": "An entrance to Gu'Tanoth."
+  },
+  {
+    "id": 36518,
+    "ids": [
+      36518,
+      36520,
+      36522
+    ],
+    "name": "City gate",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Prifddinas",
+    "options": [
+      "Enter"
+    ],
+    "examine": "You'd need a big siege engine to force that."
+  },
+  {
+    "id": 36519,
+    "ids": [
+      36519,
+      36521,
+      36523
+    ],
+    "name": "City gate",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Prifddinas",
+    "options": [
+      "Enter"
+    ],
+    "examine": "You'd need a big siege engine to force that."
+  },
+  {
+    "id": 23983,
+    "ids": [
+      23983,
+      23984,
+      23985,
+      23986,
+      23987,
+      23988,
+      23989,
+      23990,
+      23991,
+      23992,
+      23993
+    ],
+    "name": "City gate",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Falador",
+    "options": [
+      "None"
+    ],
+    "examine": "Keeps unwelcome folk out of Falador."
   },
   {
     "id": 50713,
@@ -83604,7 +83679,7 @@
     "name": "Fountain",
     "aliases": [],
     "members": true,
-    "quest": "",
+    "quest": "No",
     "location": "Villa Lucens courtyard",
     "options": [
       "None"
@@ -114293,6 +114368,36 @@
     "examine": "The tree shimmers with a magical force."
   },
   {
+    "id": 62473,
+    "ids": [
+      62473
+    ],
+    "name": "Magic tree",
+    "aliases": [],
+    "members": true,
+    "quest": "Crab Quest",
+    "location": "Dognose Island",
+    "options": [
+      "Investigate"
+    ],
+    "examine": "The tree shimmers with a magical force."
+  },
+  {
+    "id": 62474,
+    "ids": [
+      62474
+    ],
+    "name": "Magic tree",
+    "aliases": [],
+    "members": true,
+    "quest": "Crab Quest",
+    "location": "Dognose Island",
+    "options": [
+      "None"
+    ],
+    "examine": "The tree shimmers with a magical force."
+  },
+  {
     "id": 18811,
     "ids": [
       18811
@@ -124952,6 +125057,32 @@
       "Search"
     ],
     "examine": "Will those eggs become baby chicks?"
+  },
+  {
+    "id": 62481,
+    "ids": [
+      62481
+    ],
+    "name": "Nest",
+    "aliases": [],
+    "members": true,
+    "quest": "Crab Quest",
+    "location": "Dognose Island",
+    "options": [],
+    "examine": "Outcome of a ceremonial dance."
+  },
+  {
+    "id": 62482,
+    "ids": [
+      62482
+    ],
+    "name": "Nest",
+    "aliases": [],
+    "members": true,
+    "quest": "Crab Quest",
+    "location": "Dognose Island",
+    "options": [],
+    "examine": "Outcome of a poorly executed ceremonial dance."
   },
   {
     "id": 13608,
@@ -193472,6 +193603,21 @@
       "None"
     ],
     "examine": "It doesn't look very secure."
+  },
+  {
+    "id": 1864,
+    "ids": [
+      1864
+    ],
+    "name": "Timber defence",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "",
+    "options": [
+      "None"
+    ],
+    "examine": "These obviously mean keep out!"
   },
   {
     "id": 30095,

@@ -155,13 +155,13 @@ function p.main(frame)
 			table.insert(features, '[[File:Bank map icon.png|15px|link=Bank]] ' .. ret:param('banks'))
 		end
 		if ret:paramDefined('bankdeposits') then
-			table.insert(features, '[[File:Bank Deposit map icon.png|15px|link=Bank deposit box]] ' .. ret:param('bankdeposits'))
+			table.insert(features, '[[File:Bank deposit map icon.png|15px|link=Bank deposit box]] ' .. ret:param('bankdeposits'))
 		end
 		if ret:paramDefined('altars') then
 			table.insert(features, '[[File:Altar map icon.png|15px|link=Altar]] ' .. ret:param('altars'))
 		end
 		if ret:paramDefined('obelisks') then
-			table.insert(features, '[[File:Small Summoning obelisk map icon.png|15px|link=Obelisk]] ' .. ret:param('obelisks'))
+			table.insert(features, '[[File:Mini obelisk map icon.png|15px|link=Obelisk]] ' .. ret:param('obelisks'))
 		end
 		if ret:paramDefined('hotspots') then
 			table.insert(features, '[[File:Excavation site map icon.png|15px|link=Excavation hotspot]] ' .. ret:param('hotspots'))

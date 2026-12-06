@@ -33,7 +33,7 @@ local types = {
 	construction = { name = 'Construction shop' }, -- unofficial type
 	cookery = { name = 'Cookery shop' },
 	crafting = { name = 'Crafting shop' },
-	divination = { name = 'Divination shop', icon = 'Divination Tutor map icon' },
+	divination = { name = 'Divination shop', icon = 'Divination tutor map icon' },
 	dungeoneering = { name = 'Dungeoneering shop' },     -- unofficial type
 	event = { name = 'Events', plural = 'Event shops' }, -- unofficial type
 	farming = { name = 'Farming shop' },
@@ -46,7 +46,7 @@ local types = {
 	helmet = { name = 'Helmet shop' },
 	herbalist = { name = 'Herbalist' },
 	holiday = { name = 'Holiday event', plural = 'Holiday event shops' }, -- unofficial type
-	hunter = { name = 'Hunter shop' },
+	hunter = { name = 'Hunter shop', icon = 'Hunter store map icon' },
 	jewellery = { name = 'Jewellery shop' },
 	kebab = { name = 'Kebab seller' },
 	mace = { name = 'Mace shop' },
@@ -68,7 +68,7 @@ local types = {
 	spice = { name = 'Spice shop' },
 	staff = { name = 'Staff shop' },
 	stonemason = { name = 'Stonemason' },
-	summoning = { name = 'Summoning shop' },
+	summoning = { name = 'Summoning shop', icon = 'Summoning store map icon' },
 	sword = { name = 'Sword shop' },
 	tannery = { name = 'Crafting shop', icon = 'Tannery map icon' },
 	team = { name = 'Team cape' },                                       -- unofficial type

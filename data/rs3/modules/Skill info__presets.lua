@@ -497,7 +497,7 @@ function p.prayer(args)
             labels['skill3exp' .. currentSwitch] = -1
             labels['skill4exp' .. currentSwitch] = times(args.xp, 2)
             labels['item' .. currentSwitch] = "None"
-            labels['facility' .. currentSwitch] = "[[Bonfire]], [[Portable brazier]]"
+            labels['facility' .. currentSwitch] = "[[Bonfire]]"
             labels['tool' .. currentSwitch] = "N/A"
         end
     elseif lc(args.type) == 'bonemeal' then
