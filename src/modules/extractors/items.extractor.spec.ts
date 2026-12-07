@@ -4,6 +4,7 @@ import { TestPages } from "../../constants/test-pages";
 import {
   parseEquipmentStats,
   parseItemFromWikiData,
+  parseAlchable,
   extractImagesFromHtml,
 } from "./items.extractor";
 
@@ -57,7 +58,7 @@ describe("parseItemFromWikiData", () => {
       isEquipable: true,
       isStackable: false,
       isOnGrandExchange: true,
-      isAlchable: false,
+      isAlchable: true, // no alchable= param: alchable by default
       value: 55000,
       weight: 1.814,
       aliases: [
@@ -450,5 +451,19 @@ describe("extractImagesFromHtml", () => {
     const html = `<table class="infobox-item"><tr><th>ID</th><td>1321</td></tr></table>`;
     const images = extractImagesFromHtml(html);
     expect(images.size).toBe(0);
+  });
+});
+
+describe("parseAlchable", () => {
+  it("treats a missing or empty alchable param as alchable", () => {
+    expect(parseAlchable(undefined)).toBe(true);
+    expect(parseAlchable(null)).toBe(true);
+    expect(parseAlchable("")).toBe(true);
+    expect(parseAlchable("Yes")).toBe(true);
+  });
+
+  it("only opts out on No", () => {
+    expect(parseAlchable("No")).toBe(false);
+    expect(parseAlchable("no")).toBe(false);
   });
 });

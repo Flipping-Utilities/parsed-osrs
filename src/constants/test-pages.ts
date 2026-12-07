@@ -38,4 +38,5 @@ export const TestPages = {
   OakTree: 10008,
   CopperRocks: 18143,
   GreatOlm: 82466,
+  TzhaarHurLekOreAndGemStore: 15464,
 } as const;

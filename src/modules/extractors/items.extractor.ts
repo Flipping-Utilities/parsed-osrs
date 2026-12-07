@@ -78,6 +78,15 @@ export const WikiToItemKeys: Record<string, keyof Item> = {
   id: "id",
 };
 
+/**
+ * {{Infobox Item}} only sets `alchable` to opt out ("No"); items without it can be alched
+ * (the template derives alch values from `value`).
+ */
+export function parseAlchable(val: unknown): boolean {
+  if (val === null || val === undefined) return true;
+  return String(val).trim().toLowerCase() !== "no";
+}
+
 export function parseItemFromWikiData(
   parsed: Record<string, string>,
   pageTitle: string,
@@ -112,7 +121,7 @@ export function parseItemFromWikiData(
     examine: parsed.examine,
     image: parsed.image,
     isEquipable: wikiBool(parsed.equipable),
-    isAlchable: wikiBool(parsed.alchable),
+    isAlchable: parseAlchable(parsed.alchable),
     quest: wikiString(parsed.quest),
     isEdible: wikiBool(parsed.edible),
     isBankable: wikiBool(parsed.bankable, true),

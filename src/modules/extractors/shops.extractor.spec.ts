@@ -1,6 +1,6 @@
 import { loadTestPage, type TestPage } from "../../../test/test-utils";
 import { TestPages } from "../../constants/test-pages";
-import { parseShopFromContent } from "./shops.extractor";
+import { parseShopFromContent, parseStorePrice } from "./shops.extractor";
 
 const KNOWN_ITEMS: Record<string, { id: number }> = {
   "Leather body": { id: 1129 },
@@ -182,5 +182,80 @@ describe("parseShopFromContent", () => {
       expect(pot).toBeDefined();
       expect(pot!.isOnGrandExchange).toBeUndefined();
     });
+  });
+});
+
+describe("TzHaar shops and tabbed price tables", () => {
+  const page = loadTestPage(TestPages.TzhaarHurLekOreAndGemStore);
+  const items: Record<string, number> = {
+    "Uncut onyx": 6571,
+    "Silver ore": 442,
+    "Onyx bolt tips": 9194,
+  };
+  const lookup = (name: string) => (items[name] ? { id: items[name] } : null);
+
+  it("reads {{Tzhaar shop row}} rows into the inventory", () => {
+    const shop = parseShopFromContent(page.text, page.title, page.id, lookup);
+
+    expect(shop).not.toBeNull();
+    expect(shop!.currency).toBe("Tokkul");
+    expect(shop!.sellPercent).toBe(1.5);
+    expect(shop!.buyPercent).toBe(0.15);
+    expect(shop!.inventory).toEqual([
+      { itemId: 442, baseQuantity: 0, restockTime: 100 },
+      { itemId: 6571, baseQuantity: 1, restockTime: 100 },
+      { itemId: 9194, baseQuantity: 50, restockTime: 100 },
+    ]);
+  });
+
+  it("puts later tabber tabs in variants instead of duplicating the inventory", () => {
+    const shop = parseShopFromContent(page.text, page.title, page.id, lookup);
+
+    expect(shop!.variants).toHaveLength(1);
+    expect(shop!.variants![0]).toMatchObject({
+      name: "Karamja gloves",
+      sellPercent: 1.3,
+      buyPercent: 0.35,
+      buyChangePercent: 0.02,
+      currency: "Tokkul",
+    });
+    expect(shop!.variants![0].inventory.map((i) => i.itemId)).toEqual([442, 6571, 9194]);
+  });
+
+  it("does not add variants for pages without a tabber", () => {
+    const aaron = loadTestPage(TestPages.AaronsArcheryAppendages);
+    const shop = parseShopFromContent(aaron.text, aaron.title, aaron.id, () => null);
+    expect(shop!.variants).toBeUndefined();
+  });
+});
+
+describe("explicit StoreLine prices", () => {
+  const text = [
+    "{{StoreTableHead|sellmultiplier=1000|buymultiplier=600|delta=10}}",
+    "{{StoreLine|name=Rope|stock=5|restock=100|sell=1,300|buy=N/A}}",
+    "{{StoreLine|name=Bucket|stock=5|restock=100|sell=2|buy=95,000}}",
+    "{{StoreLine|name=Pot|stock=5|restock=100|sell={{GEP|Pot}}}}",
+    "{{StoreTableBottom}}",
+  ].join("\n");
+  const ids: Record<string, number> = { Rope: 954, Bucket: 1925, Pot: 1931 };
+
+  it("captures sell= and buy= overrides, including thousands separators", () => {
+    const shop = parseShopFromContent(text, "Test shop", 1, (n) =>
+      ids[n] ? { id: ids[n] } : null,
+    );
+    expect(shop!.inventory).toEqual([
+      { itemId: 954, baseQuantity: 5, restockTime: 100, sellPrice: 1300 },
+      { itemId: 1925, baseQuantity: 5, restockTime: 100, sellPrice: 2, buyPrice: 95000 },
+      { itemId: 1931, baseQuantity: 5, restockTime: 100 },
+    ]);
+  });
+
+  it("parseStorePrice ignores non-numeric values", () => {
+    expect(parseStorePrice("N/A")).toBeUndefined();
+    expect(parseStorePrice("")).toBeUndefined();
+    expect(parseStorePrice(undefined)).toBeUndefined();
+    expect(parseStorePrice("{{GEP|Pot}}")).toBeUndefined();
+    expect(parseStorePrice("1,300")).toBe(1300);
+    expect(parseStorePrice("0")).toBe(0);
   });
 });

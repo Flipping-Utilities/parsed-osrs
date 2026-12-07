@@ -3,8 +3,10 @@ export interface ShopItem {
   baseQuantity: number;
   // Number of ticks between each stock, or 0.6s * this number
   restockTime: number;
-  // Per-item buy price when explicitly specified
+  // Per-item price the shop pays the player (StoreLine `buy=`), when explicitly specified
   buyPrice?: number;
+  // Per-item price the shop charges the player (StoreLine `sell=`), when explicitly specified
+  sellPrice?: number;
   // Per-item cost when explicitly specified
   cost?: number;
   // Whether the item is traded on the Grand Exchange (when specified)
@@ -30,5 +32,18 @@ export interface Shop {
   currency: string;
   // Shop type categorization (e.g. "General store", "Specialty")
   specialty: string;
+  inventory: ShopItem[];
+  // Alternate tabs of the stock table (e.g. "Karamja gloves", "Ironman"): same shop, different prices/stock.
+  // Only present when the page has a <tabber> with more than one stock tab; `inventory` holds the first tab.
+  variants?: ShopVariant[];
+}
+
+export interface ShopVariant {
+  // Tab label, or the table's `namenotes` when there is no label
+  name: string;
+  sellPercent: number;
+  buyPercent: number;
+  buyChangePercent: number;
+  currency: string;
   inventory: ShopItem[];
 }
