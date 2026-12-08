@@ -22,4 +22,5 @@ return {
 	{ total = 153, sapphire = 22, emerald = 28, gold = 29, emeraldRing = 24, emeraldNecklace = 27, emeraldAmulet = 19, diamondRing = 4, dragonRing = 0, evidence = '', username = 'null', timestamp = '2026-07-29 21:18:32' },
 	{ total = 99, sapphire = 24, emerald = 18, gold = 15, emeraldRing = 14, emeraldNecklace = 14, emeraldAmulet = 13, diamondRing = 0, dragonRing = 1, evidence = '', username = '~2026-DorgeshRunecraftHermans13676', timestamp = '2026-07-29 23:35:42' },
 	{ total = 20, sapphire = 3, emerald = 2, gold = 3, emeraldRing = 2, emeraldNecklace = 4, emeraldAmulet = 4, diamondRing = 0, dragonRing = 2, evidence = '', username = 'Coconutsnuts', timestamp = '2026-12-05 02:39:58' },
+	{ total = 29, sapphire = 6, emerald = 4, gold = 3, emeraldRing = 6, emeraldNecklace = 5, emeraldAmulet = 5, diamondRing = 0, dragonRing = 0, evidence = '', username = 'null', timestamp = '2026-12-06 20:43:35' },
 }

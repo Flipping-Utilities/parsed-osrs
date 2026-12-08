@@ -3,7 +3,7 @@ return {
 	["Ankou"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 0,
 		},
@@ -12,7 +12,7 @@ return {
 	["Bats"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 40,
 		},
@@ -21,7 +21,7 @@ return {
 	["Beastmaster's hounds"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 0,
 			slayer = 43,
@@ -31,7 +31,7 @@ return {
 	["Brine rats"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 0,
 			slayer = 47,
@@ -42,7 +42,7 @@ return {
 	["Catablepon"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 10,
 		reqs = {
 			combat = 50,
 			slayer = 0,
@@ -52,7 +52,7 @@ return {
 	["Chaos druids"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 12,
 		reqs = {
 			combat = 0,
 			slayer = 0,
@@ -62,7 +62,7 @@ return {
 	["Dwarves"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 0,
 			slayer = 0,
@@ -72,7 +72,7 @@ return {
 	["Ghosts"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 12,
 		reqs = {
 			combat = 25,
 			slayer = 0,
@@ -82,7 +82,7 @@ return {
 	["Hill giants"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 40,
 			slayer = 0,
@@ -92,7 +92,7 @@ return {
 	["Infernal mages"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 10,
 		reqs = {
 			combat = 0,
 			slayer = 45,
@@ -103,7 +103,7 @@ return {
 	["Moss giants"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 10,
 		reqs = {
 			combat = 50,
 			slayer = 0,
@@ -113,7 +113,7 @@ return {
 	["Pyrefiends"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 12,
 		reqs = {
 			combat = 55,
 			slayer = 30,
@@ -123,7 +123,7 @@ return {
 	["Sanguine crawlers"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 0,
 			slayer = 28,
@@ -133,7 +133,7 @@ return {
 	["Skeletons"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 15,
 		reqs = {
 			combat = 15,
 			slayer = 0,
@@ -143,7 +143,7 @@ return {
 	["Spiders"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 12,
 		reqs = {
 			combat = 0,
 			slayer = 0,
@@ -153,7 +153,7 @@ return {
 	["Trolls"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 12,
 		reqs = {
 			combat = 0,
 			slayer = 0,
@@ -163,7 +163,7 @@ return {
 	["Wolves"] = {
 		min = nil,
 		max = nil,
-		weight = nil,
+		weight = 10,
 		reqs = {
 			combat = 8,
 			slayer = 0,

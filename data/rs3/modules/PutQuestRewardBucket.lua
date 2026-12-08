@@ -58,12 +58,12 @@ local function writeBucket(args)
 	local music = args.music
 	
     local rewardsSkills, rewardsAmounts = extractXpRewardTables(rewards)
-    local postRewardsSkills, postRewardsAmounts = extractXpRewardTables(postRewards or '')
+    -- local postRewardsSkills, postRewardsAmounts = extractXpRewardTables(postRewards or '')
 	
-	for i = 1, #postRewardsSkills do
-		rewardsSkills[#rewardsSkills + 1] = postRewardsSkills[i]
-		rewardsAmounts[#rewardsAmounts + 1] = postRewardsAmounts[i]
-	end
+	-- for i = 1, #postRewardsSkills do
+	-- 	rewardsSkills[#rewardsSkills + 1] = postRewardsSkills[i]
+	-- 	rewardsAmounts[#rewardsAmounts + 1] = postRewardsAmounts[i]
+	-- end
 	
 	local data = {
 		["quest_points"] = questPoints,

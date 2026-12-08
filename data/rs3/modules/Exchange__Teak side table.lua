@@ -3,7 +3,7 @@ return {
 	item      = "Teak side table",
 	icon      = "Teak side table.png",
     alchable  = true,
-	value     = nil,
+	value     = 50,
 	limit     = nil,
 	members   = true,
 	category  = "Construction products",

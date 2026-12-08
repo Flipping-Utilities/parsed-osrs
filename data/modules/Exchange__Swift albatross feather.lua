@@ -7,5 +7,5 @@ return {
 	limit     = 5,
 	members   = true,
 	category  = nil,
-	examine   = "An elegant feather from an albatross, not so swift anymore."
+	examine   = 'An elegant feather from an albatross. Not so swift anymore.'
 }

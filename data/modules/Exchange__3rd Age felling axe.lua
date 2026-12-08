@@ -7,6 +7,6 @@ return {
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A beautifully crafted axe, shaped by ancient smiths.",
+    examine    = 'A beautifully crafted felling axe, shaped by ancient smiths.',
     usage      = {}
 }

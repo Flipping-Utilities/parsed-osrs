@@ -41,7 +41,7 @@ local types = {
 	food = { name = 'Food shop' },
 	fur = { name = 'Fur trader' },
 	gem = { name = 'Gem shop' },
-	gravestone  = { name = 'Gravestone exchange', plural = 'Gravestone exchange', icon = 'Gravestone shop map icon', category = 'Gravestones' },
+	gravestone  = { name = 'Gravestone exchange', plural = 'Gravestone exchange', icon = 'Gravestones map icon', category = 'Gravestones' },
 	hairdresser = { name = 'Hairdresser', plural = 'Hairdresser (shop)', category = 'Makeovers' },
 	helmet = { name = 'Helmet shop' },
 	herbalist = { name = 'Herbalist' },

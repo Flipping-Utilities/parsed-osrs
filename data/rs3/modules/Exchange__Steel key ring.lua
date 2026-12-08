@@ -1,11 +1,11 @@
 return {
-	itemId    = 4446,
-	item      = "Steel key ring",
-	icon      = "Steel key ring.png",
-    alchable  = true,
-	value     = nil,
-	limit     = nil,
-	members   = false,
-	category  = "Miscellaneous",
-	examine   = "I can store my keys here."
+    itemId     = 4446,
+    icon       = 'Steel key ring.png',
+    item       = "Steel key ring",
+    value      = 1,
+    limit      = 100,
+    members    = false,
+    category   = 'Miscellaneous',
+    examine    = 'I can store my keys here.',
+    usage      = {}
 }

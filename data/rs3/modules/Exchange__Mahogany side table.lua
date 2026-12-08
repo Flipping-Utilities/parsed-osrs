@@ -3,7 +3,7 @@ return {
 	item      = "Mahogany side table",
 	icon      = "Mahogany side table.png",
     alchable  = true,
-	value     = nil,
+	value     = 125,
 	limit     = nil,
 	members   = true,
 	category  = "Construction products",

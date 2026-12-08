@@ -5,7 +5,7 @@ return {
     value      = 200,
     limit      = 10000,
     members    = true,
-    category   = nil,
+    category   = 'Fletching materials',
     examine    = 'A lightweight spooled bowstring.',
     usage      = {}
 }

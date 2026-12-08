@@ -3,7 +3,7 @@ return {
 	item      = "Eternal side table",
 	icon      = "Eternal side table.png",
     alchable  = true,
-	value     = nil,
+	value     = 500,
 	limit     = nil,
 	members   = true,
 	category  = "Construction products",

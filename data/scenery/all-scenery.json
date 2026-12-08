@@ -7057,7 +7057,7 @@
     "name": "Ardougne Wall Door",
     "aliases": [],
     "members": true,
-    "quest": "Biohazard to open them",
+    "quest": "Biohazard",
     "location": "West Ardougne",
     "options": [
       "Open"
@@ -7075,7 +7075,7 @@
     "name": "Ardougne Wall Door",
     "aliases": [],
     "members": true,
-    "quest": "Biohazard to open them",
+    "quest": "Biohazard",
     "location": "West Ardougne",
     "options": [
       "Open"
@@ -11636,6 +11636,31 @@
     "examine": "I can store my items here."
   },
   {
+    "id": 30796,
+    "ids": [
+      30796
+    ],
+    "name": "Bank Chest",
+    "aliases": [
+      "Bank chest wreck",
+      "Bank Chest wreck",
+      "Bank Chest Wreck",
+      "Bank chest-wreck",
+      "Bank Chest-Wreck",
+      "Chestwreck",
+      "Fossil island bank chest",
+      "Chest-wreck"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Small island north of the House on the Hill",
+    "options": [
+      "Use",
+      "Collect"
+    ],
+    "examine": "A bank chest seems to have washed up on shore."
+  },
+  {
     "id": 58662,
     "ids": [
       58662
@@ -11682,31 +11707,6 @@
       "Inspect"
     ],
     "examine": "I could build something here!"
-  },
-  {
-    "id": 30796,
-    "ids": [
-      30796
-    ],
-    "name": "Bank Chest-wreck",
-    "aliases": [
-      "Bank chest wreck",
-      "Bank Chest wreck",
-      "Bank Chest Wreck",
-      "Bank chest-wreck",
-      "Bank Chest-Wreck",
-      "Chestwreck",
-      "Fossil island bank chest",
-      "Chest-wreck"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Small island north of the House on the Hill",
-    "options": [
-      "Use",
-      "Collect"
-    ],
-    "examine": "A bank chest seems to have washed up on shore."
   },
   {
     "id": 20127,
@@ -13284,6 +13284,21 @@
       "None"
     ],
     "examine": "An empty barrel."
+  },
+  {
+    "id": 18399,
+    "ids": [
+      18399
+    ],
+    "name": "Barrel",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "None"
+    ],
+    "examine": "Seems to be full of fish bones."
   },
   {
     "id": 41593,
@@ -21731,21 +21746,6 @@
     "examine": "It's a bit like walking through a giant rib cage."
   },
   {
-    "id": 18399,
-    "ids": [
-      18399
-    ],
-    "name": "Bone barrel",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "None"
-    ],
-    "examine": "Seems to be full of fish bones."
-  },
-  {
     "id": 6928,
     "ids": [
       6928
@@ -24200,6 +24200,96 @@
     "members": true,
     "quest": "No",
     "location": "Rellekka",
+    "options": [
+      "Search"
+    ],
+    "examine": "A pile of boxes for storage."
+  },
+  {
+    "id": 359,
+    "ids": [
+      359
+    ],
+    "name": "Boxes",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Search"
+    ],
+    "examine": "A pile of boxes for storage."
+  },
+  {
+    "id": 360,
+    "ids": [
+      360
+    ],
+    "name": "Boxes",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Search"
+    ],
+    "examine": "A pile of boxes for storage."
+  },
+  {
+    "id": 361,
+    "ids": [
+      361
+    ],
+    "name": "Boxes",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Search"
+    ],
+    "examine": "A pile of boxes for storage."
+  },
+  {
+    "id": 3685,
+    "ids": [
+      3685
+    ],
+    "name": "Boxes",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Search"
+    ],
+    "examine": "A pile of boxes for storage."
+  },
+  {
+    "id": 3686,
+    "ids": [
+      3686
+    ],
+    "name": "Boxes",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Search"
+    ],
+    "examine": "A pile of boxes for storage."
+  },
+  {
+    "id": 3687,
+    "ids": [
+      3687
+    ],
+    "name": "Boxes",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
     "options": [
       "Search"
     ],
@@ -28162,7 +28252,8 @@
       59824,
       59825,
       59826,
-      59827
+      59827,
+      63924
     ],
     "name": "Buoy",
     "aliases": [
@@ -30640,21 +30731,6 @@
     "examine": "It probably wasn't used for anything nice."
   },
   {
-    "id": 3266,
-    "ids": [
-      3266
-    ],
-    "name": "Cage",
-    "aliases": [],
-    "members": true,
-    "quest": "Underground Pass",
-    "location": "Underground Pass",
-    "options": [
-      "Picklock"
-    ],
-    "examine": "I might be able to go through it..."
-  },
-  {
     "id": 3267,
     "ids": [
       3267
@@ -30743,6 +30819,21 @@
     "examine": "Something has broken free."
   },
   {
+    "id": 33389,
+    "ids": [
+      33389
+    ],
+    "name": "Cage",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Darkmeyer",
+    "options": [
+      "None"
+    ],
+    "examine": "A cage for holding prisoners."
+  },
+  {
     "id": 50541,
     "ids": [
       50541
@@ -30759,6 +30850,36 @@
       "None"
     ],
     "examine": "So that's what's producing all the energy down here."
+  },
+  {
+    "id": 33387,
+    "ids": [
+      33387
+    ],
+    "name": "Caged Prisoner",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Darkmeyer",
+    "options": [
+      "None"
+    ],
+    "examine": "Displaying a prisoner from nearby Meiyerditch."
+  },
+  {
+    "id": 33388,
+    "ids": [
+      33388
+    ],
+    "name": "Caged Prisoner",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Darkmeyer",
+    "options": [
+      "None"
+    ],
+    "examine": "Displaying a prisoner from nearby Meiyerditch."
   },
   {
     "id": 51485,
@@ -35246,6 +35367,27 @@
     "examine": "The cave is sealed with a great door."
   },
   {
+    "id": 51761,
+    "ids": [
+      51761
+    ],
+    "name": "Cave",
+    "aliases": [
+      "Hunters guild cave",
+      "Enter a dark cave",
+      "Enter a dark cave in varlamore",
+      "Dark cave varlamore",
+      "Dark cave in varlamore"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "West of the Hunter Guild",
+    "options": [
+      "Enter"
+    ],
+    "examine": "I wonder what's inside!"
+  },
+  {
     "id": 51872,
     "ids": [
       51872
@@ -36158,6 +36300,21 @@
     "examine": "There's a monster in this mountain..."
   },
   {
+    "id": 40887,
+    "ids": [
+      40887
+    ],
+    "name": "Cave entrance",
+    "aliases": [],
+    "members": false,
+    "quest": "2020 Christmas Event",
+    "location": "Goblin Village",
+    "options": [
+      "Enter"
+    ],
+    "examine": "Goblins live in caves."
+  },
+  {
     "id": 58440,
     "ids": [
       58440
@@ -36305,27 +36462,6 @@
       "Enter"
     ],
     "examine": "Leads down below."
-  },
-  {
-    "id": 51761,
-    "ids": [
-      51761
-    ],
-    "name": "Cave entrance",
-    "aliases": [
-      "Hunters guild cave",
-      "Enter a dark cave",
-      "Enter a dark cave in varlamore",
-      "Dark cave varlamore",
-      "Dark cave in varlamore"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "West of the Hunter Guild",
-    "options": [
-      "Enter"
-    ],
-    "examine": "I wonder what's inside!"
   },
   {
     "id": 60202,
@@ -36893,21 +37029,6 @@
       "Exit"
     ],
     "examine": "Careful out there!"
-  },
-  {
-    "id": 40887,
-    "ids": [
-      40887
-    ],
-    "name": "Cave exit",
-    "aliases": [],
-    "members": false,
-    "quest": "2020 Christmas Event",
-    "location": "Goblin Village",
-    "options": [
-      "Enter"
-    ],
-    "examine": "Goblins live in caves."
   },
   {
     "id": 58442,
@@ -55815,96 +55936,6 @@
     "examine": "A wooden crate for storage."
   },
   {
-    "id": 359,
-    "ids": [
-      359
-    ],
-    "name": "Crate",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "Search"
-    ],
-    "examine": "A pile of boxes for storage."
-  },
-  {
-    "id": 360,
-    "ids": [
-      360
-    ],
-    "name": "Crate",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "Search"
-    ],
-    "examine": "A pile of boxes for storage."
-  },
-  {
-    "id": 361,
-    "ids": [
-      361
-    ],
-    "name": "Crate",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "Search"
-    ],
-    "examine": "A pile of boxes for storage."
-  },
-  {
-    "id": 3685,
-    "ids": [
-      3685
-    ],
-    "name": "Crate",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "Search"
-    ],
-    "examine": "A pile of boxes for storage."
-  },
-  {
-    "id": 3686,
-    "ids": [
-      3686
-    ],
-    "name": "Crate",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "Search"
-    ],
-    "examine": "A pile of boxes for storage."
-  },
-  {
-    "id": 3687,
-    "ids": [
-      3687
-    ],
-    "name": "Crate",
-    "aliases": [],
-    "members": false,
-    "quest": "No",
-    "location": "Varies",
-    "options": [
-      "Search"
-    ],
-    "examine": "A pile of boxes for storage."
-  },
-  {
     "id": 3694,
     "ids": [
       3694
@@ -62996,6 +63027,37 @@
     "examine": "Took a while to open."
   },
   {
+    "id": 27180,
+    "ids": [
+      27180,
+      27181
+    ],
+    "name": "Deadwood coffin",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Death's mansion",
+    "options": [
+      "None"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 27182,
+    "ids": [
+      27182
+    ],
+    "name": "Deadwood coffin",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Death's mansion",
+    "options": [
+      "Search"
+    ],
+    "examine": ""
+  },
+  {
     "id": 34318,
     "ids": [
       34318
@@ -67593,66 +67655,6 @@
     "examine": "A fancy display case with an hourglass, knife and skull in it."
   },
   {
-    "id": 41810,
-    "ids": [
-      41810
-    ],
-    "name": "Display case",
-    "aliases": [],
-    "members": true,
-    "quest": "A Kingdom Divided",
-    "location": "Library Historical Archive",
-    "options": [
-      "None"
-    ],
-    "examine": "For putting things on display."
-  },
-  {
-    "id": 41811,
-    "ids": [
-      41811
-    ],
-    "name": "Display case",
-    "aliases": [],
-    "members": true,
-    "quest": "A Kingdom Divided",
-    "location": "Library Historical Archive",
-    "options": [
-      "Search"
-    ],
-    "examine": "For putting things on display."
-  },
-  {
-    "id": 41812,
-    "ids": [
-      41812
-    ],
-    "name": "Display case",
-    "aliases": [],
-    "members": true,
-    "quest": "A Kingdom Divided",
-    "location": "Library Historical Archive",
-    "options": [
-      "Search"
-    ],
-    "examine": "For putting things on display."
-  },
-  {
-    "id": 41813,
-    "ids": [
-      41813
-    ],
-    "name": "Display case",
-    "aliases": [],
-    "members": true,
-    "quest": "A Kingdom Divided",
-    "location": "Library Historical Archive",
-    "options": [
-      "None"
-    ],
-    "examine": "For putting things on display."
-  },
-  {
     "id": 33487,
     "ids": [
       33487
@@ -67697,6 +67699,66 @@
       "Search"
     ],
     "examine": "An empty display case."
+  },
+  {
+    "id": 41810,
+    "ids": [
+      41810
+    ],
+    "name": "Display Case",
+    "aliases": [],
+    "members": true,
+    "quest": "A Kingdom Divided",
+    "location": "Library Historical Archive",
+    "options": [
+      "None"
+    ],
+    "examine": "For putting things on display."
+  },
+  {
+    "id": 41811,
+    "ids": [
+      41811
+    ],
+    "name": "Display Case",
+    "aliases": [],
+    "members": true,
+    "quest": "A Kingdom Divided",
+    "location": "Library Historical Archive",
+    "options": [
+      "Search"
+    ],
+    "examine": "For putting things on display."
+  },
+  {
+    "id": 41812,
+    "ids": [
+      41812
+    ],
+    "name": "Display Case",
+    "aliases": [],
+    "members": true,
+    "quest": "A Kingdom Divided",
+    "location": "Library Historical Archive",
+    "options": [
+      "Search"
+    ],
+    "examine": "For putting things on display."
+  },
+  {
+    "id": 41813,
+    "ids": [
+      41813
+    ],
+    "name": "Display Case",
+    "aliases": [],
+    "members": true,
+    "quest": "A Kingdom Divided",
+    "location": "Library Historical Archive",
+    "options": [
+      "None"
+    ],
+    "examine": "For putting things on display."
   },
   {
     "id": 53094,
@@ -70822,6 +70884,19 @@
       "None"
     ],
     "examine": "This drilling machine is in trouble!"
+  },
+  {
+    "id": 63767,
+    "ids": [
+      63767
+    ],
+    "name": "Drip",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "Prison of Ræun",
+    "options": [],
+    "examine": "Seeping through from the ocean above."
   },
   {
     "id": 23701,
@@ -74672,6 +74747,21 @@
       "Enter"
     ],
     "examine": "Enter, if you have what it takes..."
+  },
+  {
+    "id": 54785,
+    "ids": [
+      54785
+    ],
+    "name": "Entrance",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Moonrise Brewery and Winery",
+    "options": [
+      "None"
+    ],
+    "examine": "Where could it lead..."
   },
   {
     "id": 61256,
@@ -88087,21 +88177,6 @@
     "examine": "I can jump over here."
   },
   {
-    "id": 32314,
-    "ids": [
-      32314
-    ],
-    "name": "Gap",
-    "aliases": [],
-    "members": true,
-    "quest": "Dragon Slayer II",
-    "location": "Dragon Slayer II battle",
-    "options": [
-      "Jump"
-    ],
-    "examine": "I can jump over here."
-  },
-  {
     "id": 28625,
     "ids": [
       28625,
@@ -88987,6 +89062,21 @@
       "Quick-exit"
     ],
     "examine": "It's a gate."
+  },
+  {
+    "id": 3266,
+    "ids": [
+      3266
+    ],
+    "name": "Gate",
+    "aliases": [],
+    "members": true,
+    "quest": "Underground Pass",
+    "location": "Underground Pass",
+    "options": [
+      "Picklock"
+    ],
+    "examine": "I might be able to go through it..."
   },
   {
     "id": 19206,
@@ -97014,6 +97104,22 @@
     "examine": "Hey look at that, a stack of hay!"
   },
   {
+    "id": 63345,
+    "ids": [
+      63345
+    ],
+    "name": "Hay bale",
+    "aliases": [],
+    "members": true,
+    "quest": "A New Leaf",
+    "location": "Wheat field south-east of Farming Guild",
+    "options": [
+      "Escape",
+      "Quick-escape"
+    ],
+    "examine": "I bet there's a needle in it somewhere."
+  },
+  {
     "id": 298,
     "ids": [
       298
@@ -97182,6 +97288,21 @@
       "Search"
     ],
     "examine": "I bet there's a needle in there somewhere."
+  },
+  {
+    "id": 63346,
+    "ids": [
+      63346
+    ],
+    "name": "Haystack",
+    "aliases": [],
+    "members": true,
+    "quest": "A New Leaf",
+    "location": "Wheat field south-east of Farming Guild",
+    "options": [
+      "None"
+    ],
+    "examine": "I bet there's a needle in it somewhere."
   },
   {
     "id": 13104,
@@ -108441,9 +108562,9 @@
     "examine": "It's a lathe... What did you expect?"
   },
   {
-    "id": 21024,
+    "id": 21009,
     "ids": [
-      21024
+      21009
     ],
     "name": "Lathe",
     "aliases": [],
@@ -122060,24 +122181,6 @@
     "examine": "A trophy of a master trawler."
   },
   {
-    "id": 58672,
-    "ids": [
-      58672
-    ],
-    "name": "Mounted halibut",
-    "aliases": [
-      "Mounted halibut"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Player-owned house skill hall",
-    "options": [
-      "Trophies",
-      "Remove"
-    ],
-    "examine": "A trophy of a master trawler."
-  },
-  {
     "id": 56139,
     "ids": [
       56139
@@ -122275,6 +122378,24 @@
       "Take"
     ],
     "examine": "A cape worn by the healthiest adventurers."
+  },
+  {
+    "id": 58672,
+    "ids": [
+      58672
+    ],
+    "name": "Mounted huge halibut",
+    "aliases": [
+      "Mounted halibut"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Player-owned house skill hall",
+    "options": [
+      "Trophies",
+      "Remove"
+    ],
+    "examine": "A trophy of a master trawler."
   },
   {
     "id": 29204,
@@ -149712,6 +149833,37 @@
     "examine": "An old chemical refinery."
   },
   {
+    "id": 27150,
+    "ids": [
+      27150
+    ],
+    "name": "Refrigerator",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Death's mansion",
+    "options": [
+      "Open"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 27151,
+    "ids": [
+      27151
+    ],
+    "name": "Refrigerator",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Death's mansion",
+    "options": [
+      "Search",
+      "Close"
+    ],
+    "examine": ""
+  },
+  {
     "id": 50316,
     "ids": [
       50316
@@ -157473,7 +157625,7 @@
     "quest": "No",
     "location": "Vatrachos Island, Anglers' Retreat, Tear of the Soul, Ynysdail, and Buccaneers' Haven",
     "options": [
-      "None"
+      "Travel"
     ],
     "examine": "I hope it doesn't sink."
   },
@@ -159331,7 +159483,7 @@
     "ids": [
       20834
     ],
-    "name": "Sack pile",
+    "name": "Sack Pile",
     "aliases": [],
     "members": false,
     "quest": "No",
@@ -159346,7 +159498,7 @@
     "ids": [
       20835
     ],
-    "name": "Sack pile",
+    "name": "Sack Pile",
     "aliases": [],
     "members": false,
     "quest": "No",
@@ -166587,6 +166739,21 @@
     "examine": "The pool looks very peaceful. You can also hear faint singing coming from it."
   },
   {
+    "id": 32314,
+    "ids": [
+      32314
+    ],
+    "name": "Ship",
+    "aliases": [],
+    "members": true,
+    "quest": "Dragon Slayer II",
+    "location": "Dragon Slayer II battle",
+    "options": [
+      "Jump"
+    ],
+    "examine": "I can jump over here."
+  },
+  {
     "id": 59359,
     "ids": [
       59359
@@ -170650,6 +170817,21 @@
     "examine": "A recently killed slave."
   },
   {
+    "id": 33386,
+    "ids": [
+      33386
+    ],
+    "name": "Slave",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Darkmeyer",
+    "options": [
+      "None"
+    ],
+    "examine": "A cage for holding prisoners."
+  },
+  {
     "id": 31902,
     "ids": [
       31902
@@ -172836,7 +173018,7 @@
     "ids": [
       33149
     ],
-    "name": "Smoke crystal",
+    "name": "Smoke Crystal",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -176853,6 +177035,23 @@
     "examine": "A tooth shaped rock formation protruding from the ceiling."
   },
   {
+    "id": 15251,
+    "ids": [
+      15251
+    ],
+    "name": "Stalagmite",
+    "aliases": [
+      "Lunar rock"
+    ],
+    "members": true,
+    "quest": "Lunar Diplomacy, The Fremennik Exiles",
+    "location": "Lunar Isle",
+    "options": [
+      "Mine"
+    ],
+    "examine": "A tooth shaped rock formation protruding from the floor."
+  },
+  {
     "id": 62268,
     "ids": [
       62268
@@ -176883,23 +177082,6 @@
       "Mine"
     ],
     "examine": "A limestone floor growth."
-  },
-  {
-    "id": 15251,
-    "ids": [
-      15251
-    ],
-    "name": "Stalagmites",
-    "aliases": [
-      "Lunar rock"
-    ],
-    "members": true,
-    "quest": "Lunar Diplomacy, The Fremennik Exiles",
-    "location": "Lunar Isle",
-    "options": [
-      "Mine"
-    ],
-    "examine": "A tooth shaped rock formation protruding from the floor."
   },
   {
     "id": 15995,
@@ -178004,7 +178186,21 @@
   {
     "id": 37818,
     "ids": [
-      37818,
+      37818
+    ],
+    "name": "Statue",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Sisterhood Sanctuary in Slepe",
+    "options": [
+      "None"
+    ],
+    "examine": "A member of the sisterhood wielding a vicious scythe."
+  },
+  {
+    "id": 37819,
+    "ids": [
       37819
     ],
     "name": "Statue",
@@ -178015,7 +178211,7 @@
     "options": [
       "None"
     ],
-    "examine": "Left: A member of the sisterhood wielding a vicious scythe. Right: An imposing statue."
+    "examine": "An imposing statue."
   },
   {
     "id": 574,
@@ -179703,6 +179899,21 @@
       "None"
     ],
     "examine": "A revered member of the Council, carved in stone."
+  },
+  {
+    "id": 32671,
+    "ids": [
+      32671
+    ],
+    "name": "Statue",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Darkmeyer, Ver Sinhaza",
+    "options": [
+      "None"
+    ],
+    "examine": "Depicts a Vyrelady from the past."
   },
   {
     "id": 50126,
@@ -202403,28 +202614,6 @@
     "examine": "A golem with three sides shaped."
   },
   {
-    "id": 62358,
-    "ids": [
-      62358
-    ],
-    "name": "Unfinished golem",
-    "aliases": [
-      "Golem (Wyrmscraig)",
-      "Unfinished golem",
-      "Empty plinth",
-      "Golem base",
-      "Sun golem",
-      "Wyrmscraig golem"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Wyrmscraig",
-    "options": [
-      "Insert-core"
-    ],
-    "examine": "A golem with all sides shaped."
-  },
-  {
     "id": 40955,
     "ids": [
       40955
@@ -202532,6 +202721,28 @@
       "None"
     ],
     "examine": "A vacant Cormorant perch."
+  },
+  {
+    "id": 62358,
+    "ids": [
+      62358
+    ],
+    "name": "Unpowered golem",
+    "aliases": [
+      "Golem (Wyrmscraig)",
+      "Unfinished golem",
+      "Empty plinth",
+      "Golem base",
+      "Sun golem",
+      "Wyrmscraig golem"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Wyrmscraig",
+    "options": [
+      "Insert-core"
+    ],
+    "examine": "A golem with all sides shaped."
   },
   {
     "id": 47272,
@@ -204116,7 +204327,7 @@
     "ids": [
       34342
     ],
-    "name": "Volcanic furnace",
+    "name": "Volcanic Furnace",
     "aliases": [
       "Smelter",
       "Forge",
@@ -209518,23 +209729,6 @@
     "examine": "They must have forgotten to paint these ones."
   },
   {
-    "id": 9218,
-    "ids": [
-      9218
-    ],
-    "name": "White Tree patch",
-    "aliases": [
-      "White Tree",
-      "White tree",
-      "White tree patch"
-    ],
-    "members": true,
-    "quest": "Garden of Tranquillity",
-    "location": "Varrock Castle",
-    "options": [],
-    "examine": "This White Tree is fully grown."
-  },
-  {
     "id": 9222,
     "ids": [
       9222
@@ -209548,7 +209742,9 @@
     "members": true,
     "quest": "Garden of Tranquillity",
     "location": "Varrock Castle",
-    "options": [],
+    "options": [
+      "Pick-fruit"
+    ],
     "examine": "This White Tree bears four fruits."
   },
   {
@@ -209565,7 +209761,9 @@
     "members": true,
     "quest": "Garden of Tranquillity",
     "location": "Varrock Castle",
-    "options": [],
+    "options": [
+      "Pick-fruit"
+    ],
     "examine": "This White Tree bears three fruits."
   },
   {
@@ -209582,7 +209780,9 @@
     "members": true,
     "quest": "Garden of Tranquillity",
     "location": "Varrock Castle",
-    "options": [],
+    "options": [
+      "Pick-fruit"
+    ],
     "examine": "This White Tree bears two fruits."
   },
   {
@@ -209599,8 +209799,29 @@
     "members": true,
     "quest": "Garden of Tranquillity",
     "location": "Varrock Castle",
-    "options": [],
+    "options": [
+      "Pick-fruit"
+    ],
     "examine": "This White Tree bears a single fruit."
+  },
+  {
+    "id": 9218,
+    "ids": [
+      9218
+    ],
+    "name": "White Tree patch",
+    "aliases": [
+      "White Tree",
+      "White tree",
+      "White tree patch"
+    ],
+    "members": true,
+    "quest": "Garden of Tranquillity",
+    "location": "Varrock Castle",
+    "options": [
+      "None"
+    ],
+    "examine": "This White Tree is fully grown."
   },
   {
     "id": 47497,

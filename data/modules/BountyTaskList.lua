@@ -79,7 +79,7 @@ function byMonster(frame, monster)
 
 		local noticeBoardText = string.format('[[%s]]', noticeBoard)
 		if guaranteed then
-			noticeBoardText = noticeBoardText .. frame:expandTemplate{title='Template:Efn', args={'The task is guaranteed to appear on this notice board.', name='guaranteed'}}
+			noticeBoardText = noticeBoardText .. frame:expandTemplate{title='Template:Refn', args={'The task is guaranteed to appear on this notice board.', name='guaranteed', group='a'}}
 		end
 
 		outTable:node(mw.html.create('tr')
@@ -94,7 +94,7 @@ function byMonster(frame, monster)
 		)
 	end
 
-	return tostring(outTable) .. '\n' .. frame:expandTemplate{title='Template:Notelist'}
+	return tostring(outTable) .. '\n' .. frame:expandTemplate{title='Template:Reflist', args={group='a'}}
 end
 
 function sortLocation(a, b)
@@ -174,7 +174,7 @@ function byLocation(frame, location)
 
 		local monsterText = string.format('[[%s|%s]]', monster, monsterAlt)
 		if guaranteed then
-			monsterText = monsterText .. frame:expandTemplate{title='Template:Efn', args={'This task is guaranteed to appear on the notice board.', name='guaranteed'}}
+			monsterText = monsterText .. frame:expandTemplate{title='Template:Refn', args={'This task is guaranteed to appear on the notice board.', name='guaranteed', group='a'}}
 		end
 
 		local numSpawns = 0
@@ -196,7 +196,7 @@ function byLocation(frame, location)
 		)
 	end
 
-	return tostring(outTable) .. '\n' .. frame:expandTemplate{title='Template:Notelist'}
+	return tostring(outTable) .. '\n' .. frame:expandTemplate{title='Template:Reflist', args={group='a'}}
 end
 
 return p

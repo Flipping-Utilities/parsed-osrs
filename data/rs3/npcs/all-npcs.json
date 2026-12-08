@@ -225,7 +225,8 @@
     "options": [
       "Talk to"
     ],
-    "examine": "N/A"
+    "examine": "N/A",
+    "leagueRegion": "no"
   },
   {
     "id": 27993,
@@ -1193,7 +1194,8 @@
     "quest": "In Search of the Myreque, In Aid of the Myreque, The Darkness of Hallowvale, Legacy of Seergaze, The Branches of Darkmeyer, The Lord of Vampyrium",
     "gender": "Male",
     "options": [],
-    "examine": "Veliaf disguised as a vampyre."
+    "examine": "Veliaf disguised as a vampyre.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 21647,
@@ -6461,7 +6463,8 @@
     "quest": "Stolen Hearts, Diamond in the Rough, The Jack of Spades, Crocodile Tears, Our Man in the North, 'Phite Club",
     "gender": "Male",
     "options": [],
-    "examine": "An ambassador from the southern city of Menaphos."
+    "examine": "An ambassador from the southern city of Menaphos.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 4581,
@@ -8072,7 +8075,8 @@
       "Send home",
       "Examine"
     ],
-    "examine": "The little Lord of Dreams. You always get a good night's rest while in his presence."
+    "examine": "The little Lord of Dreams. You always get a good night's rest while in his presence.",
+    "leagueRegion": "No"
   },
   {
     "id": 22640,
@@ -16585,6 +16589,424 @@
     "leagueRegion": "No"
   },
   {
+    "id": 14629,
+    "name": "Bard",
+    "aliases": [
+      "Musician (Abbey"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Abbey of St. Elspeth Citharede",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "He's playing a doumbek.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 14628,
+    "name": "Bard",
+    "aliases": [
+      "Musician (Abbey"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Abbey of St. Elspeth Citharede",
+    "quest": "No",
+    "gender": "Female",
+    "options": [],
+    "examine": "She's playing a violin.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 8707,
+    "name": "Bard",
+    "aliases": [
+      "Al Kharid musician"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Al Kharid",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "He plays charming music.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 8708,
+    "name": "Bard",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "Shantay Pass",
+    "quest": "No",
+    "gender": "Female",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "She plays charming music.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 8704,
+    "name": "Bard",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Ardougne north of Port Khazard",
+    "quest": "No",
+    "gender": "Female",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "Fiddle de dee!",
+    "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 8705,
+    "name": "Bard",
+    "aliases": [
+      "Catherby musician",
+      "Catherby Musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Catherby",
+    "quest": "No",
+    "gender": "Female",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 30,
+    "name": "Bard",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "Draynor Village",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "What restful music!",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 8698,
+    "name": "Bard",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "Edgeville Monastery",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "Fiddle de dee!",
+    "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 5442,
+    "name": "Bard",
+    "aliases": [
+      "Falador Musician"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Falador",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 8718,
+    "name": "Bard",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Fremennik Province",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Fremennik"
+  },
+  {
+    "id": 8717,
+    "name": "Bard",
+    "aliases": [
+      "Rellekka Musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Fremennik Province",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Fremennik"
+  },
+  {
+    "id": 8703,
+    "name": "Bard",
+    "aliases": [
+      "Hemenster Musician",
+      "Hemenster musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Hemenster",
+    "quest": "No",
+    "gender": "Female",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 29,
+    "name": "Bard",
+    "aliases": [
+      "Lumbridge Musician"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Lumbridge",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "What restful music!",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 8702,
+    "name": "Bard",
+    "aliases": [
+      "Piscatoris Musician",
+      "Piscatoris musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Piscatoris Hunter area",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 8699,
+    "name": "Bard",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "Varrock",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "Fiddle de dee!",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 8700,
+    "name": "Bard",
+    "aliases": [
+      "Lumber Yard Musician",
+      "Musician (Lumber Yard)"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Varrock",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "Fiddle de dee!",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 8716,
+    "name": "Bard",
+    "aliases": [
+      "Miscellania Musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Miscellania",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "He's better than Prince Brand.",
+    "leagueRegion": "Fremennik"
+  },
+  {
+    "id": 8717,
+    "name": "Bard",
+    "aliases": [
+      "Seers' Village Musician",
+      "Seers village musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Seers' Village/Fremennik Province",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 8721,
+    "name": "Bard",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Morytania",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "What restful music.",
+    "leagueRegion": "Morytania"
+  },
+  {
+    "id": 8706,
+    "name": "Bard",
+    "aliases": [
+      "Yanille Musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Yanille",
+    "quest": "No",
+    "gender": "Female",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "Fiddle de dee!",
+    "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 3463,
+    "name": "Bard",
+    "aliases": [
+      "Varrock Grand Exchange Musician",
+      "Grand Exchange Musician"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Grand Exchange",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "What restful music!",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 8701,
+    "name": "Bard",
+    "aliases": [
+      "Gower Farm Musician"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Misthalin",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "Fiddle de dee!",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 8709,
+    "name": "Bard",
+    "aliases": [
+      "Sophanem Musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Sophanem",
+    "quest": "No",
+    "gender": "Female",
+    "options": [],
+    "examine": "She plays pipes.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 5439,
+    "name": "Bard",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "Port Sarim",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "What restful music!",
+    "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 32645,
+    "name": "Bard",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "East of Wendlewick",
+    "quest": "Hearts of Sanguine",
+    "gender": "Female",
+    "options": [
+      "Listen to",
+      "Talk to",
+      "Examine"
+    ],
+    "examine": "She plays charming music.",
+    "leagueRegion": "Havenhythe"
+  },
+  {
     "id": 3509,
     "name": "Bard Roberts",
     "aliases": [
@@ -16597,7 +17019,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Chronicler and regaler of your piratical exploits."
+    "examine": "Chronicler and regaler of your piratical exploits.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 3509,
@@ -16612,7 +17035,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Chronicler and regaler of your piratical exploits."
+    "examine": "Chronicler and regaler of your piratical exploits.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 3331,
@@ -21091,6 +21515,26 @@
     "options": [],
     "examine": "This will hatch into a mighty dragon.",
     "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 1825,
+    "name": "Blue Monkey",
+    "aliases": [
+      "Blue Monkey",
+      "Blauer Affe",
+      "Singe bleu",
+      "Macaco azul"
+    ],
+    "members": true,
+    "race": "Monkey",
+    "location": "Trouble Brewing",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "A native monkey.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 2101,
@@ -25694,6 +26138,19 @@
     "examine": "What's black and white and covered in spines?"
   },
   {
+    "id": 20303,
+    "name": "Cadarn bard",
+    "aliases": [],
+    "members": true,
+    "race": "Elf",
+    "location": "Prifddinas",
+    "quest": "No",
+    "gender": "Female",
+    "options": [],
+    "examine": "Her music is beautiful.",
+    "leagueRegion": "Tirannwn"
+  },
+  {
     "id": 19855,
     "name": "Cadarn herald",
     "aliases": [],
@@ -25709,19 +26166,6 @@
       "Examine"
     ],
     "examine": "A herald for clan Cadarn."
-  },
-  {
-    "id": 20303,
-    "name": "Cadarn musician",
-    "aliases": [],
-    "members": true,
-    "race": "Elf",
-    "location": "Prifddinas",
-    "quest": "No",
-    "gender": "Female",
-    "options": [],
-    "examine": "Her music is beautiful.",
-    "leagueRegion": "Tirannwn"
   },
   {
     "id": 19831,
@@ -49326,6 +49770,40 @@
     "leagueRegion": "Anachronia"
   },
   {
+    "id": 33030,
+    "name": "Dragith Nurn",
+    "aliases": [
+      "Dragith nun",
+      "Dragirth nurn",
+      "Dragith",
+      "Dragrith Nurn",
+      "Dragith nurn",
+      "Nurn",
+      "Dagith nurn",
+      "Dragith hurn",
+      "Dagrith nurn",
+      "Dragith num",
+      "Dargith nurn",
+      "Dragith nur",
+      "Dragith urn",
+      "Dragith nurm",
+      "Dragoth nurn",
+      "Drakith nurn",
+      "Dagith",
+      "Draglith nurn"
+    ],
+    "members": true,
+    "race": "Skeleton",
+    "location": "Lumbridge Catacombs",
+    "quest": "The Blood Pact",
+    "gender": "Male",
+    "options": [
+      "Examine"
+    ],
+    "examine": "The mindless husk of a long-dead necromancer.",
+    "leagueRegion": "Misthalin"
+  },
+  {
     "id": 23296,
     "name": "Dragith Nurn",
     "aliases": [
@@ -49349,7 +49827,7 @@
       "Draglith nurn"
     ],
     "members": true,
-    "race": "Zombie",
+    "race": "Skeleton",
     "location": "Lumbridge Catacombs",
     "quest": "Tales of Nomad (miniquest)",
     "gender": "Male",
@@ -50621,6 +51099,25 @@
     "leagueRegion": "Asgarnia"
   },
   {
+    "id": 8719,
+    "name": "Drummer",
+    "aliases": [
+      "Tai Bwo Wannai Musician",
+      "Karamja Tai Bwo Wannai musician"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Karamja",
+    "quest": "No",
+    "gender": "Female",
+    "options": [
+      "Listen to",
+      "Talk to"
+    ],
+    "examine": "She bangs the drums.",
+    "leagueRegion": "Karamja"
+  },
+  {
     "id": 8720,
     "name": "Drummer",
     "aliases": [],
@@ -50635,6 +51132,19 @@
     ],
     "examine": "She bangs the drums.",
     "leagueRegion": "Karamja"
+  },
+  {
+    "id": 8715,
+    "name": "Drunken bard",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "Wilderness",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "You've heard better lute-playing.",
+    "leagueRegion": "Wilderness"
   },
   {
     "id": 956,
@@ -50866,19 +51376,6 @@
     "options": [],
     "examine": "* A little troll who has no name. * Named after the first thing he tried to eat...",
     "leagueRegion": "Asgarnia"
-  },
-  {
-    "id": 8715,
-    "name": "Drunken musician",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Wilderness",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "You've heard better lute-playing.",
-    "leagueRegion": "Wilderness"
   },
   {
     "id": 7116,
@@ -53432,7 +53929,8 @@
     "options": [
       "Talk to"
     ],
-    "examine": "* She seems very sad.\n\n* She seems very sad. Probably because her son is trying to commit matricide.\n\n* An imposing icyene."
+    "examine": "* She seems very sad.\n\n* She seems very sad. Probably because her son is trying to commit matricide.\n\n* An imposing icyene.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 5578,
@@ -54242,6 +54740,22 @@
     "leagueRegion": "Misthalin"
   },
   {
+    "id": 8723,
+    "name": "Elf bard",
+    "aliases": [
+      "Elf Musician",
+      "Elven musician"
+    ],
+    "members": true,
+    "race": "Elf",
+    "location": "Tirannwn",
+    "quest": "No",
+    "gender": "Female",
+    "options": [],
+    "examine": "She's beautiful.",
+    "leagueRegion": "Tirannwn"
+  },
+  {
     "id": 19893,
     "name": "Elf boy",
     "aliases": [
@@ -54284,22 +54798,6 @@
     "gender": "Female",
     "options": [],
     "examine": "This elf has an aura of serenity.",
-    "leagueRegion": "Tirannwn"
-  },
-  {
-    "id": 8723,
-    "name": "Elf musician",
-    "aliases": [
-      "Elf Musician",
-      "Elven musician"
-    ],
-    "members": true,
-    "race": "Elf",
-    "location": "Tirannwn",
-    "quest": "No",
-    "gender": "Female",
-    "options": [],
-    "examine": "She's beautiful.",
     "leagueRegion": "Tirannwn"
   },
   {
@@ -55833,7 +56331,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "A ghostly little boy."
+    "examine": "A ghostly little boy.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 20216,
@@ -55850,7 +56349,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A ghostly little boy."
+    "examine": "A ghostly little boy.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 1980,
@@ -67947,7 +68447,8 @@
     "options": [
       "Talk to"
     ],
-    "examine": "An old gardener."
+    "examine": "An old gardener.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 1675,
@@ -73705,6 +74206,21 @@
     "examine": "An ugly green creature."
   },
   {
+    "id": 8712,
+    "name": "Goblin bard",
+    "aliases": [
+      "Thump-thump"
+    ],
+    "members": false,
+    "race": "Goblin",
+    "location": "South of the Wilderness Crater",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "Bang-bang good!",
+    "leagueRegion": "Wilderness"
+  },
+  {
     "id": 19403,
     "name": "Goblin cleaner",
     "aliases": [],
@@ -73859,21 +74375,6 @@
     ],
     "examine": "An ugly, green messenger.",
     "leagueRegion": "Asgarnia"
-  },
-  {
-    "id": 8712,
-    "name": "Goblin musician",
-    "aliases": [
-      "Thump-thump"
-    ],
-    "members": false,
-    "race": "Goblin",
-    "location": "South of the Wilderness Crater",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "Bang-bang good!",
-    "leagueRegion": "Wilderness"
   },
   {
     "id": 19405,
@@ -82866,6 +83367,21 @@
     "examine": "He's a bit of a hop-timist."
   },
   {
+    "id": 20302,
+    "name": "Hefin bard",
+    "aliases": [
+      "Hefin Musician"
+    ],
+    "members": true,
+    "race": "Elf",
+    "location": "Prifddinas",
+    "quest": "No",
+    "gender": "Female",
+    "options": [],
+    "examine": "Her music is beautiful.",
+    "leagueRegion": "Tirannwn"
+  },
+  {
     "id": 19852,
     "name": "Hefin herald",
     "aliases": [],
@@ -82906,21 +83422,6 @@
     "gender": "Female",
     "options": [],
     "examine": "A caretaker of the Hefin Cathedral.",
-    "leagueRegion": "Tirannwn"
-  },
-  {
-    "id": 20302,
-    "name": "Hefin musician",
-    "aliases": [
-      "Hefin Musician"
-    ],
-    "members": true,
-    "race": "Elf",
-    "location": "Prifddinas",
-    "quest": "No",
-    "gender": "Female",
-    "options": [],
-    "examine": "Her music is beautiful.",
     "leagueRegion": "Tirannwn"
   },
   {
@@ -88969,7 +89470,7 @@
   },
   {
     "id": 24609,
-    "name": "Imperial district musician",
+    "name": "Imperial district bard",
     "aliases": [],
     "members": true,
     "race": "Human",
@@ -90082,6 +90583,21 @@
     "leagueRegion": "Tirannwn"
   },
   {
+    "id": 20304,
+    "name": "Iorwerth bard",
+    "aliases": [
+      "Iowerth Musician"
+    ],
+    "members": true,
+    "race": "Elf",
+    "location": "Prifddinas",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "His music is beautiful.",
+    "leagueRegion": "Tirannwn"
+  },
+  {
     "id": 19856,
     "name": "Iorwerth herald",
     "aliases": [],
@@ -90096,21 +90612,6 @@
       "Buy symbol"
     ],
     "examine": "A herald for clan Iorwerth.",
-    "leagueRegion": "Tirannwn"
-  },
-  {
-    "id": 20304,
-    "name": "Iorwerth musician",
-    "aliases": [
-      "Iowerth Musician"
-    ],
-    "members": true,
-    "race": "Elf",
-    "location": "Prifddinas",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "His music is beautiful.",
     "leagueRegion": "Tirannwn"
   },
   {
@@ -99813,7 +100314,7 @@
     "id": 32926,
     "name": "Lady Karmini",
     "aliases": [],
-    "members": false,
+    "members": true,
     "race": "Vampyre",
     "location": "N/A",
     "quest": "Heralds of Crimson",
@@ -102311,7 +102812,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "A ghostly little boy."
+    "examine": "A ghostly little boy.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 5494,
@@ -111740,6 +112242,21 @@
     "examine": "A dwarf scholar."
   },
   {
+    "id": 20305,
+    "name": "Meilyr bard",
+    "aliases": [
+      "Meilyr Musician"
+    ],
+    "members": true,
+    "race": "Elf",
+    "location": "Prifddinas",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "His music is beautiful.",
+    "leagueRegion": "Tirannwn"
+  },
+  {
     "id": 20283,
     "name": "Meilyr Guard",
     "aliases": [],
@@ -111768,21 +112285,6 @@
       "Examine"
     ],
     "examine": "A herald for clan Meilyr."
-  },
-  {
-    "id": 20305,
-    "name": "Meilyr musician",
-    "aliases": [
-      "Meilyr Musician"
-    ],
-    "members": true,
-    "race": "Elf",
-    "location": "Prifddinas",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "His music is beautiful.",
-    "leagueRegion": "Tirannwn"
   },
   {
     "id": 20352,
@@ -113973,7 +114475,7 @@
   },
   {
     "id": 24610,
-    "name": "Merchant district musician",
+    "name": "Merchant district bard",
     "aliases": [],
     "members": true,
     "race": "Human",
@@ -120660,7 +121162,8 @@
     "quest": "My Arm's Big Adventure",
     "gender": "Male",
     "options": [],
-    "examine": "A native of Tai Bwo Wannai"
+    "examine": "A native of Tai Bwo Wannai",
+    "leagueRegion": "Karamja"
   },
   {
     "id": 23262,
@@ -121031,443 +121534,6 @@
     ],
     "examine": "He's fast asleep.",
     "leagueRegion": "Asgarnia"
-  },
-  {
-    "id": 14629,
-    "name": "Musician",
-    "aliases": [
-      "Musician (Abbey"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Abbey of St. Elspeth Citharede",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "He's playing a doumbek.",
-    "leagueRegion": "Desert"
-  },
-  {
-    "id": 14628,
-    "name": "Musician",
-    "aliases": [
-      "Musician (Abbey"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Abbey of St. Elspeth Citharede",
-    "quest": "No",
-    "gender": "Female",
-    "options": [],
-    "examine": "She's playing a violin.",
-    "leagueRegion": "Desert"
-  },
-  {
-    "id": 8707,
-    "name": "Musician",
-    "aliases": [
-      "Al Kharid musician"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Al Kharid",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "He plays charming music.",
-    "leagueRegion": "Desert"
-  },
-  {
-    "id": 8708,
-    "name": "Musician",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Shantay Pass",
-    "quest": "No",
-    "gender": "Female",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "She plays charming music.",
-    "leagueRegion": "Desert"
-  },
-  {
-    "id": 8704,
-    "name": "Musician",
-    "aliases": [],
-    "members": true,
-    "race": "Human",
-    "location": "Ardougne north of Port Khazard",
-    "quest": "No",
-    "gender": "Female",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "Fiddle de dee!",
-    "leagueRegion": "Kandarin"
-  },
-  {
-    "id": 8705,
-    "name": "Musician",
-    "aliases": [
-      "Catherby musician",
-      "Catherby Musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Catherby",
-    "quest": "No",
-    "gender": "Female",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Kandarin"
-  },
-  {
-    "id": 30,
-    "name": "Musician",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Draynor Village",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "What restful music!",
-    "leagueRegion": "Misthalin"
-  },
-  {
-    "id": 8698,
-    "name": "Musician",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Edgeville Monastery",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "Fiddle de dee!",
-    "leagueRegion": "Asgarnia"
-  },
-  {
-    "id": 5442,
-    "name": "Musician",
-    "aliases": [
-      "Falador Musician"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Falador",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Asgarnia"
-  },
-  {
-    "id": 8718,
-    "name": "Musician",
-    "aliases": [],
-    "members": true,
-    "race": "Human",
-    "location": "Fremennik Province",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Fremennik"
-  },
-  {
-    "id": 8717,
-    "name": "Musician",
-    "aliases": [
-      "Rellekka Musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Fremennik Province",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Fremennik"
-  },
-  {
-    "id": 8703,
-    "name": "Musician",
-    "aliases": [
-      "Hemenster Musician",
-      "Hemenster musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Hemenster",
-    "quest": "No",
-    "gender": "Female",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Kandarin"
-  },
-  {
-    "id": 8719,
-    "name": "Musician",
-    "aliases": [
-      "Tai Bwo Wannai Musician",
-      "Karamja Tai Bwo Wannai musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Karamja",
-    "quest": "No",
-    "gender": "Female",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "She bangs the drums.",
-    "leagueRegion": "Karamja"
-  },
-  {
-    "id": 29,
-    "name": "Musician",
-    "aliases": [
-      "Lumbridge Musician"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Lumbridge",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "What restful music!",
-    "leagueRegion": "Misthalin"
-  },
-  {
-    "id": 8702,
-    "name": "Musician",
-    "aliases": [
-      "Piscatoris Musician",
-      "Piscatoris musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Piscatoris Hunter area",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Kandarin"
-  },
-  {
-    "id": 8699,
-    "name": "Musician",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Varrock",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "Fiddle de dee!",
-    "leagueRegion": "Misthalin"
-  },
-  {
-    "id": 8700,
-    "name": "Musician",
-    "aliases": [
-      "Lumber Yard Musician",
-      "Musician (Lumber Yard)"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Varrock",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "Fiddle de dee!",
-    "leagueRegion": "Misthalin"
-  },
-  {
-    "id": 8716,
-    "name": "Musician",
-    "aliases": [
-      "Miscellania Musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Miscellania",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "He's better than Prince Brand.",
-    "leagueRegion": "Fremennik"
-  },
-  {
-    "id": 8717,
-    "name": "Musician",
-    "aliases": [
-      "Seers' Village Musician",
-      "Seers village musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Seers' Village/Fremennik Province",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Kandarin"
-  },
-  {
-    "id": 8721,
-    "name": "Musician",
-    "aliases": [],
-    "members": true,
-    "race": "Human",
-    "location": "Morytania",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "What restful music.",
-    "leagueRegion": "Morytania"
-  },
-  {
-    "id": 8706,
-    "name": "Musician",
-    "aliases": [
-      "Yanille Musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Yanille",
-    "quest": "No",
-    "gender": "Female",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "Fiddle de dee!",
-    "leagueRegion": "Kandarin"
-  },
-  {
-    "id": 3463,
-    "name": "Musician",
-    "aliases": [
-      "Varrock Grand Exchange Musician",
-      "Grand Exchange Musician"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Grand Exchange",
-    "quest": "No",
-    "gender": "Male",
-    "options": [],
-    "examine": "What restful music!",
-    "leagueRegion": "Misthalin"
-  },
-  {
-    "id": 8701,
-    "name": "Musician",
-    "aliases": [
-      "Gower Farm Musician"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Misthalin",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "Fiddle de dee!",
-    "leagueRegion": "Misthalin"
-  },
-  {
-    "id": 8709,
-    "name": "Musician",
-    "aliases": [
-      "Sophanem Musician"
-    ],
-    "members": true,
-    "race": "Human",
-    "location": "Sophanem",
-    "quest": "No",
-    "gender": "Female",
-    "options": [],
-    "examine": "She plays pipes.",
-    "leagueRegion": "Desert"
-  },
-  {
-    "id": 5439,
-    "name": "Musician",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "Port Sarim",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Listen to",
-      "Talk to"
-    ],
-    "examine": "What restful music!",
-    "leagueRegion": "Asgarnia"
-  },
-  {
-    "id": 32645,
-    "name": "Musician",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "East of Wendlewick",
-    "quest": "Hearts of Sanguine",
-    "gender": "Female",
-    "options": [
-      "Listen to",
-      "Talk to",
-      "Examine"
-    ],
-    "examine": "She plays charming music.",
-    "leagueRegion": "Havenhythe"
   },
   {
     "id": 7455,
@@ -134940,7 +135006,7 @@
   },
   {
     "id": 24612,
-    "name": "Port district musician",
+    "name": "Port district bard",
     "aliases": [],
     "members": true,
     "race": "Human",
@@ -137401,7 +137467,7 @@
   },
   {
     "id": 24608,
-    "name": "Pub musician",
+    "name": "Pub bard",
     "aliases": [],
     "members": true,
     "race": "Human",
@@ -142534,6 +142600,26 @@
     "leagueRegion": "Kandarin"
   },
   {
+    "id": 4372,
+    "name": "Red monkey",
+    "aliases": [
+      "Red Monkey",
+      "Roter Affe",
+      "Singe rouge",
+      "Macaco vermelho"
+    ],
+    "members": true,
+    "race": "Monkey",
+    "location": "Trouble Brewing",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "None"
+    ],
+    "examine": "A native monkey.",
+    "leagueRegion": "Morytania"
+  },
+  {
     "id": 32975,
     "name": "Red runner",
     "aliases": [],
@@ -142780,6 +142866,51 @@
     "leagueRegion": "No"
   },
   {
+    "id": 15648,
+    "name": "Reginald the Gielinor Guide",
+    "aliases": [
+      "Runescape guide",
+      "RuneScape Guide",
+      "RuneScape guide",
+      "The runescape guide",
+      "Reginald"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Lumbridge",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Talk to",
+      "Adventure Guide",
+      "Examine"
+    ],
+    "examine": "He can barely control the urge to welcome you.",
+    "leagueRegion": "No"
+  },
+  {
+    "id": 15649,
+    "name": "Reginald the Gielinor Guide",
+    "aliases": [
+      "Runescape guide",
+      "RuneScape Guide",
+      "RuneScape guide",
+      "The runescape guide",
+      "Reginald"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Varies",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Talk to",
+      "Examine"
+    ],
+    "examine": "He can barely control the urge to welcome you.",
+    "leagueRegion": "No"
+  },
+  {
     "id": 25273,
     "name": "Reginald the Gielinor Guide",
     "aliases": [
@@ -142795,7 +142926,8 @@
     "quest": "Learning the Ropes",
     "gender": "Male",
     "options": [
-      "Talk to"
+      "Talk to",
+      "Examine"
     ],
     "examine": "He can barely control the urge to welcome you.",
     "leagueRegion": "No"
@@ -147495,10 +147627,11 @@
     "members": false,
     "race": "Human",
     "location": "Tutorial Island",
-    "quest": "Learning the Ropes",
+    "quest": "No",
     "gender": "Male",
     "options": [
-      "Talk to"
+      "Talk to",
+      "Examine"
     ],
     "examine": "Your introduction to the world of RuneScape.",
     "leagueRegion": "No"
@@ -167269,7 +167402,7 @@
   },
   {
     "id": 32719,
-    "name": "Spirit Wolf",
+    "name": "Spirit wolf",
     "aliases": [
       "Spirit Wolf (Shrine of the Spirit Wolves)"
     ],
@@ -168239,7 +168372,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "A tired-looking dwarf."
+    "examine": "A tired-looking dwarf.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 28040,
@@ -172166,7 +172300,8 @@
       "Buy all",
       "Examine"
     ],
-    "examine": "Felix can get you anything. For a price, of course."
+    "examine": "Felix can get you anything. For a price, of course.",
+    "leagueRegion": "Desert,Asgarnia,Tirannwn"
   },
   {
     "id": 18883,
@@ -186296,7 +186431,8 @@
     "quest": "In Search of the Myreque, In Aid of the Myreque, The Darkness of Hallowvale, Legacy of Seergaze, The Branches of Darkmeyer, The Lord of Vampyrium",
     "gender": "Male",
     "options": [],
-    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque."
+    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 3539,
@@ -186318,7 +186454,8 @@
     "quest": "In Search of the Myreque, In Aid of the Myreque, The Darkness of Hallowvale, Legacy of Seergaze, The Branches of Darkmeyer, The Lord of Vampyrium",
     "gender": "Male",
     "options": [],
-    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque."
+    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 3539,
@@ -186340,7 +186477,8 @@
     "quest": "In Search of the Myreque, In Aid of the Myreque, The Darkness of Hallowvale, Legacy of Seergaze, The Branches of Darkmeyer, The Lord of Vampyrium",
     "gender": "Male",
     "options": [],
-    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque."
+    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 3539,
@@ -186362,7 +186500,8 @@
     "quest": "In Search of the Myreque, In Aid of the Myreque, The Darkness of Hallowvale, Legacy of Seergaze, The Branches of Darkmeyer, The Lord of Vampyrium",
     "gender": "Male",
     "options": [],
-    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque."
+    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 3539,
@@ -186384,7 +186523,8 @@
     "quest": "In Search of the Myreque, In Aid of the Myreque, The Darkness of Hallowvale, Legacy of Seergaze, The Branches of Darkmeyer, The Lord of Vampyrium",
     "gender": "Male",
     "options": [],
-    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque."
+    "examine": "* Looks like the leader of the Myreque.\n* Leader of the Burgh de Rott Myreque.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 1683,
@@ -198353,7 +198493,7 @@
   },
   {
     "id": 24611,
-    "name": "Worker district musician",
+    "name": "Worker district bard",
     "aliases": [],
     "members": true,
     "race": "Human",

@@ -22,4 +22,5 @@ return {
 	{ total = 18, coins = 16500, grimyKwuarm = 1, kwuarmSeed = 0, grimySnap = 3, snapSeed = 1, grimySpirit = 2, spiritSeed = 2, evidence = '', username = 'JTVivian56', timestamp = '2026-09-28 14:36:51' },
 	{ total = 6, coins = 7500, grimyKwuarm = 0, kwuarmSeed = 0, grimySnap = 0, snapSeed = 3, grimySpirit = 0, spiritSeed = 0, evidence = '', username = 'null', timestamp = '2026-09-28 23:54:01' },
 	{ total = 1, coins = 0, grimyKwuarm = 0, kwuarmSeed = 0, grimySnap = 0, snapSeed = 3, grimySpirit = 0, spiritSeed = 0, evidence = '', username = '~2026-PlanksMarinatedRunecraft18258', timestamp = '2026-09-28 23:54:39' },
+	{ total = 300, coins = 222000, grimyKwuarm = 33, kwuarmSeed = 62, grimySnap = 49, snapSeed = 71, grimySpirit = 57, spiritSeed = 45, evidence = '', username = 'null', timestamp = '2026-12-07 05:54:52' },
 }

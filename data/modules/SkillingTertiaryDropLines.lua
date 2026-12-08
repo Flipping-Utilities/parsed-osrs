@@ -58,14 +58,12 @@ function p.main(frame)
 	local f2p = yesno(args.f2p or 'no')
 
 	local varla_version
-	if args.varlamoreDropVersion == nil then
-		varla_version = 'Varlamore'
-	elseif not yesno(args.varlamoreDropVersion) then
-		varla_version = nil
+	if args.varlamoreDropVersion ~= nil and yesno(args.varlamoreDropVersion) == false then
+		varla_version = nil -- If varlamoreDropVersion = no then don't set a version
 	else
-		varla_version = args.varlamoreDropVersion
+		varla_version = args.varlamoreDropVersion or 'Varlamore'
 	end
-
+	
 	local f2p_note
 	if f2p then
 		f2p_note = frame:expandTemplate{title='(m)'}

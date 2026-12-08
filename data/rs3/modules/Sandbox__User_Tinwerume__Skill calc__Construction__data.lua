@@ -15,14 +15,10 @@
 --]=]
 local skillData = {}
 local recipe_utils = require("Module:Sandbox/User:Tinwerume/Skill calc/recipe_utils")
-local recipe_chains = recipe_utils.recipe_chains
-local single_recipes = recipe_utils.single_recipes
-local format_for_calculator = recipe_utils.format_for_calculator
-local concat = recipe_utils.concat
 
 local function supplies_methods()
     return {
-        {   
+        {
             name        = "Plank & Nail",
             multi       = {"Plank", "Iron nails"},
             level       = 1,
@@ -85,10 +81,10 @@ end
 -- There's a furniture bucket: https://runescape.wiki/w/Bucket:Furniture.
 -- We can't reasonably use it for this because it includes lots of one-off
 -- furniture (holiday items, marketplace bundles, etc).
--- We could probably also strip this whole list down to furniture that 
+-- We could probably also strip this whole list down to furniture that
 -- doesn't require a recipe and has only tradeable materials.
 local function furniture_methods()
-    return single_recipes("Construction", {
+    return recipe_utils.single_recipes("Construction", {
         "Adamant armour stand",
         "Altar of war (furniture)",
         "Amulet of glory (furniture)",
@@ -685,7 +681,7 @@ local function fort_forinthry_methods()
             table.insert(chains, { name = name, recipes = { building.page .. "#" .. name .. "_" .. tier } })
         end
     end
-    return recipe_chains("Construction", chains)
+    return recipe_utils.recipe_chains("Construction", chains)
 end
 
 local function fort_forinthry_processing_methods()
@@ -707,7 +703,7 @@ local function fort_forinthry_processing_methods()
         table.insert(frames_from_logs, { name = wood.frame .. " (from logs)", recipes = { wood.frame, wood.refined, wood.plank } })
     end
 
-    return recipe_chains("Construction", concat(
+    return recipe_utils.recipe_chains("Construction", recipe_utils.concat(
         planks,
         refined_planks,
         frames_from_refined,
@@ -765,11 +761,11 @@ return function(trainMethod)
     if trainMethod == "Supplies" then
         return supplies_methods()
     elseif trainMethod == "Furniture" then
-        return format_for_calculator(furniture_methods())
+        return recipe_utils.format_for_calculator(furniture_methods())
     elseif trainMethod == "Fort Forinthry" then
-        return format_for_calculator(fort_forinthry_methods())
+        return recipe_utils.format_for_calculator(fort_forinthry_methods())
     elseif trainMethod == "Fort Forinthry - Processing" then
-        return format_for_calculator(fort_forinthry_processing_methods())
+        return recipe_utils.format_for_calculator(fort_forinthry_processing_methods())
     elseif trainMethod == "Construction Contracts" then
         return construction_contracts_methods()
     end

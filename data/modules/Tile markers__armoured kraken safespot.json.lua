@@ -1,20 +1,6 @@
 [
 	{
 		"regionId": 8505,
-		"regionX": 54,
-		"regionY": 32,
-		"z": 0,
-		"color": "#FFFFFF00"
-	},
-	{
-		"regionId": 8505,
-		"regionX": 52,
-		"regionY": 32,
-		"z": 0,
-		"color": "#FFFF0000"
-	},
-	{
-		"regionId": 8505,
 		"regionX": 49,
 		"regionY": 35,
 		"z": 0,
@@ -29,49 +15,171 @@
 	},
 	{
 		"regionId": 8505,
-		"regionX": 59,
-		"regionY": 32,
+		"regionX": 53,
+		"regionY": 33,
 		"z": 0,
-		"color": "#FFFFFF00"
+		"color": "#FF06FF19"
 	},
 	{
 		"regionId": 8505,
-		"regionX": 60,
+		"regionX": 52,
+		"regionY": 31,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 53,
+		"regionY": 30,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 52,
 		"regionY": 32,
 		"z": 0,
-		"color": "#FFFFFF00",
-		"label": "back tile 50/50 between these two"
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 49,
+		"regionY": 32,
+		"z": 0,
+		"color": "#FFFF0000"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 54,
+		"regionY": 34,
+		"z": 0,
+		"color": "#FF06FF19"
 	},
 	{
 		"regionId": 8505,
 		"regionX": 55,
-		"regionY": 32,
+		"regionY": 34,
 		"z": 0,
-		"color": "#FFFFFF00",
-		"label": "front tile 50/50 between these 2"
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 56,
+		"regionY": 34,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 57,
+		"regionY": 34,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 58,
+		"regionY": 34,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 59,
+		"regionY": 34,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 59,
+		"regionY": 29,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 58,
+		"regionY": 29,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 56,
+		"regionY": 29,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 55,
+		"regionY": 29,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 54,
+		"regionY": 29,
+		"z": 0,
+		"color": "#FF06FF19"
 	},
 	{
 		"regionId": 8505,
 		"regionX": 50,
-		"regionY": 29,
+		"regionY": 33,
 		"z": 0,
 		"color": "#FFFFFF00",
-		"label": "click this tile to trap kraken"
+		"label": "SPAM CLICK"
 	},
 	{
 		"regionId": 8505,
-		"regionX": 49,
-		"regionY": 32,
+		"regionX": 60,
+		"regionY": 34,
 		"z": 0,
-		"color": "#FFFF0000",
-		"label": "if kraken goes west immediately on spawn it has a chance to move back into the safe spot"
+		"color": "#FF06FF19"
 	},
 	{
-		"regionId": 8761,
-		"regionX": 0,
+		"regionId": 8505,
+		"regionX": 60,
+		"regionY": 29,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 57,
+		"regionY": 29,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 61,
+		"regionY": 33,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 61,
 		"regionY": 32,
 		"z": 0,
-		"color": "#FFFFFF00",
-		"label": "line up boat here, has to be perfect fit"
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 61,
+		"regionY": 31,
+		"z": 0,
+		"color": "#FF06FF19"
+	},
+	{
+		"regionId": 8505,
+		"regionX": 61,
+		"regionY": 30,
+		"z": 0,
+		"color": "#FF06FF19"
 	}
 ]

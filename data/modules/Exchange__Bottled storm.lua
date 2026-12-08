@@ -7,5 +7,5 @@ return {
 	limit     = 15,
 	members   = true,
 	category  = nil,
-	examine   = "A violently shaking container containing the furious power of the sea."
+	examine   = 'A violently shaking container with the furious power of the sea inside.'
 }

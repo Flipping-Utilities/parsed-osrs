@@ -38,6 +38,7 @@ end
 -- Returns:
 --      sequence of recipes in the same order as names, each with
 --          - name              page name
+--          - product           item name of the product
 --          - icon              file name of the product's image, without the extension
 --          - level             level required in the skill
 --          - xp                experience gained in the skill
@@ -79,6 +80,7 @@ local function extract_data_from_bucket(skill, names)
         local production = mw.text.jsonDecode(row.production_json)
         local recipe = {
             name = row.page_name,
+            product = production.outputs[1].name,
             icon = string.match(production.outputs[1].image or "", "^(.-)%.png"),
             members = production.members == "Yes",
             product_priced = production.outputs[1].cost_method == "gemw",
@@ -148,6 +150,7 @@ end
 --      sequence of recipes in the same order as chains, shaped as in extract_recipe_data,
 --      each for one action of the chain's first recipe, with
 --          - name              page name of the first recipe
+--          - product           item name of the first recipe's product
 --          - icon              icon of the first recipe
 --          - title             entry name
 --          - level             highest level required in the skill
@@ -185,6 +188,7 @@ local function recipe_chains(skill, chains)
         -- Base entry to accumulate over
         local entry = {
             name = final_recipe.name,
+            product = final_recipe.product,
             icon = final_recipe.icon,
             title = chain.name,
             level = 0,
