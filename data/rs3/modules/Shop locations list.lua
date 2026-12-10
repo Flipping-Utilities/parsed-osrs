@@ -927,7 +927,7 @@ function p.getShops(itemName, pageRequest)
         local store = convertStoreLine(idx, itemName, storeLine, itemIsMembers)
         if storeLine['is_historical'] then
             table.insert(shopsHistorical, store)
-        elseif storeLine['Category:New Varrock'] then
+        elseif storeLine['Category:New Varrock'] and storeLine.page_name_sub ~= 'Baraek#Human' then
             table.insert(shopsRestricted, store)
         else
             table.insert(shops, store)

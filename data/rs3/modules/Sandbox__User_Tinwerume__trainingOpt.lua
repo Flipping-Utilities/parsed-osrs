@@ -12,7 +12,8 @@ local DAILY_BUY_WINDOWS = 6
 local VOLUME_SHARE = 0.5
 local MAX_MATERIALS_GP_PER_HOUR = 100000000
 local HIGH_VOLUME_SHARE = 0.15
-local HIGH_VOLUME_HOURS = 2
+local HIGH_VOLUME_HOURS = 0.5
+local HIGH_VOLUME_LEVEL_SHARE = 0.5
 
 ---A production recipe
 ---@class Recipe
@@ -188,7 +189,6 @@ function Herblore:recipe_names()
         "Defence potion",
         "Necromancy potion",
         "Antipoison",
-        "Serum 207",
         "Restore potion",
         "Energy potion",
         "Agility potion",
@@ -272,8 +272,64 @@ function Herblore:recipe_names()
     return {}, banked
 end
 
+---@class Cooking: Skill
+local Cooking = setmetatable({ name = "Cooking" }, Skill)
+
+---@return string[] unbanked
+---@return string[] banked
+function Cooking:recipe_names()
+    local banked = {
+        "Shrimps",
+        "Anchovies",
+        "Sardine",
+        "Herring",
+        "Mackerel",
+        "Trout",
+        "Cod",
+        "Pike",
+        "Salmon",
+        "Tuna",
+        "Cooked karambwan",
+        "Rainbow fish",
+        "Cave eel",
+        "Lobster",
+        "Bass",
+        "Swordfish",
+        "Desert sole",
+        "Claret crab",
+        "Catfish",
+        "Monkfish",
+        "Ghostly sole",
+        "Hogfish",
+        "Beltfish",
+        "Green blubber jellyfish",
+        "Shark",
+        "Sea turtle",
+        "Great white shark",
+        "Giant crayfish",
+        "Cavefish",
+        "Manta ray",
+        "Rocktail",
+        "Blue blubber jellyfish",
+        "Sailfish",
+        "Jug of wine",
+    }
+    return {}, banked
+end
+
+---@return Recipe[]
+function Cooking:recipes()
+    local recipes = Skill.recipes(self)
+    for _, recipe in ipairs(recipes) do
+        if recipe.name == "Jug of wine" then
+            recipe.ticks = 2
+        end
+    end
+    return recipes
+end
+
 ---@type table<string, Skill>
-local skills = { Fletching = Fletching, Crafting = Crafting, Herblore = Herblore }
+local skills = { Fletching = Fletching, Crafting = Crafting, Herblore = Herblore, Cooking = Cooking }
 
 ---@class Method
 ---@field name string
@@ -374,9 +430,14 @@ local function capital_filter(method)
 end
 
 ---@param method Method
+---@param level integer
 ---@return boolean
-local function high_volume_filter(method)
-    local actions = HIGH_VOLUME_HOURS * actions_per_hour(method)
+local function high_volume_filter(method, level)
+    local level_xp = experience._xp_at_level(level + 1) - experience._xp_at_level(level)
+    local actions = math.min(
+        HIGH_VOLUME_LEVEL_SHARE * level_xp / method.xp,
+        HIGH_VOLUME_HOURS * actions_per_hour(method)
+    )
     for name, material in pairs(method.materials) do
         if actions * material.count > HIGH_VOLUME_SHARE * (volumes[name] or 0) then
             return false
@@ -392,15 +453,13 @@ end
 local method_filters = { tradeable_filter, buy_limit_filter, capital_filter }
 
 ---@param recipes Recipe[]
----@param high_volume boolean?
 ---@return Method[]
-local function methods_from_recipes(recipes, high_volume)
+local function methods_from_recipes(recipes)
     local methods = {}
     for _, recipe in ipairs(recipes) do
         table.insert(methods, method_from_recipe(recipe))
     end
-    local filters = recipe_utils.concat(method_filters, high_volume and { high_volume_filter } or {})
-    for _, filter in ipairs(filters) do
+    for _, filter in ipairs(method_filters) do
         local kept = {}
         for _, method in ipairs(methods) do
             if filter(method) then
@@ -467,13 +526,28 @@ end
 ---@param start_level integer
 ---@param end_level integer
 ---@param gp_per_hour number
+---@param high_volume boolean
 ---@return Step[]
-local function plan(methods, start_level, end_level, gp_per_hour)
+local function plan(methods, start_level, end_level, gp_per_hour, high_volume)
+    local function candidates_at(level)
+        if not high_volume then
+            return methods
+        end
+        local candidates = {}
+        for _, method in ipairs(methods) do
+            if high_volume_filter(method, level) then
+                table.insert(candidates, method)
+            end
+        end
+        return candidates
+    end
+
     local steps = {}
-    local end_rate = money_rate(methods, end_level, gp_per_hour)
+    local end_rate = money_rate(candidates_at(end_level - 1), end_level, gp_per_hour)
     for level = start_level, end_level - 1 do
-        local current_rate = money_rate(methods, level, gp_per_hour)
-        local method = best_method(methods, level, current_rate, end_rate)
+        local candidates = candidates_at(level)
+        local current_rate = money_rate(candidates, level, gp_per_hour)
+        local method = best_method(candidates, level, current_rate, end_rate)
         local step = steps[#steps]
         if step and step.method == method then
             step.last = level + 1
@@ -521,8 +595,14 @@ end
 local function main(frame)
     local args = get_args(frame)
     local recipes = skills[args.skill]:recipes()
-    local methods = methods_from_recipes(recipes, args.high_volume == "1")
-    local steps = plan(methods, tonumber(args.start), tonumber(args["end"]), tonumber(args.gp_per_hour))
+    local methods = methods_from_recipes(recipes)
+    local steps = plan(
+        methods,
+        tonumber(args.start),
+        tonumber(args["end"]),
+        tonumber(args.gp_per_hour),
+        args.high_volume == "1"
+    )
     return render(steps)
 end
 

@@ -3,7 +3,7 @@ return {
 	item      = "Net trap",
 	icon      = "Net trap (item).png",
     alchable  = true,
-	value     = nil,
+	value     = 32,
 	limit     = nil,
 	members   = true,
 	category  = nil,

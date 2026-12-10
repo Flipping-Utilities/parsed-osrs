@@ -287,6 +287,8 @@ local function makeTable(item_name, args)
     local has_source_removed = false
     local has_source_currently_unavailable = false
 
+    local show_historical = yesno(args.historical, false)
+
     local events = {}
     for i, v in ipairs(bucketdata) do
         local dropJSON = mw.text.jsonDecode(v['drop_json'] or '{}')
@@ -430,7 +432,10 @@ local function makeTable(item_name, args)
         t:addClass('wikitable sortable sticky-header item-drops filterable autosort=4,a')
             :css('text-align', 'center')
 
-        t:addClass('mw-collapsible mw-collapsed')
+        t:addClass('mw-collapsible')
+        if not show_historical then
+            t:addClass('mw-collapsed')
+        end
         t:tag('caption'):wikitext('Show historical/non-permanent sources →'):css('text-wrap', 'nowrap')
         
         t:tag('tr')
@@ -530,9 +535,16 @@ end
 
 local function qty(quantity)
     -- if no quantity is given, return unknown
-    if not quantity or quantity == 'unknown' then
+    if not quantity or quantity == 'Unknown' then
         return 'Unknown'
+    elseif quantity == 'Unknown (noted)' then
+        return 'Unknown' .. _noted
+    elseif quantity == 'Varies' then
+        return 'Varies'
+    elseif quantity == 'Varies (noted)' then
+        return 'Varies' .. _noted
     end
+    mw.log(quantity)
     -- en dashes are the proper dash for number ranges
     -- replace all hyphens and em dashes with en
     -- strip *all* whitespace

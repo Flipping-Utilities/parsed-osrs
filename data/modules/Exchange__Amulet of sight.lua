@@ -3,7 +3,7 @@ return {
 	item      = "Amulet of sight",
 	icon      = "Amulet of sight.png",
     alchable  = true,
-	value     = nil,
+	value     = 1500,
 	limit     = nil,
 	members   = true,
 	category  = nil,

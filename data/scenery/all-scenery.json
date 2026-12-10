@@ -23089,6 +23089,21 @@
     "examine": "Filled to the brim with knowledge."
   },
   {
+    "id": 54772,
+    "ids": [
+      54772
+    ],
+    "name": "Bookshelf",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Moonrise Brewery and Winery",
+    "options": [
+      "Search"
+    ],
+    "examine": "Filled to the brim with knowledge."
+  },
+  {
     "id": 54728,
     "ids": [
       54728
@@ -29540,6 +29555,21 @@
       "Investigate"
     ],
     "examine": "A dried up bush, void of life. Mostly."
+  },
+  {
+    "id": 51358,
+    "ids": [
+      51358
+    ],
+    "name": "Bush",
+    "aliases": [],
+    "members": true,
+    "quest": "Perilous Moons",
+    "location": "",
+    "options": [
+      "Rustle"
+    ],
+    "examine": "Its leaves are damp with dew."
   },
   {
     "id": 61646,
@@ -44354,36 +44384,6 @@
     "location": "Prison of Ræun",
     "options": [
       "None"
-    ],
-    "examine": "I no longer have to wonder."
-  },
-  {
-    "id": 63439,
-    "ids": [
-      63439
-    ],
-    "name": "Chest",
-    "aliases": [],
-    "members": true,
-    "quest": "The Graveyard",
-    "location": "The Graveyard",
-    "options": [
-      "Open"
-    ],
-    "examine": "I wonder what's inside?"
-  },
-  {
-    "id": 63480,
-    "ids": [
-      63480
-    ],
-    "name": "Chest",
-    "aliases": [],
-    "members": true,
-    "quest": "The Graveyard",
-    "location": "The Graveyard",
-    "options": [
-      "No"
     ],
     "examine": "I no longer have to wonder."
   },
@@ -92980,6 +92980,36 @@
     "id": 55426,
     "ids": [
       55426
+    ],
+    "name": "Grape storage",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Aldarin",
+    "options": [
+      "None"
+    ],
+    "examine": "Lots of mushy grapes."
+  },
+  {
+    "id": 54999,
+    "ids": [
+      54999
+    ],
+    "name": "Grape storage",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Aldarin",
+    "options": [
+      "None"
+    ],
+    "examine": "Lots of mushy grapes."
+  },
+  {
+    "id": 54998,
+    "ids": [
+      54998
     ],
     "name": "Grape storage",
     "aliases": [],
@@ -152796,6 +152826,34 @@
     "examine": "Rocks that contain nothing interesting, but block the way."
   },
   {
+    "id": 22439,
+    "ids": [
+      22439,
+      22440,
+      22441,
+      22442,
+      22443,
+      22444,
+      22445,
+      22446,
+      22447,
+      22448,
+      22449,
+      22450,
+      22451,
+      22452
+    ],
+    "name": "Rock wall",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Harmony Island",
+    "options": [
+      "None"
+    ],
+    "examine": "A black rock wall with some more recent repairs."
+  },
+  {
     "id": 1185,
     "ids": [
       1185
@@ -189912,6 +189970,21 @@
       "None"
     ],
     "examine": "A table."
+  },
+  {
+    "id": 55035,
+    "ids": [
+      55035
+    ],
+    "name": "Table",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Aldarin and Tlati Rainforest",
+    "options": [
+      "None"
+    ],
+    "examine": "Packed with crunchy nutrition."
   },
   {
     "id": 18014,

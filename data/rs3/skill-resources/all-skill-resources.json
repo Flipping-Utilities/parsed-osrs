@@ -3884,6 +3884,70 @@
     "drops": []
   },
   {
+    "name": "Wilderness Agility Course",
+    "skill": "Agility",
+    "aliases": [
+      "Wilderness agility course",
+      "Wilderness course",
+      "Wildy agility course",
+      "Wilderness agility",
+      "Wild agility course",
+      "Wildy course",
+      "Wildy agility",
+      "Wild agility",
+      "Wilderness agility arena",
+      "Wildernes agility course",
+      "Wilderness agilty course",
+      "Wilderness aility course",
+      "Agility wild",
+      "Agility wilderness",
+      "Wilderniss agility",
+      "Wilderness Agility course",
+      "Agility course wilderness",
+      "Wildnerness agility",
+      "Wildernis agility",
+      "Wildy agi",
+      "Wilderness agility cours",
+      "Wilderness agil",
+      "Wildy agi course",
+      "Wildy agil course",
+      "Wildy agil",
+      "Wilderness agility training",
+      "Wilderness agi"
+    ],
+    "level": 52,
+    "xp": 571.4,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Dark onyx core",
+        "itemId": 53920,
+        "quantity": "1",
+        "rarity": "1/600",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Obelisk shard",
+        "itemId": 53918,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Portable obelisk",
+        "itemId": 53919,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
     "name": "Winch",
     "skill": "Agility",
     "aliases": [
@@ -5911,7 +5975,7 @@
         "name": "Dark onyx core",
         "itemId": 53920,
         "quantity": "1",
-        "rarity": "Very rare",
+        "rarity": "1/600",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -11109,7 +11173,7 @@
         "itemId": 40278,
         "quantity": "1",
         "rarity": "1/3000",
-        "altRarity": "1/1000",
+        "altRarity": "1/2000",
         "rarityNotes": ""
       }
     ]
@@ -12072,6 +12136,46 @@
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (1)",
+        "itemId": 63863,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (2)",
+        "itemId": 63864,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (3)",
+        "itemId": 63865,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (4)",
+        "itemId": 63866,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Forgotten painting piece (5)",
+        "itemId": 63867,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
       }
     ]
   },
@@ -12835,15 +12939,11 @@
     "name": "Fishing spot",
     "skill": "Fishing",
     "aliases": [],
-    "level": null,
+    "level": 76,
     "xp": null,
     "tool": "",
     "time": "",
-    "variants": [
-      {
-        "level": 76
-      }
-    ],
+    "variants": [],
     "drops": [
       {
         "name": "Raw shark",
@@ -13024,6 +13124,99 @@
         "itemId": 42007,
         "quantity": "1",
         "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Tuna",
+        "level": 35
+      },
+      {
+        "name": "Swordfish",
+        "level": 50
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw tuna",
+        "itemId": 359,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Raw swordfish",
+        "itemId": 371,
+        "quantity": "1",
+        "rarity": "Common",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Big swordfish",
+        "itemId": 7991,
+        "quantity": "1",
+        "rarity": "Very rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden tuna eggs",
+        "itemId": 34697,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden swordfish eggs",
+        "itemId": 34699,
+        "quantity": "1",
+        "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 62,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "xp": 120
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw monkfish",
+        "itemId": 7944,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Golden monkfish eggs",
+        "itemId": 34703,
+        "quantity": "1",
+        "rarity": "Rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -13449,6 +13642,86 @@
         "itemId": 42007,
         "quantity": "1",
         "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Icy Shark fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 76,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Frozen shark",
+        "itemId": null,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Icy Shrimp fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 1,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Frozen shrimp",
+        "itemId": 64837,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Icy Swordfish fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 50,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Frozen swordfish",
+        "itemId": 64839,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Icy Trout fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 20,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Frozen trout",
+        "itemId": 56165,
+        "quantity": "1",
+        "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -16010,7 +16283,7 @@
         "name": "Sealed clue scroll (elite)",
         "itemId": 42009,
         "quantity": "1",
-        "rarity": "Unknown",
+        "rarity": "Very rare",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -16322,6 +16595,38 @@
         "itemId": 888,
         "quantity": "1",
         "rarity": "4/100",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Pile of snow (Christmas Village)",
+    "skill": "Fletching",
+    "aliases": [
+      "Pile of snow",
+      "Snow pile",
+      "Snowball fletching"
+    ],
+    "level": 1,
+    "xp": 5,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Christmas spirit",
+        "itemId": null,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Snowball",
+        "itemId": 10501,
+        "quantity": "1",
+        "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -18247,7 +18552,7 @@
         "name": "Dark onyx core",
         "itemId": 53920,
         "quantity": "1",
-        "rarity": "Very rare",
+        "rarity": "1/9000",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -42724,20 +43029,6 @@
   {
     "name": "Chest",
     "skill": "Thieving",
-    "aliases": [
-      "Blood rune chest",
-      "Chest (Chaos Druid Tower)"
-    ],
-    "level": 59,
-    "xp": 620.4,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
     "aliases": [],
     "level": 1,
     "xp": 0,
@@ -42811,23 +43102,6 @@
         "xp": 2660
       }
     ],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "(Chest) Chaos Druid Tower (Herbs, Seeds)",
-      "Chest (Chaos Druid Tower) (Herbs, Seeds)",
-      "Chaos Druid Tower Chests",
-      "Chaos druid chest",
-      "Chaos druid tower chest"
-    ],
-    "level": 75,
-    "xp": 1282.2,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
     "drops": []
   },
   {
@@ -62262,7 +62536,7 @@
         "name": "Dark onyx core",
         "itemId": 53920,
         "quantity": "1",
-        "rarity": "Very rare",
+        "rarity": "1/600",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -63935,7 +64209,7 @@
       {
         "name": "Christmas spirit",
         "itemId": null,
-        "quantity": "2",
+        "quantity": "4",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -63943,6 +64217,42 @@
       {
         "name": "Fir logs",
         "itemId": 57922,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Branch (Cold Front)",
+        "itemId": null,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fir",
+    "skill": "Woodcutting",
+    "aliases": [],
+    "level": 30,
+    "xp": 5,
+    "tool": "Hatchet",
+    "time": "–",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Christmas spirit",
+        "itemId": null,
+        "quantity": "5",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Hearty fir logs",
+        "itemId": 64843,
         "quantity": "1",
         "rarity": "Always",
         "altRarity": "",

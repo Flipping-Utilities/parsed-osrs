@@ -133,7 +133,7 @@ local ASH_TIER = tierMap({
 	{ "infernal ashes", "tortured ashes", "searing ashes" },
 })
 
--- Spring cleaner upgrades. Tier 2+ can be worn in the pocket slot (the calculator assumes backpack).
+-- Spring cleaner upgrades, lowest first.
 local SPRING_PAGES = {
 	"Spring cleaner",
 	"Spring cleaner 2000",
@@ -342,19 +342,19 @@ local function anyLoose(drops)
 	return false
 end
 
--- Builds the context object handed to every cleaner function. The form asks
--- only for the monster, so cleaners do not depend on the player's setup.
---   ctx.find(cats, filter) drops in any of `cats` (passing optional filter(entry));
---                          returns a fresh list of { e = entry } per call
---   ctx.result(r)          fills in r.effective / r.reason (see below) and returns r
---   ctx.tiered(r, pages)   like ctx.result, for cleaners with tiers (each drop
---                          needs d.tier); shows the lowest tier that is worth it
 -- Reader-facing text conventions:
 --   Effect (mode): sentence fragment, no closing period; extra detail in (...).
 --   Remarks (reason): full sentence with a closing period.
 --   Lists without an Oxford comma; skills linked; "experience" spelled out.
 local SAVES_NO_SPACE = "The cleaner can hold only one item type this monster drops, so it saves no backpack space."
 
+-- Builds the context object handed to every cleaner function.
+--   ctx.find(cats, filter) drops in any of `cats` (passing optional filter(entry));
+--                          returns a fresh list of { e = entry } per call, so a
+--                          cleaner can set fields on its drops without affecting others
+--   ctx.result(r)          fills in r.effective / r.reason (see below) and returns r
+--   ctx.tiered(r, pages)   like ctx.result, for cleaners with tiers (each drop
+--                          needs d.tier); shows the lowest tier that is worth it
 local function makeContext(byCat)
 	local ctx = {}
 
@@ -385,7 +385,7 @@ local function makeContext(byCat)
 	--             "Not effective" row (whose text and link stay the base name)
 	--   mode      short description of what it does
 	--   slot      'toolbelt', 'pocket' or 'backpack'
-	--   drops     list of { e = entry, note = optional string }
+	--   drops     list of { e = entry }
 	--   minKinds  distinct items needed to be worth it; defaults to 2 for
 	--             backpack items (must save a slot), otherwise 1
 	--   splitNoted count noted and un-noted forms of an item as two kinds
@@ -457,7 +457,7 @@ end
 --    via ctx.result{...} (or ctx.tiered(...) for cleaners with tiers).
 ---------------------------------------------------------------------------
 
--- Pocket item; must be worn. Tier decides which bones it can port; never noted bones.
+-- Works only while worn, so it sits in the pocket slot. Never takes noted bones.
 local function underworldGrimoire(ctx)
 	local drops = ctx.find({ "bones" }, function(e)
 		return not e.noted and GRIMOIRE_TIER[e.norm] ~= nil
@@ -473,7 +473,7 @@ local function underworldGrimoire(ctx)
 	}, GRIMOIRE_PAGES)
 end
 
--- Also stores noted herbs.
+-- Stores noted herbs too, so no noted filter.
 local function herbBag(ctx)
 	return ctx.result({
 		name = "Herb bag",
@@ -484,9 +484,10 @@ local function herbBag(ctx)
 	})
 end
 
--- Tool belt-able cleaners, shown in the tool belt slot. Those that give experience
--- would be worth a backpack slot even for a single item type (minKinds = 1).
--- Never takes noted herbs, and only herbs the player has the level to clean.
+-- The tool belt cleaners (Herbicide, Seedicide, Bonecrusher, Charming imp) give
+-- experience, so they are worth having even for a single item type (minKinds = 1).
+-- Herbicide never takes noted herbs. It also skips herbs above the player's
+-- Herblore level; the form does not ask for levels, so the Effect text says this.
 local function herbicide(ctx)
 	local r = {
 		name = "Herbicide",
@@ -503,19 +504,24 @@ local function herbicide(ctx)
 	return ctx.result(r)
 end
 
--- Seeds are never noted (they stack instead). Every selected seed is destroyed,
--- but experience is only given for seeds the player has the level to farm.
+-- Seeds are never noted (they stack instead), so no noted filter. Seedicide
+-- destroys every selected seed but gives experience only for seeds the player
+-- has the level to farm. The Effect text carries a footnote saying so.
 local function seedicide(ctx)
 	return ctx.result({
 		name = "Seedicide",
-		mode = "Destroys [[seeds]] for [[Farming]] experience (only for seeds you have the level to plant)",
+		mode = "Destroys [[seeds]] for [[Farming]] experience",
+		modeNote = {
+			name = "seed-level",
+			text = "Gives experience only for seeds you have the level to plant.",
+		},
 		slot = "toolbelt",
 		minKinds = 1,
 		drops = ctx.find({ "seed" }),
 	})
 end
 
--- Like the boxes, does not collect on pickup; seeds have to be stored manually.
+-- Does not collect on pickup (seeds are stored by hand), but still listed.
 local function seedBag(ctx)
 	return ctx.result({
 		name = "Seed bag",
@@ -545,7 +551,7 @@ end
 local function charmingImp(ctx)
 	return ctx.result({
 		name = "Charming imp",
-		mode = "Picks up charms or destroys them for [[Summoning]] experience",
+		mode = "Picks up [[charms]] or destroys them for [[Summoning]] experience",
 		slot = "toolbelt",
 		minKinds = 1,
 		drops = ctx.find({ "charm" }),
@@ -590,9 +596,8 @@ local function attunedEctoplasmator(ctx)
 	})
 end
 
--- One row for gem storage, showing the cheapest item that is worth it.
--- Tier 1 = Gem bag; tier 2 = Gem bag (upgraded)
--- The Artificer's measure holds the same gems as the upgraded bag.
+-- One row for all gem storage. The Artificer's measure holds the same gems as
+-- the upgraded bag, so it is not a separate tier.
 local GEM_PAGES = { "Gem bag", "Gem bag (upgraded)" }
 local GEM_TIER = tierMap({
 	{ "uncut sapphire", "uncut emerald", "uncut ruby", "uncut diamond" },
@@ -608,8 +613,8 @@ local function gemStorage(ctx)
 	return ctx.tiered({
 		name = "Gem bag",
 		mode = "Stores [[uncut gem]]s",
-		-- Noted and un-noted uncut gems take two slots, so storing both saves one
 		slot = "backpack",
+		-- A gem's noted and un-noted forms take a slot each, so they count as two kinds
 		splitNoted = true,
 		unstackable = true,
 		drops = drops,
@@ -628,19 +633,22 @@ end
 
 -- Boxes do not collect on pickup; logs/ores have to be stored manually.
 -- Wood spirits fit in any wood box only once the Grove in Fort Forinthry is built
--- (Grove tier 1). The calculator assumes it is built; each spirit drop is marked
--- (d.grove) so the Items list can footnote it.
+-- (Grove tier 1). The calculator assumes it is built; the Effect text, which
+-- ends with "wood spirits", carries a footnote saying so.
 local function woodBox(ctx)
 	local drops = ctx.find({ "logs" }, function(e)
 		return woodTier(e.norm) ~= nil
 	end)
 	for _, d in ipairs(drops) do
 		d.tier = woodTier(d.e.norm)
-		d.grove = d.e.norm:find(" wood spirit$") ~= nil
 	end
 	return ctx.tiered({
 		name = "Wood boxes",
 		mode = "Stores [[Logs (type)|logs]] and [[wood spirits]]",
+		modeNote = {
+			name = "grove",
+			text = "Wood boxes can store wood spirits only once the [[Grove]] in [[Fort Forinthry]] is built.",
+		},
 		slot = "backpack",
 		unstackable = true,
 		drops = drops,
@@ -664,7 +672,7 @@ local function oreBox(ctx)
 end
 
 -- Like the boxes, does not collect on pickup. Upgrades only raise capacity, so
--- there is no form option. Noted planks already stack, so they are not counted.
+-- it is untiered. Noted planks already stack, so they are not counted.
 local function plankBox(ctx)
 	return ctx.result({
 		name = "Plank box",
@@ -682,7 +690,7 @@ end
 local function charosClueCarrier(ctx)
 	return ctx.result({
 		name = "Charos' clue carrier",
-		mode = "Stores sealed clue scrolls",
+		mode = "Stores [[sealed clue scroll]]s",
 		slot = "backpack",
 		fullName = true,
 		drops = ctx.find({ "clue" }),
@@ -792,10 +800,11 @@ end
 -- Version name made safe as a <tabber> tab name. "=" and "|" would break the
 -- tabber syntax. The wiki's Tabber script puts the tab name in the URL #hash and
 -- reads it back with mw.Uri, which percent-decodes it and turns "+" into a space,
--- so a tab named "100%+ enrage" (Telos) could never be selected. Full-width
--- lookalikes (U+FF05, U+FF0B) survive that round trip.
+-- so a tab named "100%+ enrage" (Telos) could never be selected. "%" is dropped
+-- ("100+ enrage"); "+" becomes its full-width lookalike (U+FF0B), which survives
+-- that round trip.
 local function tabName(v)
-	return (v:gsub("[=|]", " "):gsub("%%", "％"):gsub("%+", "＋"))
+	return (v:gsub("[=|]", " "):gsub("%%", ""):gsub("%+", "＋"))
 end
 
 -- Bucket rows -> list of drop entries, each with its categories. Done once for
@@ -901,13 +910,10 @@ local function higherTiersRef()
 	)
 end
 
--- Wood spirit drops in the Wood boxes row get a shared named {{Efn}}: the
--- calculator assumes the Grove is built, which wood boxes need to store them.
-local function groveRef()
-	return expandTemplate("Efn", {
-		[1] = "Wood boxes can store wood spirits only once the [[Grove]] in [[Fort Forinthry]] is built.",
-		name = "grove",
-	})
+-- A cleaner's r.modeNote ({ name, text }) becomes a named {{Efn}} after its
+-- Effect text (e.g. the Grove note on Wood boxes, the level note on Seedicide).
+local function modeRef(note)
+	return expandTemplate("Efn", { [1] = note.text, name = note.name })
 end
 
 -- The Effective table, sorted by Cleaner.
@@ -927,23 +933,20 @@ local function renderTable(list, perVersion)
 			if e.version ~= "" and not perVersion then
 				s = s .. " <small>[" .. e.version .. "]</small>"
 			end
+			-- Tag drops that only ever come noted (not when the name already says so)
+			if e.noted and not d.mixed and not e.item:lower():find("noted", 1, true) then
+				s = s .. " <small>(noted)</small>"
+			end
 			if e.viaTable then
 				s = s .. " <small>(sub-table)</small>"
-			end
-			if d.note then
-				s = s .. " <small>(" .. d.note .. ")</small>"
-			end
-			if d.grove then
-				s = s .. groveRef()
-				anyNote = true
 			end
 			table.insert(lines, s)
 		end
 		table.insert(w, "|-")
 		table.insert(w, "|" .. picLinkCells(r.page) .. (r.tierNote and higherTiersRef() or ""))
-		table.insert(w, "| " .. r.mode)
+		table.insert(w, "|" .. r.mode .. (r.modeNote and modeRef(r.modeNote) or ""))
 		table.insert(w, '| style="text-align:left" | ' .. renderItems(lines))
-		anyNote = anyNote or r.tierNote
+		anyNote = anyNote or r.tierNote or r.modeNote
 	end
 	table.insert(w, "|}")
 	if anyNote then
@@ -1039,7 +1042,6 @@ analyse = function(entries, perVersion)
 	local byCat, unmatched = groupDrops(entries)
 	local ctx = makeContext(byCat)
 
-	-- Run every cleaner and sort its result into effective or not effective
 	local effective, useless = {}, {}
 	for _, cleaner in ipairs(CLEANERS) do
 		local r = cleaner(ctx)
@@ -1059,7 +1061,6 @@ analyse = function(entries, perVersion)
 	end)
 	local nEffective = #effective
 
-	-- Render
 	local out = mw.html.create("div")
 	out:tag("p"):wikitext(
 		string.format(
@@ -1085,7 +1086,7 @@ analyse = function(entries, perVersion)
 			table.insert(w, "|-")
 			table.insert(w, "|" .. picLinkCells(r.name, r.topImage))
 			-- No specific reason: short note in N/A styling (table-na is the wiki's {{NA}} class).
-			table.insert(w, r.reason and ("| " .. r.reason) or '| class="table-na" | No matching drops.')
+			table.insert(w, r.reason and ("|" .. r.reason) or '| class="table-na" | No matching drops.')
 		end
 		table.insert(w, "|}")
 		out:wikitext("\n" .. table.concat(w, "\n") .. "\n")

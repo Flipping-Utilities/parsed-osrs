@@ -3476,7 +3476,8 @@
     "aliases": [],
     "type": "",
     "members": false,
-    "region": "Burthorpe"
+    "region": "Burthorpe",
+    "leagueRegion": "Asgarnia"
   },
   {
     "name": "Burthorpe Troll Cave",
@@ -11668,7 +11669,8 @@
       "Kendarin"
     ],
     "type": "",
-    "members": true
+    "members": true,
+    "leagueRegion": "Kandarin"
   },
   {
     "name": "Karamja",
@@ -16171,6 +16173,18 @@
     }
   },
   {
+    "name": "Piscatoris",
+    "aliases": [],
+    "type": "",
+    "members": true,
+    "region": "Kandarin",
+    "leagueRegion": "Kandarin",
+    "position": {
+      "x": 2333,
+      "y": 3576
+    }
+  },
+  {
     "name": "Piscatoris bank",
     "aliases": [],
     "type": "",
@@ -16199,6 +16213,7 @@
     "type": "",
     "members": true,
     "region": "South of Piscatoris Fishing Colony",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 2379,
       "y": 3595
@@ -23258,6 +23273,7 @@
     "type": "",
     "members": false,
     "region": "Asgarnia and Kandarin border",
+    "leagueRegion": "Asgarnia,Kandarin",
     "position": {
       "x": 2832,
       "y": 3495

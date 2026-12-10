@@ -10,6 +10,7 @@ local cleanimg = require('Module:Clean image').clean
 
 local imgarg, iconarg, typearg, maparg, mapdisp, addcategories, typebucketarg, pluralbucketarg
 local namebucketarg, membersarg, locationarg, ownerarg, salespersonarg, shopversionparg, bucketarg, leaguesArg
+local iddisp, idbucket, cachelink
 
 --[=[
 	Shop types are the name of the minimap icon they are labeled with, as listed on [[Icon]];
@@ -30,7 +31,7 @@ local types = {
 	candle = { name = 'Candle shop' },
 	chainmail = { name = 'Chainmail shop' },
 	clothes = { name = 'Clothes shop' },
-	construction = { name = 'Construction shop' }, -- unofficial type
+	construction = { name = 'Construction shop', icon = 'Construction tutor map icon' }, -- unofficial type
 	cookery = { name = 'Cookery shop' },
 	crafting = { name = 'Crafting shop' },
 	divination = { name = 'Divination shop', icon = 'Divination tutor map icon' },
@@ -107,7 +108,13 @@ function p.main(frame)
 		{ name = 'map', func = { name = maparg, params = { 'map', 'intmap' }, flag = { 'd', 'd' } } },
 		{ name = 'mapdisp', func = { name = mapdisp, params = { 'map', 'intmap' }, flag = { 'd', 'd' } }, dupes = true },
 		{ name = 'shopversion', func = { name = shopversionparg, params = { 'shopversion', 'version' }, flag = 'd' } },
+		{ name = 'id', func = { name = iddisp, params = { 'id' }, flag = 'p' } },
+		{ name = 'structid', func = { name = iddisp, params = { 'structid' }, flag = 'p' } },
+		{ name = 'id_bucket', func = { name = idbucket, params = { 'id' }, flag = 'p' }, dupes = true },
+		{ name = 'structid_bucket', func = { name = idbucket, params = { 'structid' }, flag = 'p' }, dupes = true },
+		{ name = 'cachelink', func = { name = cachelink, params = { 'id', 'structid' }, flag = 'p' } },
 		{ name = 'stockconfigname', func = { name = 'has_content', params = { 'stockconfigname' }, flag = 'd' } },
+		{ name = 'structconfigname', func = { name = 'has_content', params = { 'structconfigname' }, flag = 'd' } },
 		{ name = 'bucketarg', func = { name = bucketarg, params = {
 			'name_bucket', 'members', 'pluralbucket', 'locationbucket', 'ownerbucket', 'requirementsbucket', 'leagueRegion_raw',
 			flag = 'd' } } }
@@ -119,6 +126,8 @@ function p.main(frame)
 	ret:cleanParams()
 
 	ret:useBucket('infobox_shop', {
+		id_bucket = 'id',
+		structid_bucket = 'struct_id',
 		members = 'is_members_only',
 		locationbucket = 'location',
 		ownerbucket = 'owner',
@@ -126,11 +135,18 @@ function p.main(frame)
 		typebucket = 'type',
 		leagueRegion_raw = 'league_region',
 	})
+	ret:useBucket('inv_id', {
+		id_bucket = 'id',
+	})
+	ret:useBucket('struct_id', {
+		structid_bucket = 'id',
+	})
 
 	ret:customButtonPlacement(true)
 	ret:addButtonsCaption()
 
 	ret:defineName('Infobox Shop')
+	ret:addClass('plainlinks')
 
 	-- PARAMETER: name
 	ret:addRow {
@@ -222,11 +238,41 @@ function p.main(frame)
 			meta = { addClass = 'advanced-data' },
 		}
 		:pad(20, 'advanced-data')
-
+		
 	if ret:paramDefined('stockconfigname', 'all') then
 		ret:addRow {
 			{ tag = 'th', content = 'Stock config name', colspan = '8' },
 			{ tag = 'argd', content = 'stockconfigname', colspan = '12' },
+			meta = { addClass = 'advanced-data' },
+		}
+	end
+
+	ret:addRow {
+		{ tag = 'th', content = 'Stock ID', colspan = '8' },
+		{ tag = 'argd', content = 'id', colspan = '12' },
+		meta = { addClass = 'advanced-data' },
+	}
+	
+	if ret:paramDefined('structconfigname', 'all') then
+		ret:addRow {
+			{ tag = 'th', content = 'Struct config name', colspan = '8' },
+			{ tag = 'argd', content = 'structconfigname', colspan = '12' },
+			meta = { addClass = 'advanced-data' },
+		}
+	end
+
+	if ret:paramDefined('structid', 'all') then
+		ret:addRow {
+			{ tag = 'th', content = 'Struct ID', colspan = '8' },
+			{ tag = 'argd', content = 'structid', colspan = '12' },
+			meta = { addClass = 'advanced-data' },
+		}
+	end
+
+	if ret:paramDefined('cachelink', 'all') then
+		ret:addRow {
+			{ tag = 'th', content = 'Links', colspan = '8' },
+			{ tag = 'argd', content = 'cachelink', colspan = '12' },
 			meta = { addClass = 'advanced-data' },
 		}
 	end
@@ -444,6 +490,61 @@ function shopversionparg(shop, ver)
 	return nil
 end
 
+function iddisp(id)
+	if not infobox.isDefined(id) then
+		return nil
+	end
+
+	id = mw.text.trim(id)
+	local id_low = id:lower()
+	if id_low == 'no' or id_low == 'none' then
+		return 'None'
+	end
+
+	return string.gsub(id, ',%s*', ', ')
+end
+
+function idbucket(id)
+	if not infobox.isDefined(id) then
+		return nil
+	end
+
+	id = mw.text.trim(id)
+	local id_low = id:lower()
+	if id_low == 'no' or id_low == 'none' then
+		-- Bucket skips "unknown" without inheriting an unnumbered ID.
+		return 'unknown'
+	end
+
+	return string.gsub(id, ',%s*', infobox.splitpoint)
+end
+
+function cachelink(id, structid)
+	local function makeLinks(value, configtype, label)
+		if not infobox.isDefined(value) then
+			return nil
+		end
+
+		local links = {}
+		for config_id in mw.text.gsplit(value, ',') do
+			config_id = mw.text.trim(config_id)
+			if config_id:match('^%d+$') then
+				table.insert(links, string.format(
+					'[https://chisel.weirdgloop.org/structs_rs3/index.html?type=%s&id=%s %s]',
+					configtype, config_id, label
+				))
+			end
+		end
+
+		if #links > 0 then
+			return table.concat(links, ', ')
+		end
+		return nil
+	end
+
+	return makeLinks(id, 'invs', 'Inventories') or makeLinks(structid, 'structs', 'Structs')
+end
+
 function addcategories(args, catargs)
 	local ret = { 'Shops' }
 
@@ -462,6 +563,8 @@ function addcategories(args, catargs)
 			type = 'Needs shop type',
 			map = 'Needs map',
 			leagueRegion = 'Needs League region',
+			id = 'Needs shop ID',
+			stockconfigname = 'Needs shop config name',
 		},
 	}
 

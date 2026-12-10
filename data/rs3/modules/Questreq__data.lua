@@ -196,6 +196,7 @@ local quests = {
 	["Hero's Welcome"] = {"Lunar Diplomacy", "Misc:Access to the [[Ancient Cavern]] from [[Barbarian Training]]"},
 	["Follows:Hero's Welcome"] = {"One of a Kind", "Ritual of the Mahjarrat"},
 	["Heroes' Quest"] = {"Shield of Arrav", "Dragon Slayer"},
+	["Holiday Chicanery"] = {},
 	["Holly"] = {},
 	["Holy Grail"] = {"Merlin's Crystal"},
 	["Hopespear's Will (miniquest)"] = {"Land of the Goblins", "A Fairy Tale I - Growing Pains", "Partial:A Fairy Tale II - Cure a Queen", "Partial:Desert Treasure"},

@@ -53,6 +53,7 @@ local pets = {
 		['Canifis Rooftop'] = { base = 36842, level = 40, link = 'Canifis Rooftop Course'},
 		['Falador Rooftop'] = { base = 26806, level = 50, link = 'Falador Rooftop Course'},
 		['Seers\' Village Rooftop'] = { base = 35205, level = 60, link = 'Seers\' Village Rooftop Course'},
+		['Prison of Ræun'] = { base = 7650, level = 65, link = 'Prison of Ræun'},
 		['Pollnivneach Rooftop'] = { base = 33422, level = 70, link = 'Pollnivneach Rooftop Course'},
 		['Rellekka Rooftop'] = { base = 31063, level = 80, link = 'Rellekka Rooftop Course'},
 		['Ardougne Rooftop'] = { base = 34440, level = 90, link = 'Ardougne Rooftop Course'},

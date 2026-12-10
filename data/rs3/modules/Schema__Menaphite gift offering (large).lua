@@ -20,7 +20,7 @@ return {
 			["placeholder"] = "# gold charms",
 			["info"] = "The amount of gold charms you earned",
 			["required"] = true,
-			["quantity"] = "36–84",
+			["quantity"] = "36-84",
 			["page"] = "Gold charm",
 			["estimatedRarity"] = "Common"
 		},
@@ -32,7 +32,7 @@ return {
 			["placeholder"] = "# green charms",
 			["info"] = "The amount of green charms you earned",
 			["required"] = true,
-			["quantity"] = "18–42",
+			["quantity"] = "18-42",
 			["page"] = "Green charm",
 			["estimatedRarity"] = "Common"
 		},
@@ -68,7 +68,7 @@ return {
 			["placeholder"] = "# buckets of sand",
 			["info"] = "The amount of buckets of sand you earned",
 			["required"] = true,
-			["quantity"] = "10–16",
+			["quantity"] = "10-16",
 			["page"] = "Bucket of sand",
 			["noted"] = true,
 			["estimatedRarity"] = "Common"
@@ -81,7 +81,7 @@ return {
 			["placeholder"] = "# cactus spines",
 			["info"] = "The amount of cactus spines you earned",
 			["required"] = true,
-			["quantity"] = "10–16",
+			["quantity"] = "10-16",
 			["page"] = "Cactus spine",
 			["noted"] = true,
 			["estimatedRarity"] = "Common"
@@ -94,7 +94,7 @@ return {
 			["placeholder"] = "# papaya tree seeds",
 			["info"] = "The amount of papaya tree seeds you earned",
 			["required"] = true,
-			["quantity"] = "2–6",
+			["quantity"] = "2-6",
 			["page"] = "Papaya tree seed",
 			["estimatedRarity"] = "Very rare"
 		},
@@ -214,7 +214,7 @@ return {
 			["placeholder"] = "# coconuts",
 			["info"] = "The amount of coconuts you earned",
 			["required"] = true,
-			["quantity"] = "10–16",
+			["quantity"] = "10-16",
 			["page"] = "Coconut",
 			["noted"] = true,
 			["estimatedRarity"] = "Common"
@@ -227,7 +227,7 @@ return {
 			["placeholder"] = "# slayer vip tickets",
 			["info"] = "The amount of slayer vip tickets you earned",
 			["required"] = true,
-			["quantity"] = "2–4",
+			["quantity"] = "2-4",
 			["page"] = "Slayer VIP ticket",
 			["estimatedRarity"] = "Common"
 		},
@@ -239,7 +239,7 @@ return {
 			["placeholder"] = "# chimes",
 			["info"] = "The amount of chimes you earned",
 			["required"] = true,
-			["quantity"] = "200–400",
+			["quantity"] = "200-400",
 			["page"] = "Chimes",
 			["estimatedRarity"] = "Common"
 		},

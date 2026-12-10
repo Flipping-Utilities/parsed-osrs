@@ -48,9 +48,9 @@ end
 
 local function members_icon(is_members)
 	if is_members then
-		return "[[File:P2P icon.png|21px|link=Members]]"
+		return "[[File:P2P icon.png|21px|link=Members|Members]]"
 	end
-	return "[[File:F2P icon.png|21px|link=Free-to-play]]"
+	return "[[File:F2P icon.png|21px|link=Free-to-play|Free-to-play]]"
 end
 
 local function extractBucketRecord(achievement, record)

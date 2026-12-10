@@ -21,12 +21,18 @@ end
 --
 local function splitString( range )
     local t = {}
-    for str in string.gmatch( range, "([^-]+)" ) do
-           table.insert( t, str )
+    local s = mw.ustring.gsub( tostring( range ), '[–—]', '-' )
+    for part in string.gmatch( s, '([^-]+)' ) do
+        local n = tonumber( ( part:gsub( ',', '' ) ) )
+        if n then
+            table.insert( t, n )
+        end
+    end
+    if #t == 0 then
+        t = { 1 } -- avoids divide-by-zero error on junk like "N/A"
     end
     return t
 end
-
 --
 -- Calculate the median
 --

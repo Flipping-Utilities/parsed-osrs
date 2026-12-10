@@ -3,7 +3,7 @@ return {
 	item      = "Painted shortbow",
 	icon      = "Painted shortbow.png",
     alchable  = true,
-	value     = nil,
+	value     = 30,
 	limit     = nil,
 	members   = false,
 	category  = nil,

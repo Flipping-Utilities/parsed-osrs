@@ -1,1 +1,2 @@
-return {}
+return {	{ total = 16, goldCharm = 51, greenCharm = 0, crimsonCharm = 8, blueCharm = 3, bucketOfSand = 0, cactusSpine = 10, papayaTreeSeed = 0, potatoCactus = 0, chocolateBar = 0, cupOfTea = 2, sapphireRing = 0, sapphireNecklace = 0, rubyRing = 2, rubyNecklace = 0, diamondRing = 0, diamondNecklace = 1, coconut = 0, slayerTicket = 4, chimes = 0, ugthankiKebab = 0, kebab = 0, spring = 0, potOfCream = 0, uncutOnyx = 0, onyxNecklace = 0, onyxRing = 0, uncutOnyxNoted = 0, taijitu = 0, goatHornDust = 1, magicStone = 0, papayaSapling = 0, palmSapling = 5, magicSapling = 0, goldLeaf = 0, evidence = '', username = 'null', timestamp = '2026-12-09 17:45:52' },
+}

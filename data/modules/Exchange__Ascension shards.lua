@@ -3,7 +3,7 @@ return {
 	item      = "Ascension shards",
 	icon      = "Ascension shards.png",
     alchable  = true,
-	value     = nil,
+	value     = 1000,
 	limit     = 30000,
 	members   = true,
 	category  = nil,

@@ -3,7 +3,7 @@ return {
 	item      = "Brown feather",
 	icon      = "Brown feather.png",
     alchable  = true,
-	value     = nil,
+	value     = 15,
 	limit     = nil,
 	members   = true,
 	category  = nil,

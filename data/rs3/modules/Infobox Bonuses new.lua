@@ -212,7 +212,8 @@ local types = {
 	['two handed crossbow'] = '2h crossbow',
 	['throwing knife'] = 'Throwing knife',
 	['throwing axe'] = 'Throwing axe',
-	['death guard'] = 'Death guard'
+	['death guard'] = 'Death guard',
+	battleaxe = 'Battleaxe',
 }
 
 local type_cats = {
@@ -242,6 +243,7 @@ local type_cats = {
 	['2h crossbow'] = { '[[Two-handed crossbows|2h crossbow]]', 'Two-handed crossbows' },
 	['throwing knife'] = { '[[Throwing knives|Throwing knife]]', 'Throwing knives' },
 	['throwing axe'] = { '[[Throwing axes|Throwing axe]]', 'Throwing axes' },
+	battleaxe = '[[Battleaxes|Battleaxe]]', 'Battleaxes',
 }
 
 local reduction_types = { -- accepts type or class

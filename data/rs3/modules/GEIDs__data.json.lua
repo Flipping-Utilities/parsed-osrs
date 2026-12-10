@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1796626785,
-	"%LAST_UPDATE_F%": "07 December 2026 06:59:45 (UTC)",
+	"%LAST_UPDATE%": 1796788099,
+	"%LAST_UPDATE_F%": "09 December 2026 03:48:19 (UTC)",
 	"'Ancient gizmos' blueprint": 50109,
 	"'Ancient tools' blueprint": 50112,
 	"'Diamond' title scroll": 52959,
@@ -7139,6 +7139,7 @@
 	"Whip vine": 21369,
 	"Whisky": 2017,
 	"White 2h sword": 6609,
+	"White Santa hat": 64849,
 	"White apron": 1005,
 	"White battleaxe": 6589,
 	"White bead": 1476,

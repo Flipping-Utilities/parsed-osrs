@@ -190,7 +190,13 @@ end
 
 -- quantity -> html quantity
 local function qty_format_html(parsed)
-    if parsed.special then return parsed.special end
+    if parsed.special then
+        if parsed.noted then
+            return parsed.special .. _noted
+        else
+            return parsed.special
+        end
+    end
     local parts = {}
     for _, v in ipairs(parsed.values) do
         local s = v.max and (commas(v.min) .. '–' .. commas(v.max)) or commas(v.min)
@@ -207,7 +213,13 @@ end
 
 -- quantity -> bucket quantity (basically just no commas and a nice (noted) string)
 local function qty_bucket(parsed)
-    if parsed.special then return parsed.special end
+    if parsed.special then
+        if parsed.noted then
+            return parsed.special .. ' (noted)'
+        else
+            return parsed.special
+        end
+    end
     local parts = {}
     for _, v in ipairs(parsed.values) do
         local s = v.max and (v.min .. '–' .. v.max) or tostring(v.min)
@@ -637,7 +649,9 @@ function p.main(frame)
     local quantity = mw.ustring.lower(params.default_to(args.quantity, 'Unknown'))
     local qty_parsed = isNothing and { special = 'N/A' }
         or quantity == 'varies' and { special = 'Varies' }
+        or quantity == 'varies (noted)' and { special = 'Varies', noted = true }
         or quantity == 'unknown' and { special = 'Unknown' }
+        or quantity == 'unknown (noted)' and { special = 'Unknown', noted = true }
         or qty_parse(quantity)
     local qty_low, qty_high = qty_range(qty_parsed)
 

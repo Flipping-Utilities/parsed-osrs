@@ -13,4 +13,5 @@ return {
 	{ total = 34, blood = 57, chaos = 25, ess = 142, coins = 9975, staff = 2, enchant5 = 0, enchant6 = 0, evidence = '', username = 'Oshtur', timestamp = '2026-09-22 23:39:31' },
 	{ total = 153, blood = 302, chaos = 201, ess = 522, coins = 37000, staff = 14, enchant5 = 0, enchant6 = 1, evidence = '', username = 'null', timestamp = '2026-10-05 09:44:36' },
 	{ total = 121, blood = 188, chaos = 94, ess = 462, coins = 29442, staff = 10, enchant5 = 1, enchant6 = 2, evidence = 'Fresh tracker, empty coin pouch', username = 'Faae', timestamp = '2026-10-27 09:59:13' },
+	{ total = 130, blood = 297, chaos = 116, ess = 200, coins = 35925, staff = 10, enchant5 = 1, enchant6 = 1, evidence = 'https://cdn.discordapp.com/attachments/1138439661044387930/1579864425907753152/image.png?ex=6b1962e7&is=6b181167&hm=6bd0be7be213a9815c159e938b6c53f65839bf7c953ed19071a137d83bdf2b49&', username = 'Windspinks', timestamp = '2026-12-08 14:17:24' },
 }
