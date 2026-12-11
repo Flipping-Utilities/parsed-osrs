@@ -357,7 +357,9 @@
     "members": true,
     "quest": "No",
     "location": "Vatrachos Island",
-    "options": [],
+    "options": [
+      "None"
+    ],
     "examine": "First, you draw a circle."
   },
   {
@@ -14215,6 +14217,21 @@
       "Interact"
     ],
     "examine": "A barrel of supplies."
+  },
+  {
+    "id": 363,
+    "ids": [
+      363
+    ],
+    "name": "Barrel",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "None"
+    ],
+    "examine": "A wooden barrel containing lots of fish."
   },
   {
     "id": 51565,
@@ -36541,6 +36558,21 @@
       "Enter"
     ],
     "examine": "Leads down below."
+  },
+  {
+    "id": 63856,
+    "ids": [
+      63856
+    ],
+    "name": "Cave entrance",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "The Graveyard",
+    "options": [
+      "Enter"
+    ],
+    "examine": "This should lead me underground."
   },
   {
     "id": 2,
@@ -70895,7 +70927,9 @@
     "members": true,
     "quest": "The Graveyard",
     "location": "Prison of Ræun",
-    "options": [],
+    "options": [
+      "None"
+    ],
     "examine": "Seeping through from the ocean above."
   },
   {
@@ -167755,6 +167789,21 @@
     "examine": "The Jolly Boar Inn."
   },
   {
+    "id": 2292,
+    "ids": [
+      2292
+    ],
+    "name": "Sign",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Horvik's Armour Shop., Varrock",
+    "options": [
+      "None"
+    ],
+    "examine": "Horvik's Smithy."
+  },
+  {
     "id": 1049,
     "ids": [
       1049
@@ -167800,15 +167849,30 @@
     "examine": "Ye Olde Blue Moon Inn."
   },
   {
-    "id": 2291,
+    "id": 24019,
     "ids": [
-      2291
+      24019
     ],
-    "name": "Sign (Daryl's Ranging Surplus)",
+    "name": "Sign (Cassie's Shield Shop.)",
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Daryl's Ranging Surplus, Varrock",
+    "location": "Cassie's Shield Shop, Falador",
+    "options": [
+      "None"
+    ],
+    "examine": "Cassie's Shield Shop."
+  },
+  {
+    "id": 42152,
+    "ids": [
+      42152
+    ],
+    "name": "Sign (Daryl's Ranging Surplus)",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Daryl's Ranging Surplus, Shayzien",
     "options": [
       "None"
     ],
@@ -167935,6 +167999,21 @@
     "examine": "The general store."
   },
   {
+    "id": 2291,
+    "ids": [
+      2291
+    ],
+    "name": "Sign (Lowe's Archery Emporium)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Lowe's Archery Emporium, Varrock",
+    "options": [
+      "None"
+    ],
+    "examine": "Ranging equipment for sale here."
+  },
+  {
     "id": 10815,
     "ids": [
       10815
@@ -167963,6 +168042,21 @@
       "None"
     ],
     "examine": "Swords for sale."
+  },
+  {
+    "id": 2295,
+    "ids": [
+      2295
+    ],
+    "name": "Sign (Thessalia's Fine Clothes.)",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Varrock and Shayzien",
+    "options": [
+      "None"
+    ],
+    "examine": "Clothes shop."
   },
   {
     "id": 18003,
