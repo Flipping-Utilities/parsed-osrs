@@ -1,10 +1,10 @@
-import { keyOf, labelOf } from './keys.js';
+import { keyOf, labelOf, recipeLabelFromKey } from './keys.js';
 
 const DATA = './data';
 const view = document.getElementById('view');
 const gameSel = document.getElementById('game');
 const WIKI = { osrs: 'https://oldschool.runescape.wiki/w/', rs3: 'https://runescape.wiki/w/' };
-const ICONS = { osrs: 'https://assets.osrs.cloud/icons/', rs3: 'https://assets.runescape.cloud/icons/' };
+const ASSETS = { osrs: 'https://assets.osrs.cloud', rs3: 'https://assets.runescape.cloud' };
 const GH = 'https://github.com/Flipping-Utilities/parsed-osrs';
 const COLORS = { a: 'var(--add)', c: 'var(--chg)', r: 'var(--del)' };
 
@@ -18,7 +18,7 @@ const getJson = (path) => {
   if (!cache.has(path))
     cache.set(
       path,
-      fetch(`${DATA}/${path}`).then((r) => {
+      fetch(path.startsWith('http') ? path : `${DATA}/${path}`).then((r) => {
         if (!r.ok) throw new Error(`${path}: ${r.status}`);
         return r.json();
       }),
@@ -28,21 +28,129 @@ const getJson = (path) => {
 const gameOf = (id) => id.split('/')[0];
 const dsOf = (id) => id.split('/').slice(1).join('/');
 const shown = (game) => gameSel.value === 'all' || gameSel.value === game;
+const shownGames = () => ['osrs', 'rs3'].filter(shown);
 const wikiPage = (game, title) => `${WIKI[game]}${encodeURIComponent(String(title).replace(/ /g, '_'))}`;
 const entityHref = (game, ds, key) => `#/e/${game}/${ds}/${encodeURIComponent(key)}`;
 
-function thumb(game, ds, record) {
-  const id = record?.id;
-  if (ds !== 'items' || id === undefined || id === null) return '<span class="thumb empty"></span>';
-  return `<span class="thumb"><img loading="lazy" alt="" src="${ICONS[game]}${encodeURIComponent(id)}.png" onerror="this.parentNode.classList.add('empty')"></span>`;
+// ---------- items: names + icons from the cache mapping on assets.osrs.cloud / assets.runescape.cloud ----------
+const items = { osrs: new Map(), rs3: new Map() };
+const mappingLoads = {};
+function loadMappings(games = shownGames()) {
+  return Promise.all(
+    games.map(
+      (g) =>
+        (mappingLoads[g] ??= getJson(`${ASSETS[g]}/mapping`)
+          .then((rows) => {
+            for (const r of rows) items[g].set(r.id, r);
+          })
+          .catch(() => {})), // names fall back to ids
+    ),
+  );
+}
+const itemOf = (game, id) => items[game].get(Number(id));
+const nameFn = (game) => (id) => itemOf(game, id)?.name ?? null;
+const icon = (game, id) => `${ASSETS[game]}/icons/${encodeURIComponent(id)}.png`;
+
+// Display label of an entry: unnamed recipes are named after their outputs.
+function label(game, ds, e) {
+  if (e.record) return labelOf(e.record, ds, nameFn(game));
+  if (ds === 'recipes' && /^[\d+]*\|/.test(e.key)) return recipeLabelFromKey(e.key, nameFn(game));
+  return e.label;
 }
 
-function value(v) {
+// Item id shown by an entry's thumbnail.
+function thumbId(ds, record, key) {
+  const first = (s) => Number(String(s).split(/[|+]/)[0]);
+  if (ds === 'items' || ds === 'sets') return record?.id ?? first(key);
+  if (ds === 'spawns') return record?.id ?? first(key);
+  if (ds === 'recipes') return record?.outputs?.[0]?.id ?? first(key);
+  return null;
+}
+
+function thumb(game, ds, record, key) {
+  const id = thumbId(ds, record, key);
+  const known = items[game].size ? itemOf(game, id) : true;
+  if (id === null || id === undefined || Number.isNaN(id) || !known) return '<span class="thumb empty"></span>';
+  return `<span class="thumb"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${icon(game, id)}" onerror="this.parentNode.classList.add('empty')"></span>`;
+}
+
+// Inline item: icon + name (+ quantity / extra), linking to the item's page.
+function chip(game, id, qty, extra, fallbackName) {
+  if (id === null) {
+    const x = [qty && String(qty) !== '1' ? `×${qty}` : '', extra].filter(Boolean).join(' ');
+    return `<span class="ic">${esc(fallbackName ?? '?')}${x ? ` <span class="q">${esc(x)}</span>` : ''}</span>`;
+  }
+  const it = itemOf(game, id);
+  const name = it?.name ?? fallbackName ?? `#${id}`;
+  const img = it ? `<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${icon(game, id)}" onerror="this.remove()">` : '';
+  const q = qty !== undefined && qty !== null && qty !== '' && String(qty) !== '1' ? ` <span class="q">×${esc(qty)}</span>` : '';
+  const x = extra ? ` <span class="q">${esc(extra)}</span>` : '';
+  return `<a class="ic" href="${entityHref(game, 'items', id)}" title="${esc(name)} (${esc(id)})">${img}${esc(name)}${q}${x}</a>`;
+}
+
+// {itemId} (drops, shop stock) and {id, quantity} (recipe inputs / outputs) are item references.
+function itemRef(o) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  const id = typeof o.itemId === 'number' ? o.itemId : typeof o.id === 'number' && 'quantity' in o ? o.id : null;
+  if (id === null && !('itemId' in o && o.name)) return null;
+  const extra = [o.rarity, o.restockTime !== undefined ? `restock ${o.restockTime}` : null].filter(Boolean).join(' · ');
+  return { id, qty: o.quantity ?? o.baseQuantity, extra, name: o.name };
+}
+const ITEM_ID_LIST = /(^|\.)(toolIds|componentIds|relatedItems|itemIds)$/;
+
+function value(v, game, field = '') {
   if (v === undefined) return '<span class="muted">∅</span>';
   if (v === null) return '<span class="muted">null</span>';
-  if (typeof v === 'object') return `<pre>${esc(JSON.stringify(v, null, 1))}</pre>`;
+  if (Array.isArray(v)) {
+    if (!v.length) return '<span class="muted">[]</span>';
+    if (game && ITEM_ID_LIST.test(field) && v.every((x) => typeof x === 'number'))
+      return `<span class="ics">${v.map((id) => chip(game, id)).join('')}</span>`;
+    const refs = game ? v.map(itemRef) : [];
+    if (game && refs.every(Boolean))
+      return `<span class="ics">${refs.map((r) => chip(game, r.id, r.qty, r.extra, r.name)).join('')}</span>`;
+    if (v.every((x) => x === null || typeof x !== 'object'))
+      return esc(v.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(', '));
+    const row = (x) => `<div class="li">${value(x, game, field)}</div>`;
+    const rest =
+      v.length > 40
+        ? `<details><summary class="muted small">${num(v.length - 40)} more</summary>${v.slice(40).map(row).join('')}</details>`
+        : '';
+    return v.slice(0, 40).map(row).join('') + rest;
+  }
+  if (typeof v === 'object') {
+    const r = game && itemRef(v);
+    if (r) return chip(game, r.id, r.qty, r.extra, r.name);
+    return `<table class="kv">${Object.entries(v)
+      .map(([k, x]) => `<tr><th>${esc(k)}</th><td>${value(x, game, field ? `${field}.${k}` : k)}</td></tr>`)
+      .join('')}</table>`;
+  }
   if (typeof v === 'string' && v.length > 200) return `<pre>${esc(v)}</pre>`;
+  if (typeof v === 'string') return esc(v) || '<span class="muted">""</span>';
   return esc(JSON.stringify(v));
+}
+
+// One-line summary of a record (added / removed entries, browse rows).
+function summary(game, ds, r) {
+  if (ds === 'recipes') {
+    const side = (l) => (l ?? []).map((o) => (o ? chip(game, o.id, o.quantity, null, o.name) : '')).join('');
+    const skills = (r.skills ?? [])
+      .map((s) => `${esc(s.name)} ${esc(s.lvl ?? '')}${s.xp ? ` (${esc(s.xp)} xp)` : ''}`)
+      .join(', ');
+    const tools = (r.toolIds ?? []).length
+      ? ` <span class="muted">· tools</span> ${r.toolIds.map((id) => chip(game, id)).join('')}`
+      : '';
+    const info = [skills, r.facility && esc(r.facility), r.ticks && `${esc(r.ticks)} ticks`, r.members ? 'members' : null]
+      .filter(Boolean)
+      .join(' · ');
+    return `<div class="ics">${side(r.inputs) || '<span class="muted">nothing</span>'} <span class="arrow">→</span> ${side(r.outputs)}</div>
+      <div class="muted small">${info}${tools}</div>`;
+  }
+  if (ds === 'sets') return `<div class="ics">${(r.componentIds ?? []).map((id) => chip(game, id)).join('')}</div>`;
+  if (ds === 'spawns')
+    return `<span class="muted small">×${esc(r.quantity)} · ${esc(r.location ?? '')} (${r.x}, ${r.y}, ${r.plane})</span>`;
+  if (ds === 'shops') return `<span class="muted small">${esc(r.location ?? '')} · ${num((r.inventory ?? []).length)} items</span>`;
+  const sub = r.examine ?? r.location ?? r.date ?? r.description;
+  return sub ? `<span class="muted small">${esc(typeof sub === 'string' ? sub : JSON.stringify(sub))}</span>` : '';
 }
 
 function countChips(c) {
@@ -132,30 +240,86 @@ async function timeline() {
   });
 }
 
+// Word-level diff of two strings (LCS on tokens), so a one-word edit in a long text stands out.
+function wordDiff(a, b) {
+  const A = a.split(/(s+)/);
+  const B = b.split(/(s+)/);
+  if (A.length * B.length > 4e6) return null;
+  let p = 0;
+  while (p < A.length && p < B.length && A[p] === B[p]) p++;
+  let sa = A.length, sb = B.length;
+  while (sa > p && sb > p && A[sa - 1] === B[sb - 1]) { sa--; sb--; }
+  const a2 = A.slice(p, sa), b2 = B.slice(p, sb);
+  const n = a2.length, m = b2.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a2[i] === b2[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const before = [], after = [];
+  let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && a2[i] === b2[j]) { before.push(esc(a2[i])); after.push(esc(b2[j])); i++; j++; }
+    else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { after.push(`<mark>${esc(b2[j])}</mark>`); j++; }
+    else { before.push(`<mark>${esc(a2[i])}</mark>`); i++; }
+  }
+  const head = esc(A.slice(0, p).join('')), tail = esc(A.slice(sa).join(''));
+  return [head + before.join('') + tail, esc(B.slice(0, p).join('')) + after.join('') + esc(B.slice(sb).join(''))];
+}
+const textCell = (html, long) => (long ? `<pre>${html}</pre>` : html);
+
 // ---------- step detail ----------
-function fieldRows(fields) {
+const none = '<span class="muted">—</span>';
+// Edited elements of a list of objects (quest walkthrough sections…): as many removed as added and none of
+// them items, so show them pairwise, key by key, instead of two blocks of whole objects.
+function pairedRows(game, f) {
+  const plain = (x) => x && typeof x === 'object' && !Array.isArray(x) && !itemRef(x);
+  if (!f.added.length || f.added.length !== f.removed.length || ![...f.added, ...f.removed].every(plain)) return null;
+  const rows = [];
+  f.removed.forEach((before, i) => {
+    const after = f.added[i];
+    for (const k of new Set([...Object.keys(before), ...Object.keys(after)]))
+      if (JSON.stringify(before[k]) !== JSON.stringify(after[k]))
+        rows.push(stringRow(game, { path: `${f.path} › ${after.heading ?? after.name ?? after.title ?? i + 1} › ${k}`, before: before[k], after: after[k] }));
+  });
+  return rows.join('');
+}
+
+function fieldRows(game, fields) {
   return fields
     .map((f) =>
+      'added' in f && pairedRows(game, f) ? pairedRows(game, f) :
       'added' in f
-        ? `<tr><th>${esc(f.path)}</th><td class="before">${f.removed.map(value).join('') || '<span class="muted">—</span>'}</td><td class="after">${f.added.map(value).join('') || '<span class="muted">—</span>'}</td></tr>`
-        : `<tr><th>${esc(f.path)}</th><td class="before">${value(f.before)}</td><td class="after">${value(f.after)}</td></tr>`,
+        ? `<tr><th>${esc(f.path)}</th><td class="before">${f.removed.length ? value(f.removed, game, f.path) : none}</td><td class="after">${f.added.length ? value(f.added, game, f.path) : none}</td></tr>`
+        : stringRow(game, f),
     )
     .join('');
 }
 
-function changedEntity(game, ds, e, record) {
-  return `<div class="entity">${thumb(game, ds, record ?? { id: Number(e.key) })}<div class="body">
-    <a href="${entityHref(game, ds, e.key)}">${esc(e.label)}</a><span class="key">${esc(e.key)}</span>
-    <table class="fields"><colgroup><col style="width:22%"><col><col></colgroup>${fieldRows(e.fields)}</table></div></div>`;
+function stringRow(game, f) {
+  const d = typeof f.before === 'string' && typeof f.after === 'string' && f.before && f.after ? wordDiff(f.before, f.after) : null;
+  if (!d) return `<tr><th>${esc(f.path)}</th><td class="before">${value(f.before, game, f.path)}</td><td class="after">${value(f.after, game, f.path)}</td></tr>`;
+  const long = Math.max(f.before.length, f.after.length) > 200;
+  return `<tr><th>${esc(f.path)}</th><td class="before">${textCell(d[0], long)}</td><td class="after">${textCell(d[1], long)}</td></tr>`;
+}
+
+// Composite keys (recipes, spawns, skill resources) say nothing the label doesn't.
+const keyHtml = (ds, key) => (/\|/.test(key) ? '' : `<span class="key">${esc(key)}</span>`);
+
+function entityHead(game, ds, e) {
+  return `<a href="${entityHref(game, ds, e.key)}">${esc(label(game, ds, e))}</a>${keyHtml(ds, e.key)}`;
+}
+
+function changedEntity(game, ds, e) {
+  return `<div class="entity">${thumb(game, ds, null, e.key)}<div class="body">${entityHead(game, ds, e)}
+    <table class="fields"><colgroup><col style="width:22%"><col><col></colgroup>${fieldRows(game, e.fields)}</table></div></div>`;
 }
 
 function recordEntity(game, ds, e) {
-  return `<div class="entity">${thumb(game, ds, e.record)}<div class="body">
-    <a href="${entityHref(game, ds, e.key)}">${esc(e.label)}</a><span class="key">${esc(e.key)}</span>
-    <details><summary class="muted small">record</summary><pre>${esc(JSON.stringify(e.record, null, 1))}</pre></details></div></div>`;
+  return `<div class="entity">${thumb(game, ds, e.record, e.key)}<div class="body">${entityHead(game, ds, e)}
+    <div>${summary(game, ds, e.record)}</div>
+    <details><summary class="muted small">record</summary>${value(e.record, game)}</details></div></div>`;
 }
 
-const matches = (q, e) => !q || e.label.toLowerCase().includes(q) || String(e.key).toLowerCase().includes(q);
+const matches = (q, game, ds, e) =>
+  !q || label(game, ds, e).toLowerCase().includes(q) || String(e.key).toLowerCase().includes(q);
 
 function datasetSection(id, d, q) {
   const game = gameOf(id);
@@ -168,11 +332,11 @@ function datasetSection(id, d, q) {
     .map(([k, n]) => `<span class="chip">${esc(k)} <b class="c">${num(n)}</b></span>`)
     .join('');
   const part = (title, list, render, total, cls) => {
-    const items = list.filter((e) => matches(q, e));
+    const hits = list.filter((e) => matches(q, game, ds, e));
     if (!total) return '';
     const more = total > list.length ? ` <span class="muted small">(first ${num(list.length)} of ${num(total)})</span>` : '';
-    return `<details ${items.length <= 150 ? 'open' : ''}><summary><b class="${cls}">${title} ${num(total)}</b>${more}</summary>
-      ${items.map(render).join('') || '<p class="muted small">No match.</p>'}</details>`;
+    return `<details ${hits.length <= 150 ? 'open' : ''}><summary><b class="${cls}">${title} ${num(total)}</b>${more}</summary>
+      ${hits.map(render).join("") || '<p class="muted small">No match.</p>'}</details>`;
   };
   return `<section class="dataset"><h3>${esc(id)} <span class="chip">${countChips({ a: d.counts.added, c: d.counts.changed, r: d.counts.removed })}</span></h3>
     ${stats ? `<div class="fieldstats"><span class="muted small">fields changed:</span>${stats}</div>` : ''}
@@ -197,7 +361,7 @@ async function stepView(n) {
   const meta = idx.steps.find((s) => s.n === n);
   if (!meta) return (view.innerHTML = '<p>Unknown snapshot.</p>');
   view.innerHTML = `<p class="muted">Loading ${day(meta.date)}…</p>`;
-  const step = await getJson(`steps/${n}.json`);
+  const [step] = await Promise.all([getJson(`steps/${n}.json`), loadMappings()]);
   const prevN = idx.steps.find((s) => s.n === n - 1);
   const nextN = idx.steps.find((s) => s.n === n + 1);
   view.innerHTML = `<div class="navs">
@@ -223,8 +387,8 @@ async function stepView(n) {
         .filter((t) => !query || t.name.toLowerCase().includes(query))
         .map(
           (t) => `<details><summary>${esc(t.name)} ${countChips({ a: t.counts.added, r: t.counts.removed })}</summary>
-          ${t.added.map((r) => `<div class="entity"><b class="a">+</b><div class="body">${value(r)}</div></div>`).join('')}
-          ${t.removed.map((r) => `<div class="entity"><b class="r">−</b><div class="body">${value(r)}</div></div>`).join('')}</details>`,
+          ${t.added.map((r) => `<div class="entity"><b class="a">+</b><div class="body">${value(r, game)}</div></div>`).join('')}
+          ${t.removed.map((r) => `<div class="entity"><b class="r">−</b><div class="body">${value(r, game)}</div></div>`).join('')}</details>`,
         )
         .join('');
       if (rows) parts.push(`<section class="dataset"><h3>${game} templates <span class="chip">${num(list.length)}</span></h3>${rows}</section>`);
@@ -289,11 +453,11 @@ async function browse(game, ds) {
   view.innerHTML = `<div class="browse"><nav class="dslist">${list}</nav><div>
     <div class="toolbar"><input type="search" id="q" placeholder="Search ${esc(ds)} by name, alias or id" autofocus><span id="count" class="muted small"></span></div>
     <div class="rows" id="rows"><p class="muted">Loading ${esc(game)}/${esc(ds)}…</p></div></div></div>`;
-  const rows = await getJson(`latest/${game}/${ds}.json`);
+  const [rows] = await Promise.all([getJson(`latest/${game}/${ds}.json`), loadMappings([game])]);
   const key = keyOf(ds);
   const entries = rows.map((r) => {
     const k = key(r);
-    const label = labelOf(r, ds);
+    const label = labelOf(r, ds, nameFn(game));
     return { r, k, label, hay: [label, k, ...(r.aliases ?? [])].join('\n').toLowerCase() };
   });
   const q = view.querySelector('#q');
@@ -307,8 +471,7 @@ async function browse(game, ds) {
     out.innerHTML = hits
       .slice(0, LIMIT)
       .map(
-        (e) => `<a class="row" href="${entityHref(game, ds, e.k)}">${thumb(game, ds, e.r)}<span>${esc(e.label)}</span>
-          <span class="sub">${esc(e.r.examine ?? e.r.location ?? e.r.date ?? e.k)}</span></a>`,
+        (e) => `<div class="row">${thumb(game, ds, e.r, e.k)}<span class="rb"><a class="lbl" href="${entityHref(game, ds, e.k)}">${esc(e.label)}</a>${summary(game, ds, e.r)}</span></div>`,
       )
       .join('');
   };
@@ -323,23 +486,25 @@ async function entity(game, ds, key) {
   const [rows, history] = await Promise.all([
     getJson(`latest/${game}/${ds}.json`).catch(() => []),
     getJson(`history/${game}/${ds}.json`).catch(() => ({})),
+    loadMappings([game]),
   ]);
   const kf = keyOf(ds);
   const records = rows.filter((r) => kf(r) === key);
-  const label = records[0] ? labelOf(records[0], ds) : key;
-  const wikiTitle = records[0]?.wikiUrl ? null : (records[0]?.aliases?.[0] ?? records[0]?.name ?? records[0]?.title);
+  const label = records[0] ? labelOf(records[0], ds, nameFn(game)) : ds === 'recipes' ? recipeLabelFromKey(key, nameFn(game)) : key;
+  const firstOut = ds === 'recipes' ? itemOf(game, records[0]?.outputs?.[0]?.id ?? String(key).split(/[|+]/)[0])?.name : null;
+  const wikiTitle = records[0]?.wikiUrl ? null : (firstOut ?? records[0]?.aliases?.[0] ?? records[0]?.name ?? records[0]?.title);
   const link = records[0]?.wikiUrl ?? (wikiTitle ? wikiPage(game, wikiTitle) : null);
   const cards = records
     .map(
-      (r) => `<table class="fields"><colgroup><col style="width:22%"><col></colgroup>
+      (r) => `${ds === 'recipes' || ds === 'sets' ? `<div class="lead">${summary(game, ds, r)}</div>` : ''}<table class="fields"><colgroup><col style="width:22%"><col></colgroup>
       ${Object.entries(r)
-        .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${value(v)}</td></tr>`)
+        .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${value(v, game, k)}</td></tr>`)
         .join('')}</table>`,
     )
     .join('<hr>');
   const steps = (history[key] ?? []).slice().reverse();
   view.innerHTML = `<p><a href="#/browse/${game}/${ds}">← ${esc(game)}/${esc(ds)}</a></p>
-    <div class="card"><header class="navs">${thumb(game, ds, records[0])}<h2>${esc(label)}</h2><span class="key">${esc(key)}</span>
+    <div class="card"><header class="navs">${thumb(game, ds, records[0], key)}<h2>${esc(label)}</h2>${keyHtml(ds, key)}
       ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">wiki</a>` : ''}
       ${records.length > 1 ? `<span class="muted small">${records.length} entries share this key</span>` : ''}</header>
       ${cards || '<p class="muted">Not in the latest snapshot (removed).</p>'}</div>
@@ -358,7 +523,7 @@ async function entity(game, ds, key) {
       else {
         const parts = [];
         for (const e of d.changed.filter((e) => e.key === key))
-          parts.push(`<table class="fields"><colgroup><col style="width:22%"><col><col></colgroup>${fieldRows(e.fields)}</table>`);
+          parts.push(`<table class="fields"><colgroup><col style="width:22%"><col><col></colgroup>${fieldRows(game, e.fields)}</table>`);
         for (const e of d.added.filter((e) => e.key === key)) parts.push('<p><b class="a">Added</b></p>');
         for (const e of d.removed.filter((e) => e.key === key)) parts.push('<p><b class="r">Removed</b></p>');
         html = parts.join('') || `<p class="muted small">Changed, details not kept (large snapshot). <a href="#/step/${n}">See the snapshot</a>.</p>`;

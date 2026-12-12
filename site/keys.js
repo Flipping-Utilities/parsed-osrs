@@ -1,7 +1,12 @@
 // Entry keys and labels per dataset. Shared by the build (diffs, history) and the UI (browse, entity pages),
 // so a key computed in the browser always matches the one in history/*.json.
 const join2 = (...p) => p.map((v) => (v === undefined || v === null ? '' : String(v))).join('|');
-const ids = (list) => (list ?? []).map((o) => o?.id).join('+');
+// Item ids of a recipe side, sorted: the wiki can list the same inputs in another order.
+const ids = (list) =>
+  (list ?? [])
+    .map((o) => o?.id)
+    .sort((a, b) => Number(a) - Number(b))
+    .join('+');
 
 const KEYS = {
   items: (r) => r.id ?? r.name,
@@ -17,10 +22,21 @@ const KEYS = {
 
 export const keyOf = (dataset) => (r) => String((KEYS[dataset] ?? ((x) => x.name ?? x.title ?? x.id))(r) ?? '?');
 
-export function labelOf(r, dataset) {
+// `itemName(id)` (optional) resolves item ids to names; the build has none and falls back to ids.
+export function labelOf(r, dataset, itemName = () => null) {
   if (dataset === 'recipes' && !r.name) {
-    const out = (r.outputs ?? []).map((o) => o?.name ?? o?.id).join(', ');
+    const out = (r.outputs ?? []).map((o) => itemName(o?.id) ?? o?.name ?? o?.id).join(', ');
     return `${out || '?'}${r.facility ? ` @ ${r.facility}` : ''}`;
   }
   return r.name ?? r.title ?? r.geName ?? String(r.id ?? '?');
+}
+
+// Label of an unnamed recipe from its key alone (changed entries carry no record).
+export function recipeLabelFromKey(key, itemName = () => null) {
+  const [out, , facility] = key.split('|');
+  const names = (out ?? '')
+    .split('+')
+    .filter(Boolean)
+    .map((id) => itemName(Number(id)) ?? id);
+  return `${names.join(', ') || '?'}${facility ? ` @ ${facility}` : ''}`;
 }

@@ -91,10 +91,32 @@ pre.patch .add { color: var(--add); } pre.patch .del { color: var(--del); } pre.
 .dslist .game { color: var(--muted); font-size: 12px; text-transform: uppercase; margin: 10px 8px 2px; }
 .rows { display: flex; flex-direction: column; }
 .row { display: flex; gap: 10px; align-items: center; padding: 5px 8px; border-bottom: 1px solid var(--line); color: inherit; }
-.row:hover { background: var(--panel); text-decoration: none; }
-.row .sub { color: var(--muted); font-size: 12px; margin-left: auto; text-align: right; }
+.row:hover { background: var(--panel); }
+.row .lbl { color: var(--text); }
+.row .rb .muted .ic { vertical-align: middle; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
 .card header { position: static; padding: 0 0 10px; background: none; border: 0; }
+/* Items: icon + name chips */
+.ics { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; vertical-align: middle; }
+.ic {
+  display: inline-flex; align-items: center; gap: 4px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 1px 6px 1px 2px; color: var(--text); white-space: nowrap; font-size: 13px;
+}
+.ic:hover { border-color: var(--accent); text-decoration: none; }
+.ic img { width: 27px; height: 24px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(1px 1px 0 rgb(0 0 0 / .5)); }
+.ic .q { color: var(--muted); font-size: 12px; }
+td.before .ic { border-color: color-mix(in srgb, var(--del) 45%, var(--line)); }
+td.after .ic { border-color: color-mix(in srgb, var(--add) 45%, var(--line)); }
+td.before mark { background: color-mix(in srgb, var(--del) 35%, transparent); color: inherit; border-radius: 2px; }
+td.after mark { background: color-mix(in srgb, var(--add) 35%, transparent); color: inherit; border-radius: 2px; }
+.arrow { color: var(--muted); padding: 0 4px; }
+.li { padding: 2px 0; border-top: 1px dashed var(--line); } .li:first-child { border-top: 0; }
+table.kv { border-collapse: collapse; font-size: 12px; }
+table.kv th { color: var(--muted); font-weight: normal; text-align: left; padding: 1px 8px 1px 0; vertical-align: top; white-space: nowrap; }
+table.kv td { padding: 1px 0; vertical-align: top; }
+.lead { margin-bottom: 10px; }
+.row .rb { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row .rb > .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 760px) {
   .browse { grid-template-columns: 1fr; }
   .dslist { position: static; flex-direction: row; flex-wrap: wrap; }

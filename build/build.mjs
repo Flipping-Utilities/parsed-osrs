@@ -71,7 +71,8 @@ function diffValue(a, b, path, out) {
   }
   if (Array.isArray(a) && Array.isArray(b) && [...a, ...b].some((x) => x && typeof x === 'object')) {
     const { added, removed } = multisetDiff(a, b);
-    out.push({ path, added, removed });
+    // Same elements in another order: not a change.
+    if (added.length || removed.length) out.push({ path, added, removed });
     return;
   }
   out.push({ path, before: a, after: b });
@@ -113,11 +114,13 @@ function diffDataset(dataset, oldRows, newRows) {
     // Entries sharing a key: drop identical ones, pair the rest in order.
     const { added, removed } = multisetDiff(a, b);
     if (!added.length && !removed.length) continue;
-    res.keys.add(k);
+    let touched = false;
     const pairs = Math.min(added.length, removed.length);
     for (let i = 0; i < pairs; i++) {
       const fields = [];
       diffValue(removed[i], added[i], '', fields);
+      if (!fields.length) continue; // only list order changed
+      touched = true;
       for (const f of fields) {
         const top = f.path.split('.')[0];
         res.fieldStats[top] = (res.fieldStats[top] ?? 0) + 1;
@@ -126,6 +129,7 @@ function diffDataset(dataset, oldRows, newRows) {
     }
     for (const r of added.slice(pairs)) res.added.push({ key: k, label: labelOf(r, dataset), record: r });
     for (const r of removed.slice(pairs)) res.removed.push({ key: k, label: labelOf(r, dataset), record: r });
+    if (touched || added.length !== removed.length) res.keys.add(k);
   }
   const counts = { added: res.added.length, removed: res.removed.length, changed: res.changed.length };
   const truncated = Object.values(counts).some((n) => n > MAX_DETAILS);
