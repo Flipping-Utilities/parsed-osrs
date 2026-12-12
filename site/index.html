@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parsed OSRS wiki data</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1><a href="#/">parsed-osrs</a> <span>wiki data, day by day</span></h1>
+  <nav>
+    <a href="#/" data-nav="timeline">Changes</a>
+    <a href="#/browse" data-nav="browse">Browse</a>
+  </nav>
+  <label>Game
+    <select id="game">
+      <option value="all">All</option>
+      <option value="osrs">OSRS</option>
+      <option value="rs3">RS3</option>
+    </select>
+  </label>
+  <span id="meta"></span>
+</header>
+<main id="view" tabindex="-1"><p class="muted">Loading…</p></main>
+</body>
+</html>

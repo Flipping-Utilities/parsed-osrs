@@ -1,0 +1,54 @@
+name: Pages
+
+# Builds the diff data from the history of `main` and deploys site/ + the data to GitHub Pages.
+# This workflow lives on the `ui` branch. GitHub only runs `schedule` and `push: main` triggers from
+# workflows on the default branch, so refreshes come from a push to `ui` or a manual / API dispatch:
+#   gh workflow run pages.yml --ref ui
+on:
+  push:
+    branches: [ui]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout main (full history)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build data
+        run: node --max-old-space-size=12288 build/build.mjs --repo src --ref HEAD --out dist/data
+      - name: Assemble site
+        run: |
+          cp site/* dist/
+          touch dist/.nojekyll
+          du -sh dist dist/data/*
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
