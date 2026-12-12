@@ -301,10 +301,11 @@ function stringRow(game, f) {
 }
 
 // Composite keys (recipes, spawns, skill resources) say nothing the label doesn't.
-const keyHtml = (ds, key) => (/\|/.test(key) ? '' : `<span class="key">${esc(key)}</span>`);
+const keyHtml = (ds, key, name) => (/\|/.test(key) || key === name ? '' : `<span class="key">${esc(key)}</span>`);
 
 function entityHead(game, ds, e) {
-  return `<a href="${entityHref(game, ds, e.key)}">${esc(label(game, ds, e))}</a>${keyHtml(ds, e.key)}`;
+  const name = label(game, ds, e);
+  return `<a href="${entityHref(game, ds, e.key)}">${esc(name)}</a>${keyHtml(ds, e.key, name)}`;
 }
 
 function changedEntity(game, ds, e) {
@@ -504,7 +505,7 @@ async function entity(game, ds, key) {
     .join('<hr>');
   const steps = (history[key] ?? []).slice().reverse();
   view.innerHTML = `<p><a href="#/browse/${game}/${ds}">← ${esc(game)}/${esc(ds)}</a></p>
-    <div class="card"><header class="navs">${thumb(game, ds, records[0], key)}<h2>${esc(label)}</h2>${keyHtml(ds, key)}
+    <div class="card"><header class="navs">${thumb(game, ds, records[0], key)}<h2>${esc(label)}</h2>${keyHtml(ds, key, label)}
       ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">wiki</a>` : ''}
       ${records.length > 1 ? `<span class="muted small">${records.length} entries share this key</span>` : ''}</header>
       ${cards || '<p class="muted">Not in the latest snapshot (removed).</p>'}</div>
