@@ -1505,7 +1505,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "An adventurer who makes you just a little bit scared now."
+    "examine": "An adventurer who makes you just a little bit scared now.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 20755,
@@ -2510,20 +2511,6 @@
     "options": [],
     "examine": "A holy man.",
     "leagueRegion": "Asgarnia"
-  },
-  {
-    "id": 130,
-    "name": "Abel",
-    "aliases": [],
-    "members": false,
-    "race": "Dwarf",
-    "location": "Artisans' Workshop",
-    "quest": "No",
-    "gender": "Male",
-    "options": [
-      "Examine"
-    ],
-    "examine": "A particularly neat dwarf."
   },
   {
     "id": 1432,
@@ -22480,7 +22467,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "He is guarding the edge of the starting area."
+    "examine": "He is guarding the edge of the starting area.",
+    "leagueRegion": "No"
   },
   {
     "id": 925,
@@ -22496,7 +22484,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Guards the border."
+    "examine": "Guards the border.",
+    "leagueRegion": "No"
   },
   {
     "id": 730,
@@ -42754,7 +42743,8 @@
       "Interact",
       "Examine"
     ],
-    "examine": "Possibly the cutest science experiment you've ever seen."
+    "examine": "Possibly the cutest science experiment you've ever seen.",
+    "leagueRegion": "no"
   },
   {
     "id": 336,
@@ -46132,6 +46122,19 @@
     "examine": "Harold, a founding member of The Horsemen."
   },
   {
+    "id": 64089,
+    "name": "Death Bringer Steed",
+    "aliases": [],
+    "members": false,
+    "race": "Unicorn",
+    "location": "Marketplace",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Seeking souls for reaping.",
+    "leagueRegion": "no"
+  },
+  {
     "id": 23335,
     "name": "Death comes for each of us",
     "aliases": [],
@@ -46292,7 +46295,7 @@
     "aliases": [],
     "members": false,
     "race": "Snow imp",
-    "location": "Diango's Workshopas",
+    "location": "Diango's Workshop",
     "quest": "No",
     "gender": "",
     "options": [
@@ -70606,7 +70609,8 @@
       "Talk to",
       "Trade"
     ],
-    "examine": "A Fishing expert."
+    "examine": "A Fishing expert.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 780,
@@ -111877,7 +111881,8 @@
       "Help",
       "Examine"
     ],
-    "examine": "* A wannabe adventurer with no clue what she's doing.\n\n* She's an adventurer in training with lots to learn.\n\n* She's an adventurer in training who could use some pointers.\n\n* An adventurer in training who really looks up to you.\n\n* It looks like this a little too much adventure for her.\n\n* An adventurer that makes you just a little bit proud."
+    "examine": "* A wannabe adventurer with no clue what she's doing.\n\n* She's an adventurer in training with lots to learn.\n\n* She's an adventurer in training who could use some pointers.\n\n* An adventurer in training who really looks up to you.\n\n* It looks like this a little too much adventure for her.\n\n* An adventurer that makes you just a little bit proud.",
+    "leagueRegion": "Desert,Asgarnia,Tirannwn"
   },
   {
     "id": 20788,
@@ -111949,7 +111954,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "For the first four years of her life, her parents thought she was a housecat."
+    "examine": "For the first four years of her life, her parents thought she was a housecat.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 22744,
@@ -112021,7 +112027,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "An adventurer who makes you just a little bit scared now."
+    "examine": "An adventurer who makes you just a little bit scared now.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 22745,
@@ -112092,7 +112099,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "An adventurer who makes you just a little bit scared now."
+    "examine": "An adventurer who makes you just a little bit scared now.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 28606,
@@ -112164,7 +112172,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "* A wannabe adventurer with no clue what she's doing.\n\n* She's an adventurer in training with lots to learn.\n\n* She's an adventurer in training who could use some pointers.\n\n* An adventurer in training who really looks up to you.\n\n* It looks like this a little too much adventure for her.\n\n* An adventurer that makes you just a little bit proud."
+    "examine": "* A wannabe adventurer with no clue what she's doing.\n\n* She's an adventurer in training with lots to learn.\n\n* She's an adventurer in training who could use some pointers.\n\n* An adventurer in training who really looks up to you.\n\n* It looks like this a little too much adventure for her.\n\n* An adventurer that makes you just a little bit proud.",
+    "leagueRegion": "Misthalin,Asgarnia"
   },
   {
     "id": 4659,
@@ -131747,7 +131756,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "He has a snappy personality. And jaw."
+    "examine": "He has a snappy personality. And jaw.",
+    "leagueRegion": "No"
   },
   {
     "id": 27310,
@@ -131767,7 +131777,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "He has a snappy personality. And jaw."
+    "examine": "He has a snappy personality. And jaw.",
+    "leagueRegion": "No"
   },
   {
     "id": 31375,
@@ -131781,13 +131792,14 @@
     "members": false,
     "race": "Werewolf",
     "location": "Harvest Hollow",
-    "quest": "Field of Screams",
+    "quest": "All Souls' Eve, Field of Screams",
     "gender": "Male",
     "options": [
       "Talk to",
       "Examine"
     ],
-    "examine": "One of the founding members of The Horsemen, with a bark that matches his bite."
+    "examine": "One of the founding members of The Horsemen, with a bark that matches his bite.",
+    "leagueRegion": "No"
   },
   {
     "id": 31431,
@@ -164471,7 +164483,7 @@
       "Admire outfit",
       "Examine"
     ],
-    "examine": "He's wearing the Christmas jumper (Snow imp) from the Christmas Spirit Shop!",
+    "examine": "He's wearing the Christmas jumper (Present) from the Advent Calendar!",
     "leagueRegion": "No"
   },
   {
@@ -164912,11 +164924,26 @@
     "leagueRegion": "No"
   },
   {
+    "id": 320,
+    "name": "Snowman",
+    "aliases": [],
+    "members": false,
+    "race": "Snowman",
+    "location": "Christmas Village",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Talk to",
+      "Destroy"
+    ],
+    "examine": "They look very happy to be alive."
+  },
+  {
     "id": 315,
     "name": "Snowman bottom",
     "aliases": [],
     "members": false,
-    "race": "",
+    "race": "Snowman",
     "location": "Christmas Village",
     "quest": "No",
     "gender": "",
@@ -164939,7 +164966,7 @@
       "Admire outfit",
       "Examine"
     ],
-    "examine": "She's wearing the Christmas jumper (Snowman) from the Christmas Spirit Shop!",
+    "examine": "She's wearing the Christmas jumper (Santa Hat) from the Advent Calendar!",
     "leagueRegion": "No"
   },
   {

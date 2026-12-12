@@ -2,11 +2,11 @@ return {
     itemId     = 26018,
     icon       = 'Sigil of Enhanced Harvest.png',
     item       = 'Sigil of Enhanced Harvest',
-    value      = 10000,
+    value      = 1,
     limit      = 10,
     members    = true,
     category   = nil,
-    examine    = 'A power enhancing sigil not yet attuned to you.',
-    hialch     = 0,
-    lowalch    = 0
+    examine    = 'You always gain triple resources from Mining, Fishing, Woodcutting or Farming. Does not work at Tithe Farm.',
+    hialch     = 1,
+    lowalch    = 1
 }

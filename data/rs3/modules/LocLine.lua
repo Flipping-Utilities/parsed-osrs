@@ -61,6 +61,7 @@ function p._main(args, templateArgs)
 	end
 
 	local spawns = 0
+	local mapPins = 0
 	for _, arg in ipairs(args) do
 		local argStr = mw.text.trim(arg)
 		
@@ -76,19 +77,25 @@ function p._main(args, templateArgs)
             
             table.insert(mapArgs, argStr)
             spawns = spawns + 1
+			mapPins = mapPins + 1
         end
 	end
 
 	if hc(args.spawns) then
 		spawns = tonumber(args.spawns) or spawns
 	end
-	
+
 	-- if at least one spawn given, add the maplink
 	-- otherwise, force spawn and maplink cols to editBtn and tag with 'Needs map' category
 	-- this prevents claiming zero spawns and a map of Lumbridge, a rather useless/misleading output
 	local map
-	if spawns == 0 then
-		spawns = editBtn
+	if mapPins == 0 then	
+		if spawns == 0 then
+			spawns = editBtn
+		else
+			spawns = tostring(spawns)
+		end
+
 		map = editBtn .. '[[Category:Needs map]]'
 	else
 		spawns = tostring(spawns)

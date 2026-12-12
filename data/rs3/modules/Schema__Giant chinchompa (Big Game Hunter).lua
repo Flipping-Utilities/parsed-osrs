@@ -118,7 +118,7 @@ return {
 		{
 			["name"] = "starbloom",
 			["type"] = "number",
-			["icon"] = "Starbloom flower seed.png",
+			["icon"] = "Starbloom flower seed 1.png",
 			["label"] = "Starbloom flower seeds",
 			["placeholder"] = "# Starbloom flower seeds",
 			["info"] = "The amount of Starbloom flower seeds you received",

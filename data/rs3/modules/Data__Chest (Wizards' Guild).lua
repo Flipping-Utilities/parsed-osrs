@@ -19,4 +19,5 @@ return {
 	{ total = 24, air = 5, earth = 10, fire = 0, water = 10, mysticCloth = 48, mysticHat = 1, mysticTop = 2, mysticGloves = 3, mysticBottom = 1, mysticBoots = 0, evidence = '', username = 'Benrab1', timestamp = '2026-10-11 08:23:15' },
 	{ total = 9, air = 15, earth = 5, fire = 0, water = 5, mysticCloth = 4, mysticHat = 1, mysticTop = 0, mysticGloves = 1, mysticBottom = 0, mysticBoots = 1, evidence = '', username = 'Mthrandil', timestamp = '2026-10-19 07:52:37' },
 	{ total = 27, air = 10, earth = 20, fire = 20, water = 5, mysticCloth = 40, mysticHat = 0, mysticTop = 2, mysticGloves = 1, mysticBottom = 2, mysticBoots = 1, evidence = '', username = 'null', timestamp = '2026-10-27 22:08:37' },
+	{ total = 32, air = 15, earth = 5, fire = 0, water = 20, mysticCloth = 48, mysticHat = 5, mysticTop = 0, mysticGloves = 6, mysticBottom = 1, mysticBoots = 0, evidence = '', username = 'null', timestamp = '2026-12-11 23:36:59' },
 }

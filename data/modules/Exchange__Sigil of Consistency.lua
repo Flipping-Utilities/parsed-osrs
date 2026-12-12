@@ -2,11 +2,11 @@ return {
     itemId     = 25994,
     icon       = 'Sigil of Consistency.png',
     item       = 'Sigil of Consistency',
-    value      = 10000,
+    value      = 1,
     limit      = 10,
     members    = true,
     category   = nil,
-    examine    = 'A power enhancing sigil not yet attuned to you.',
-    hialch     = 0,
-    lowalch    = 0
+    examine    = 'Every attack does +1 damage to the target.',
+    hialch     = 1,
+    lowalch    = 1
 }

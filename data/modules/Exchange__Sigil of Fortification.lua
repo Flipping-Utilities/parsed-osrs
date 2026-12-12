@@ -2,11 +2,11 @@ return {
     itemId     = 26006,
     icon       = 'Sigil of Fortification.png',
     item       = 'Sigil of Fortification',
-    value      = 10000,
+    value      = 1,
     limit      = 10,
     members    = true,
     category   = nil,
-    examine    = 'A power enhancing sigil not yet attuned to you.',
-    hialch     = 0,
-    lowalch    = 0
+    examine    = 'Your defence is increased by +50 for stab, slash, crush and ranged.',
+    hialch     = 1,
+    lowalch    = 1
 }

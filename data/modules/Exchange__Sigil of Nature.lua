@@ -2,11 +2,11 @@ return {
     itemId     = 26096,
     icon       = 'Sigil of Nature.png',
     item       = 'Sigil of Nature',
-    value      = 20000,
+    value      = 1,
     limit      = 8,
     members    = true,
     category   = nil,
-    examine    = 'A power enhancing sigil not yet attuned to you.',
-    hialch     = 0,
-    lowalch    = 0
+    examine    = 'Choose your own Farming Contracts. Farming patches will grow instantly and never catch diseases. Does not work at Tithe Farm.',
+    hialch     = 1,
+    lowalch    = 1
 }

@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1796959779,
-	"%LAST_UPDATE_F%": "11 December 2026 03:29:39 (UTC)",
+	"%LAST_UPDATE%": 1797052022,
+	"%LAST_UPDATE_F%": "12 December 2026 05:07:02 (UTC)",
 	"3rd Age amulet": true,
 	"3rd Age axe": true,
 	"3rd Age bow": true,

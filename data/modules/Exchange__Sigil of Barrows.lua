@@ -2,11 +2,11 @@ return {
     itemId     = 26009,
     icon       = 'Sigil of Barrows.png',
     item       = 'Sigil of Barrows',
-    value      = 10000,
+    value      = 1,
     limit      = 10,
     members    = true,
     category   = nil,
-    examine    = 'A power enhancing sigil not yet attuned to you.',
-    hialch     = 0,
-    lowalch    = 0
+    examine    = 'Barrows weapons get 40% more accuracy. Barrows gear never degrades, except upon death or after dropping the item. Barrows gear gains the effects of the amulet of the damned.',
+    hialch     = 1,
+    lowalch    = 1
 }

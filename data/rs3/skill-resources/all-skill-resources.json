@@ -13415,7 +13415,7 @@
       {
         "name": "Raw giant crayfish",
         "itemId": 60684,
-        "quantity": "2",
+        "quantity": "1-2",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -13652,14 +13652,14 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 76,
-    "xp": null,
+    "xp": 110,
     "tool": "",
     "time": "",
     "variants": [],
     "drops": [
       {
         "name": "Frozen shark",
-        "itemId": null,
+        "itemId": 64839,
         "quantity": "1",
         "rarity": "Always",
         "altRarity": "",
@@ -13672,7 +13672,7 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 1,
-    "xp": null,
+    "xp": 15,
     "tool": "",
     "time": "",
     "variants": [],
@@ -13692,14 +13692,14 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 50,
-    "xp": null,
+    "xp": 100,
     "tool": "",
     "time": "",
     "variants": [],
     "drops": [
       {
         "name": "Frozen swordfish",
-        "itemId": 64839,
+        "itemId": 64838,
         "quantity": "1",
         "rarity": "Always",
         "altRarity": "",
@@ -13712,7 +13712,7 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 20,
-    "xp": null,
+    "xp": 50,
     "tool": "",
     "time": "",
     "variants": [],
@@ -13872,7 +13872,7 @@
       {
         "name": "Raw lobster",
         "itemId": 377,
-        "quantity": "2",
+        "quantity": "1-2",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -15781,7 +15781,7 @@
       {
         "name": "Raw shark",
         "itemId": 383,
-        "quantity": "2",
+        "quantity": "1-2",
         "rarity": "4999/5000",
         "altRarity": "",
         "rarityNotes": ""
@@ -15789,7 +15789,7 @@
       {
         "name": "Big shark",
         "itemId": 7993,
-        "quantity": "1",
+        "quantity": "1-2",
         "rarity": "1/5000",
         "altRarity": "",
         "rarityNotes": ""
@@ -16349,7 +16349,7 @@
       {
         "name": "Raw swordfish",
         "itemId": 371,
-        "quantity": "2",
+        "quantity": "1-2",
         "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
@@ -16365,7 +16365,7 @@
       {
         "name": "Big swordfish",
         "itemId": 7991,
-        "quantity": "1",
+        "quantity": "1-2",
         "rarity": "1/2500",
         "altRarity": "",
         "rarityNotes": ""
@@ -16599,6 +16599,32 @@
         "rarityNotes": ""
       }
     ]
+  },
+  {
+    "name": "Corrupted magic logs",
+    "skill": "Fletching",
+    "aliases": [
+      "Corrupted Magic Logs",
+      "Corrupted magic log",
+      "Corrupt magic logs",
+      "Corrupted logs",
+      "Corrupt magic log",
+      "Corrupted log",
+      "Corrupt magic",
+      "Corrupt logs",
+      "Corupted magic logs",
+      "Currupted magic logs",
+      "Corruped magic logs",
+      "Corupted magic log",
+      "Curropted magic logs",
+      "Corrupted magic tree"
+    ],
+    "level": 80,
+    "xp": 96,
+    "tool": "Knife",
+    "time": "",
+    "variants": [],
+    "drops": []
   },
   {
     "name": "Pile of snow (Christmas Village)",

@@ -3,10 +3,12 @@ return {
     icon       = "Sigil of Onslaught.png",
     item       = "Sigil of Onslaught",
     alchable   = true,
-    value      = 10000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A power enhancing sigil not yet attuned to you.",
-    usage      = {}
+    examine    = 'Increases the maximum number of targets chinchompas and multi-target ancient spells can hit by 2. Black chinchompa max targets is only increased by 1.',
+    usage      = {},
+    hialch     = 1,
+    lowalch    = 1
 }
