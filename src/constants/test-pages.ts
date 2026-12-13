@@ -39,4 +39,9 @@ export const TestPages = {
   CopperRocks: 18143,
   GreatOlm: 82466,
   TzhaarHurLekOreAndGemStore: 15464,
+  RangedCombatTutor: 72139,
+  DukeDog: 557505,
+  Traxi: 74040,
+  LionHelm: 354826,
+  ScavengerRunt: 82919,
 } as const;

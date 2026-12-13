@@ -7,7 +7,14 @@ import { PageContentDumper, PageListDumper } from "../dumpers";
 import { ItemsExtractor } from "./items.extractor";
 import { PageTags } from "../../constants/tags";
 import { parseWikitext } from "../../utils/wikitext-parser";
-import { parseListValue, wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
+import {
+  parseListValue,
+  parseWikiIds,
+  wikiBool,
+  wikiId,
+  wikiNumber,
+  wikiString,
+} from "../../utils/wiki-coercion";
 import { expandDropTables } from "../../data/drop-tables";
 
 const DROP_ROW_TEMPLATES = [
@@ -347,10 +354,19 @@ export function parseMonsterFromContent(
         allVariants[endIndex] = { ...baseMonster };
       }
 
+      if (baseKey === "id") {
+        // A version with its own id must not inherit the base version's flag.
+        // An unparseable id yields 0, which drops the version below (as before).
+        const { id, historical } = wikiId(monsterData[key]);
+        allVariants[endIndex].id = id;
+        if (historical) allVariants[endIndex].historical = true;
+        else delete allVariants[endIndex].historical;
+        return;
+      }
+
       let value: unknown;
       switch (baseKey) {
         // Numeric fields
-        case "id":
         case "combat":
         case "hitpoints":
         case "att":
@@ -427,15 +443,13 @@ export function parseMonsterFromContent(
     // `id` param as a comma-separated list instead of id2/id3 keys. Spread
     // those across the variants so they aren't all dropped for lacking ids.
     if (!Object.keys(monsterData).some((k) => /^id\d+$/.test(k))) {
-      const baseIds = String(monsterData.id ?? "")
-        .split(",")
-        .map((s) => Number(s.trim()))
-        .filter((n) => Number.isFinite(n) && n > 0);
+      const baseIds = parseWikiIds(monsterData.id);
       if (baseIds.length > 1) {
         for (let i = 1; i < allVariants.length; i++) {
           const variant = allVariants[i];
           if (variant && !variant.id && baseIds[i - 1]) {
-            variant.id = baseIds[i - 1];
+            variant.id = baseIds[i - 1].id;
+            if (baseIds[i - 1].historical) variant.historical = true;
           }
         }
       }
@@ -444,9 +458,10 @@ export function parseMonsterFromContent(
     allVariants = allVariants.filter((v) => v.id);
     candidateMonsters.push(...allVariants);
   } else {
-    const monsterId = wikiNumber(monsterData.id);
+    const { id: monsterId, historical } = wikiId(monsterData.id);
     if (monsterId) {
       baseMonster.id = monsterId;
+      if (historical) baseMonster.historical = true;
       candidateMonsters.push(baseMonster);
     }
   }

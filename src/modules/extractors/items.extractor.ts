@@ -7,7 +7,13 @@ import { EquipmentStats, Item } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
 import { WikiRequestService } from "../wiki/wikiRequest.service";
 import { parseWikitext } from "../../utils/wikitext-parser";
-import { parseListValue, wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
+import {
+  parseListValue,
+  wikiBool,
+  wikiId,
+  wikiNumber,
+  wikiString,
+} from "../../utils/wiki-coercion";
 
 const GELimitsModulePath = "/w/Module:GELimits/data.json";
 
@@ -113,8 +119,10 @@ export function parseItemFromWikiData(
   const equipmentStats = parseEquipmentStats(pageText);
   const preferredName = parsed.gemwname || parsed.name;
 
+  const baseId = wikiId(parsed.id);
   const baseItem: Item = {
-    id: wikiNumber(parsed.id),
+    id: baseId.id,
+    ...(baseId.historical && { historical: true }),
     aliases: pageAliases || [],
     name: preferredName,
     geName: wikiString(parsed.gemwname),
@@ -160,9 +168,18 @@ export function parseItemFromWikiData(
         allVariants[endIndex] = { ...baseItem };
       }
 
+      if (baseKey === "id") {
+        // A version with its own id must not inherit the base version's flag.
+        const { id, historical } = wikiId(parsed[key]);
+        // An unparseable id yields 0, which drops the version below (as before).
+        allVariants[endIndex].id = id;
+        if (historical) allVariants[endIndex].historical = true;
+        else delete allVariants[endIndex].historical;
+        return;
+      }
+
       let value;
       switch (baseKey) {
-        case "id":
         case "value":
         case "weight":
         case "respawn":
@@ -350,7 +367,11 @@ export class ItemsExtractor {
 
   private fillItemIdMap() {
     const m: Map<number, Item> = new Map();
-    this.getAllItems()?.forEach((i) => m.set(i.id, i));
+    this.getAllItems()?.forEach((i) => {
+      // A historical id may have been reused by a current item: keep the current one.
+      if (i.historical && m.has(i.id)) return;
+      m.set(i.id, i);
+    });
     this.itemIdMap = m;
     return m;
   }
@@ -378,10 +399,12 @@ export class ItemsExtractor {
           const otherItem = this.itemNameMap.get(item.name);
           // Score depending on the amount of "true", with priority to being in the main game
           const score =
+            Number(!item.historical) * 5 +
             Number(item.isInMainGame) * 3 +
             Number(item.isOnGrandExchange) +
             Number(item.isTradeable);
           const otherScore =
+            Number(!otherItem?.historical) * 5 +
             Number(otherItem?.isInMainGame) * 3 +
             Number(otherItem?.isOnGrandExchange) +
             Number(otherItem?.isTradeable);

@@ -467,3 +467,46 @@ describe("parseAlchable", () => {
     expect(parseAlchable("no")).toBe(false);
   });
 });
+
+describe("parseItemFromWikiData historical (hist-prefixed) ids", () => {
+  it("keeps a removed item with its numeric id and flags it historical", () => {
+    const page = loadTestPage(TestPages.LionHelm);
+    const items = parseItemFromWikiData(parseFixtureInfo(page), page.title, page.text, [], {});
+
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ id: 26981, name: "Lion helm", historical: true });
+    expect(items[0].isInMainGame).toBe(false);
+  });
+
+  it("flags only the versions whose own id is historical", () => {
+    const parsed = {
+      name: "Test potion",
+      version1: "Current",
+      version2: "Old",
+      id1: "1234",
+      id2: "hist5678",
+    };
+    const items = parseItemFromWikiData(parsed, "Test potion", "", [], {});
+
+    expect(items.map((i) => [i.id, i.historical ?? false])).toEqual([
+      [1234, false],
+      [5678, true],
+    ]);
+  });
+
+  it("does not let a current version inherit a historical base id flag", () => {
+    const parsed = { name: "Test potion", id: "hist1", id1: "hist5678", id2: "1234, hist9" };
+    const items = parseItemFromWikiData(parsed, "Test potion", "", [], {});
+
+    expect(items.map((i) => [i.id, i.historical ?? false])).toEqual([
+      [5678, true],
+      [1234, false],
+    ]);
+  });
+
+  it("does not flag current items", () => {
+    const page = loadTestPage(TestPages.Bucket15ths);
+    const items = parseItemFromWikiData(parseFixtureInfo(page), page.title, page.text, [], {});
+    expect(items[0]).not.toHaveProperty("historical");
+  });
+});
