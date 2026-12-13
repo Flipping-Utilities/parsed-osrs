@@ -42,6 +42,8 @@ export interface Item {
   isTradeable: boolean;
   // Is this item listed on the GE
   isOnGrandExchange: boolean;
+  // Listed only on the Deadman Mode GE (wiki "exchange = dmm"); isOnGrandExchange is then false
+  isOnDmmGrandExchange?: true;
   // Is this item members, f2p or unknown
   isMembers: boolean | null;
   // Items directly related to this item: Charged variants, potion doses
