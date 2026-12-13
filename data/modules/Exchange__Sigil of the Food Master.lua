@@ -3,10 +3,10 @@ return {
     icon       = "Sigil of the Food Master.png",
     item       = "Sigil of the Food Master",
     alchable   = false,
-    value      = 30000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A power enhancing sigil not yet attuned to you.",
+    examine    = 'You have a 5% chance not to consume food when used. This effect has a 6 second cooldown.',
     usage      = {}
 }

@@ -3,10 +3,10 @@ return {
     icon       = "Sigil of the Well Fed.png",
     item       = "Sigil of the Well Fed",
     alchable   = false,
-    value      = 10000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A power enhancing sigil not yet attuned to you.",
+    examine    = 'You have a 5% chance to gain twice the number of Hitpoints from any food or potions consumed.',
     usage      = {}
 }

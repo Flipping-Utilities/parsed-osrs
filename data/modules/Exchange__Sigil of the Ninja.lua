@@ -3,7 +3,7 @@ return {
     icon       = "Sigil of the Ninja.png",
     item       = "Sigil of the Ninja",
     alchable   = false,
-    value      = 10000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,

@@ -3,10 +3,10 @@ return {
     icon       = "Sigil of Hoarding.png",
     item       = "Sigil of Hoarding",
     alchable   = false,
-    value      = 10000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A power enhancing sigil not yet attuned to you.",
+    examine    = 'Receive 5x the amount of reward points from most minigames and activities that reward points, such as Barbarian Assault, Tempoross, Mastering Mixology, Mage Training Arena and many more.',
     usage      = {}
 }

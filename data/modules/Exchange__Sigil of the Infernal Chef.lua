@@ -3,10 +3,10 @@ return {
     icon       = "Sigil of the Infernal Chef.png",
     item       = "Sigil of the Infernal Chef",
     alchable   = false,
-    value      = 10000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A power enhancing sigil not yet attuned to you.",
+    examine    = 'You have a 50% chance to instantly cook fish that are caught while Fishing, granting Cooking XP regardless of level requirements.',
     usage      = {}
 }
