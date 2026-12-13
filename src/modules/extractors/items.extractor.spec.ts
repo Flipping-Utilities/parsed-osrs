@@ -261,6 +261,41 @@ describe("parseItemFromWikiData additional fields", () => {
 });
 
 describe("parseEquipmentStats", () => {
+  const capePage = `{{Infobox Item
+|version1 = Untrimmed
+|version2 = Trimmed
+|name = Attack cape
+|id1 = 9747
+|id2 = 9748
+}}
+{{Infobox Bonuses
+|version1 = Untrimmed
+|version2 = Trimmed
+|astab = 0
+|dstab = +9
+|dslash1 = +9
+|dslash2 = +10
+|prayer1 = 0
+|prayer2 = +4
+|slot = cape
+}}`;
+
+  it("uses versioned bonuses for each item version", () => {
+    const parsed = parseWikitext(capePage).getInfobox("item") ?? {};
+    const [untrimmed, trimmed] = parseItemFromWikiData(parsed, "Attack cape", capePage, [], {});
+    expect(untrimmed.equipmentStats).toMatchObject({ prayer: 0, defendStab: 9, defendSlash: 9 });
+    expect(trimmed.equipmentStats).toMatchObject({ prayer: 4, defendStab: 9, defendSlash: 10 });
+  });
+
+  it("matches bonuses versions by label when the numbering differs", () => {
+    // The bonuses infobox lists the versions the other way round.
+    const page = capePage.replace("|version1 = Untrimmed\n|version2 = Trimmed\n|astab", "|version1 = Trimmed\n|version2 = Untrimmed\n|astab");
+    const parsed = parseWikitext(page).getInfobox("item") ?? {};
+    const [untrimmed, trimmed] = parseItemFromWikiData(parsed, "Attack cape", page, [], {});
+    expect(untrimmed.equipmentStats?.prayer).toBe(4);
+    expect(trimmed.equipmentStats?.prayer).toBe(0);
+  });
+
   it("extracts weapon stats from Abyssal whip", () => {
     const page = loadTestPage(TestPages.AbyssalWhip);
 
