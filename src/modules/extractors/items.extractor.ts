@@ -93,6 +93,9 @@ export function parseAlchable(val: unknown): boolean {
   return String(val).trim().toLowerCase() !== "no";
 }
 
+/** "exchange = dmm": listed only on the Deadman Mode Grand Exchange. */
+const isDmmExchange = (val: unknown) => typeof val === "string" && val.trim().toLowerCase() === "dmm";
+
 export function parseItemFromWikiData(
   parsed: Record<string, string>,
   pageTitle: string,
@@ -138,6 +141,7 @@ export function parseItemFromWikiData(
     isPlaceholder: wikiBool(parsed.placeholder),
     wornOptions: parseListValue(parsed.wornoptions),
     isOnGrandExchange: wikiBool(parsed.exchange),
+    ...(isDmmExchange(parsed.exchange) && { isOnDmmGrandExchange: true as const }),
     isTradeable: wikiBool(parsed.tradeable),
     isMembers: wikiBool(parsed.members),
     isStackable: wikiBool(parsed.stackable),
@@ -204,9 +208,14 @@ export function parseItemFromWikiData(
         case "wornoptions":
           value = parseListValue(parsed[key]);
           break;
+        case "exchange":
+          value = wikiBool(parsed[key]);
+          // A version's own exchange value replaces the base version's.
+          if (isDmmExchange(parsed[key])) allVariants[endIndex].isOnDmmGrandExchange = true;
+          else if (parsed[key]) delete allVariants[endIndex].isOnDmmGrandExchange;
+          break;
         case "equipable":
         case "alchable":
-        case "exchange":
         case "tradeable":
         case "stackable":
         case "members":

@@ -215,6 +215,19 @@ describe("parseItemFromWikiData additional fields", () => {
     });
   });
 
+  it("flags items listed only on the Deadman Mode GE (exchange = dmm)", () => {
+    const info = { name: "Test item", id: "1", exchange: "dmm", tradeable: "Yes" };
+    const [item] = parseItemFromWikiData(info, "Test item", "", [], {});
+    expect(item.isOnGrandExchange).toBe(false);
+    expect(item.isOnDmmGrandExchange).toBe(true);
+
+    const versions = { name: "Test item", version1: "A", version2: "B", id1: "1", id2: "2", exchange: "dmm", exchange2: "Yes" };
+    const [a, b] = parseItemFromWikiData(versions, "Test item", "", [], {});
+    expect(a.isOnDmmGrandExchange).toBe(true);
+    expect(b.isOnGrandExchange).toBe(true);
+    expect(b.isOnDmmGrandExchange).toBeUndefined();
+  });
+
   it("extracts geName from gemwname on Woven top (brown)", () => {
     const page = loadTestPage(TestPages.WovenTopBrown);
     const parsed = parseFixtureInfo(page);
