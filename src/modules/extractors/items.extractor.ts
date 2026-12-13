@@ -40,14 +40,40 @@ const WikiToEquipmentStatsKeys: Record<string, keyof EquipmentStats> = {
   combatstyle: "combatStyle",
 };
 
-export function parseEquipmentStats(pageText: string): EquipmentStats | null {
+/** An {{Infobox Item}} version, to pick its stats from a versioned {{Infobox Bonuses}}. */
+export interface ItemVersion {
+  /** The item infobox's version number (`id2` -> 2). */
+  index: number;
+  /** Its `versionN` label, matched against the bonuses infobox's own labels first. */
+  name?: string;
+}
+
+/** The bonuses infobox version for an item version: same label, else same number. */
+function bonusVersionIndex(bonusData: Record<string, string>, version: ItemVersion): number {
+  const label = version.name?.trim().toLowerCase();
+  if (label) {
+    for (const [key, value] of Object.entries(bonusData)) {
+      const m = key.match(/^version(\d+)$/);
+      if (m && value?.trim().toLowerCase() === label) return Number(m[1]);
+    }
+  }
+  return version.index;
+}
+
+/**
+ * Equipment stats from the page's {{Infobox Bonuses}}. With a version, a versioned
+ * value (`dstab2`) wins over the shared one (`dstab`).
+ */
+export function parseEquipmentStats(pageText: string, version?: ItemVersion): EquipmentStats | null {
   const parsed = parseWikitext(pageText);
   const bonusData = parsed.getInfobox("bonuses");
   if (!bonusData) return null;
 
+  const n = version ? bonusVersionIndex(bonusData, version) : null;
   const stats: Partial<EquipmentStats> = {};
   for (const [wikiKey, ourKey] of Object.entries(WikiToEquipmentStatsKeys)) {
-    const rawValue = bonusData[wikiKey];
+    const versioned = n != null ? bonusData[`${wikiKey}${n}`] : undefined;
+    const rawValue = versioned !== undefined && versioned !== "" ? versioned : bonusData[wikiKey];
     if (STRING_STAT_KEYS.has(ourKey)) {
       (stats as Record<string, unknown>)[ourKey] = rawValue ?? "";
     } else {
@@ -235,6 +261,15 @@ export function parseItemFromWikiData(
         allVariants[endIndex][WikiToItemKeys[baseKey] as keyof Item] = value as never;
       }
     });
+
+    // Versioned {{Infobox Bonuses}} values (prayer2, dstab1...) belong to the matching version.
+    if (equipmentStats) {
+      allVariants.forEach((v, index) => {
+        if (!v) return;
+        const stats = parseEquipmentStats(pageText, { index, name: parsed[`version${index}`] });
+        if (stats) v.equipmentStats = stats;
+      });
+    }
 
     allVariants = allVariants.filter((v) => v.id);
 
