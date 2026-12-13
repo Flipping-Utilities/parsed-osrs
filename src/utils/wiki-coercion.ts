@@ -167,3 +167,56 @@ export function parseListValue(value: unknown): string[] {
     .map((v) => v.trim())
     .filter(Boolean);
 }
+
+/**
+ * Prefix the OSRS wiki puts on infobox ids that no longer belong to the page's
+ * entity (removed/historical versions), e.g. `|id = hist3217`. Jagex can reuse
+ * such ids for a different entity later.
+ */
+const HIST_ID_PREFIX = /^hist\s*/i;
+
+export interface WikiIdToken {
+  id: number;
+  historical: boolean;
+}
+
+/**
+ * Parses a comma-separated infobox `id` value into positive integer ids,
+ * flagging each `hist`-prefixed one individually.
+ *
+ * @example
+ * ```typescript
+ * parseWikiIds('7228,hist7219');  // [{ id: 7228, historical: false }, { id: 7219, historical: true }]
+ * parseWikiIds('hist3217');       // [{ id: 3217, historical: true }]
+ * parseWikiIds('No');             // []
+ * ```
+ */
+export function parseWikiIds(val: unknown): WikiIdToken[] {
+  if (val === null || val === undefined) return [];
+  return String(val)
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .flatMap((token) => {
+      const historical = HIST_ID_PREFIX.test(token);
+      const id = Number(token.replace(HIST_ID_PREFIX, ""));
+      return Number.isInteger(id) && id > 0 ? [{ id, historical }] : [];
+    });
+}
+
+/**
+ * Resolves an infobox `id` value to the single id an extractor emits.
+ *
+ * - No `hist` token: identical to `wikiNumber(val)` (first id), not historical.
+ * - Mixed current + `hist` ids: the first current id, not historical (the
+ *   version still exists in game under that id).
+ * - Only `hist` ids: the first one, flagged historical.
+ */
+export function wikiId(val: unknown): WikiIdToken {
+  const tokens = parseWikiIds(val);
+  if (!tokens.some((t) => t.historical)) {
+    return { id: wikiNumber(val), historical: false };
+  }
+  const current = tokens.find((t) => !t.historical);
+  return current ? { id: current.id, historical: false } : { id: tokens[0].id, historical: true };
+}

@@ -429,4 +429,40 @@ describe("parseMonsterFromContent", () => {
       expect(monsters[0].locations).toEqual([]);
     });
   });
+
+  describe("historical (hist-prefixed) ids", () => {
+    it("keeps a removed monster with its first numeric id and flags it historical", () => {
+      const page = loadTestPage(TestPages.ScavengerRunt);
+      const monsters = parseMonsterFromContent(page.text, page.title, page.aliases, itemLookup);
+
+      expect(monsters).toHaveLength(1);
+      expect(monsters[0].id).toBe(7546);
+      expect(monsters[0].historical).toBe(true);
+    });
+
+    it("flags only the versions whose own id is historical", () => {
+      const text = [
+        "{{Infobox Monster",
+        "|version1 = Current",
+        "|version2 = Old",
+        "|name = Test monster",
+        "|combat = 10",
+        "|id1 = 1234",
+        "|id2 = hist5678",
+        "}}",
+      ].join("\n");
+      const monsters = parseMonsterFromContent(text, "Test monster", [], itemLookup);
+
+      expect(monsters.map((m) => [m.id, m.historical ?? false])).toEqual([
+        [1234, false],
+        [5678, true],
+      ]);
+    });
+
+    it("does not flag current monsters", () => {
+      const page = loadTestPage(TestPages.ADoubt);
+      const monsters = parseMonsterFromContent(page.text, page.title, page.aliases, itemLookup);
+      expect(monsters[0]).not.toHaveProperty("historical");
+    });
+  });
 });

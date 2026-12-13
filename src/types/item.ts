@@ -24,6 +24,12 @@ export interface EquipmentStats {
 export interface Item {
   // The item id
   id: number;
+  /**
+   * Only present (as `true`) when every infobox id of this version is `hist`-prefixed on the
+   * wiki: the id belonged to a removed version and may since have been reused by Jagex.
+   * `id` still holds the numeric value.
+   */
+  historical?: boolean;
   // Item name
   name: string;
   // Image url

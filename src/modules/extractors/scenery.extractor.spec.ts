@@ -23,4 +23,21 @@ describe("parseSceneryFromContent", () => {
     const page = loadTestPage(TestPages.StoneBowl);
     expect(parseSceneryFromContent(page.text, page.title, page.aliases)).toEqual([]);
   });
+
+  describe("historical (hist-prefixed) ids", () => {
+    const sceneryText = (id: string) =>
+      ["{{Infobox Scenery", "|name = Test rock", "|options = Mine", `|id = ${id}`, "}}"].join("\n");
+
+    it("keeps an all-historical version, flagged, with its ids", () => {
+      const [rock] = parseSceneryFromContent(sceneryText("hist100, hist101"), "Test rock", []);
+      expect(rock).toMatchObject({ id: 100, ids: [100, 101], historical: true });
+      expect(rock).not.toHaveProperty("historicalIds");
+    });
+
+    it("keeps only current ids in id/ids and lists hist ids separately when mixed", () => {
+      const [rock] = parseSceneryFromContent(sceneryText("hist100, 200, 201"), "Test rock", []);
+      expect(rock).toMatchObject({ id: 200, ids: [200, 201], historicalIds: [100] });
+      expect(rock).not.toHaveProperty("historical");
+    });
+  });
 });

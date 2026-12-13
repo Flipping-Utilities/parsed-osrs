@@ -7,7 +7,7 @@ import { PageContentDumper, PageListDumper } from "../dumpers";
 import { PageTags } from "../../constants/tags";
 import { parseWikitext } from "../../utils/wikitext-parser";
 import { getVariantField, extractVariants } from "../../utils/variant-utils";
-import { parseListValue, wikiString } from "../../utils/wiki-coercion";
+import { parseListValue, parseWikiIds, wikiString } from "../../utils/wiki-coercion";
 
 const SCENERY_FIELDS = [
   "name",
@@ -36,15 +36,19 @@ function buildScenery(
   const idRaw = wikiString(fields.id);
   if (!idRaw || idRaw.toLowerCase() === "no") return null;
 
-  const ids = idRaw
-    .split(",")
-    .map((s) => Number(s.trim()))
-    .filter((n) => Number.isFinite(n) && n > 0);
-  if (!ids.length) return null;
+  const tokens = parseWikiIds(idRaw);
+  if (!tokens.length) return null;
+  const currentIds = tokens.filter((t) => !t.historical).map((t) => t.id);
+  const historicalIds = tokens.filter((t) => t.historical).map((t) => t.id);
+  // All-historical versions keep their ids (flagged); mixed versions keep only
+  // the current ids in id/ids and list the historical ones separately.
+  const ids = currentIds.length ? currentIds : historicalIds;
 
   return {
     id: ids[0],
     ids,
+    ...(currentIds.length === 0 && { historical: true }),
+    ...(currentIds.length > 0 && historicalIds.length > 0 && { historicalIds }),
     name: wikiString(fields.name) || pageTitle,
     aliases: pageAliases,
     members: parseSceneryMembers(fields.members),

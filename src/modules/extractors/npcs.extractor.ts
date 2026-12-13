@@ -8,7 +8,7 @@ import { PageTags } from "../../constants/tags";
 import { parseWikitext } from "../../utils/wikitext-parser";
 import { parseMapTemplate } from "../../utils/map-parser";
 import { getVariantField, extractVariants } from "../../utils/variant-utils";
-import { parseListValue, wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
+import { parseListValue, wikiBool, wikiId, wikiString } from "../../utils/wiki-coercion";
 
 const NPC_FIELDS = [
   "id",
@@ -29,11 +29,12 @@ function buildNpc(
   pageAliases: string[],
   position?: { x: number; y: number },
 ): NPC | null {
-  const id = wikiNumber(fields.id);
+  const { id, historical } = wikiId(fields.id);
   if (!id) return null;
 
   const npc: NPC = {
     id,
+    ...(historical && { historical: true }),
     name: wikiString(fields.name) || pageTitle,
     aliases: pageAliases,
     members: wikiBool(fields.members),
