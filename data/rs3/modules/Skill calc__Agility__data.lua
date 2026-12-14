@@ -34,7 +34,7 @@ return function(trainMethod)
                 name        = "Burthorpe Agility Course",
                 icon        = "Burthorpe Agility Course icon",
                 level       = 1.2,
-                xp          = 130
+                xp          = 139.2
             }, {
                 name        = "Gnome Ball",
                 icon        = "Gnomeball icon",
@@ -74,14 +74,14 @@ return function(trainMethod)
             	eLink       = "- Section A",
                 icon        = "Dinosaur bones",
                 level       = 30.2,
-                xp          = 310,
+                xp          = 300,
                 members     = true
             }, {
             	name        = "Anachronia Agility Course",
             	eLink       = "- Section G",
                 icon        = "Dinosaur bones",
                 level       = 30.3,
-                xp          = 300,
+                xp          = 344,
                 members     = true
             }, {
                 name        = "Barbarian Outpost Agility Course",
@@ -101,21 +101,21 @@ return function(trainMethod)
                 name        = "Ape Atoll Agility Course",
                 icon        = "Ape Atoll Agility Course icon",
                 level       = 48,
-                xp          = 580,
+                xp          = 615,
                 members     = true
             }, {
             	name        = "Anachronia Agility Course",
             	eLink       = "- Section B",
                 icon        = "Dinosaur bones",
                 level       = 50,
-                xp          = 520,
+                xp          = 694,
                 members     = true
             }, {
             	name        = "Anachronia Agility Course",
             	eLink       = "- Section F",
                 icon        = "Dinosaur bones",
                 level       = 50.1,
-                xp          = 560,
+                xp          = 650,
                 members     = true
             }, {
                 name        = "Wilderness Agility Course",
@@ -127,14 +127,14 @@ return function(trainMethod)
                 name        = "Werewolf Agility Course",
                 icon        = "Werewolf Agility Course icon",
                 level       = 60,
-                xp          = 540,
+                xp          = 750,
                 members     = true
             }, {
                 name        = "Bandos's throne room",
                 title       = "Bandos Throne Room Statues",
                 icon        = "Bandos Throne Room icon",
                 level       = 60.1,
-                xp          = 380,
+                xp          = 585,
                 members     = true
             }, {
                 name        = "The Empty Throne Room#Agility",
@@ -163,14 +163,14 @@ return function(trainMethod)
                 eLink       = "- Section C",
                 icon        = "Dinosaur bones",
                 level       = 70,
-                xp          = 860,
+                xp          = 1300,
                 members     = true
             }, {
             	name        = "Anachronia Agility Course",
             	eLink       = "- Section E",
                 icon        = "Dinosaur bones",
                 level       = 70.1,
-                xp          = 860,
+                xp          = 1300,
                 members     = true
             }, {
                 name        = "Serenity posts",
@@ -184,75 +184,75 @@ return function(trainMethod)
                 name        = "Hefin Agility Course",
                 icon        = "Hefin Agility Course icon",
                 level       = 77,
-                xp          = 704,
+                xp          = 1200,
                 members     = true
             }, {
                 name        = "Hefin Agility Course",
                 eLink       = "([[Voice of Seren]])",
                 icon        = "Hefin Agility Course icon",
                 level       = 77.1,
-                xp          = 844.8,
+                xp          = 1440,
                 members     = true
             }, {
                 name        = "Dorgesh-Kaan Agility Course",
                 eLink       = "(Walk)",
                 icon        = "Dorgesh-Kaan Agility Course icon",
                 level       = 80,
-                xp          = 2357,
+                xp          = 5500,
                 members     = true
             }, {
                 name        = "Dorgesh-Kaan Agility Course",
                 eLink       = "(Half grapple)",
                 icon        = "Mith grapple",
                 level       = 80.1,
-                xp          = 1241.5,
+                xp          = 2858,
                 members     = true
             }, {
                 name        = "Hefin Agility Course",
                 icon        = "Hefin Agility Course icon",
                 level       = 82,
-                xp          = 880,
+                xp          = 1400,
                 members     = true
             }, {
                 name        = "Hefin Agility Course",
                 icon        = "Hefin Agility Course icon",
                 eLink       = "([[Voice of Seren]])",
                 level       = 82.1,
-                xp          = 1056,
+                xp          = 1680,
                 members     = true
             }, {
             	name        = "Anachronia Agility Course",
             	eLink       = "- Section D",
                 icon        = "Dinosaur bones",
                 level       = 85,
-                xp          = 1160,
+                xp          = 1676,
                 members     = true
             }, {
             	name        = "Anachronia Agility Course",
                 eLink       = "- Full Course",
                 icon        = "Dinosaur bones",
                 level       = 85.1,
-                xp          = 20040,
+                xp          = 28000,
                 members     = true
             }, {
                 name        = "Gnome Stronghold Agility Course#Advanced course",
                 title       = "Advanced Gnome Stronghold Course",
                 icon        = "Gnome Stronghold Agility Course icon",
                 level       = 85.2,
-                xp          = 725,
+                xp          = 1800,
                 members     = true
             }, {
                 name        = "Hefin Agility Course",
                 icon        = "Hefin Agility Course icon",
                 level       = 87,
-                xp          = 1056,
+                xp          = 1600,
                 members     = true
             }, {
                 name        = "Hefin Agility Course",
                 eLink       = "([[Voice of Seren]])",
                 icon        = "Hefin Agility Course icon",
                 level       = 87.1,
-                xp          = 1267.2,
+                xp          = 1920,
                 members     = true
             }, {
                 name        = "Barbarian Outpost#Advanced course",
@@ -260,20 +260,33 @@ return function(trainMethod)
                 icon        = "Barbarian Outpost Agility Course icon",
                 eLink       = "Course",
                 level       = 90,
-                xp          = 753.7,
+                xp          = 2000,
+                members     = true
+            }, {
+                name        = "Hefin Agility Course",
+                icon        = "Hefin Agility Course icon",
+                level       = 92,
+                xp          = 1800,
+                members     = true
+            }, {
+                name        = "Hefin Agility Course",
+                icon        = "Hefin Agility Course icon",
+                eLink       = "([[Voice of Seren]])",
+                level       = 92.1,
+                xp          = 2160,
                 members     = true
             }, {
                 name        = "Hefin Agility Course",
                 icon        = "Hefin Agility Course icon",
                 level       = 97,
-                xp          = 1328,
+                xp          = 2000,
                 members     = true
             }, {
                 name        = "Hefin Agility Course",
                 icon        = "Hefin Agility Course icon",
                 eLink       = "([[Voice of Seren]])",
                 level       = 97.1,
-                xp          = 1593.6,
+                xp          = 2400,
                 members     = true
             }
         }

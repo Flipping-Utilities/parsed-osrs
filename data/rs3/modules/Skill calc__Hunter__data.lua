@@ -1385,7 +1385,7 @@ return function(trainMethod)
                 name        = "Giant kebbit",
                 icon        = "Giant kebbit icon",
                 level       = 98,
-                xp          = 25750,
+                xp          = 15450,
                 bait        = "Raw giant chinchompa meat",
                 members     = true
             }, {
@@ -1399,7 +1399,7 @@ return function(trainMethod)
                 name        = "Giant spiked kebbit",
                 icon        = "Giant spiked kebbit icon",
                 level       = 102,
-                xp          = 33750,
+                xp          = 20250,
                 bait        = "Raw giant chinchompa meat",
                 members     = true
             }, {
@@ -1413,7 +1413,7 @@ return function(trainMethod)
                 name        = "Giant diseased kebbit",
                 icon        = "Giant diseased kebbit icon",
                 level       = 106,
-                xp          = 60000,
+                xp          = 34800,
                 bait        = "Raw giant chinchompa meat",
                 members     = true
             }, {
@@ -1427,7 +1427,7 @@ return function(trainMethod)
                 name        = "Giant dashing kebbit",
                 icon        = "Giant dashing kebbit icon",
                 level       = 110,
-                xp          = 75000,
+                xp          = 45300,
                 bait        = "Raw giant chinchompa meat",
                 members     = true
             }
@@ -1700,77 +1700,77 @@ return function(trainMethod)
                 title		= "Regular",
                 icon		= "Birdhouse",
                 level		= 5,
-                xp			= 18,
+                xp			= 35,
                 members 	= true
             }, {
                 name		= "Oak birdhouse",
                 title		= "Oak",
                 icon		= "Oak birdhouse",
                 level		= 11,
-                xp			= 35,
+                xp			= 85,
                 members 	= true
             }, {
                 name		= "Willow birdhouse",
                 title		= "Willow",
                 icon		= "Willow birdhouse",
                 level		= 21,
-                xp			= 70,
+                xp			= 188,
                 members 	= true
             }, {
                 name		= "Teak birdhouse",
                 title		= "Teak",
                 icon		= "Teak birdhouse",
                 level		= 31,
-                xp			= 155,
+                xp			= 258,
                 members 	= true
             }, {
                 name		= "Maple birdhouse",
                 title		= "Maple",
                 icon		= "Maple birdhouse",
                 level		= 41,
-                xp			= 235,
+                xp			= 355,
                 members 	= true
             }, {
                 name		= "Acadia birdhouse",
                 title		= "Acadia",
                 icon		= "Acadia birdhouse",
                 level		= 51,
-                xp			= 335,
+                xp			= 495,
                 members 	= true
             }, {
                 name		= "Mahogany birdhouse",
                 title		= "Mahogany",
                 icon		= "Mahogany birdhouse",
                 level		= 61,
-                xp			= 485,
+                xp			= 675,
                 members 	= true
             }, {
                 name		= "Yew birdhouse",
                 title		= "Yew",
                 icon		= "Yew birdhouse",
                 level		= 71,
-                xp			= 605,
+                xp			= 888,
                 members 	= true
             }, {
                 name		= "Magic birdhouse",
                 title		= "Magic",
                 icon		= "Magic birdhouse",
                 level		= 81,
-                xp			= 745,
+                xp			= 1190,
                 members 	= true
             }, {
                 name		= "Elder birdhouse",
                 title		= "Elder",
                 icon		= "Elder birdhouse",
                 level		= 91,
-                xp			= 905,
+                xp			= 1688,
                 members 	= true
             }, {
                 name		= "Eternal birdhouse",
                 title		= "Eternal magic",
                 icon		= "Eternal birdhouse",
                 level		= 101,
-                xp			= 1255,
+                xp			= 2250,
                 members 	= true
             }
         }

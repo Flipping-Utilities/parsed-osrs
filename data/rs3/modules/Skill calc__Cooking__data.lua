@@ -440,6 +440,12 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
+                name        = "Claret crab",
+                level       = 56,
+                xp          = 144,
+                material    = {1, "Raw claret crab"},
+                members     = true
+            }, {
                 name        = "Catfish",
                 level       = 60,
                 xp          = 145,
@@ -453,6 +459,12 @@ return function(trainMethod)
                 noBurn      = 92,
                 members     = true
             }, {
+                name        = "Hogfish",
+                level       = 69,
+                xp          = 170,
+                material    = {1, "Raw hogfish"},
+                members     = true
+            }, {
                 name        = "Beltfish",
                 level       = 72,
                 xp          = 165,
@@ -463,6 +475,29 @@ return function(trainMethod)
                 level       = 72,
                 xp          = 165,
                 material    = {1, "Raw green blubber jellyfish"},
+                members     = true
+            }, {
+                name        = "Bog 'n' Hog stew",
+                level       = 75,
+                xp          = 370,
+                material    = {1, "Uncooked Bog 'n' Hog stew"},
+                mcount      = 1,
+                members     = true
+            }, {
+                name        = "Bog 'n' Hog stew",
+                title        = "Bog 'n' Hog stew (from cooked fish)",
+                level       = 75,
+                xp          = 372,
+                material    = {1, "Bogwart", 1, "Bowl of water", 1, "Claret crab", 1, "Hogfish"},
+                mcount      = 4,
+                members     = true
+            }, {
+                name        = "Bog 'n' Hog stew",
+                title        = "Bog 'n' Hog stew (from raw fish)",
+                level       = 75,
+                xp          = 686,
+                material    = {1, "Bogwart", 1, "Bowl of water", 1, "Raw claret crab", 1, "Raw hogfish"},
+                mcount      = 4,
                 members     = true
             }, {
                 name        = "Shark",
@@ -1019,7 +1054,7 @@ return function(trainMethod)
                 name        = "Mushroom potato",
                 level       = 64,
                 xp          = 55,
-                material    = {1, "Potato with butter", 1, "Mushroom & onion"},
+                material    = {1, "Potato with butter", 1, "Mushroom and onion"},
                 mcount      = 2,
                 members     = true
             }, {
@@ -1318,7 +1353,7 @@ return function(trainMethod)
                 mcount      = 2,
                 members     = true
             }, {
-                name        = "Mushroom & onion",
+                name        = "Mushroom and onion",
                 level       = 57,
                 xp          = 120,
                 material    = {1, "Bittercap mushroom", 1, "Onion", 1, "Bowl"},
@@ -1599,7 +1634,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Heim crab & gissel potato",
+                name        = "Heim crab and gissel potato",
                 level       = 6,
                 xp          = 41.4,
                 urns        = false,
@@ -1609,7 +1644,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Heim crab & gissel potato",
+                name        = "Heim crab and gissel potato",
                 level       = 6,
                 xp          = 41.4,
                 urns        = false,
@@ -1619,7 +1654,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Heim crab & edicap potato",
+                name        = "Heim crab and edicap potato",
                 level       = 9,
                 xp          = 51.9,
                 urns        = false,
@@ -1629,7 +1664,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Heim crab & edicap potato",
+                name        = "Heim crab and edicap potato",
                 level       = 9,
                 xp          = 51.9,
                 urns        = false,
@@ -1657,7 +1692,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Red-eye & gissel potato",
+                name        = "Red-eye and gissel potato",
                 level       = 16,
                 xp          = 65.8,
                 urns        = false,
@@ -1667,7 +1702,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Red-eye & gissel potato",
+                name        = "Red-eye and gissel potato",
                 level       = 16,
                 xp          = 65.8,
                 urns        = false,
@@ -1677,7 +1712,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Red-eye & edicap potato",
+                name        = "Red-eye and edicap potato",
                 level       = 19,
                 xp          = 82.3,
                 urns        = false,
@@ -1687,7 +1722,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Red-eye & edicap potato",
+                name        = "Red-eye and edicap potato",
                 level       = 19,
                 xp          = 82.3,
                 urns        = false,
@@ -1715,7 +1750,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Dusk eel & gissel potato",
+                name        = "Dusk eel and gissel potato",
                 level       = 26,
                 xp          = 91.8,
                 urns        = false,
@@ -1725,7 +1760,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Dusk eel & gissel potato",
+                name        = "Dusk eel and gissel potato",
                 level       = 26,
                 xp          = 91.8,
                 urns        = false,
@@ -1735,7 +1770,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Dusk eel & edicap potato",
+                name        = "Dusk eel and edicap potato",
                 level       = 29,
                 xp          = 114.3,
                 urns        = false,
@@ -1745,7 +1780,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Dusk eel & edicap potato",
+                name        = "Dusk eel and edicap potato",
                 level       = 29,
                 xp          = 114.3,
                 urns        = false,
@@ -1773,7 +1808,7 @@ return function(trainMethod)
                 trade       = 0,
                 mtrade      = 0
             }, {
-                name        = "Flatfish & gissel potato",
+                name        = "Flatfish and gissel potato",
                 level       = 36,
                 xp          = 119.1,
                 urns        = false,
@@ -1783,7 +1818,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Flatfish & gissel potato",
+                name        = "Flatfish and gissel potato",
                 level       = 36,
                 xp          = 119.1,
                 urns        = false,
@@ -1793,7 +1828,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Flatfish & edicap potato",
+                name        = "Flatfish and edicap potato",
                 level       = 39,
                 xp          = 147.9,
                 urns        = false,
@@ -1803,7 +1838,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Flatfish & edicap potato",
+                name        = "Flatfish and edicap potato",
                 level       = 39,
                 xp          = 147.9,
                 urns        = false,
@@ -1832,7 +1867,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Short-fin & gissel potato",
+                name        = "Short-fin and gissel potato",
                 level       = 46,
                 xp          = 146.4,
                 urns        = false,
@@ -1842,7 +1877,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Short-fin & gissel potato",
+                name        = "Short-fin and gissel potato",
                 level       = 46,
                 xp          = 146.4,
                 urns        = false,
@@ -1852,7 +1887,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Short-fin & edicap potato",
+                name        = "Short-fin and edicap potato",
                 level       = 49,
                 xp          = 181.5,
                 urns        = false,
@@ -1862,7 +1897,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Short-fin & edicap potato",
+                name        = "Short-fin and edicap potato",
                 level       = 49,
                 xp          = 181.5,
                 urns        = false,
@@ -1890,7 +1925,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Snipper & gissel potato",
+                name        = "Snipper and gissel potato",
                 level       = 56,
                 xp          = 173.7,
                 urns        = false,
@@ -1900,7 +1935,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Snipper & gissel potato",
+                name        = "Snipper and gissel potato",
                 level       = 56,
                 xp          = 173.7,
                 urns        = false,
@@ -1910,7 +1945,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Snipper & edicap potato",
+                name        = "Snipper and edicap potato",
                 level       = 59,
                 xp          = 215.1,
                 urns        = false,
@@ -1920,7 +1955,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Snipper & edicap potato",
+                name        = "Snipper and edicap potato",
                 level       = 59,
                 xp          = 215.1,
                 urns        = false,
@@ -1949,7 +1984,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Bouldabass & gissel potato",
+                name        = "Bouldabass and gissel potato",
                 level       = 66,
                 xp          = 202.3,
                 urns        = false,
@@ -1959,7 +1994,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Bouldabass & gissel potato",
+                name        = "Bouldabass and gissel potato",
                 level       = 66,
                 xp          = 202.3,
                 urns        = false,
@@ -1969,7 +2004,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Bouldabass & edicap potato",
+                name        = "Bouldabass and edicap potato",
                 level       = 69,
                 xp          = 250.3,
                 urns        = false,
@@ -1979,7 +2014,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Bouldabass & edicap potato",
+                name        = "Bouldabass and edicap potato",
                 level       = 69,
                 xp          = 250.3,
                 urns        = false,
@@ -2008,7 +2043,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Salve eel & gissel potato",
+                name        = "Salve eel and gissel potato",
                 level       = 76,
                 xp          = 230.9,
                 urns        = false,
@@ -2018,7 +2053,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Salve eel & gissel potato",
+                name        = "Salve eel and gissel potato",
                 level       = 76,
                 xp          = 230.9,
                 urns        = false,
@@ -2028,7 +2063,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Salve eel & edicap potato",
+                name        = "Salve eel and edicap potato",
                 level       = 79,
                 xp          = 285.5,
                 urns        = false,
@@ -2038,7 +2073,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Salve eel & edicap potato",
+                name        = "Salve eel and edicap potato",
                 level       = 79,
                 xp          = 285.5,
                 urns        = false,
@@ -2067,7 +2102,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Blue crab & gissel potato",
+                name        = "Blue crab and gissel potato",
                 level       = 86,
                 xp          = 260.8,
                 urns        = false,
@@ -2077,7 +2112,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Blue crab & gissel potato",
+                name        = "Blue crab and gissel potato",
                 level       = 86,
                 xp          = 260.8,
                 urns        = false,
@@ -2087,7 +2122,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Blue crab & edicap potato",
+                name        = "Blue crab and edicap potato",
                 level       = 89,
                 xp          = 322.3,
                 urns        = false,
@@ -2097,7 +2132,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Blue crab & edicap potato",
+                name        = "Blue crab and edicap potato",
                 level       = 89,
                 xp          = 322.3,
                 urns        = false,
@@ -2127,7 +2162,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Moray & gissel potato",
+                name        = "Moray and gissel potato",
                 level       = 96,
                 xp          = 292,
                 urns        = false,
@@ -2137,7 +2172,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Moray & gissel potato",
+                name        = "Moray and gissel potato",
                 level       = 96,
                 xp          = 292,
                 urns        = false,
@@ -2147,7 +2182,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Moray & edicap potato",
+                name        = "Moray and edicap potato",
                 level       = 99,
                 xp          = 360.7,
                 urns        = false,
@@ -2157,7 +2192,7 @@ return function(trainMethod)
                 mtrade      = 0,
                 members     = true
             }, {
-                name        = "Moray & edicap potato",
+                name        = "Moray and edicap potato",
                 level       = 99,
                 xp          = 360.7,
                 urns        = false,

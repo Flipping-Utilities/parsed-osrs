@@ -335,9 +335,9 @@ return function(trainMethod)
             }, {
                 name        = "Ogre arrow",
                 level       = 5,
-                xp          = 19.5,
-                multiplier  = 12,
-                material    = {12, "Ogre arrow shaft", 3, "Wolf bones", 48, "Feather"},
+                xp          = 13.9,
+                multiplier  = 6,
+                material    = {6, "Ogre arrow shaft", 1.5, "Wolf bones", 6, "Feather"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -345,7 +345,7 @@ return function(trainMethod)
                 level       = 7,
                 xp          = 13.8,
                 multiplier  = 6,
-                material    = {6, "Ogre arrow shaft", 24, "Feather", 0.08, "Bronze bar"},
+                material    = {6, "Ogre arrow shaft", 6, "Feather", 0.08, "Bronze bar"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -361,7 +361,7 @@ return function(trainMethod)
                 level       = 18,
                 xp          = 21,
                 multiplier  = 6,
-                material    = {6, "Ogre arrow shaft", 24, "Feather", 0.08, "Iron bar"},
+                material    = {6, "Ogre arrow shaft", 6, "Feather", 0.08, "Iron bar"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -385,7 +385,7 @@ return function(trainMethod)
                 level       = 33,
                 xp          = 36,
                 multiplier  = 6,
-                material    = {6, "Ogre arrow shaft", 24, "Feather", 0.2, "Steel bar"},
+                material    = {6, "Ogre arrow shaft", 6, "Feather", 0.2, "Steel bar"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -393,7 +393,7 @@ return function(trainMethod)
                 level       = 38,
                 xp          = 11.8,
                 multiplier  = 1,
-                material    = {6, "Ogre arrow shaft", 24, "Feather", 6, "Black nails"},
+                material    = {6, "Ogre arrow shaft", 6, "Feather", 6, "Black nails"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -409,7 +409,7 @@ return function(trainMethod)
                 level       = 49,
                 xp          = 51,
                 multiplier  = 6,
-                material    = {6, "Ogre arrow shaft", 24, "Feather", 0.2, "Mithril bar"},
+                material    = {6, "Ogre arrow shaft", 6, "Feather", 0.2, "Mithril bar"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -459,7 +459,7 @@ return function(trainMethod)
                 level       = 62,
                 xp          = 66,
                 multiplier  = 6,
-                material    = {1, "Ogre arrow shaft", 1, "Feather", 0.08, "Adamant bar"},
+                material    = {6, "Ogre arrow shaft", 6, "Feather", 0.08, "Adamant bar"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -475,7 +475,7 @@ return function(trainMethod)
                 level       = 77,
                 xp          = 80.4,
                 multiplier  = 6,
-                material    = {6, "Ogre arrow shaft", 24, "Feather", 0.08, "Rune bar"},
+                material    = {6, "Ogre arrow shaft", 6, "Feather", 0.08, "Rune bar"},
                 mcount      = 3,
                 members     = true,
             }, {
@@ -2890,7 +2890,7 @@ return function(trainMethod)
                 level       = 95,
                 xp          = 250,
                 multiplier  = 10,
-                material    = {1, "Dragon dart tip", 10, "Feather"},
+                material    = {10, "Dragon dart tip", 10, "Feather"},
                 mcount      = 2,
                 members     = true,
             }, {
@@ -2898,7 +2898,7 @@ return function(trainMethod)
                 level       = 95,
                 xp          = 250,
                 multiplier  = 10,
-                material    = {1, "Dragon dart tip", 10, "Feather"},
+                material    = {10, "Dragon dart tip", 10, "Feather"},
                 mcount      = 2,
                 members     = true,
             },

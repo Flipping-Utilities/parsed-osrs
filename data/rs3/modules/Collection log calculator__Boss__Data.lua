@@ -57,7 +57,7 @@ return {
                 ['Robe bottom of Tumeken\'s resplendence'] = {droptype = 'armour', group = 6},
                 ['Gloves of Tumeken\'s resplendence'] = {droptype = 'armour', group = 7},
                 ['Boots of Tumeken\'s resplendence'] = {droptype = 'armour', group = 8},
-                ['The Devourer\'s Nexus (unattuned)'] = {droptype = 'nexus', group = 9},
+                ['The Devourer\'s nexus (unattuned)'] = {droptype = 'nexus', group = 9},
                 ['Shard of Genesis Essence'] = {droptype = 'shard', group = 10},
                 ['Memoirs of the Devourer'] = {droptype = 'book', group = 11},
                 ['Amaskitty'] = {droptype = 'pet', group = 12},

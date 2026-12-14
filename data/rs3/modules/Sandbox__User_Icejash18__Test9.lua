@@ -534,10 +534,10 @@ function p.main(frame)
 
 		-- Damage bonus
 		{ name = 'armour_damage_tier_arg', func = { name = func.armourdamagetierarg, params = { 'armourDamageTier', 'tier', 'type' } } },
-		{ name = 'strength', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'strength', 'slot', 'type' }, flag = 'd' } },
-		{ name = 'ranged', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'ranged', 'slot', 'type' }, flag = 'd' } },
-		{ name = 'magic', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'magic', 'slot', 'type' }, flag = 'd' } },
-		{ name = 'necromancy', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'necromancy', 'slot', 'type' }, flag = 'd' } },
+		{ name = 'strength', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'strength', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
+		{ name = 'ranged', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'ranged', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
+		{ name = 'magic', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'magic', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
+		{ name = 'necromancy', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'necromancy', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
 		{ name = 'armour_damage_tier', func = { name = func.armourdamagetieractual, params = { 'strength', 'ranged', 'magic', 'necromancy' }, flag = 'd' } },
 
 		{ name = 'magicstr', func = { name = func.stylebonusesarg, params = { 'magic' }, flag = 'd' } },
@@ -679,16 +679,29 @@ function p.main(frame)
 	ret:addRow { { tag = 'th', content = 'Slot', colspan = 3 } }
 		:addRow { { tag = 'argd', content = 'slotimg', colspan = 3 } }
 
-	ret:addRow { { tag = 'th', content = '[[Equipment tier|Tier]]', colspan = 3 } }
-	if infobox.isDefined(ret:param('damage_tier')) or infobox.isDefined(ret:param('accuracy_tier')) then
-		-- ret:addRow { { tag = 'th', content = 'Level' }, { tag = 'argd', content = 'tier', colspan = 2 } }
-		ret:addRow { { tag = 'th', content = '[[Ability damage|Damage]]' }, { tag = 'argd', content = 'damage_tier', colspan = 2 } }
-			:addRow { { tag = 'th', content = '[[Hit chance|Accuracy]]' }, { tag = 'argd', content = 'accuracy_tier', colspan = 2 } }
-	end
-	if infobox.isDefined(ret:param('armour_tier')) or infobox.isDefined(ret:param('armour_damage_tier')) then
-		-- ret:addRow { { tag = 'th', content = 'Level' }, { tag = 'argd', content = 'tier', colspan = 2 } }
-		ret:addRow { { tag = 'th', content = '[[Armour#Attributes|Armour]]' }, { tag = 'argd', content = 'armour_tier', colspan = 2 } }
-			:addRow { { tag = 'th', content = '[[Armour#Damage bonus|Damage]]' }, { tag = 'argd', content = 'armour_damage_tier', colspan = 2 } }
+	local damage_tier = ret:param('damage_tier', 'r')
+	local accuracy_tier = ret:param('accuracy_tier', 'r')
+	local armour_tier = ret:param('armour_tier', 'r')
+	local armour_damage_tier = ret:param('armour_damage_tier', 'r')
+	if infobox.isDefined(damage_tier) or infobox.isDefined(accuracy_tier) or
+		infobox.isDefined(armour_tier) or infobox.isDefined(armour_damage_tier) then
+		ret:addRow { { tag = 'th', content = '[[Equipment tier|Tier]]', colspan = 3 } }
+
+		if infobox.isDefined(damage_tier) then
+			ret:addRow { { tag = 'th', content = '[[Ability damage|Damage]]' }, { tag = 'argd', content = 'damage_tier', colspan = 2 } }
+		end
+
+		if infobox.isDefined(accuracy_tier) then
+			ret:addRow { { tag = 'th', content = '[[Hit chance|Accuracy]]' }, { tag = 'argd', content = 'accuracy_tier', colspan = 2 } }
+		end
+
+		if infobox.isDefined(armour_tier) then
+			ret:addRow { { tag = 'th', content = '[[Armour#Attributes|Armour]]' }, { tag = 'argd', content = 'armour_tier', colspan = 2 } }
+		end
+
+		if infobox.isDefined(armour_damage_tier) then
+			ret:addRow { { tag = 'th', content = '[[Armour#Damage bonus|Damage]]' }, { tag = 'argd', content = 'armour_damage_tier', colspan = 2 } }
+		end
 	end
 
 	-- panel 2 - images
@@ -707,7 +720,7 @@ function p.main(frame)
 		ret:addRow { { tag = 'th', content = 'Offensive attributes', colspan = 3, class = 'offensive-header' } }
 		-- :addRow { { tag = 'th', content = '&nbsp;' }, { tag = 'th', content = '<span style="display:block;" class="hover-text" title="This hidden base damage value is used to calculate ability damage. See link for more information."><span>[[Template:Infobox_Bonuses/FAQ#What_is_\'Tooltip\'_damage_and_\'Speed\'?|Base]]</span></span>' }, { tag = 'th', content = '[[Abilities|Ability]]' } }
 			:addRow { { tag = 'th', content = 'Damage' }, { tag = 'argd', content = 'ability_damage_disp', colspan = 2 } }
-			:addRow { { tag = 'th', content = '[[Hit chance#Accuracy|Accuracy]]' }, { tag = 'argd', content = 'accuracy_disp', colspan = 2 } }
+			:addRow { { tag = 'th', content = '[[Hit chance#Accuracy|Accuracy]]' }, { tag = 'argd', content = 'accuracy_disp', colspan = 2, class = ret:param('accuracy_disp', 'r') == 0 and 'table-na' or '' } }
 			:addRow { { tag = 'th', content = '[[Attack types|Style]]' }, { tag = 'argd', content = 'style_disp', colspan = 2 } }
 			:addRow { { tag = 'th', content = '[[Attack range|Range]]' }, { tag = 'argd', content = 'attackrange', colspan = 2 } }
 		-- Hide speed param after 2026 Combat Style Modernisation
@@ -730,10 +743,10 @@ function p.main(frame)
 			}
 
 		ret:addRow { { tag = 'th', content = '[[Hit chance#Accuracy|Accuracy]]' },
-			{ tag = 'argd', content = 'meleeaccuracystr', class = ret:param('meleeaccuracystr', 'r') == '<span class="acc-zero">0</span>' and 'table-na' or '' },
-			{ tag = 'argd', content = 'rangedaccuracystr', class = ret:param('rangedaccuracystr', 'r') == '<span class="acc-zero">0</span>' and 'table-na' or '' },
-			{ tag = 'argd', content = 'magicaccuracystr', class = ret:param('magicaccuracystr', 'r') == '<span class="acc-zero">0</span>' and 'table-na' or '' },
-			{ tag = 'argd', content = 'necromancyaccuracystr', class = ret:param('necromancyaccuracystr', 'r') == '<span class="acc-zero">0</span>' and 'table-na' or '' },
+			{ tag = 'argd', content = 'meleeaccuracystr', class = ret:param('rangedaccuracy', 'r') == 0 and 'table-na' or '' },
+			{ tag = 'argd', content = 'rangedaccuracystr', class = ret:param('rangedaccuracy', 'r') == 0 and 'table-na' or '' },
+			{ tag = 'argd', content = 'magicaccuracystr', class = ret:param('magicaccuracy', 'r') == 0 and 'table-na' or '' },
+			{ tag = 'argd', content = 'necromancyaccuracystr', class = ret:param('necromancyaccuracy', 'r') == 0 and 'table-na' or '' },
 		}
 	end
 
@@ -863,10 +876,9 @@ function func.type_display(t)
 end
 
 function func.chargedthrownarg(chargedThrown)
-	if infobox.isDefined(chargedThrown) then
-		return nil
+	if not infobox.isDefined(chargedThrown) then
+		return false
 	end
-
 	return yesno(chargedThrown, false)
 end
 
@@ -1024,7 +1036,7 @@ function func.scaledFlooredDamaged(tier, ratio)
 end
 
 function func.findNearestArmourDamageTier(rating, ratio)
-	if not rating or not ratio or ratio <= 0 or rating < func.scaledFlooredRating(1, ratio) then
+	if not rating or not ratio or ratio <= 0 or rating < func.scaledFlooredDamaged(1, ratio) then
 		return nil
 	end
 
@@ -1036,7 +1048,7 @@ function func.armourdamagearg(overrideTier, damage, slot, typ)
 		return nil
 	end
 
-	if not infobox.isDefined(overrideTier) and not infobox.isDefined(damage) then
+	if not infobox.isDefined(damage) then
 		return nil
 	end
 
@@ -1116,75 +1128,40 @@ function func.bucketnumbers2(x)
 	return 0
 end
 
-function func.accuracyAndArmourRatingByTier(tier)
-	return 2.5 * ((tier ^ 3) / 1250 + 4 * tier + 40)
+--- Calculates rating from tier, rounded down to the nearest 0.1.
+-- Formula:    ratio * (2.5 * (tier^3 / 1250 + 4 * tier + 40))
+-- Simplified: ratio * (tier^3 + 5000 * tier + 50000) / 500
+function func.accuracyAndArmourRatingByTier(tier, ratio)
+	ratio = ratio or 1
+
+	-- + 1e-9 prevents IEEE 754 floating-point underflow (e.g., 3081.9999999999995 -> 3081)
+	local base = math.floor((tier ^ 3 + 5000 * tier + 50000) / 500 + 1e-9)
+	return math.floor(ratio * base + 1e-9)
 end
 
-function func.scaledFlooredRating(tier, ratio)
-	return math.floor(func.accuracyAndArmourRatingByTier(tier) * ratio * 10) / 10
-end
+-- Finds the positive integer tier (t) that produces a target rating.
+-- Solves: ratio * (2.5 * (tier^3 / 1250 + 4 * tier + 40)) = rating
+function func.findAccuracyAndArmourTier(rating, ratio)
+	ratio = ratio or 1
+	rating = math.floor(rating + 0.5)
 
-local function cbrt(n)
-	if n < 0 then
-		return -((-n) ^ (1 / 3))
-	end
-	return n ^ (1 / 3)
-end
+	-- Estimate unrounded cubic target and initial guess
+	local target = 500 * ((rating + 0.5) / ratio + 0.5)
+	local t = math.max(1, (math.max(0, target - 50000)) ^ (1 / 3))
 
---- Finds the nearest positive integer tier (tier >= 1) for a scaled, 0.1-floored rating.
---- Returns nil if rating is below tier 1
-function func.findNearestTier(rating, ratio)
-	rating = tonumber(rating)
-	ratio = tonumber(ratio)
+	-- Single-step Halley refinement (no loops, no repeated lines)
+	local f = t ^ 3 + 5000 * t + 50000 - target
+	local d = 3 * t ^ 2 + 5000
+	local candidate = math.floor(t - (2 * f * d) / (2 * d ^ 2 - 6 * t * f) + 0.5)
 
-	if not rating or not ratio or ratio <= 0 then
+	local function check(tier)
+		if tier >= 1 and tier <= 255 and func.accuracyAndArmourRatingByTier(tier, ratio) == rating then
+			return tier
+		end
 		return nil
 	end
 
-	if rating ~= rating or rating == math.huge or ratio == math.huge then
-		return nil
-	end
-
-	-- Reject anything below tier 1
-	if rating < func.scaledFlooredRating(1, ratio) then
-		return nil
-	end
-
-	-- Invert at the upper tenthed bound using Cardano's formula for a depressed cubic:
-	--   tier^3 + p * tier + q = 0
-	--
-	-- Derivation:
-	--   2.5 * ((tier^3) / 1250 + 4 * tier + 40) = upperTarget
-	--   (tier^3) / 500 + 10 * tier + 100         = upperTarget
-	--   tier^3 + 5000 * tier - 500 * (upperTarget - 100) = 0
-	--
-	-- Coefficients & Cardano Constants:
-	--   p         = 5000
-	--   q         = -500 * (upperTarget - 100)
-	--   100       = Base offset at tier 0 (2.5 * 40)
-	--   250       = Half of the 500 scale factor: -q / 2 = 250 * (upperTarget - 100)
-	--   125000000 = Numerator of (p / 3)^3 = (5000 / 3)^3, where 5000^3 = 125,000,000
-	--   27        = Denominator of (p / 3)^3 = (5000 / 3)^3, where 3^3 = 27
-	local ratingTenths = math.floor(rating * 10 + 0.5)
-	local upperTarget = (ratingTenths + 1) / (10 * ratio)
-	local halfQ = 250 * (upperTarget - 100)
-	local discriminant = math.sqrt(halfQ * halfQ + 125000000 / 27)
-	local tier = math.floor(cbrt(halfQ + discriminant) + cbrt(halfQ - discriminant))
-
-	-- Adjust boundaries for floating-point drift
-	while func.scaledFlooredRating(tier + 1, ratio) <= rating do
-		tier = tier + 1
-	end
-	while tier > 1 and func.scaledFlooredRating(tier, ratio) > rating do
-		tier = tier - 1
-	end
-
-	-- Pick whichever adjacent tier (tier or tier + 1) is closer to rating
-	if math.abs(func.scaledFlooredRating(tier + 1, ratio) - rating) < math.abs(rating - func.scaledFlooredRating(tier, ratio)) then
-		return tier + 1
-	end
-
-	return tier
+	return check(candidate) or check(candidate - 1) or check(candidate + 1)
 end
 
 --  combatv2_weapon_level (tier -> accuracy)
@@ -1193,8 +1170,8 @@ function func.weaponaccuracyarg(overrideTier, accuracy, slot, typ, style)
 		return nil
 	end
 
-	if slot.name == 'off-hand' then
-		return { '', '' }
+	if slot.name == 'off-hand' or slot.name == 'ammo' then
+		return { 0, nil }
 	end
 
 	if not infobox.isDefined(overrideTier) and not infobox.isDefined(accuracy) then
@@ -1205,7 +1182,7 @@ function func.weaponaccuracyarg(overrideTier, accuracy, slot, typ, style)
 	if infobox.isDefined(overrideTier) then
 		accuracyTier = overrideTier
 	else
-		accuracyTier = func.findNearestTier(accuracy, 1)
+		accuracyTier = func.findAccuracyAndArmourTier(accuracy)
 	end
 
 	local weaponAccuracy
@@ -1221,7 +1198,7 @@ function func.weaponaccuracydisp(accuracy)
 		return accuracy[1]
 	end
 
-	return '-'
+	return nil
 end
 
 function func.accuracytieractual(a)
@@ -1251,12 +1228,12 @@ function func.armourarg(overrideTier, armour, slot, typ)
 	if infobox.isDefined(overrideTier) then
 		armourTier = overrideTier
 	else
-		armourTier = func.findNearestTier(armour, ratio.armour)
+		armourTier = func.findAccuracyAndArmourTier(armour * 10, ratio.armour * 10)
 	end
 
 	local armourRating
 	if armourTier ~= nil then
-		armourRating = func.scaledFlooredRating(armourTier, ratio.armour)
+		armourRating = func.accuracyAndArmourRatingByTier(armourTier, ratio.armour * 10) / 10
 	end
 
 	return { armourRating, armourTier }
@@ -1286,82 +1263,83 @@ end
 -- damage = tier x 9.6
 -- ammo_arrow or ammo_bolt or 2h weapons => damage x 1.5
 -- offhand => damage x 0.5
-function func.abilitydamagearg(damageTier, damage, speed, slot, typ, style, chargedThrown)
-	if not typ.weapon and not typ.ammo and not infobox.isDefined(style) then
+function func.abilitydamagearg(damageTierOverride, damage, speed, slot, typ, style, chargedThrown)
+	local isTyp = infobox.isDefined(typ)
+	local isStyle = infobox.isDefined(style)
+	local isSlot = infobox.isDefined(slot)
+	local isAmmo = (isTyp and typ.ammo) or (not isTyp and isSlot and slot.name == 'ammo')
+	local isWeapon = (isTyp and typ.weapon) or (isStyle and not isAmmo)
+
+	if (not isWeapon and not isAmmo)
+		or (not infobox.isDefined(damageTierOverride) and not infobox.isDefined(damage)) then
 		return nil
 	end
 
-	if not infobox.isDefined(damageTier) and not infobox.isDefined(damage) then
-		return nil
-	end
+	local baseDamage = infobox.isDefined(damage) and damage or 0
 
-	local overrideTier
-	if infobox.isDefined(damageTier) then
-		overrideTier = damageTier
-	end
-
-	local is2h = slot.name == 'two-handed'
-
-	local abilDamage, weaponTier
-	if typ.magic_item or style.magic_item then
-		abilDamage = damage + overrideTier * 9.6
-		if is2h then
-			abilDamage = abilDamage / 100 * 150
+	-- For ammo
+	if not isWeapon then
+		if baseDamage <= 0 then
+			return { 0, nil }
 		end
+
+		local isArrowOrBolt = (isTyp and (typ.arrow or typ.bolt))
+			or (isStyle and (style.name == 'arrow' or style.name == 'bolt'))
+		local abilityDamage = isArrowOrBolt and (baseDamage * 1.5) or baseDamage
+		return { abilityDamage, math.max(5, baseDamage / 9.6) }
+	end
+
+	-- For all weapons
+	local isMagic = (isTyp and typ.magic_item) or (isStyle and style.magic_item)
+	local isRanged = (isTyp and typ.ranged_item) or (isStyle and style.ranged_item)
+
+	if baseDamage <= 0 and not (isMagic or isRanged) then
+		return nil
+	end
+
+	local isTwoHanded = isSlot and slot.name == 'two-handed' and not (isTyp and typ.shield)
+	local isOffhand = isSlot and slot.name == 'off-hand'
+	local mult = isOffhand and 0.5 or (isTwoHanded and 1.5 or 1)
+	local safeSpeed = infobox.isDefined(speed) and tonumber(speed) or 4
+	local speedDiff = math.max(4, safeSpeed) - 4
+
+	-- Reverse tier lookup from damage when it matches a valid tier multiple
+	local damageTier
+	if not isMagic and baseDamage > 0 then
+		local requiresAmmo2h = isTwoHanded and isRanged and not chargedThrown and not (isTyp and typ.name == 'chargebow')
+		local damagePerTier = (requiresAmmo2h and 0.5 or mult) * (9.6 + 2.65 * speedDiff)
+		local calcTier = math.floor(baseDamage / damagePerTier + 0.5)
+		local diff = baseDamage - calcTier * damagePerTier
+
+		if calcTier > 0 and diff >= -1e-9 and diff <= 0.1 + 1e-9 then
+			damageTier = calcTier
+		end
+	end
+
+	if not damageTier and infobox.isDefined(damageTierOverride) then
+		damageTier = (isTyp and typ.defender) and math.floor(damageTierOverride / 2) or damageTierOverride
+	end
+
+	if not damageTier or damageTier <= 0 then
+		return nil
+	end
+
+	local abilityDamage
+	if isMagic or isRanged then
+		abilityDamage = ((isMagic and baseDamage or 0) + 9.6 * damageTier) * mult
 	else
-		-- minimum 4 when calculating ability damage
-		speed = math.max(4, speed)
-
-		local speedAdjustment = 2650
-		local speedDamage = 96 * 100
-		local speedDiff = speed - 4
-
-		if is2h and not typ.shield then
-			speedAdjustment = 3975
-			speedDamage = 144 * 100
-			if typ.ranged_item and not chargedThrown and typ.name ~= 'chargebow' then
-				speedDamage = 48 * 100
-			end
-		end
-
-		speedDamage = speedDamage + speedDiff * speedAdjustment
-		local calculatedTier = (damage * 100 + speedDamage / 2) / speedDamage
-		local scaledDamage = speedDamage / 100 * calculatedTier
-
-		if overrideTier ~= nil then
-			weaponTier = overrideTier
-		elseif calculatedTier > 0 and damage >= scaledDamage and damage <= (scaledDamage + 1) then
-			weaponTier = calculatedTier
-		end
-
-		if (typ.ranged_item and typ.weapon) or style.ranged_item then
-			abilDamage = 9.6 * weaponTier
-			if is2h then
-				abilDamage = abilDamage * 1.5
-			end
-		else
-			local d = (speedDiff * (speedAdjustment * weaponTier)) / 100
-			abilDamage = math.max(0, damage - d)
-			if is2h then
-				abilDamage = abilDamage / 15 * 10
-				abilDamage = abilDamage / 10
-				abilDamage = abilDamage / 100 * 150 * 10
-			end
+		abilityDamage = math.max(0, baseDamage - 2.65 * speedDiff * damageTier * mult)
+		if isTwoHanded then
+			abilityDamage = math.floor(abilityDamage / 1.5) * 1.5
 		end
 	end
 
-	if slot.name == 'off-hand' and typ.defender and (typ.ranged_item or style.ranged_item or typ.magic_item or style.magic_item) then
-		abilDamage = abilDamage - 9.6 * weaponTier
-		local defenderTier = weaponTier / 2
-		abilDamage = abilDamage + 9.6 * defenderTier
-	end
+	-- msg = string.format('<span class="hover-text" title="Assuming a tier %d or higher spell is used">%s</span>', damageTierOverride, fnum(abilityDamage))
+	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher ammunition is used">%s</span>', damageTier, abilityDamage)
+	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher dual wield/2h crossbow is used">%s</span>', damageTier, abilityDamage)
+	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher bow is used">%s</span>', damageTier, abilityDamage)
 
-	-- msg = string.format('<span class="hover-text" title="Assuming a tier %d or higher spell is used">%s</span>', overrideTier, fnum(abilDamage))
-	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher ammunition is used">%s</span>', weaponTier, abilDamage)
-	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher dual wield/2h crossbow is used">%s</span>', weaponTier, abilDamage)
-	-- msg = string.format('<span class="hover-text" title="Assuming a tier %d or higher bow is used">%s</span>', weaponTier, abilDamage)
-
-	return { abilDamage, weaponTier }
+	return { abilityDamage, damageTier }
 end
 
 function func.abilitydamagedisp(t)
@@ -1398,7 +1376,7 @@ end
 function func.accuracybonusarg(arg, accuracyclass, slot, weapon, armourclass, armour)
 	if infobox.isDefined(arg) then
 		-- if arg set, use that unquestioned
-		return arg
+		return tonumber(arg)
 	end
 
 	if weapon then

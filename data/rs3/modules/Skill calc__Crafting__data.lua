@@ -108,8 +108,8 @@ local function armour_methods()
         "Studded chaps",
         "Wizard book",
         "Wizard wand",
-        "Yak-hide armour (legs)",
-        "Yak-hide armour (top)",
+        "Yakhide armour (legs)",
+        "Yakhide armour (top)",
     }
 
     local recipe_ids = recipe_utils.concat(

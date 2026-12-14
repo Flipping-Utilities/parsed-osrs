@@ -1,67 +1,33 @@
-local quest_reqs = mw.loadData('Module:Questreq/data')
+require 'strict'
+local rqsr = require('Module:RecursiveQuestSkillReq')._main
 local sc = require('Module:Skill clickpic')
 
 local p = {}
 
-p.quest_names = {}
-p.direct_skills = {}
-p.resolved = {}
-p.resolving = {}
-
 function p.main(frame)
 
-	local skill_reqs = bucket('quest').select('page_name','requirement_skill_level').run()
-	for quest_name in pairs(quest_reqs) do
-		p.quest_names[quest_name] = true
-	end
-
-	for _, row in ipairs(skill_reqs) do
-		local quest_name = row.page_name
-		p.quest_names[quest_name] = true
-		local requirements = p.direct_skills[quest_name] or {}
-		for _, requirement in ipairs(row.requirement_skill_level or {}) do
-			local skill, level = requirement:match("^(.+):(%d+)$")
-				assert(skill, "Invalid skill requirement: " .. tostring(requirement))
-			local level = tonumber(level)
-			requirements[skill] = math.max(requirements[skill] or 0, level)
+	-- get list of quests 
+	local quest_list = bucket('infobox_quest')
+        .join('quest', 'page_name', 'quest.page_name')
+		.select('page_name','name','quest.json')
+		.where(bucket.Not('Category:Removed content'))
+		.run()
+		
+	for _, quest in ipairs(quest_list) do 
+		if type(quest['quest.json'])=='string' then
+			local json = mw.text.jsonDecode(quest['quest.json'])
+			quest.reqs = json.requirements or ''
+		else
+			quest.reqs = ''
 		end
-		p.direct_skills[quest_name] = requirements
+		quest.recursive_reqs = rqsr(quest.name)
 	end
 
-	local all_requirements = {}
-	for quest_name in pairs(p.quest_names) do
-		all_requirements[quest_name] = p.recurse(quest_name)
-	end
-	
---	return mw.text.jsonEncode(all_requirements,mw.text.JSON_PRETTY)
-	return p.make_table(all_requirements)
+	return p.make_table(quest_list)
 
 end
 
-function p.recurse(quest_name)
-	if p.resolved[quest_name] then
-		return p.resolved[quest_name]
-	end
-	assert(not p.resolving[quest_name], "Cycle in quest prerequisites at " .. quest_name)
-	p.resolving[quest_name] = true
-
-	local requirements = {}
-	for skill, level in pairs(p.direct_skills[quest_name] or {}) do
-		requirements[skill] = level
-	end
-
-	for _, prerequisite in ipairs(quest_reqs[quest_name] or {}) do
-		for skill, level in pairs(p.recurse(prerequisite)) do
-			requirements[skill] = math.max(requirements[skill] or 0, level)
-		end
-	end
-
-	p.resolving[quest_name] = nil
-	p.resolved[quest_name] = requirements
-	return requirements
-end
-
-function p.make_table(all_requirements)
+function p.make_table(quest_list)
 	
     -- Display table header
     local tbl = mw.html.create('table')
@@ -72,29 +38,28 @@ function p.make_table(all_requirements)
     -- Table headers
     tr:tag('th'):wikitext('Name')
     tr:tag('th'):wikitext('Requirements')
-    tr:tag('th'):wikitext('Denials')
+    tr:tag('th'):wikitext('Recursive')
+    tr:tag('th'):wikitext('Doable')
 
 
     -- Table content
-    for name, reqs in pairs(all_requirements) do
+    for _, quest in pairs(quest_list) do
         tr = tbl:tag('tr')
 
         -- Name
-        tr:tag('td'):wikitext('[[' .. name .. ']]')
-
-		local allows = mw.html.create('ul')
-		local denies = mw.html.create('ul')
-		for skill,lvl in pairs(reqs) do
-			if skill=='Attack' or skill=='Strength' or skill=='Ranged' or skill=='Magic' then
-				denies:tag('li'):wikitext(sc._req(skill,lvl))
-			else
-				allows:tag('li'):wikitext(sc._req(skill,lvl))
-			end
-		end
-
-        -- reqs
-        tr:tag('td'):node(allows)
-        tr:tag('td'):node(denies)
+        tr:tag('td'):wikitext('[[' .. quest.page_name .. '|' .. quest.name .. ']]')
+        
+        local blocked = '[[File:Yes check.svg|20px|link=]]'
+        
+        local blocks = {'Attack','Strength','Ranged','Magic'}
+        for _,block in ipairs(blocks) do
+        	if string.find(quest.reqs,block) or string.find(quest.recursive_reqs,block) then
+        		blocked = '[[File:X mark.svg|20px|link=]]'
+        	end
+        end
+        tr:tag('td'):node(quest.reqs)
+        tr:tag('td'):node(quest.recursive_reqs)
+        tr:tag('td'):wikitext(blocked)
 
     end
     

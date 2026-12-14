@@ -169,8 +169,9 @@ function p._list(args)
 	local b = bucket("feedback")
 		.select('page_name', 'id', 'comment', 'resolved', 'timestamp', 'category')
 		.orderBy('timestamp', 'DESC')
-		.limit(2500)
 		
+	b.limit(pt.has_content(args.limit) and tonumber(args.limit) or 2500)
+
 	if pt.has_content(args.page) then
 		b.where('page_name', args.page)
 	end
@@ -191,29 +192,43 @@ function p._list(args)
 		end
 	end
 	
+	-- simple view hides the date and category columns
+	local isSimpleView = false
+	if pt.has_content(args.simple) then
+		isSimpleView = yn(args.simple)
+	end
+
 	local data = b.run()
 	if #data == 0 then
 		return tostring('No feedback to display.')
 	end
 	local lang = mw.getContentLanguage()
 	local outT = mw.html.create('table')
-	local header = outT:addClass('wikitable sortable sticky-header align-center-2')
+	local header = outT:addClass('wikitable sortable sticky-header' .. (isSimpleView and '' or ' align-center-2'))
 		:tag('tr')
 			:tag('th')
 				:wikitext('Page')
 				:css({ ['width'] = '300px' })
 				:done()
-			:tag('th')
+		
+		if not isSimpleView then
+			header:tag('th')
 				:wikitext('Date')
 				:css({ ['width'] = '115px' })
 				:done()
-			:tag('th')
-				:wikitext('Feedback')
-				:done()
+		end
+		
+		header:tag('th')
+			:wikitext('Feedback')
+			:done()
+				
 		if pt.has_content(args.show) and string.lower(args.show) == 'all' then
 			header:tag('th'):wikitext('Resolved'):done()
 		end
-		header:tag('th'):wikitext('Category')
+		
+		if not isSimpleView then
+			header:tag('th'):wikitext('Category')
+		end
 	for i,v in ipairs(data) do
 		local tr = outT:newline():tag('tr')
 		local talkTitle = mw.title.new(v.page_name)
@@ -227,13 +242,17 @@ function p._list(args)
 		else
 			fbdate = ''
 		end
-		tr	:tag('td')
+		tr:tag('td')
 				:wikitext(string.format('[[%s]] ([[%s#gloop-feedback-scrollto-%s|talk]])',
 					pageTitle.prefixedText, talkTitle.prefixedText, v['id'])
 				):done()
-		:tag('td')
+		
+		if not isSimpleView then
+			tr:tag('td')
 				:attr('data-sort-value', fbsort):wikitext(fbdate):done()
-			:tag('td')
+		end
+			
+		tr:tag('td')
 				:wikitext(mw.text.nowiki(v['comment'])):done()
 		if pt.has_content(args.show) and string.lower(args.show) == 'all' then
 			if yn(v['resolved']) then
@@ -242,7 +261,10 @@ function p._list(args)
 				tr:tag('td'):wikitext('[[File:X mark.svg|15px|link=|Unresolved]]')
 			end
 		end
-		tr:tag('td'):wikitext(fbcat)
+		
+		if not isSimpleView then
+			tr:tag('td'):wikitext(fbcat)
+		end
 	end
 	return tostring(outT)
 end

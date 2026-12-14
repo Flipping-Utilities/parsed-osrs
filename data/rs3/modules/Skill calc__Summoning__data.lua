@@ -557,7 +557,7 @@ return function(trainMethod)
                 level       = 96,
                 xp          = 422.4,
                 charm       = "Crimson",
-                material    = {211, "Spirit shards", 1, "Yak-hide"},
+                material    = {211, "Spirit shards", 1, "Yakhide"},
                 mcount      = 2,
                 members     = true
             }, {

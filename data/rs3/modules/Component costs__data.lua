@@ -134,7 +134,7 @@ return {
 		method = 'min',
 		special = false,
 		threshold = 500,
-		items = {'Steel dart', 'Off-hand steel dart', 'Mithril dart', 'Off-hand mithril dart', 'Adamant dart', 'Off-hand adamant dart', 'Rune dart', 'Off-hand rune dart', 'Dragon dart', 'Off-hand dragon dart', 'Acadia logs', 'Willow logs', 'Teak logs', 'Maple logs', 'Mahogany logs', 'Yew logs', 'Magic logs', 'Corrupted magic logs', 'Eternal magic logs', 'Gold bar', 'Harralander tar', 'Yak-hide'}
+		items = {'Steel dart', 'Off-hand steel dart', 'Mithril dart', 'Off-hand mithril dart', 'Adamant dart', 'Off-hand adamant dart', 'Rune dart', 'Off-hand rune dart', 'Dragon dart', 'Off-hand dragon dart', 'Acadia logs', 'Willow logs', 'Teak logs', 'Maple logs', 'Mahogany logs', 'Yew logs', 'Magic logs', 'Corrupted magic logs', 'Eternal magic logs', 'Gold bar', 'Harralander tar', 'Yakhide'}
 	},
 	['Smooth parts'] = {
 		short = 'smooth',
