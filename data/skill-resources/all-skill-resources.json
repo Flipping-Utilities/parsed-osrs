@@ -2965,6 +2965,33 @@
     "drops": []
   },
   {
+    "name": "Narrow ledge",
+    "skill": "Agility",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "1",
+        "level": 65,
+        "xp": 343
+      },
+      {
+        "name": "2",
+        "level": 65,
+        "xp": 363
+      },
+      {
+        "name": "3",
+        "level": 65,
+        "xp": 438
+      }
+    ],
+    "drops": []
+  },
+  {
     "name": "Narrow wall",
     "skill": "Agility",
     "aliases": [
@@ -4384,6 +4411,58 @@
     "drops": []
   },
   {
+    "name": "Rocky formations",
+    "skill": "Agility",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "1",
+        "level": 65,
+        "xp": 3
+      },
+      {
+        "name": "2",
+        "level": 65,
+        "xp": 72.5
+      },
+      {
+        "name": "3",
+        "level": 65,
+        "xp": 72.5
+      },
+      {
+        "name": "4",
+        "level": 65,
+        "xp": 72.5
+      },
+      {
+        "name": "5",
+        "level": 65,
+        "xp": 72.5
+      },
+      {
+        "name": "6",
+        "level": 65,
+        "xp": 85
+      },
+      {
+        "name": "7",
+        "level": 65,
+        "xp": 85
+      },
+      {
+        "name": "8",
+        "level": 65,
+        "xp": 85
+      }
+    ],
+    "drops": []
+  },
+  {
     "name": "Rocky handholds",
     "skill": "Agility",
     "aliases": [
@@ -4771,6 +4850,68 @@
       {
         "name": "Floor 4",
         "xp": 75
+      }
+    ],
+    "drops": []
+  },
+  {
+    "name": "Shipwreck",
+    "skill": "Agility",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "1",
+        "level": 65,
+        "xp": 75
+      },
+      {
+        "name": "2",
+        "level": 65,
+        "xp": 25
+      },
+      {
+        "name": "3",
+        "level": 65,
+        "xp": 25
+      },
+      {
+        "name": "4",
+        "level": 65,
+        "xp": 25
+      },
+      {
+        "name": "5",
+        "level": 65,
+        "xp": 72
+      },
+      {
+        "name": "6",
+        "level": 65,
+        "xp": 25
+      },
+      {
+        "name": "7",
+        "level": 65,
+        "xp": 25
+      },
+      {
+        "name": "8",
+        "level": 65,
+        "xp": 25
+      },
+      {
+        "name": "9",
+        "level": 65,
+        "xp": 413
+      },
+      {
+        "name": "10",
+        "level": 65,
+        "xp": 948
       }
     ],
     "drops": []
@@ -11958,32 +12099,11 @@
       "Noted logs",
       "Log price"
     ],
-    "level": null,
-    "xp": null,
+    "level": 1,
+    "xp": 40,
     "tool": "",
     "time": "",
-    "variants": [
-      {
-        "name": "Tinderbox",
-        "xp": 40,
-        "tool": "Tinderbox"
-      },
-      {
-        "name": "Bow",
-        "xp": 40,
-        "tool": "Bow"
-      },
-      {
-        "name": "Barbarian pyre",
-        "xp": 40,
-        "tool": "Tinderbox or bow, and an axe"
-      },
-      {
-        "name": "Bonfire",
-        "xp": 40,
-        "tool": "N/A"
-      }
-    ],
+    "variants": [],
     "drops": []
   },
   {

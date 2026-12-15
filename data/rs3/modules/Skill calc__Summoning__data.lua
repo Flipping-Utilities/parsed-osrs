@@ -2237,7 +2237,7 @@ return function(trainMethod)
         local methods = 
         {
             {
-                name         = "Sundering strike (tier 1)",
+                name         = "Sundering strike (cub bloodrager)",
                 familiar     = "Cub bloodrager",
                 familiarIcon = "Cub bloodrager pouch",
                 level        = 1,
@@ -2247,7 +2247,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             },  {
-                name         = "Poisonous shot (tier 1)",
+                name         = "Poisonous shot (cub deathslinger)",
                 familiar     = "Cub deathslinger",
                 familiarIcon = "Cub deathslinger pouch",
                 level        = 2,
@@ -2257,7 +2257,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 1)",
+                name         = "Snaring wave (cub stormbringer)",
                 familiar     = "Cub stormbringer",
                 familiarIcon = "Cub stormbringer pouch",
                 level        = 3,
@@ -2267,7 +2267,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 1)",
+                name         = "Aptitude (cub hoardstalker)",
                 familiar     = "Cub hoardstalker",
                 familiarIcon = "Cub hoardstalker pouch",
                 level        = 5,
@@ -2277,7 +2277,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 1)",
+                name         = "Second wind (cub worldbearer)",
                 familiar     = "Cub worldbearer",
                 familiarIcon = "Cub worldbearer pouch",
                 level        = 7,
@@ -2287,7 +2287,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 1)",
+                name         = "Glimmer of light (cub skinweaver)",
                 familiar     = "Cub skinweaver",
                 familiarIcon = "Cub skinweaver pouch",
                 level        = 9,
@@ -2297,7 +2297,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 2)",
+                name         = "Sundering strike (little bloodrager)",
                 familiar     = "Little bloodrager",
                 familiarIcon = "Little bloodrager pouch",
                 level        = 11,
@@ -2307,7 +2307,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 2)",
+                name         = "Poisonous shot (little deathslinger)",
                 familiar     = "Little deathslinger",
                 familiarIcon = "Little deathslinger pouch",
                 level        = 12,
@@ -2317,7 +2317,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 2)",
+                name         = "Snaring wave (little stormbringer)",
                 familiar     = "Little stormbringer",
                 familiarIcon = "Little stormbringer pouch",
                 level        = 13,
@@ -2327,7 +2327,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 2)",
+                name         = "Aptitude (little hoardstalker)",
                 familiar     = "Little hoardstalker",
                 familiarIcon = "Little hoardstalker pouch",
                 level        = 15,
@@ -2337,7 +2337,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 2)",
+                name         = "Second wind (little worldbearer)",
                 familiar     = "Little worldbearer",
                 familiarIcon = "Little worldbearer pouch",
                 level        = 17,
@@ -2347,7 +2347,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 2)",
+                name         = "Glimmer of light (little skinweaver)",
                 familiar     = "Little skinweaver",
                 familiarIcon = "Little skinweaver pouch",
                 level        = 19,
@@ -2357,7 +2357,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 3)",
+                name         = "Sundering strike (naïve bloodrager)",
                 familiar     = "Naïve bloodrager",
                 familiarIcon = "Naïve bloodrager pouch",
                 level        = 21,
@@ -2367,7 +2367,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 3)",
+                name         = "Poisonous shot (naïve deathslinger)",
                 familiar     = "Naïve deathslinger",
                 familiarIcon = "Naïve deathslinger pouch",
                 level        = 22,
@@ -2377,7 +2377,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 3)",
+                name         = "Snaring wave (naïve stormbringer)",
                 familiar     = "Naïve stormbringer",
                 familiarIcon = "Naïve stormbringer pouch",
                 level        = 23,
@@ -2387,7 +2387,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 3)",
+                name         = "Aptitude (naïve hoardstalker)",
                 familiar     = "Naïve hoardstalker",
                 familiarIcon = "Naïve hoardstalker pouch",
                 level        = 25,
@@ -2397,7 +2397,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 3)",
+                name         = "Second wind (naïve worldbearer)",
                 familiar     = "Naïve worldbearer",
                 familiarIcon = "Naïve worldbearer pouch",
                 level        = 27,
@@ -2407,7 +2407,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 3)",
+                name         = "Glimmer of light (naïve skinweaver)",
                 familiar     = "Naïve skinweaver",
                 familiarIcon = "Naïve skinweaver pouch",
                 level        = 29,
@@ -2417,7 +2417,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 4)",
+                name         = "Sundering strike (keen bloodrager)",
                 familiar     = "Keen bloodrager",
                 familiarIcon = "Keen bloodrager pouch",
                 level        = 31,
@@ -2427,7 +2427,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 4)",
+                name         = "Poisonous shot (keen deathslinger)",
                 familiar     = "Keen deathslinger",
                 familiarIcon = "Keen deathslinger pouch",
                 level        = 32,
@@ -2437,7 +2437,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 4)",
+                name         = "Snaring wave (keen stormbringer)",
                 familiar     = "Keen stormbringer",
                 familiarIcon = "Keen stormbringer pouch",
                 level        = 33,
@@ -2447,7 +2447,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 4)",
+                name         = "Aptitude (keen hoardstalker)",
                 familiar     = "Keen hoardstalker",
                 familiarIcon = "Keen hoardstalker pouch",
                 level        = 35,
@@ -2457,7 +2457,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 4)",
+                name         = "Second wind (keen worldbearer)",
                 familiar     = "Keen worldbearer",
                 familiarIcon = "Keen worldbearer pouch",
                 level        = 37,
@@ -2467,7 +2467,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 4)",
+                name         = "Glimmer of light (keen skinweaver)",
                 familiar     = "Keen skinweaver",
                 familiarIcon = "Keen skinweaver pouch",
                 level        = 39,
@@ -2477,7 +2477,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 5)",
+                name         = "Sundering strike (brave bloodrager)",
                 familiar     = "Brave bloodrager",
                 familiarIcon = "Brave bloodrager pouch",
                 level        = 41,
@@ -2487,7 +2487,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 5)",
+                name         = "Poisonous shot (brave deathslinger)",
                 familiar     = "Brave deathslinger",
                 familiarIcon = "Brave deathslinger pouch",
                 level        = 42,
@@ -2497,7 +2497,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 5)",
+                name         = "Snaring wave (brave stormbringer)",
                 familiar     = "Brave stormbringer",
                 familiarIcon = "Brave stormbringer pouch",
                 level        = 43,
@@ -2507,7 +2507,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 5)",
+                name         = "Aptitude (brave hoardstalker)",
                 familiar     = "Brave hoardstalker",
                 familiarIcon = "Brave hoardstalker pouch",
                 level        = 45,
@@ -2517,7 +2517,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 5)",
+                name         = "Second wind (brave worldbearer)",
                 familiar     = "Brave worldbearer",
                 familiarIcon = "Brave worldbearer pouch",
                 level        = 47,
@@ -2527,7 +2527,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 6)",
+                name         = "Glimmer of light (brah skinweaver)",
                 familiar     = "Brah skinweaver",
                 familiarIcon = "Brah skinweaver pouch",
                 level        = 49,
@@ -2537,7 +2537,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 6)",
+                name         = "Sundering strike (brah bloodrager)",
                 familiar     = "Brah bloodrager",
                 familiarIcon = "Brah bloodrager pouch",
                 level        = 51,
@@ -2547,7 +2547,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 6)",
+                name         = "Poisonous shot (brah deathslinger)",
                 familiar     = "Brah deathslinger",
                 familiarIcon = "Brah deathslinger pouch",
                 level        = 52,
@@ -2557,7 +2557,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 6)",
+                name         = "Snaring wave (brah stormbringer)",
                 familiar     = "Brah stormbringer",
                 familiarIcon = "Brah stormbringer pouch",
                 level        = 53,
@@ -2567,7 +2567,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 6)",
+                name         = "Aptitude (brah hoardstalker)",
                 familiar     = "Brah hoardstalker",
                 familiarIcon = "Brah hoardstalker pouch",
                 level        = 55,
@@ -2577,7 +2577,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 6)",
+                name         = "Second wind (brah worldbearer)",
                 familiar     = "Brah worldbearer",
                 familiarIcon = "Brah worldbearer pouch",
                 level        = 57,
@@ -2587,7 +2587,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 6)",
+                name         = "Glimmer of light (brah skinweaver)",
                 familiar     = "Brah skinweaver",
                 familiarIcon = "Brah skinweaver pouch",
                 level        = 59,
@@ -2597,7 +2597,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 7)",
+                name         = "Sundering strike (naabe bloodrager)",
                 familiar     = "Naabe bloodrager",
                 familiarIcon = "Naabe bloodrager pouch",
                 level        = 61,
@@ -2607,7 +2607,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 7)",
+                name         = "Poisonous shot (naabe deathslinger)",
                 familiar     = "Naabe deathslinger",
                 familiarIcon = "Naabe deathslinger pouch",
                 level        = 62,
@@ -2617,7 +2617,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 7)",
+                name         = "Snaring wave (naabe stormbringer)",
                 familiar     = "Naabe stormbringer",
                 familiarIcon = "Naabe stormbringer pouch",
                 level        = 63,
@@ -2627,7 +2627,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 7)",
+                name         = "Aptitude (naabe hoardstalker)",
                 familiar     = "Naabe hoardstalker",
                 familiarIcon = "Naabe hoardstalker pouch",
                 level        = 65,
@@ -2637,7 +2637,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 7)",
+                name         = "Second wind (naabe worldbearer)",
                 familiar     = "Naabe worldbearer",
                 familiarIcon = "Naabe worldbearer pouch",
                 level        = 67,
@@ -2647,7 +2647,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 7)",
+                name         = "Glimmer of light (naabe skinweaver)",
                 familiar     = "Naabe skinweaver",
                 familiarIcon = "Naabe skinweaver pouch",
                 level        = 69,
@@ -2657,7 +2657,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 8)",
+                name         = "Sundering strike (wise bloodrager)",
                 familiar     = "Wise bloodrager",
                 familiarIcon = "Wise bloodrager pouch",
                 level        = 71,
@@ -2667,7 +2667,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 8)",
+                name         = "Poisonous shot (wise deathslinger)",
                 familiar     = "Wise deathslinger",
                 familiarIcon = "Wise deathslinger pouch",
                 level        = 72,
@@ -2677,7 +2677,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 8)",
+                name         = "Snaring wave (wise stormbringer)",
                 familiar     = "Wise stormbringer",
                 familiarIcon = "Wise stormbringer pouch",
                 level        = 73,
@@ -2687,7 +2687,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 8)",
+                name         = "Aptitude (wise hoardstalker)",
                 familiar     = "Wise hoardstalker",
                 familiarIcon = "Wise hoardstalker pouch",
                 level        = 75,
@@ -2697,7 +2697,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 8)",
+                name         = "Second wind (wise worldbearer)",
                 familiar     = "Wise worldbearer",
                 familiarIcon = "Wise worldbearer pouch",
                 level        = 77,
@@ -2707,7 +2707,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 8)",
+                name         = "Glimmer of light (wise skinweaver)",
                 familiar     = "Wise skinweaver",
                 familiarIcon = "Wise skinweaver pouch",
                 level        = 79,
@@ -2717,7 +2717,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 9)",
+                name         = "Sundering strike (adept bloodrager)",
                 familiar     = "Adept bloodrager",
                 familiarIcon = "Adept bloodrager pouch",
                 level        = 81,
@@ -2727,7 +2727,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 9)",
+                name         = "Poisonous shot (adept deathslinger)",
                 familiar     = "Adept deathslinger",
                 familiarIcon = "Adept deathslinger pouch",
                 level        = 82,
@@ -2737,7 +2737,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 9)",
+                name         = "Snaring wave (adept stormbringer)",
                 familiar     = "Adept stormbringer",
                 familiarIcon = "Adept stormbringer pouch",
                 level        = 83,
@@ -2747,7 +2747,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 9)",
+                name         = "Aptitude (adept hoardstalker)",
                 familiar     = "Adept hoardstalker",
                 familiarIcon = "Adept hoardstalker pouch",
                 level        = 85,
@@ -2757,7 +2757,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 9)",
+                name         = "Second wind (adept worldbearer)",
                 familiar     = "Adept worldbearer",
                 familiarIcon = "Adept worldbearer pouch",
                 level        = 87,
@@ -2767,7 +2767,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 9)",
+                name         = "Glimmer of light (adept skinweaver)",
                 familiar     = "Adept skinweaver",
                 familiarIcon = "Adept skinweaver pouch",
                 level        = 89,
@@ -2777,7 +2777,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Sundering strike (tier 10)",
+                name         = "Sundering strike (sachem bloodrager)",
                 familiar     = "Sachem bloodrager",
                 familiarIcon = "Sachem bloodrager pouch",
                 level        = 91,
@@ -2787,7 +2787,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Poisonous shot (tier 10)",
+                name         = "Poisonous shot (sachem deathslinger)",
                 familiar     = "Sachem deathslinger",
                 familiarIcon = "Sachem deathslinger pouch",
                 level        = 92,
@@ -2797,7 +2797,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Snaring wave (tier 10)",
+                name         = "Snaring wave (sachem stormbringer)",
                 familiar     = "Sachem stormbringer",
                 familiarIcon = "Sachem stormbringer pouch",
                 level        = 93,
@@ -2807,7 +2807,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Aptitude (tier 10)",
+                name         = "Aptitude (sachem hoardstalker)",
                 familiar     = "Sachem hoardstalker",
                 familiarIcon = "Sachem hoardstalker pouch",
                 level        = 95,
@@ -2817,7 +2817,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Second wind (tier 10)",
+                name         = "Second wind (sachem worldbearer)",
                 familiar     = "Sachem worldbearer",
                 familiarIcon = "Sachem worldbearer pouch",
                 level        = 97,
@@ -2827,7 +2827,7 @@ return function(trainMethod)
                 mtrade       = 0,
                 members      = true
             }, {
-                name         = "Glimmer of light (tier 10)",
+                name         = "Glimmer of light (sachem skinweaver)",
                 familiar     = "Sachem skinweaver",
                 familiarIcon = "Sachem skinweaver pouch",
                 level        = 99,

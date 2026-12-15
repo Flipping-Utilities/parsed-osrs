@@ -11141,11 +11141,27 @@
       "Mena fish",
       "Menphos fishing"
     ],
-    "level": 52,
-    "xp": 0,
+    "level": null,
+    "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Desert sole",
+        "level": 52,
+        "xp": 60
+      },
+      {
+        "name": "Catfish",
+        "level": 60,
+        "xp": 85
+      },
+      {
+        "name": "Beltfish",
+        "level": 72,
+        "xp": 92
+      }
+    ],
     "drops": [
       {
         "name": "Raw desert sole",
@@ -11527,11 +11543,22 @@
     "name": "Fishing spot",
     "skill": "Fishing",
     "aliases": [],
-    "level": 90,
-    "xp": 0,
+    "level": null,
+    "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Tarpon",
+        "level": 90,
+        "xp": 132.5
+      },
+      {
+        "name": "Seerfish",
+        "level": 91,
+        "xp": 145.5
+      }
+    ],
     "drops": [
       {
         "name": "Raw tarpon",
@@ -11579,11 +11606,22 @@
     "name": "Fishing spot",
     "skill": "Fishing",
     "aliases": [],
-    "level": 91,
-    "xp": 0,
+    "level": null,
+    "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Seerfish",
+        "level": 91,
+        "xp": 145.5
+      },
+      {
+        "name": "Sillago",
+        "level": 92,
+        "xp": 365
+      }
+    ],
     "drops": [
       {
         "name": "Raw seerfish",
@@ -11658,11 +11696,13 @@
     "variants": [
       {
         "name": "Shrimps",
-        "level": 1
+        "level": 1,
+        "xp": 10
       },
       {
         "name": "Karambwanji",
-        "level": 5
+        "level": 5,
+        "xp": 5
       }
     ],
     "drops": [
@@ -11856,11 +11896,22 @@
     "name": "Fishing spot",
     "skill": "Fishing",
     "aliases": [],
-    "level": 10,
-    "xp": 0,
+    "level": null,
+    "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Giant carp",
+        "level": 10,
+        "xp": 0
+      },
+      {
+        "name": "Whitefish",
+        "level": 36,
+        "xp": 30
+      }
+    ],
     "drops": [
       {
         "name": "Raw giant carp",
@@ -12396,14 +12447,10 @@
     "skill": "Fishing",
     "aliases": [],
     "level": 25,
-    "xp": null,
+    "xp": 60,
     "tool": "",
     "time": "",
-    "variants": [
-      {
-        "xp": 60
-      }
-    ],
+    "variants": [],
     "drops": [
       {
         "name": "Raw pike",
@@ -12490,11 +12537,13 @@
     "variants": [
       {
         "name": "Shrimps",
-        "level": 1
+        "level": 1,
+        "xp": 10
       },
       {
         "name": "Anchovies",
-        "level": 15
+        "level": 15,
+        "xp": 40
       }
     ],
     "drops": [
@@ -12576,11 +12625,22 @@
     "name": "Fishing spot",
     "skill": "Fishing",
     "aliases": [],
-    "level": 5,
-    "xp": 0,
+    "level": null,
+    "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Sardine",
+        "level": 5,
+        "xp": 20
+      },
+      {
+        "name": "Herring",
+        "level": 10,
+        "xp": 30
+      }
+    ],
     "drops": [
       {
         "name": "Raw sardine",
@@ -12737,11 +12797,13 @@
     "variants": [
       {
         "name": "Tuna",
-        "level": 35
+        "level": 35,
+        "xp": 80
       },
       {
         "name": "Swordfish",
-        "level": 50
+        "level": 50,
+        "xp": 100
       }
     ],
     "drops": [
@@ -12838,15 +12900,18 @@
     "variants": [
       {
         "name": "Mackerel",
-        "level": 16
+        "level": 16,
+        "xp": 20
       },
       {
         "name": "Cod",
-        "level": 23
+        "level": 23,
+        "xp": 45
       },
       {
         "name": "Bass",
-        "level": 46
+        "level": 46,
+        "xp": 100
       }
     ],
     "drops": [
@@ -12978,11 +13043,22 @@
     "aliases": [
       "Shark fishing spot"
     ],
-    "level": 76,
+    "level": null,
     "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Shark",
+        "level": 76,
+        "xp": 110
+      },
+      {
+        "name": "Great white shark",
+        "level": 80,
+        "xp": 130
+      }
+    ],
     "drops": [
       {
         "name": "Raw shark",
@@ -13076,10 +13152,12 @@
     "time": "",
     "variants": [
       {
-        "name": "Frog spawn"
+        "name": "Frog spawn",
+        "xp": 75
       },
       {
-        "name": "Swamp weed"
+        "name": "Swamp weed",
+        "xp": 1
       }
     ],
     "drops": [
@@ -13127,10 +13205,12 @@
     "time": "",
     "variants": [
       {
-        "name": "Slimy eel"
+        "name": "Slimy eel",
+        "xp": 65
       },
       {
-        "name": "Cave eel"
+        "name": "Cave eel",
+        "xp": 80
       }
     ],
     "drops": [
@@ -13179,11 +13259,13 @@
     "variants": [
       {
         "name": "Tuna",
-        "level": 35
+        "level": 35,
+        "xp": 80
       },
       {
         "name": "Swordfish",
-        "level": 50
+        "level": 50,
+        "xp": 100
       }
     ],
     "drops": [
@@ -13265,11 +13347,24 @@
     "name": "Fishing spot (barbarian)",
     "skill": "Fishing",
     "aliases": [],
-    "level": 48,
-    "xp": 0,
+    "level": null,
+    "xp": null,
     "tool": "",
     "time": "",
-    "variants": [],
+    "variants": [
+      {
+        "name": "Leaping trout",
+        "xp": 50
+      },
+      {
+        "name": "Leaping salmon",
+        "xp": 70
+      },
+      {
+        "name": "Leaping sturgeon",
+        "xp": 80
+      }
+    ],
     "drops": [
       {
         "name": "Leaping trout",
@@ -35268,6 +35363,19 @@
     "drops": []
   },
   {
+    "name": "Tortured ashes",
+    "skill": "Prayer",
+    "aliases": [
+      "Tortured ashes (Dungeoneering"
+    ],
+    "level": 1,
+    "xp": 62.5,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
     "name": "Vampyre Juvinate",
     "skill": "Prayer",
     "aliases": [
@@ -35983,7 +36091,7 @@
       "Black eye"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -36006,7 +36114,7 @@
       "'gummy'"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -36066,7 +36174,7 @@
       "The guns"
     ],
     "level": 1,
-    "xp": 8,
+    "xp": 5.5,
     "tool": "",
     "time": "",
     "variants": [],
@@ -62358,7 +62466,7 @@
     "level": 1,
     "xp": 25,
     "tool": "Hatchet",
-    "time": "",
+    "time": "13.2 seconds",
     "variants": [],
     "drops": [
       {

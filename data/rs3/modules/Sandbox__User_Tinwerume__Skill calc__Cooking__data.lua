@@ -19,7 +19,7 @@
         * value:    Specifies the products value in alternative currency
 --]=]
 local skillData = {}
-local recipe_utils = require("Module:Sandbox/User:Tinwerume/Skill calc/recipe_utils")
+local recipe_utils = require("Module:Skill calc/recipeUtils")
 
 local function meat_methods()
     local recipes = recipe_utils.single_recipes("Cooking", {

@@ -4,27 +4,26 @@
 
 local p = {}
 
--- avoid more than 60 upvalues
-local func = {}
+local c = {}
+local h = {}
 
 local infobox = require('Module:Infobox')
 local onmain = require('Module:Mainonly').on_main
 local paramtest = require('Module:Paramtest')
 local yesno = require('Module:Yesno')
-local skillpic = require('Module:Skill clickpic')._main
 local commas = require('Module:Addcommas')._add
+local attack_speed_bar = require('Module:Attack speed bar').weapon
+
 local chargedrain = nil
+
 local function getChargeDrainModule()
 	if chargedrain == nil then
 		chargedrain = require('Module:Augmented degrade')
 	end
 	return chargedrain
 end
-local attack_speed_bar = require('Module:Attack speed bar').weapon
 
--- Categories for slots
--- Images used for slot display
-local slot_cats = {
+c.slot_cats = {
 	['head'] = { name = 'head', cat = 'Head slot items', image = '[[File:Head slot.png|link=Head slot|Head slot]]' },
 	['neck'] = { name = 'neck', cat = 'Neck slot items', image = '[[File:Neck slot.png|link=Neck slot|Neck slot]]' },
 	['back'] = { name = 'back', cat = 'Back slot items', image = '[[File:Back slot.png|link=Back slot|Back slot]]' },
@@ -34,49 +33,16 @@ local slot_cats = {
 	['feet'] = { name = 'feet', cat = 'Feet slot items', image = '[[File:Feet slot.png|link=Feet slot|Feet slot]]' },
 	['ammo'] = { name = 'ammo', cat = 'Ammunition slot items', image = '[[File:Ammo slot.png|link=Ammunition slot|Ammunition slot]]' },
 	['ring'] = { name = 'ring', cat = 'Rings', image = '[[File:Ring slot.png|link=Ring slot|Ring slot]]' },
-	['aura'] = { name = 'aura', cat = 'Auras', image = '[[File:Aura slot (historical).png|link=Aura slot|Aura slot]]' },
 	['pocket'] = { name = 'pocket', cat = 'Pocket slot items', image = '[[File:Pocket slot.png|link=Pocket slot|Pocket slot]]' },
-	['sigil'] = { name = 'sigil', cat = 'Sigil slot items', image = '[[File:Sigil slot.png|link=Sigil slot|Sigil slot]]' },
 	['main-hand'] = { name = 'main-hand', cat = 'Main hand slot items', image = '[[File:Main hand slot.png|link=Main hand slot|Main hand slot]]' },
 	['off-hand'] = { name = 'off-hand', cat = 'Off-hand slot items', image = '[[File:Off-hand slot.png|link=Off-hand slot|Off-hand slot]]' },
 	['two-handed'] = { name = 'two-handed', cat = 'Two-handed slot items', image = '[[File:2h slot.png|link=Two-handed|Two-handed]]' },
 }
 
--- Accepted slot names
-local accepted_slot_args = {
-	['head'] = slot_cats['head'],
-	['neck'] = slot_cats['neck'],
-	['back'] = slot_cats['back'],
-	['cape'] = slot_cats['back'],
-	['torso'] = slot_cats['torso'],
-	['body'] = slot_cats['torso'],
-	['legs'] = slot_cats['legs'],
-	['hands'] = slot_cats['hands'],
-	['feet'] = slot_cats['feet'],
-	['ammo'] = slot_cats['ammo'],
-	['ring'] = slot_cats['ring'],
-	['aura'] = slot_cats['aura'],
-	['pocket'] = slot_cats['pocket'],
-	['sigil'] = slot_cats['sigil'],
-	['main'] = slot_cats['main-hand'],
-	['main hand'] = slot_cats['main-hand'],
-	['main-hand'] = slot_cats['main-hand'],
-	['mainhand'] = slot_cats['main-hand'],
-	['weapon'] = slot_cats['main-hand'],
-	['2h'] = slot_cats['two-handed'],
-	['two-hand'] = slot_cats['two-handed'],
-	['two-handed'] = slot_cats['two-handed'],
-	['off-hand'] = slot_cats['off-hand'],
-	['offhand'] = slot_cats['off-hand'],
-	['shield'] = slot_cats['off-hand'],
-	['off-hand weapon'] = slot_cats['off-hand'],
-	['offhand weapon'] = slot_cats['off-hand'],
-	['ohw'] = slot_cats['off-hand'],
-}
-
--- 'invention slots'
-local inv_slots = {
+c.inv_slots = {
+	['main-hand'] = 'mh',
 	['main hand weapon'] = 'mh',
+	['two-handed'] = '2h',
 	['2h weapon'] = '2h',
 	['off-hand'] = 'oh',
 	['off-hand weapon'] = 'oh',
@@ -87,355 +53,1388 @@ local inv_slots = {
 	['t'] = 'tool',
 }
 
--- Classes with images
--- combatv2_equipment_types
-local class_cats = {
-	none = { name = 'none', link = 'None', image = '' },
-
-	melee = { name = 'melee', link = 'Melee', image = '[[File:Melee style bonus.png|x24px|link=Melee]]' },
-	ranged = { name = 'ranged', link = 'Ranged', image = '[[File:Ranged style bonus.png|x24px|link=Ranged]]' },
-	magic = { name = 'magic', link = 'Magic', image = '[[File:Magic style bonus.png|x24px|link=Magic]]' },
-	necromancy = { name = 'necromancy', link = 'Necromancy', image = '[[File:Necromancy style bonus.png|x24px|link=Necromancy]]' },
-
-	-- hybrid/all must be armour
-	-- combatv2_generic_item ~= 0
-	hybrid = { name = 'hybrid', link = 'Hybrid', image = '[[File:CombatSwords.png|x24px|link=Armour#Hybrid]]', cat = { 'Hybrid armour' } },
-	-- combatv2_generic_item ~= 0 and combatv2_genericdefence > 0
-	all = { name = 'all', link = 'All', image = '[[File:CombatSwords.png|x24px|link=Armour#All]]', cat = { 'Hybrid armour' } },
-}
-
--- Accepted class names
-local accepted_class_args = {
-	melee = class_cats.melee,
-	ranged = class_cats.ranged,
-	ranging = class_cats.ranged,
-	range = class_cats.ranged,
-	magic = class_cats.magic,
-	mage = class_cats.magic,
-	necro = class_cats.necromancy,
-	necromancy = class_cats.necromancy,
-	all = class_cats.all,
-	hybrid = class_cats.hybrid,
-	none = class_cats.none,
-	['n/a'] = class_cats.none,
-}
-
-local attack_types = {
-	['stabbing'] = { name = 'stabbing', melee_item = true, link = 'Stabbing' },
-	['slashing'] = { name = 'slashing', melee_item = true, link = 'Slashing' },
-	['crushing'] = { name = 'crushing', melee_item = true, link = 'Crushing' },
-	['magic'] = { name = 'magic', magic_item = true, link = 'Magic' },
-	['arrow'] = { name = 'arrow', ranged_item = true, link = 'Arrow' },
-	['bolt'] = { name = 'bolt', ranged_item = true, link = 'Bolt' },
-	['thrown'] = { name = 'stabbing', ranged_item = true, link = 'Thrown' },
-	['necromancy'] = { name = 'stabbing', necromancy_item = true, link = 'Necromancy' },
-	['prevents attack'] = { name = 'prevents attack', link = 'Prevents attack' },
-}
-
--- Accepted style names
-local accepted_style_args = {
-	stab = attack_types['stabbing'],
-	stabbing = attack_types['stabbing'],
-	slash = attack_types['slashing'],
-	slashing = attack_types['slashing'],
-	crush = attack_types['crushing'],
-	crushing = attack_types['crushing'],
-	arrow = attack_types['arrow'],
-	arrows = attack_types['arrow'],
-	bolt = attack_types['bolt'],
-	bolts = attack_types['bolt'],
-	thrown = attack_types['thrown'],
-	throwing = attack_types['thrown'],
-	magic = attack_types['magic'],
-	spell = attack_types['magic'],
-	spells = attack_types['magic'],
-	necromancy = attack_types['necromancy'],
-	necro = attack_types['necromancy'],
-	['prevents attack'] = attack_types['prevents attack'],
-}
-
--- Categories for weapons
--- combatv2_weapon_* prefix
-local weapon_types = {
-	['dagger'] = { name = 'dagger', melee_item = true, weapon = true, link = '[[Daggers|Dagger]]', attack_type = attack_types['stabbing'], cat = { 'Daggers', 'Stab weapons' } },
-	['shortsword'] = { name = 'shortsword', melee_item = true, weapon = true, link = '[[Shortswords|Shortsword]]', attack_type = attack_types['stabbing'], cat = { 'Shortswords', 'Stab weapons' } },
-	['longsword'] = { name = 'longsword', melee_item = true, weapon = true, link = '[[Longswords|Longsword]]', attack_type = attack_types['slashing'], cat = { 'Longswords', 'Slash weapons' } },
-	['scimitar'] = { name = 'scimitar', melee_item = true, weapon = true, link = '[[Scimitars|Scimitar]]', attack_type = attack_types['slashing'], cat = { 'Scimitars', 'Slash weapons' } },
-	['mace'] = { name = 'mace', melee_item = true, weapon = true, link = '[[Maces|Mace]]', attack_type = attack_types['crushing'], cat = { 'Maces', 'Crush weapons' } },
-	['warhammer'] = { name = 'warhammer', melee_item = true, weapon = true, link = '[[Warhammers|Warhammer]]', attack_type = attack_types['crushing'], cat = { 'Warhammers', 'Crush weapons' } },
-	['hatchet'] = { name = 'hatchet', melee_item = true, weapon = true, link = '[[Hatchets|hatchet]]', attack_type = attack_types['slashing'], cat = { 'Hatchets', 'Slash weapons' } },
-	['pickaxe'] = { name = 'pickaxe', melee_item = true, weapon = true, link = '', attack_type = attack_types['crushing'], cat = { 'Pickaxes', 'Crush weapons' } },
-	['battleaxe'] = { name = 'battleaxe', melee_item = true, weapon = true, link = '[[Battleaxes|Battleaxe]]', attack_type = attack_types['slashing'], cat = { 'Battleaxes', 'Slash weapons' } },
-	['2hsword'] = { name = '2hsword', melee_item = true, weapon = true, link = '[[Two-handed swords|2h sword]]', attack_type = attack_types['slashing'], cat = { 'Two-handed swords', 'Slash weapons' } },
-	['spear'] = { name = 'spear', melee_item = true, weapon = true, link = '[[Spears|Spear]]', attack_type = attack_types['stabbing'], cat = { 'Spears', 'Stab weapons' } },
-	['halberd'] = { name = 'halberd', melee_item = true, weapon = true, link = '[[Halberds|Halberd]]', attack_type = attack_types['slashing'], cat = { 'Halberds', 'Slash weapons' } },
-	['maul'] = { name = 'maul', melee_item = true, weapon = true, link = '[[Mauls|Maul]]', attack_type = attack_types['crushing'], cat = { 'Crush weapons', 'Mauls' } },
-	['claw'] = { name = 'claw', melee_item = true, weapon = true, link = '[[Claws|Claw]]', attack_type = attack_types['slashing'], cat = { 'Claw weapons', 'Slash weapons' } },
-	['whip'] = { name = 'whip', melee_item = true, weapon = true, link = '[[Whips|Whip]]', attack_type = attack_types['slashing'], cat = { 'Slash weapons' } },
-	['staff'] = { name = 'staff', magic_item = true, weapon = true, link = '[[Staff (weapon type)|Staff]]', attack_type = attack_types['magic'], cat = { 'Staves' } },
-	['wand'] = { name = 'wand', magic_item = true, weapon = true, link = '[[Wand|Wand]]', attack_type = attack_types['magic'], cat = { 'Wands' } },
-	['bow'] = { name = 'bow', ranged_item = true, weapon = true, link = '[[Bows|Bow]]', attack_type = attack_types['arrow'], cat = { 'Bows' } },
-	['chargebow'] = { name = 'chargebow', ranged_item = true, weapon = true, link = '[[Chargebow (bow type)|Chargebow]]', attack_type = attack_types['arrow'], cat = { 'Chargebows' } },
-	['xbow'] = { name = 'xbow', ranged_item = true, weapon = true, link = '[[Crossbows|Crossbow]]', attack_type = attack_types['bolt'], cat = { 'One-handed crossbows' } },
-	['2hxbow'] = { name = '2hxbow', ranged_item = true, weapon = true, link = '[[Two-handed crossbows|2h crossbow]]', attack_type = attack_types['bolt'], cat = { 'Two-handed crossbows' } },
-	['throwndart'] = { name = 'throwndart', ranged_item = true, weapon = true, link = '[[Darts|Dart]]', attack_type = attack_types['thrown'], cat = { 'Darts', 'Thrown weapons' } },
-	['thrownknife'] = { name = 'thrownknife', ranged_item = true, weapon = true, link = '[[Throwing knives|Throwing knife]]', attack_type = attack_types['thrown'], cat = { 'Throwing knives', 'Thrown weapons' } },
-	['thrownaxe'] = { name = 'thrownaxe', ranged_item = true, weapon = true, link = '[[Throwing axes|Throwing axe]]', attack_type = attack_types['thrown'], cat = { 'Throwing axes', 'Thrown weapons' } },
-	['javelin'] = { name = 'javelin', ranged_item = true, weapon = true, link = '[[Javelins|Javelin]]', attack_type = attack_types['thrown'], cat = { 'Javelins', 'Thrown weapons' } },
-	['grenade'] = { name = 'grenade', ranged_item = true, weapon = true, link = nil, attack_type = attack_types['thrown'], cat = { 'Thrown weapons' } },
-	['magic offhand'] = { name = 'magic offhand', magic_item = true, weapon = true, link = '', attack_type = attack_types['magic'], cat = { 'Magic off-hand weapons' } },
-	['blowpipe'] = { name = 'blowpipe', ranged_item = true, weapon = true, link = nil, attack_type = attack_types['thrown'], cat = { 'Thrown weapons' } },
-	-- combatv2_weapon_armguard
-	['siphon'] = { name = 'siphon', necromancy_item = true, weapon = true, link = '[[Siphon|Siphon]]', attack_type = attack_types['necromancy'], cat = { 'Siphons' } },
-	-- combatv2_weapon_lantern
-	['conduit'] = { name = 'conduit', necromancy_item = true, weapon = true, link = '[[Conduit|Conduit]]', attack_type = attack_types['necromancy'], cat = { 'Conduits' } },
-}
-
--- combatv2_item_prevents_you_attacking = 1
-local weapon_prevents_attack = { link = 'Prevents attack', weapon = true, attack_type = attack_types['prevents attack'], cat = { 'Items which prevent attack' } }
-
--- Defender, Repriser, Rebounder
-local defender_subtypes = {
-	-- config: combatv2_item_is_defender = 1, combatv2_melee_weapon = 1
-	-- weapon_category = combatv2_weapon_shortsword
-	['defender'] = { name = 'defender', melee_item = true, weapon = true, defender = true, link = '[[Defenders|Defender]]', attack_type = attack_types['stabbing'], cat = { 'Defenders' } },
-	-- config: combatv2_item_is_defender = 1, combatv2_ranged_weapon = 1
-	-- weapon_category = combatv2_weapon_xbow
-	['repriser'] = { name = 'repriser', ranged_item = true, weapon = true, defender = true, link = '[[Reprisers|Reprisers]]', attack_type = attack_types['bolt'], cat = { 'Defenders' } },
-	-- config: combatv2_item_is_defender = 1, combatv2_magic_weapon = 1
-	-- weapon_category = combatv2_weapon_magic_offhand
-	['rebounder'] = { name = 'rebounder', magic_item = true, weapon = true, defender = true, link = '[[Rebounders|Rebounder]]', attack_type = attack_types['magic'], cat = { 'Defenders' } },
-}
-
-local bow_subtypes = {
-	-- weapon_category = combatv2_weapon_bow and combatv2_item_is_shield = 1
-	['shieldbow'] = { name = 'shieldbow', ranged_item = true, weapon = true, shield = true, link = '[[Shieldbow (bow type)|Shieldbow]]', attack_type = attack_types['arrow'], cat = { 'Shieldbows' } },
-	-- weapon_category = combatv2_weapon_bow and attackrange = 7
-	['shortbow'] = { name = 'shortbow', ranged_item = true, weapon = true, link = '[[Longbow (bow type)|Longbow]]', attack_type = attack_types['arrow'], cat = { 'Longbows' } },
-	-- weapon_category = combatv2_weapon_bow and attackrange = 9
-	['longbow'] = { name = 'longbow', ranged_item = true, weapon = true, link = '[[Shortbow (bow type)|Shortbow]]', attack_type = attack_types['arrow'], cat = { 'Shortbows' } },
-}
-
-local damage_reductions = { -- type -> slot -> pvm, pvp multipliers
-	tank = {
-		head = { pvm = 0.02, pvp = 0.0375 },
-		torso = { pvm = 0.02, pvp = 0.06 },
-		legs = { pvm = 0.02, pvp = 0.0525 },
-		hands = { pvm = 0.02, pvp = 0 },
-		feet = { pvm = 0.02, pvp = 0 },
+c.class_cats = {
+	none = {
+		name = 'none',
+		link = 'None',
+		image = '',
+		armour_cat = 'Typeless armour',
 	},
-	pvp = {
-		head = { pvm = 0, pvp = 0.0375 },
-		torso = { pvm = 0, pvp = 0.06 },
-		legs = { pvm = 0, pvp = 0.0525 },
-		hands = { pvm = 0, pvp = 0 },
-		feet = { pvm = 0, pvp = 0 },
+	melee = {
+		name = 'melee',
+		link = 'Melee',
+		image = '[[File:Melee style bonus.png|x24px|link=Melee]]',
+		weapon_cat = 'Melee weapons',
+		armour_cat = 'Melee armour',
 	},
-	other = { --power, hybrid, all
-		head = { pvm = 0, pvp = 0.01875 },
-		torso = { pvm = 0, pvp = 0.03 },
-		legs = { pvm = 0, pvp = 0.02625 },
-		hands = { pvm = 0, pvp = 0 },
-		feet = { pvm = 0, pvp = 0 },
+	ranged = {
+		name = 'ranged',
+		link = 'Ranged',
+		image = '[[File:Ranged style bonus.png|x24px|link=Ranged]]',
+		weapon_cat = 'Ranged weapons',
+		armour_cat = 'Ranged armour',
 	},
-	shield = {
-		--because hybrid shields are a thing
-		-- for consistency to continue allowing reduction.type.slot.pvx
-		['off-hand'] = { pvm = 0.1, pvp = 0 },
-		['two-handed'] = { pvm = 0.1, pvp = 0 }, --shieldbows pls
+	magic = {
+		name = 'magic',
+		link = 'Magic',
+		image = '[[File:Magic style bonus.png|x24px|link=Magic]]',
+		weapon_cat = 'Magic weapons',
+		armour_cat = 'Magic armour',
+	},
+	necromancy = {
+		name = 'necromancy',
+		link = 'Necromancy',
+		image = '[[File:Necromancy style bonus.png|x24px|link=Necromancy]]',
+		weapon_cat = 'Necromancy weapons',
+		armour_cat = 'Necromancy armour',
+	},
+	hybrid = {
+		name = 'hybrid',
+		link = 'Hybrid',
+		image = '[[File:CombatSwords.png|x24px|link=Armour#Hybrid]]',
+		cat = { 'Hybrid armour' },
+		weapon_cat = 'Typeless weapons',
+		armour_cat = 'Hybrid armour',
+	},
+	all = {
+		name = 'all',
+		link = 'All',
+		image = '[[File:CombatSwords.png|x24px|link=Armour#All]]',
+		cat = { 'Hybrid armour' },
+		weapon_cat = 'Typeless weapons',
+		armour_cat = 'Hybrid armour',
 	},
 }
 
-local armour_subtypes = {
-	-- combatv2_equipment_subtypes
-	-- only accepts head (0), torso (4), legs (7), hands (9), feet (10)
+c.attack_types = {
+	['stabbing'] = { name = 'stabbing', melee_item = true, link = 'Stabbing', cat = 'Stab weapons' },
+	['slashing'] = { name = 'slashing', melee_item = true, link = 'Slashing', cat = 'Slash weapons' },
+	['crushing'] = { name = 'crushing', melee_item = true, link = 'Crushing', cat = 'Crush weapons' },
+	['magic'] = { name = 'magic', magic_item = true, link = 'Magic', cat = 'Magic weapons' },
+	['arrow'] = { name = 'arrow', ranged_item = true, link = 'Arrow', cat = 'Bows' },
+	['bolt'] = { name = 'bolt', ranged_item = true, link = 'Bolt', cat = 'Crossbows' },
+	['thrown'] = { name = 'thrown', ranged_item = true, link = 'Thrown', cat = 'Thrown weapons' },
+	['necromancy'] = { name = 'necromancy', necromancy_item = true, link = 'Necromancy', cat = 'Necromancy weapons' },
+	['prevents attack'] = { name = 'prevents attack', link = 'Prevents attack', cat = 'Items which prevent attack' },
+}
+
+c.weapon_types = {
+	['dagger'] = { name = 'dagger', melee_item = true, weapon = true, link = '[[Daggers|Dagger]]', attack_type = c.attack_types['stabbing'], cat = { 'Daggers', 'Stab weapons' } },
+	['shortsword'] = { name = 'shortsword', melee_item = true, weapon = true, link = '[[Shortswords|Shortsword]]', attack_type = c.attack_types['stabbing'], cat = { 'Shortswords', 'Stab weapons' } },
+	['longsword'] = { name = 'longsword', melee_item = true, weapon = true, link = '[[Longswords|Longsword]]', attack_type = c.attack_types['slashing'], cat = { 'Longswords', 'Slash weapons' } },
+	['scimitar'] = { name = 'scimitar', melee_item = true, weapon = true, link = '[[Scimitars|Scimitar]]', attack_type = c.attack_types['slashing'], cat = { 'Scimitars', 'Slash weapons' } },
+	['mace'] = { name = 'mace', melee_item = true, weapon = true, link = '[[Maces|Mace]]', attack_type = c.attack_types['crushing'], cat = { 'Maces', 'Crush weapons' } },
+	['warhammer'] = { name = 'warhammer', melee_item = true, weapon = true, link = '[[Warhammers|Warhammer]]', attack_type = c.attack_types['crushing'], cat = { 'Warhammers', 'Crush weapons' } },
+	['hatchet'] = { name = 'hatchet', melee_item = true, weapon = true, link = '[[Hatchets|Hatchet]]', attack_type = c.attack_types['slashing'], cat = { 'Hatchets', 'Slash weapons' } },
+	['pickaxe'] = { name = 'pickaxe', melee_item = true, weapon = true, link = '', attack_type = c.attack_types['crushing'], cat = { 'Pickaxes', 'Crush weapons' } },
+	['battleaxe'] = { name = 'battleaxe', melee_item = true, weapon = true, link = '[[Battleaxes|Battleaxe]]', attack_type = c.attack_types['slashing'], cat = { 'Battleaxes', 'Slash weapons' } },
+	['2hsword'] = { name = '2hsword', melee_item = true, weapon = true, link = '[[Two-handed swords|2h sword]]', attack_type = c.attack_types['slashing'], cat = { 'Two-handed swords', 'Slash weapons' } },
+	['spear'] = { name = 'spear', melee_item = true, weapon = true, link = '[[Spears|Spear]]', attack_type = c.attack_types['stabbing'], cat = { 'Spears', 'Stab weapons' } },
+	['halberd'] = { name = 'halberd', melee_item = true, weapon = true, link = '[[Halberds|Halberd]]', attack_type = c.attack_types['slashing'], cat = { 'Halberds', 'Slash weapons' } },
+	['maul'] = { name = 'maul', melee_item = true, weapon = true, link = '[[Mauls|Maul]]', attack_type = c.attack_types['crushing'], cat = { 'Crush weapons', 'Mauls' } },
+	['claw'] = { name = 'claw', melee_item = true, weapon = true, link = '[[Claws|Claw]]', attack_type = c.attack_types['slashing'], cat = { 'Claw weapons', 'Slash weapons' } },
+	['whip'] = { name = 'whip', melee_item = true, weapon = true, link = '[[Whips|Whip]]', attack_type = c.attack_types['slashing'], cat = { 'Slash weapons' } },
+	['staff'] = { name = 'staff', magic_item = true, weapon = true, link = '[[Staff (weapon type)|Staff]]', attack_type = c.attack_types['magic'], cat = { 'Staves' } },
+	['wand'] = { name = 'wand', magic_item = true, weapon = true, link = '[[Wand|Wand]]', attack_type = c.attack_types['magic'], cat = { 'Wands' } },
+	['bow'] = { name = 'bow', ranged_item = true, weapon = true, link = '[[Bows|Bow]]', attack_type = c.attack_types['arrow'], cat = { 'Bows' } },
+	['chargebow'] = { name = 'chargebow', ranged_item = true, weapon = true, link = '[[Chargebow (bow type)|Chargebow]]', attack_type = c.attack_types['arrow'], cat = { 'Chargebows' } },
+	['xbow'] = { name = 'xbow', ranged_item = true, weapon = true, link = '[[Crossbows|Crossbow]]', attack_type = c.attack_types['bolt'], cat = { 'One-handed crossbows' } },
+	['2hxbow'] = { name = '2hxbow', ranged_item = true, weapon = true, link = '[[Two-handed crossbows|2h crossbow]]', attack_type = c.attack_types['bolt'], cat = { 'Two-handed crossbows' } },
+	['throwndart'] = { name = 'throwndart', ranged_item = true, weapon = true, link = '[[Darts|Dart]]', attack_type = c.attack_types['thrown'], cat = { 'Darts', 'Thrown weapons' } },
+	['thrownknife'] = { name = 'thrownknife', ranged_item = true, weapon = true, link = '[[Throwing knives|Throwing knife]]', attack_type = c.attack_types['thrown'], cat = { 'Throwing knives', 'Thrown weapons' } },
+	['thrownaxe'] = { name = 'thrownaxe', ranged_item = true, weapon = true, link = '[[Throwing axes|Throwing axe]]', attack_type = c.attack_types['thrown'], cat = { 'Throwing axes', 'Thrown weapons' } },
+	['javelin'] = { name = 'javelin', ranged_item = true, weapon = true, link = '[[Javelins|Javelin]]', attack_type = c.attack_types['thrown'], cat = { 'Javelins', 'Thrown weapons' } },
+	['grenade'] = { name = 'grenade', ranged_item = true, weapon = true, link = nil, attack_type = c.attack_types['thrown'], cat = { 'Thrown weapons' } },
+	['magic offhand'] = { name = 'magic offhand', magic_item = true, weapon = true, link = '', attack_type = c.attack_types['magic'], cat = { 'Magic off-hand weapons' } },
+	['blowpipe'] = { name = 'blowpipe', ranged_item = true, weapon = true, link = nil, attack_type = c.attack_types['thrown'], cat = { 'Thrown weapons' } },
+	['siphon'] = { name = 'siphon', necromancy_item = true, weapon = true, link = '[[Siphon|Siphon]]', attack_type = c.attack_types['necromancy'], cat = { 'Siphons' } },
+	['conduit'] = { name = 'conduit', necromancy_item = true, weapon = true, link = '[[Conduit|Conduit]]', attack_type = c.attack_types['necromancy'], cat = { 'Conduits' } },
+}
+
+c.weapon_prevents_attack = {
+	link = 'Prevents attack',
+	weapon = true,
+	attack_type = c.attack_types['prevents attack'],
+	cat = { 'Items which prevent attack' },
+}
+
+c.defender_subtypes = {
+	['defender'] = { name = 'defender', melee_item = true, weapon = true, defender = true, link = '[[Defenders|Defender]]', attack_type = c.attack_types['stabbing'], cat = { 'Defenders' } },
+	['repriser'] = { name = 'repriser', ranged_item = true, weapon = true, defender = true, link = '[[Reprisers|Repriser]]', attack_type = c.attack_types['bolt'], cat = { 'Defenders' } },
+	['rebounder'] = { name = 'rebounder', magic_item = true, weapon = true, defender = true, link = '[[Rebounders|Rebounder]]', attack_type = c.attack_types['magic'], cat = { 'Defenders' } },
+}
+
+c.bow_subtypes = {
+	['shieldbow'] = { name = 'shieldbow', ranged_item = true, weapon = true, shield = true, link = '[[Shieldbow (bow type)|Shieldbow]]', attack_type = c.attack_types['arrow'], cat = { 'Shieldbows' } },
+	['shortbow'] = { name = 'shortbow', ranged_item = true, weapon = true, link = '[[Shortbow (bow type)|Shortbow]]', attack_type = c.attack_types['arrow'], cat = { 'Shortbows' } },
+	['longbow'] = { name = 'longbow', ranged_item = true, weapon = true, link = '[[Longbow (bow type)|Longbow]]', attack_type = c.attack_types['arrow'], cat = { 'Longbows' } },
+}
+
+c.armour_subtypes = {
 	['power armour'] = { name = 'power armour', armour = true, link = '[[Armour#Power|Power armour]]', cat = { 'Power armour' } },
 	['tank armour'] = { name = 'tank armour', armour = true, link = '[[Armour#Tank|Tank armour]]', cat = { 'Tank armour' } },
-
-	-- combatv2_pvp_tier > 0
 	['pvp armour'] = { name = 'pvp armour', armour = true, link = '[[Armour#PvP|PvP armour]]', cat = { 'PvP armour' } },
-
-	-- combatv2_item_is_shield = 1
 	['shield'] = { name = 'shield', shield = true, link = '[[Shield|Shield]]', cat = { 'Shields' } },
-
-	-- legacy, exclusively on wiki
 	['hybrid armour'] = { name = 'hybrid armour', armour = true, link = '[[Armour#Hybrid|Hybrid armour]]', cat = { 'Hybrid armour' } },
 }
 
--- wearpos = 13 (ammo)
-local ammo_item_types = {
-	-- ranged_strength > 0
-	-- category = ammo_arrow
+c.ammo_item_types = {
 	['arrow'] = { name = 'arrow', ranged_item = true, arrow = true, ammo = true, link = '[[Arrows|Arrow]]', cat = { 'Arrows' } },
-	-- category = ammo_bolt
 	['bolt'] = { name = 'bolt', ranged_item = true, bolt = true, ammo = true, link = '[[Bolts|Bolt]]', cat = { 'Bolts' } },
-	-- category = ammo_ogrearrow
 	['ogre arrow'] = { name = 'ogre arrow', ranged_item = true, arrow = true, ammo = true, link = 'Ogre arrow', cat = { 'Arrows' } },
-	-- category = ammo_repeatingbolt
 	['bolt rack'] = { name = 'bolt rack', ranged_item = true, bolt = true, ammo = true, link = 'Bolt rack', cat = { 'Bolts' } },
-	-- category = ammo_huntingbolt
 	['kebbit bolt'] = { name = 'kebbit bolt', ranged_item = true, bolt = true, ammo = true, link = 'Kebbit bolt', cat = { 'Bolts' } },
-	-- category = ammo_dragonarrow (deprecated), applied on dragon fire arrows exclusively
 	['dragon arrow'] = { name = 'dragon arrow', ranged_item = true, arrow = true, ammo = true, link = 'Dragon arrow', cat = { 'Arrows' } },
-	-- category = ammo_arquebus_shot
 	['hand cannon shot'] = { name = 'hand cannon shot', ranged_item = true, bolt = true, ammo = true, link = 'Hand cannon shot', cat = { 'Bolts' } },
-	-- category = ammo_coralbolt
 	['coral bolt'] = { name = 'coral bolt', ranged_item = true, bolt = true, ammo = true, link = 'Coral bolt', cat = { 'Bolts' } },
-	-- category = ammo_stake
 	['stake'] = { name = 'stake', ranged_item = true, bolt = true, ammo = true, link = 'Stake', cat = { 'Bolts' } },
-
-	-- pvpwild_runepouch_size > 0
 	['pouch'] = { name = 'pouch', magic_item = true, pouch = true, ammo = true, link = '[[Rune pouches|Pouch]]', cat = { 'Rune pouches' } },
-
-	-- magic_supplies_air_runes > 0
 	['blastbox'] = { name = 'blastbox', magic_item = true, blastbox = true, ammo = true, link = 'Blastbox', cat = {} },
-
-	-- category = necromancy_nexus
 	['nexus'] = { name = 'nexus', necromancy_item = true, nexus = true, ammo = true, link = 'Nexus', cat = {} },
 }
 
-local accepted_type_args = {
-	['dagger'] = weapon_types['dagger'],
-	['shortsword'] = weapon_types['shortsword'],
-	['longsword'] = weapon_types['longsword'],
-	['scimitar'] = weapon_types['scimitar'],
-	['mace'] = weapon_types['mace'],
-	['warhammer'] = weapon_types['warhammer'],
-	['hatchet'] = weapon_types['hatchet'],
-	['pickaxe'] = weapon_types['pickaxe'],
-	['battleaxe'] = weapon_types['battleaxe'],
-	['2hsword'] = weapon_types['2hsword'],
-	['2h sword'] = weapon_types['2hsword'],
-	['two handed sword'] = weapon_types['2hsword'],
-	['spear'] = weapon_types['spear'],
-	['halberd'] = weapon_types['halberd'],
-	['maul'] = weapon_types['maul'],
-	['claw'] = weapon_types['claw'],
-	['whip'] = weapon_types['whip'],
-	['staff'] = weapon_types['staff'],
-	['wand'] = weapon_types['wand'],
-	['bow'] = weapon_types['bow'],
-	['chargebow'] = weapon_types['chargebow'],
-	['xbow'] = weapon_types['xbow'],
-	['1h crossbow'] = weapon_types['xbow'],
-	['one handed crossbow'] = weapon_types['xbow'],
-	['crossbow'] = weapon_types['xbow'],
-	['2hxbow'] = weapon_types['2hxbow'],
-	['2h crossbow'] = weapon_types['2hxbow'],
-	['two handed crossbow'] = weapon_types['2hxbow'],
-	['throwndart'] = weapon_types['throwndart'],
-	['dart'] = weapon_types['throwndart'],
-	['thrownknife'] = weapon_types['thrownknife'],
-	['throwing knife'] = weapon_types['thrownknife'],
-	['thrownaxe'] = weapon_types['thrownaxe'],
-	['throwing axe'] = weapon_types['thrownaxe'],
-	['javelin'] = weapon_types['javelin'],
-	['grenade'] = weapon_types['grenade'],
-	['chinchompa'] = weapon_types['grenade'],
-	['magic offhand'] = weapon_types['magic offhand'],
-	['blowpipe'] = weapon_types['blowpipe'],
-	['siphon'] = weapon_types['siphon'],
-	['armguard'] = weapon_types['siphon'],
-	['death guard'] = weapon_types['siphon'],
-	['conduit'] = weapon_types['conduit'],
-	['lantern'] = weapon_types['conduit'],
-
-	['prevents attack'] = weapon_prevents_attack,
-
-	['defender'] = defender_subtypes['defender'],
-	['repriser'] = defender_subtypes['repriser'],
-	['rebounder'] = defender_subtypes['rebounder'],
-
-	['shieldbow'] = bow_subtypes['shieldbow'],
-	['longbow'] = bow_subtypes['longbow'],
-	['shortbow'] = bow_subtypes['shortbow'],
-
-	['power'] = armour_subtypes['power armour'],
-	['power armour'] = armour_subtypes['power armour'],
-	['tank'] = armour_subtypes['tank armour'],
-	['tank armour'] = armour_subtypes['tank armour'],
-	['pvp'] = armour_subtypes['pvp armour'],
-	['pvp armour'] = armour_subtypes['pvp armour'],
-	['hybrid'] = armour_subtypes['hybrid armour'],
-	['power hybrid'] = armour_subtypes['hybrid armour'],
-	['hybrid armour'] = armour_subtypes['hybrid armour'],
-	['shield'] = armour_subtypes['shield'],
-
-	['arrow'] = ammo_item_types['arrow'],
-	['bolt'] = ammo_item_types['bolt'],
-	['ogre arrow'] = ammo_item_types['ogre arrow'],
-	['bolt rack'] = ammo_item_types['bolt rack'],
-	['kebbit bolt'] = ammo_item_types['kebbit bolt'],
-	['dragon arrow'] = ammo_item_types['dragon arrow'],
-	['hand cannon shot'] = ammo_item_types['hand cannon shot'],
-	['coral bolt'] = ammo_item_types['coral bolt'],
-	['stake'] = ammo_item_types['stake'],
-
-	-- not likely to use
-	['pouch'] = ammo_item_types['pouch'],
-	['blastbox'] = ammo_item_types['blastbox'],
-	['nexus'] = ammo_item_types['nexus'],
+c.armour_ratios = {
+	head = { armour = 0.2, lifepoints = 10, damagebonus = 0.25 },
+	torso = { armour = 0.23, lifepoints = 15, damagebonus = 0.375 },
+	legs = { armour = 0.22, lifepoints = 15, damagebonus = 0.3125 },
+	hands = { armour = 0.05, lifepoints = 5, damagebonus = 0.15625 },
+	feet = { armour = 0.05, lifepoints = 5, damagebonus = 0.15625 },
+	shield = { armour = 0.2, lifepoints = 35, damagebonus = 0 },
+	back = { armour = 0.03, damagebonus = 0.375 },
+	neck = { damagebonus = 0.575 },
+	pocket = { damagebonus = 0.15625 },
+	ring = { armour = 0.02, damagebonus = 0.375 },
+	ammo = { damagebonus = 0.26875 },
 }
 
--- combatv2_head_armour_100
--- combatv2_body_armour_100
--- combatv2_legs_armour_100
--- combatv2_gloves_armour_100
--- combatv2_boots_armour_100
--- combatv2_shield_armour_100
--- combatv2_cape_armour_100
--- combatv2_ring_armour_100
-local armour_ratios = {
-	head = {
-		armour = 0.2, --armour multiplier
-		lifepoints = 10, --lifepoints multiplier
-		damagebonus = 0.25, --damage bonus multiplier (not weapon damage)
-	},
-	torso = {
-		armour = 0.23,
-		lifepoints = 15,
-		damagebonus = 0.375,
-	},
-	legs = {
-		armour = 0.22,
-		lifepoints = 15,
-		damagebonus = 0.3125,
-	},
-	hands = {
-		armour = 0.05,
-		lifepoints = 5,
-		damagebonus = 0.15625,
-	},
-	feet = {
-		armour = 0.05,
-		lifepoints = 5,
-		damagebonus = 0.15625,
-	},
-	shield = {
-		armour = 0.2,
-		lifepoints = 35,
-	},
-	back = {
-		armour = 0.03,
-		damagebonus = 0.375,
-	},
-	neck = {
-		damagebonus = 0.575,
-	},
-	pocket = {
-		damagebonus = 0.15625,
-	},
-	ring = {
-		armour = 0.02,
-		damagebonus = 0.375,
-	},
-	ammo = {
-		damagebonus = 0.26875,
-	},
-};
+c.type_aliases = {
+	['2h sword'] = '2hsword',
+	['two handed sword'] = '2hsword',
+	['1h crossbow'] = 'xbow',
+	['one handed crossbow'] = 'xbow',
+	['crossbow'] = 'xbow',
+	['2h crossbow'] = '2hxbow',
+	['two handed crossbow'] = '2hxbow',
+	['dart'] = 'throwndart',
+	['throwing knife'] = 'thrownknife',
+	['throwing axe'] = 'thrownaxe',
+	['chinchompa'] = 'grenade',
+	['armguard'] = 'siphon',
+	['death guard'] = 'siphon',
+	['lantern'] = 'conduit',
+	['power'] = 'power armour',
+	['tank'] = 'tank armour',
+	['pvp'] = 'pvp armour',
+	['hybrid'] = 'hybrid armour',
+	['power hybrid'] = 'hybrid armour',
+	['power hybrid armour'] = 'hybrid armour',
+}
 
-local function fnum(num)
-	return string.format('%.1f', num):gsub('%.0', '')
+c.slot_aliases = {
+	['main'] = 'main-hand',
+	['main hand'] = 'main-hand',
+	['main hand weapon'] = 'main-hand',
+	['main-hand weapon'] = 'main-hand',
+	['mainhand'] = 'main-hand',
+	['mainhand weapon'] = 'main-hand',
+	['weapon'] = 'main-hand',
+	['mh'] = 'main-hand',
+	['offhand'] = 'off-hand',
+	['off hand'] = 'off-hand',
+	['off-hand weapon'] = 'off-hand',
+	['offhand weapon'] = 'off-hand',
+	['shield'] = 'off-hand',
+	['oh'] = 'off-hand',
+	['ohw'] = 'off-hand',
+	['2h'] = 'two-handed',
+	['two-hand'] = 'two-handed',
+	['two handed'] = 'two-handed',
+	['2h weapon'] = 'two-handed',
+	['cape'] = 'back',
+	['body'] = 'torso',
+	['chest'] = 'torso',
+}
+
+c.style_aliases = {
+	['stab'] = 'stabbing',
+	['slash'] = 'slashing',
+	['crush'] = 'crushing',
+	['arrows'] = 'arrow',
+	['bolts'] = 'bolt',
+	['throwing'] = 'thrown',
+	['spell'] = 'magic',
+	['spells'] = 'magic',
+	['necro'] = 'necromancy',
+}
+
+function h.normText(val)
+	if not infobox.isDefined(val) or (type(val) ~= 'string' and type(val) ~= 'number') then
+		return nil
+	end
+	local s = mw.text.trim(tostring(val)):lower()
+	return s ~= '' and s or nil
+end
+
+function h.isNoneWord(s)
+	return s == 'n/a' or s == 'no' or s == 'none'
+end
+
+function h.hasNonBlankValue(val)
+	if not infobox.isDefined(val) then
+		return false
+	end
+	if type(val) == 'string' then
+		local s = h.normText(val)
+		return s ~= nil and not h.isNoneWord(s)
+	end
+	return true
+end
+
+function h.isPositiveNum(val)
+	local num = tonumber(val)
+	return infobox.isDefined(num) and num > 0
+end
+
+function h.parseTierInput(val)
+	if not infobox.isDefined(val) then
+		return nil
+	end
+	local lower = string.lower(mw.text.trim(tostring(val)))
+	if h.isNoneWord(lower) then
+		return 0
+	end
+	return tonumber(lower:gsub('[+,%%,]', ''), 10)
+end
+
+function h.entryName(obj)
+	return (infobox.isDefined(obj) and type(obj) == 'table') and obj.name or nil
+end
+
+function h.pickIdx(pair, idx)
+	return infobox.isDefined(pair) and pair[idx] or nil
+end
+
+function h.lowerName(val)
+	if not infobox.isDefined(val) then
+		return nil
+	end
+	if type(val) == 'table' then
+		local lower = h.normText(val.name)
+		if not lower or lower == 'table' or h.isNoneWord(lower) or lower == '-' or lower == 'prevents attack' then
+			return nil
+		end
+		return lower
+	end
+	if type(val) == 'function' or type(val) == 'thread' then
+		return nil
+	end
+	local lower = h.normText(val)
+	if not lower or lower == 'table' or h.isNoneWord(lower) or lower == '-' then
+		return nil
+	end
+	return lower
+end
+
+function h.fmt1(val)
+	if not infobox.isDefined(val) then
+		return nil
+	end
+	local num = tonumber(val)
+	if num ~= nil then
+		return string.format('%.1f', num)
+	end
+	return tostring(val)
+end
+
+function h.ratingByTier(tier, ratio)
+	local mult = ratio or 1
+	local base = math.floor((tier ^ 3 + 5000 * tier + 50000) / 500 + 1e-9)
+	return math.floor(mult * base + 1e-9)
+end
+
+function h.findClosestCubicTier(targetRating, ratio, maxTol)
+	if type(targetRating) ~= 'number' or targetRating <= 0 then
+		return nil
+	end
+	local mult = (type(ratio) == 'number' and ratio > 0) and ratio or 1
+	local tol = type(maxTol) == 'number' and maxTol or 0.9
+	local bestTier, bestDiff = nil, math.huge
+
+	for tier = 1, 255 do
+		local diff = math.abs(h.ratingByTier(tier, mult) - targetRating)
+		if diff < bestDiff then
+			bestDiff = diff
+			bestTier = tier
+		end
+	end
+
+	return (bestTier ~= nil and bestDiff <= tol) and bestTier or nil
+end
+
+function h.scaledFlooredDamaged(tier, ratio)
+	return math.floor(ratio * tier * 10) / 10
+end
+
+function h.findNearestArmourDamageTier(rating, ratio)
+	if not infobox.isDefined(rating) or not infobox.isDefined(ratio) or ratio <= 0 then
+		return nil
+	end
+	if rating < h.scaledFlooredDamaged(1, ratio) then
+		return nil
+	end
+	return math.floor((rating + 0.05) / ratio + 0.5)
+end
+
+-- Normalises raw slot input into a slot_cats entry using British spelling.
+function h.normaliseSlot(rawSlot)
+	local s = h.normText(rawSlot)
+	if not s then
+		return nil
+	end
+	return c.slot_cats[c.slot_aliases[s] or s]
+end
+
+-- Normalises raw combat class input into a recognised class_cats entry.
+function h.normaliseClass(rawClass)
+	local s = h.normText(rawClass)
+	if not s then
+		return nil
+	end
+	if c.class_cats[s] then
+		return c.class_cats[s]
+	elseif s == 'power hybrid' or s == 'power hybrid armour' then
+		return c.class_cats.hybrid
+	elseif s == 'ranging' or s == 'range' then
+		return c.class_cats.ranged
+	elseif s == 'mage' then
+		return c.class_cats.magic
+	elseif s == 'necro' then
+		return c.class_cats.necromancy
+	elseif s == 'n/a' then
+		return c.class_cats.none
+	end
+	return nil
+end
+
+-- Normalises raw equipment type input across weapon, shield/armour, and ammo tables.
+function h.normaliseType(rawType)
+	local s = h.normText(rawType)
+	if not s then
+		return nil
+	end
+	if s == 'prevents attack' then
+		return c.weapon_prevents_attack
+	end
+	local key = c.type_aliases[s] or s
+	return c.weapon_types[key]
+		or c.defender_subtypes[key]
+		or c.bow_subtypes[key]
+		or c.armour_subtypes[key]
+		or c.ammo_item_types[key]
+end
+
+-- Normalises raw attack style input into an attack_types entry.
+function h.normaliseStyle(rawStyle)
+	local s = h.normText(rawStyle)
+	if not s then
+		return nil
+	end
+	return c.attack_types[c.style_aliases[s] or s]
+end
+
+function h.resolveInvSlot(invSlot, slot)
+	local mapped = infobox.isDefined(invSlot) and (h.normaliseSlot(invSlot) or invSlot) or nil
+	local key = h.entryName(mapped) or mapped
+	local drainSlot = key and c.inv_slots[key] or nil
+	if infobox.isDefined(drainSlot) then
+		return drainSlot
+	end
+	local fallbackKey = h.entryName(slot)
+	return fallbackKey and c.inv_slots[fallbackKey] or nil
+end
+
+function h.getVersionArg(args, name, idx, hasSwitch)
+	if type(args) ~= 'table' then
+		return nil
+	end
+	local param = args[name]
+	if not infobox.isDefined(param) then
+		return nil
+	end
+	if type(param) == 'table' then
+		if hasSwitch and type(param.switches) == 'table' and infobox.isDefined(param.switches[idx]) then
+			return param.switches[idx]
+		end
+		return param.d
+	end
+	return param
+end
+
+function h.addCleanRow(ret, labelText, argdName, addClass)
+	local row = {
+		{ tag = 'th', content = labelText },
+		{ tag = 'argd', content = argdName },
+	}
+	if addClass then
+		row.meta = { addClass = addClass }
+	end
+	ret:addRow(row)
+end
+
+function h.appendAdvancedDataRows(ret, rawArgs)
+	local src = type(rawArgs) == 'table' and rawArgs or {}
+	if h.hasNonBlankValue(src.raw_config) then
+		h.addCleanRow(ret, 'Config raw data', 'raw_config', 'advanced-data')
+	end
+	for _, key in ipairs { 'melee_strength', 'ranged_strength', 'magic_strength', 'necromancy_strength' } do
+		if h.hasNonBlankValue(src[key]) then
+			h.addCleanRow(ret, key, key, 'advanced-data')
+		end
+	end
+end
+
+function h.appendItemChargeRows(ret, chargesVal, chargeCostVal)
+	if h.hasNonBlankValue(chargesVal) then
+		h.addCleanRow(ret, 'Charges', 'charges', 'item-charge')
+	end
+	if h.hasNonBlankValue(chargeCostVal) then
+		h.addCleanRow(ret, 'Charge cost', 'charge_cost', 'item-charge')
+	end
+end
+
+function h.naClass(ret, paramName, zeroVal, greyZero)
+	local val = ret:param(paramName, 'r')
+	if not infobox.isDefined(val) or val == 'N/A' or (type(val) == 'string' and mw.text.trim(val) == '') then
+		return 'table-na'
+	end
+	if greyZero and infobox.isDefined(zeroVal) then
+		local numVal, numZero = tonumber(val), tonumber(zeroVal)
+		if val == zeroVal or tostring(val) == tostring(zeroVal) or (numVal ~= nil and numZero ~= nil and numVal == numZero) then
+			return 'table-na'
+		end
+	end
+	return ''
+end
+
+function h.statCells(ret, pairsList, zeroVal, greyZero)
+	local cells = {}
+	for _, pair in ipairs(pairsList) do
+		table.insert(cells, { tag = 'argd', content = pair[1], class = h.naClass(ret, pair[2], zeroVal, greyZero) })
+	end
+	return cells
+end
+
+function h.imagearg(rawFile)
+	if paramtest.is_empty(rawFile) then
+		return nil
+	end
+	local text = tostring(rawFile)
+	if string.lower(text) == 'no' then
+		return 'no'
+	end
+	local cleaned = text:gsub('[Ff]ile:', ''):gsub('{{!}}', '|')
+	local fileName = mw.text.split(cleaned, '|')[1]
+	local pageTitle = mw.title.getCurrentTitle().text
+	if mw.title.new(fileName, 'File').exists == true then
+		return string.format('[[File:%s|220x280px|frameless|alt=%s: %s equipped by a player]]', fileName, fileName, pageTitle)
+	end
+	local itemName = fileName:gsub('%.png', ''):gsub(' equipped', '')
+	return string.format('[[File:%s|220x280px|frameless|alt=Missing image for %s – help by uploading one!]][[Category:Needs equipped image]]', fileName, itemName)
+end
+
+function h.noimgcatarg(noImgCat, img)
+	if infobox.isDefined(noImgCat) or (infobox.isDefined(img) and string.lower(tostring(img)) == 'no') then
+		return 'true'
+	end
+	return nil
+end
+
+function h.requirementsarg(reqs)
+	if not infobox.isDefined(reqs) then
+		return nil
+	end
+	return mw.getCurrentFrame():preprocess(reqs)
+end
+
+function h.slotarg(slot)
+	return h.normaliseSlot(slot)
+end
+
+function h.fieldOf(obj, key)
+	return (infobox.isDefined(obj) and infobox.isDefined(key)) and obj[key] or nil
+end
+
+function h.classarg(cls)
+	return h.normaliseClass(cls)
+end
+
+function h.classbucketarg(cls)
+	local name = h.lowerName(cls)
+	if not name then
+		return nil
+	end
+	return name == 'all' and 'hybrid' or name
+end
+
+function h.typearg(kind)
+	return h.normaliseType(kind)
+end
+
+function h.chargedthrownarg(chargedThrown)
+	return infobox.isDefined(chargedThrown) and yesno(chargedThrown, false) or false
+end
+
+function h.stylearg(style, kind)
+	local mapped = h.normaliseStyle(style)
+	if infobox.isDefined(mapped) then
+		return mapped
+	end
+	return infobox.isDefined(kind) and kind.attack_type or nil
+end
+
+function h.hasstylearg(style, slot, kind)
+	if infobox.isDefined(style) then
+		return true
+	end
+	local slotName = h.entryName(slot)
+	if not slotName then
+		return false
+	end
+	if slotName == 'main-hand' or slotName == 'two-handed' then
+		return true
+	end
+	return slotName == 'off-hand' and h.entryName(kind) ~= 'shield'
+end
+
+function h.bucketstylearg(style)
+	if not infobox.isDefined(style) then
+		return nil
+	end
+	if type(style) == 'string' then
+		local out = {}
+		for part in mw.text.gsplit(style, infobox.splitpoint) do
+			local cleaned = h.lowerName(part)
+			if cleaned then
+				table.insert(out, cleaned)
+			end
+		end
+		return #out > 0 and table.concat(out, infobox.splitpoint) or nil
+	end
+	return h.lowerName(style)
+end
+
+function h.isweaponarg(kind, style, slot)
+	if h.entryName(slot) == 'ammo' then
+		return false
+	end
+	if infobox.isDefined(kind) then
+		return not kind.ammo and kind.weapon == true
+	end
+	return infobox.isDefined(style)
+end
+
+function h.tierarg(tier)
+	return h.parseTierInput(tier)
+end
+
+function h.fnumbers2(val)
+	local cleaned = h.parseTierInput(val)
+	return cleaned ~= nil and cleaned or 0
+end
+
+function h.speedrawarg(isWeapon, speed, aspeed)
+	if isWeapon == true then
+		if infobox.isDefined(speed) then
+			return h.normText(speed) or ''
+		elseif infobox.isDefined(aspeed) then
+			return h.normText(aspeed) or ''
+		end
+		return ''
+	end
+	return 'no'
+end
+
+function h.speedarg(speedTicks)
+	if not infobox.isDefined(speedTicks) or speedTicks == '' then
+		return nil
+	end
+	if speedTicks == 'no' then
+		return 'N/A'
+	end
+	local numeric = tonumber(speedTicks)
+	if numeric ~= nil then
+		return tostring(attack_speed_bar(numeric):css('margin', '0 auto'))
+	end
+	local lower = h.normText(speedTicks)
+	if lower == 'average' then
+		return tostring(attack_speed_bar(6):css('margin', '0 auto'))
+	elseif lower == 'fast' then
+		return tostring(attack_speed_bar(5):css('margin', '0 auto'))
+	elseif lower == 'fastest' then
+		return tostring(attack_speed_bar(4):css('margin', '0 auto'))
+	end
+	return tostring(attack_speed_bar(speedTicks):css('margin', '0 auto'))
+end
+
+function h.abilitydamagearg(damageTierOverride, tier, damage, speed, slot, kind, style, chargedThrown)
+	local hasKind = infobox.isDefined(kind)
+	local hasStyle = infobox.isDefined(style)
+	local slotName = h.entryName(slot)
+	local isAmmo = (hasKind and kind.ammo) or (not hasKind and slotName == 'ammo')
+	local isWeapon = (hasKind and kind.weapon) or (hasStyle and not isAmmo)
+
+	if (not isWeapon and not isAmmo) or (not infobox.isDefined(damageTierOverride) and not infobox.isDefined(tier) and not infobox.isDefined(damage)) then
+		return nil
+	end
+
+	local rawDmg = h.parseTierInput(damage) or 0
+	local explicitOverride = h.parseTierInput(damageTierOverride)
+	local inputTier = h.parseTierInput(tier)
+
+	if not isWeapon then
+		if rawDmg <= 0 and not h.isPositiveNum(explicitOverride) and not h.isPositiveNum(inputTier) then
+			return { 0, nil, true }
+		end
+		local isArrowOrBolt = (hasKind and (kind.arrow or kind.bolt)) or (hasStyle and (style.name == 'arrow' or style.name == 'bolt'))
+		local ammoTier = explicitOverride
+		local usedFallback = false
+		if not h.isPositiveNum(ammoTier) and rawDmg > 0 then
+			local exactTier = rawDmg / 9.6
+			local roundedTier = math.floor(exactTier + 0.5)
+			if math.abs(exactTier - roundedTier) <= 0.05 and roundedTier >= 1 then
+				ammoTier = roundedTier
+			elseif h.isPositiveNum(inputTier) then
+				ammoTier = inputTier
+				usedFallback = true
+			else
+				ammoTier = math.max(5, roundedTier)
+			end
+		elseif not h.isPositiveNum(ammoTier) and h.isPositiveNum(inputTier) then
+			ammoTier = inputTier
+			usedFallback = true
+		end
+		return { isArrowOrBolt and (rawDmg * 1.5) or rawDmg, ammoTier, usedFallback }
+	end
+
+	local isMagic = (hasKind and kind.magic_item) or (hasStyle and style.magic_item)
+	local isRanged = (hasKind and kind.ranged_item) or (hasStyle and style.ranged_item)
+	if rawDmg <= 0 and not (isMagic or isRanged) then
+		return nil
+	end
+
+	local isTwoHanded = slotName == 'two-handed' and not (hasKind and kind.shield)
+	local isOffhand = slotName == 'off-hand'
+	local isDefender = hasKind and kind.defender == true
+	local rateMult = isTwoHanded and 1.5 or 1
+	local speedDiff = math.max(4, (infobox.isDefined(speed) and tonumber(speed)) or 4) - 4
+
+	local requiresAmmo2h = isTwoHanded and isRanged and not chargedThrown and h.entryName(kind) ~= 'chargebow'
+	local inferredTier = nil
+	if not isMagic and not requiresAmmo2h and rawDmg > 0 then
+		local damagePerTier = rateMult * (9.6 + 2.65 * speedDiff)
+		local calcTier = damagePerTier > 0 and math.floor(rawDmg / damagePerTier + 0.5) or 0
+		if calcTier > 0 and math.abs(rawDmg - calcTier * damagePerTier) <= 1.0 then
+			inferredTier = calcTier
+		end
+	end
+
+	local usedFallback = not h.isPositiveNum(explicitOverride) and not h.isPositiveNum(inferredTier)
+	local sourceTier = h.isPositiveNum(explicitOverride) and explicitOverride
+		or (h.isPositiveNum(inferredTier) and inferredTier)
+		or (h.isPositiveNum(inputTier) and inputTier)
+		or nil
+	if not h.isPositiveNum(sourceTier) then
+		return nil
+	end
+
+	local resolvedTier = sourceTier
+	if isOffhand and isDefender and (isMagic or isRanged) then
+		resolvedTier = math.max(1, math.floor(sourceTier / 2))
+	end
+
+	local abilityDamage = 0
+	if isMagic then
+		abilityDamage = (rawDmg + 9.6 * resolvedTier) * (isOffhand and 0.5 or rateMult)
+	elseif isRanged then
+		abilityDamage = (9.6 * resolvedTier) * (isOffhand and 0.5 or rateMult)
+	else
+		local penalty = 2.65 * speedDiff * resolvedTier * rateMult
+		abilityDamage = math.max(0, rawDmg - penalty)
+		if isTwoHanded then
+			abilityDamage = math.floor(abilityDamage / 1.5) * 1.5
+		elseif isOffhand then
+			abilityDamage = abilityDamage * 0.5
+		end
+	end
+
+	return { abilityDamage, resolvedTier, usedFallback }
+end
+
+function h.abilitydamagedisp(calc)
+	return (infobox.isDefined(calc) and calc[1] ~= nil) and h.fmt1(calc[1]) or nil
+end
+
+function h.weaponaccuracyarg(overrideTier, damageTier, tier, accuracy, slot, kind, style)
+	local hasKind = infobox.isDefined(kind)
+	if (not hasKind or (not kind.weapon and not kind.ammo)) and not infobox.isDefined(style) then
+		return nil
+	end
+	local slotName = h.entryName(slot)
+	if slotName == 'off-hand' or slotName == 'ammo' then
+		return { 0, nil, true }
+	end
+
+	local explicitAccTier = h.parseTierInput(overrideTier)
+	local rawAcc = h.parseTierInput(accuracy)
+	local inferredAccTier = h.isPositiveNum(rawAcc) and h.findClosestCubicTier(rawAcc, 1, 0.9) or nil
+	local usedFallback = not h.isPositiveNum(explicitAccTier) and not h.isPositiveNum(inferredAccTier)
+
+	local accTier = h.isPositiveNum(explicitAccTier) and explicitAccTier
+		or (h.isPositiveNum(inferredAccTier) and inferredAccTier)
+		or (h.isPositiveNum(h.parseTierInput(tier)) and h.parseTierInput(tier))
+		or (h.isPositiveNum(tonumber(damageTier)) and tonumber(damageTier))
+		or nil
+
+	if not h.isPositiveNum(accTier) then
+		return nil
+	end
+	return { h.ratingByTier(accTier, 1), accTier, usedFallback }
+end
+
+function h.attackrangearg(isWeapon, r1, r2, r3)
+	if isWeapon ~= true then
+		return nil
+	end
+	for _, candidate in ipairs { r1, r2, r3 } do
+		if infobox.isDefined(candidate) then
+			return h.parseTierInput(candidate)
+		end
+	end
+	return nil
+end
+
+function h.armourarg(overrideTier, tier, armour, slot, kind)
+	if infobox.isDefined(kind) and kind.weapon and not kind.shield and not kind.defender then
+		return nil
+	end
+	if not infobox.isDefined(overrideTier) and not infobox.isDefined(tier) and not infobox.isDefined(armour) then
+		return nil
+	end
+
+	local slotName = h.entryName(slot)
+	local ratioSlot = (infobox.isDefined(kind) and (kind.shield or kind.defender)) and 'shield' or slotName
+	local ratio = ratioSlot and c.armour_ratios[ratioSlot] or nil
+	local cleanArm = h.parseTierInput(armour)
+
+	if not infobox.isDefined(ratio) or not infobox.isDefined(ratio.armour) then
+		return { cleanArm, nil, true }
+	end
+
+	local explicitArmTier = h.parseTierInput(overrideTier)
+	local inferredArmTier = h.isPositiveNum(cleanArm) and h.findClosestCubicTier(cleanArm * 10, ratio.armour * 10, 9) or nil
+	local usedFallback = not h.isPositiveNum(explicitArmTier) and not h.isPositiveNum(inferredArmTier)
+
+	local fallbackArmTier = nil
+	if usedFallback then
+		local baseTier = h.parseTierInput(tier)
+		if h.isPositiveNum(baseTier) and infobox.isDefined(kind) then
+			if kind.shield or kind.defender or kind.name == 'tank armour' then
+				fallbackArmTier = baseTier
+			elseif kind.name == 'power armour' then
+				fallbackArmTier = baseTier - 5
+			elseif kind.name == 'hybrid armour' then
+				fallbackArmTier = baseTier - 15
+			end
+		end
+	end
+
+	local armTier = h.isPositiveNum(explicitArmTier) and explicitArmTier
+		or (h.isPositiveNum(inferredArmTier) and inferredArmTier)
+		or (h.isPositiveNum(fallbackArmTier) and fallbackArmTier)
+		or nil
+
+	local armVal = h.isPositiveNum(armTier) and (h.ratingByTier(armTier, ratio.armour * 10) / 10) or cleanArm
+	return { armVal, armTier, usedFallback }
+end
+
+function h.armourdisp(arm)
+	if not infobox.isDefined(arm) or arm[1] == nil then
+		return '0.0'
+	end
+	return h.fmt1(arm[1]) or '0.0'
+end
+
+function h.armourdamagetieractual(a1, a2, a3, a4)
+	local maxTier = nil
+	for _, entry in ipairs { a1, a2, a3, a4 } do
+		if type(entry) == 'table' and h.isPositiveNum(entry[2]) then
+			if maxTier == nil or entry[2] > maxTier then
+				maxTier = entry[2]
+			end
+		end
+	end
+	return maxTier
+end
+
+function h.reductionlevelarg(overrideLevel, tier, reqs)
+	local explicit = h.parseTierInput(overrideLevel)
+	if explicit ~= nil then
+		return explicit
+	end
+	local level = tonumber(tier) or 0
+	if not infobox.isDefined(reqs) then
+		return level
+	end
+	local maxReq = 0
+	for numStr in string.gmatch(tostring(reqs), '(%d+) %[%[') do
+		local reqNum = tonumber(numStr)
+		if reqNum ~= nil and reqNum > maxReq then
+			maxReq = reqNum
+		end
+	end
+	return maxReq > 0 and maxReq or level
+end
+
+function h.resolveChargeDrainCtx(invTier, invSlot, slot)
+	local tierNum = tonumber(invTier)
+	if not infobox.isDefined(tierNum) then
+		return nil
+	end
+	return tierNum, h.resolveInvSlot(invSlot, slot)
+end
+
+function h.invdegradearg(invTier, invSlot, slot)
+	local tierNum, drainSlot = h.resolveChargeDrainCtx(invTier, invSlot, slot)
+	if not tierNum then
+		return nil
+	end
+	return getChargeDrainModule().get_base(tierNum, drainSlot)
+end
+
+function h.invdegradetooltiparg(invTier, invSlot, slot, partIdx)
+	local tierNum, drainSlot = h.resolveChargeDrainCtx(invTier, invSlot, slot)
+	if not tierNum then
+		return nil
+	end
+	local text = select(partIdx or 1, getChargeDrainModule().get_tooltip(tierNum, drainSlot))
+	return infobox.isDefined(text) and tostring(text) or nil
+end
+
+function h.normdegradearg(deg)
+	local charges = h.parseTierInput(deg)
+	if charges ~= nil then
+		return charges
+	end
+	return yesno(deg, false) and 'Yes' or nil
+end
+
+function h.degrademodearg(deg, inv)
+	local hasDeg, hasInv = infobox.isDefined(deg), infobox.isDefined(inv)
+	if hasDeg and hasInv then
+		return 'both'
+	elseif hasInv then
+		return 'invention'
+	elseif hasDeg then
+		return 'normal'
+	end
+	return nil
+end
+
+function h.degradedisp(mode, deg, inv, invSpan)
+	if mode == 'invention' then
+		return mw.ustring.format('%s/s %s', tostring(inv), tostring(invSpan))
+	elseif mode == 'normal' or mode == 'both' then
+		if type(deg) == 'number' then
+			return commas(deg) .. ' charges'
+		end
+		return deg == true and 'Yes' or deg
+	end
+	return ''
+end
+
+function h.degradeheader(mode)
+	if mode == 'invention' then
+		return '[[Charge pack|Charge drain]]'
+	elseif mode == 'normal' or mode == 'both' then
+		return '[[Equipment degradation|Degrades]]'
+	end
+	return ''
+end
+
+function h.chargesarg(mode, charges)
+	return (mode == 'normal' and type(charges) == 'number') and charges or nil
+end
+
+function h.invtierarg(mode, invTier, baseTier)
+	if mode ~= 'invention' then
+		return nil
+	end
+	local explicit = h.parseTierInput(invTier)
+	if explicit ~= nil then
+		return explicit
+	end
+	local fallbackTier = h.parseTierInput(baseTier)
+	return h.isPositiveNum(fallbackTier) and fallbackTier or nil
+end
+
+function h.recolourarg(flag)
+	return tostring(infobox.isDefined(flag) and yesno(flag, false))
+end
+
+function h.intbonusarg(...)
+	for _, val in ipairs { ... } do
+		if paramtest.has_content(val) and not tostring(val):match('%d%.%d') then
+			return 'true'
+		end
+	end
+	return nil
+end
+
+function h.armourdamagearg(overrideTier, tier, bonusVal, slot, kind)
+	local hasKind = infobox.isDefined(kind)
+	if hasKind and (kind.name == 'tank armour' or kind.weapon or kind.shield or kind.defender) then
+		return nil
+	end
+	if not infobox.isDefined(bonusVal) then
+		return nil
+	end
+
+	local cleanBonus = h.parseTierInput(bonusVal)
+	local slotName = h.entryName(slot)
+	local ratio = slotName and c.armour_ratios[slotName] or nil
+	local hasRatio = infobox.isDefined(ratio) and h.isPositiveNum(ratio.damagebonus)
+
+	local explicitBonusTier = h.parseTierInput(overrideTier)
+	local inferredBonusTier = (hasRatio and h.isPositiveNum(cleanBonus)) and h.findNearestArmourDamageTier(cleanBonus, ratio.damagebonus) or nil
+	local usedFallback = not h.isPositiveNum(explicitBonusTier) and not h.isPositiveNum(inferredBonusTier)
+
+	local fallbackBonusTier = nil
+	if usedFallback then
+		local baseTier = h.parseTierInput(tier)
+		if h.isPositiveNum(baseTier) and hasKind and (kind.name == 'power armour' or kind.name == 'hybrid armour') then
+			fallbackBonusTier = baseTier
+		end
+	end
+
+	local bonusTier = h.isPositiveNum(explicitBonusTier) and explicitBonusTier
+		or (h.isPositiveNum(inferredBonusTier) and inferredBonusTier)
+		or (h.isPositiveNum(fallbackBonusTier) and fallbackBonusTier)
+		or nil
+
+	local bonusRating = (h.isPositiveNum(bonusTier) and hasRatio) and h.scaledFlooredDamaged(bonusTier, ratio.damagebonus) or cleanBonus
+	return { bonusRating, bonusTier, usedFallback }
+end
+
+function h.stylebonusesarg(bonusEntry)
+	if not infobox.isDefined(bonusEntry) or bonusEntry[1] == nil then
+		return '0.0'
+	end
+	return h.fmt1(bonusEntry[1]) or '0.0'
+end
+
+function h.bucketNum(val)
+	if not infobox.isDefined(val) then
+		return nil
+	end
+	local target = type(val) == 'table' and val[1] or val
+	if not infobox.isDefined(target) or type(target) == 'table' then
+		return nil
+	end
+	local s = mw.text.trim(tostring(target)):lower()
+	if s == '' or s == 'no' or s == 'n/a' or s == 'none' or s == '-' or s == 'table' then
+		return nil
+	end
+	local num = h.parseTierInput(target)
+	if num == nil or num == 0 then
+		return nil
+	end
+	return num
+end
+
+function h.accuracybonusarg(overrideVal, accStyle, slot, isWeapon, armourClass, armour)
+	if infobox.isDefined(overrideVal) then
+		return tonumber(overrideVal) or 0
+	end
+	if isWeapon == true or not infobox.isDefined(armourClass) or not infobox.isDefined(armour) then
+		return 0
+	end
+	local className = armourClass.name
+	local armNum = type(armour) == 'table' and tonumber(armour[1]) or nil
+	if className == 'hybrid' or className == 'all' or className == accStyle or armNum == nil then
+		return 0
+	end
+	local slotName = h.entryName(slot)
+	local penalisedSlot = slotName == 'off-hand' or slotName == 'head' or slotName == 'torso'
+		or slotName == 'legs' or slotName == 'hands' or slotName == 'feet'
+	if not penalisedSlot then
+		return 0
+	end
+
+	local highPenalty = accStyle == 'necromancy'
+		or (accStyle == 'melee' and className == 'ranged')
+		or (accStyle == 'ranged' and className == 'magic')
+		or (accStyle == 'magic' and className == 'melee')
+	local penalty = math.floor(armNum * (highPenalty and 1.5 or 0.8))
+	return penalty > 0 and (-1 * penalty) or 0
+end
+
+function h.accuracybonusstrarg(val)
+	local cls = 'acc-unk'
+	local num = tonumber(val)
+	if num ~= nil then
+		cls = num > 0 and 'acc-pos' or (num < 0 and 'acc-neg' or 'acc-zero')
+	end
+	return '<span class="' .. cls .. '">' .. tostring(val) .. '</span>'
+end
+
+function h.reductionarg(level, overrideReduction, kind, slot, mode)
+	local explicit = h.parseTierInput(overrideReduction)
+	if explicit ~= nil then
+		return explicit
+	end
+	local slotName, kindName = h.entryName(slot), h.entryName(kind)
+	if not infobox.isDefined(level) or not kindName or not slotName then
+		return 0
+	end
+
+	local rate = 0
+	if mode == 'pvp' then
+		if kindName == 'pvp armour' or kindName == 'tank armour' then
+			rate = ({ head = 0.0375, torso = 0.06, legs = 0.0525 })[slotName] or 0
+		elseif kindName == 'power armour' or kindName == 'hybrid armour' then
+			rate = ({ head = 0.01875, torso = 0.03, legs = 0.02625 })[slotName] or 0
+		end
+	elseif mode == 'pvm' then
+		if kind.shield then
+			rate = (slotName == 'off-hand' or slotName == 'two-handed') and 0.1 or 0
+		elseif kindName ~= 'pvp armour' and kindName ~= 'power armour' and kindName ~= 'hybrid armour' then
+			rate = ({ head = 0.02, torso = 0.02, legs = 0.02, hands = 0.02, feet = 0.02 })[slotName] or 0
+		end
+	end
+	return rate * level
+end
+
+function h.reductionstrarg(pct)
+	local num = tonumber(pct)
+	return (num ~= nil and num == 0) and '0%' or (tostring(pct) .. '%')
+end
+
+function h.bucketTier(tier)
+	local num = tonumber(tier)
+	if num == nil or num <= 0 then
+		return nil
+	end
+	return num
+end
+
+function h.cleanJsonScalar(val, allowZero)
+	if not infobox.isDefined(val) then
+		return nil
+	end
+	if type(val) == 'table' then
+		return h.lowerName(val)
+	end
+	if type(val) == 'number' then
+		if val == 0 and not allowZero then
+			return nil
+		end
+		return val
+	end
+	local s = mw.text.trim(tostring(val))
+	local low = s:lower()
+	if s == '' or low == 'no' or low == 'n/a' or low == 'none' or s == '-' or low == 'table' then
+		return nil
+	end
+	if not allowZero and (s == '0' or s == '0.0' or s == '0%') then
+		return nil
+	end
+	return s:gsub(infobox.splitpoint, ', ')
+end
+
+function h.bucketjsonarg(class, slot, style, kind, damage, accuracy, attackRange,
+						 armour, life, speed, prayer, strength, ranged, magic, necromancy,
+						 tier, tierDamage, tierAccuracy, tierArmour, tierArmourDamage,
+						 charges, invTier, abilDmg, abilDmgNote, requirements,
+						 meleeAcc, rangedAcc, magicAcc, necroAcc)
+	local payload = {
+		class = h.lowerName(class),
+		slot = h.lowerName(slot),
+		type = h.lowerName(kind),
+		damage = h.bucketNum(damage),
+		accuracy = h.bucketNum(accuracy),
+		style = h.cleanJsonScalar(style, false),
+		attack_range = h.bucketNum(attackRange),
+		armour = h.bucketNum(armour),
+		lp = h.bucketNum(life),
+		speed = h.cleanJsonScalar(speed, false),
+		prayer = h.bucketNum(prayer),
+		strength = h.bucketNum(strength),
+		ranged = h.bucketNum(ranged),
+		magic = h.bucketNum(magic),
+		necromancy = h.bucketNum(necromancy),
+		meleeaccuracy = h.bucketNum(meleeAcc),
+		rangedaccuracy = h.bucketNum(rangedAcc),
+		magicaccuracy = h.bucketNum(magicAcc),
+		necromancyaccuracy = h.bucketNum(necroAcc),
+		tier = h.bucketTier(tier),
+		tier_damage = h.bucketTier(tierDamage),
+		tier_accuracy = h.bucketTier(tierAccuracy),
+		tier_armour = h.bucketTier(tierArmour),
+		tier_armour_damage = h.bucketTier(tierArmourDamage),
+		charges = h.bucketNum(charges),
+		invention = h.bucketTier(invTier),
+		ability_damage = h.cleanJsonScalar(abilDmg, false),
+		ability_damage_note = h.cleanJsonScalar(abilDmgNote, false),
+		requirements = h.cleanJsonScalar(requirements, false),
+	}
+
+	for key, val in pairs(payload) do
+		if not infobox.isDefined(val) or tostring(val):lower() == 'table' then
+			payload[key] = nil
+		end
+	end
+
+	local ok, encoded = pcall(mw.text.jsonEncode, payload)
+	return ok and encoded or nil
+end
+
+function h.getVerifiedTier(entry)
+	if type(entry) == 'table' and not entry[3] and h.isPositiveNum(entry[2]) then
+		return entry[2]
+	end
+	return nil
+end
+
+function h.toTierNum(val)
+	if not infobox.isDefined(val) or val == infobox.nilParam() then
+		return nil
+	end
+	if type(val) == 'table' then
+		if not val[3] and h.isPositiveNum(val[2]) then
+			return val[2]
+		end
+		return nil
+	end
+	local num = tonumber(val)
+	return h.isPositiveNum(num) and num or nil
+end
+
+function h.verifyStatTiers(args, verCtx)
+	local cats = {}
+	if type(args) ~= 'table' or type(verCtx) ~= 'table' then
+		return cats
+	end
+	if h.entryName(verCtx.kind) == 'prevents attack' then
+		return cats
+	end
+
+	local idx, hasSwitch = verCtx.idx or 1, verCtx.hasSwitch == true
+
+	local baseTier = h.parseTierInput(h.getVersionArg(args, 'tier', idx, hasSwitch))
+	local dmgTier = h.toTierNum(h.getVersionArg(args, 'damage_tier', idx, hasSwitch))
+	local accTier = h.toTierNum(h.getVersionArg(args, 'accuracy_tier', idx, hasSwitch))
+	local armTier = h.toTierNum(h.getVersionArg(args, 'armour_tier', idx, hasSwitch))
+	local armBonusTier = h.toTierNum(h.getVersionArg(args, 'armour_bonus_tier', idx, hasSwitch))
+
+	local refTier = (h.isPositiveNum(baseTier) and baseTier)
+		or dmgTier
+		or accTier
+		or armTier
+		or armBonusTier
+
+	if not h.isPositiveNum(refTier) then
+		return cats
+	end
+
+	local candidates = {
+		dmgTier,
+		accTier,
+		armTier,
+		armBonusTier,
+		h.getVerifiedTier(h.getVersionArg(args, 'ability_damage_data', idx, hasSwitch)),
+		h.getVerifiedTier(h.getVersionArg(args, 'accuracy', idx, hasSwitch)),
+		h.getVerifiedTier(h.getVersionArg(args, 'armour', idx, hasSwitch)),
+		h.getVerifiedTier(h.getVersionArg(args, 'strength', idx, hasSwitch)),
+		h.getVerifiedTier(h.getVersionArg(args, 'ranged', idx, hasSwitch)),
+		h.getVerifiedTier(h.getVersionArg(args, 'magic', idx, hasSwitch)),
+		h.getVerifiedTier(h.getVersionArg(args, 'necromancy', idx, hasSwitch)),
+	}
+
+	for _, t in ipairs(candidates) do
+		if h.isPositiveNum(t) and t ~= refTier then
+			table.insert(cats, 'Equipment tier mismatch')
+			break
+		end
+	end
+
+	return cats
+end
+
+function h.addcategories(ibox, args, catargs)
+	local cats = { 'Equipment' }
+	local box = type(ibox) == 'table' and ibox or nil
+	local rawBoxArgs = (box and type(box.args) == 'table') and box.args or {}
+	local cleanArgs = type(args) == 'table' and args or {}
+	local cargs = type(catargs) == 'table' and catargs or {}
+
+	local rawVer = box and tonumber(box.versions) or 0
+	local versions = math.max(1, rawVer or 0)
+	local hasSwitch = (rawVer or 0) > 0
+
+	local function pushCat(entry)
+		if not infobox.isDefined(entry) then
+			return
+		end
+		if type(entry) ~= 'table' then
+			if paramtest.has_content(entry) then
+				table.insert(cats, entry)
+			end
+			return
+		end
+		for _, item in ipairs(entry) do
+			if infobox.isDefined(item) and paramtest.has_content(item) then
+				table.insert(cats, item)
+			end
+		end
+	end
+
+	if type(cargs.slot) == 'table' and not cargs.slot.all_defined then
+		pushCat('Missing slot information')
+	end
+	if type(cargs.norm_degrade) == 'table' and cargs.norm_degrade.one_defined then
+		pushCat('Degrading equipment')
+	end
+	if type(cargs.weapon_range) == 'table' and not cargs.weapon_range.all_defined then
+		pushCat('Missing attack range')
+	end
+	if type(cargs.has_integer_bonus) == 'table' and cargs.has_integer_bonus.one_defined then
+		pushCat('Integer equipment bonus')
+	end
+
+	local invalidAttrCats = {}
+	local function recordInvalidAttr(rawVal, parsedVal, catName)
+		if h.hasNonBlankValue(rawVal) and not infobox.isDefined(parsedVal) then
+			table.insert(invalidAttrCats, catName)
+		end
+	end
+
+	for i = 1, versions do
+		local suffix = hasSwitch and tostring(i) or ''
+		local rawSlotInput = rawBoxArgs['slot' .. suffix] or rawBoxArgs.slot
+		local rawClassInput = rawBoxArgs['class' .. suffix] or rawBoxArgs.class
+		local rawTypeInput = rawBoxArgs['type' .. suffix] or rawBoxArgs.type
+		local rawStyleInput = rawBoxArgs['style' .. suffix] or rawBoxArgs.style
+
+		local slot = h.getVersionArg(cleanArgs, 'slot', i, hasSwitch)
+		local slotObj = type(slot) == 'table' and slot or nil
+		local slotName = h.entryName(slotObj)
+
+		local class = h.getVersionArg(cleanArgs, 'class', i, hasSwitch)
+		local classObj = type(class) == 'table' and class or nil
+
+		local kind = h.getVersionArg(cleanArgs, 'type', i, hasSwitch)
+		local kindObj = type(kind) == 'table' and kind or nil
+
+		local style = h.getVersionArg(cleanArgs, 'style', i, hasSwitch)
+		local styleObj = type(style) == 'table' and style or nil
+
+		recordInvalidAttr(rawSlotInput, slotObj, 'Unknown equipment slot')
+		recordInvalidAttr(rawClassInput, classObj, 'Unknown equipment class')
+		recordInvalidAttr(rawTypeInput, kindObj, 'Unknown equipment type')
+		recordInvalidAttr(rawStyleInput, styleObj, 'Unknown attack style')
+
+		local tier = h.getVersionArg(cleanArgs, 'tier_bucket', i, hasSwitch)
+		if type(tier) == 'number' then
+			pushCat(tier == 0 and 'Tierless equipment' or ('Tier ' .. tier .. ' equipment'))
+		else
+			pushCat('Missing equipment tier')
+		end
+
+		if type(kind) == 'string' then
+			for part in mw.text.gsplit(kind, infobox.splitpoint) do
+				local info = h.normaliseType(part)
+				if type(info) == 'table' and infobox.isDefined(info.cat) then
+					pushCat(info.cat)
+				end
+			end
+		elseif kindObj and infobox.isDefined(kindObj.cat) then
+			pushCat(kindObj.cat)
+		end
+
+		local weapon = h.getVersionArg(cleanArgs, 'is_weapon', i, hasSwitch) == true
+		local isShield = (kindObj and kindObj.shield == true) or false
+
+		if not slotName then
+			pushCat('Missing slot information')
+		elseif slotName == 'off-hand' then
+			local rawSlotStr = tostring(rawSlotInput or ''):lower()
+			local hasOhwToken = rawSlotStr:find('weapon', 1, true) ~= nil or rawSlotStr == 'ohw'
+			if (weapon and not isShield) or hasOhwToken then
+				pushCat('Off-hand slot weapons')
+			else
+				pushCat(slotObj and slotObj.cat or c.slot_cats['off-hand'].cat)
+			end
+		else
+			pushCat(slotObj and slotObj.cat or (c.slot_cats[slotName] and c.slot_cats[slotName].cat))
+		end
+
+		if weapon then
+			local hasValidStyle = styleObj ~= nil and h.entryName(styleObj) ~= nil
+			local hasValidClass = classObj ~= nil and classObj.name ~= nil and classObj.name ~= 'none'
+			if not hasValidStyle then
+				pushCat('Missing weapon style')
+			end
+			if not hasValidClass then
+				pushCat('Missing weapon class')
+			end
+			if styleObj and infobox.isDefined(styleObj.cat) then
+				pushCat(styleObj.cat)
+			end
+			if classObj and infobox.isDefined(classObj.weapon_cat) then
+				pushCat(classObj.weapon_cat)
+			end
+		elseif slotName ~= 'ammo' and classObj then
+			if classObj.name == 'none' then
+				pushCat(classObj.armour_cat or c.class_cats.none.armour_cat)
+			elseif infobox.isDefined(classObj.armour_cat) then
+				pushCat(classObj.armour_cat)
+			end
+		end
+
+		local pvmRed = tonumber(h.getVersionArg(cleanArgs, 'pvm_reduction_val', i, hasSwitch)) or 0
+		local pvpRed = tonumber(h.getVersionArg(cleanArgs, 'pvp_reduction_val', i, hasSwitch)) or 0
+		if pvmRed > 0 or pvpRed > 0 then
+			pushCat('Damage reduction equipment')
+		end
+
+		if h.isPositiveNum(tonumber(h.getVersionArg(cleanArgs, 'prayer_bucket', i, hasSwitch))) then
+			pushCat('Items with a prayer bonus')
+		end
+
+		if weapon and not infobox.isDefined(h.getVersionArg(cleanArgs, 'weapon_speed_ticks', i, hasSwitch)) then
+			pushCat('Missing attack rate')
+		end
+
+		local image = h.getVersionArg(cleanArgs, 'image', i, hasSwitch)
+		local noImgCat = h.getVersionArg(cleanArgs, 'noimgcat', i, hasSwitch)
+		local skipImg = slotName == 'ammo' or slotName == 'pocket' or slotName == 'ring'
+		if not infobox.isDefined(noImgCat) and not skipImg and not infobox.isDefined(image) then
+			pushCat('Needs equipped image')
+		end
+
+		pushCat(h.verifyStatTiers(cleanArgs, { idx = i, hasSwitch = hasSwitch, kind = kindObj }))
+	end
+
+	pushCat(invalidAttrCats)
+
+	local rendered, seen = {}, {}
+	for _, catName in ipairs(cats) do
+		if infobox.isDefined(catName) and paramtest.has_content(catName) and not seen[catName] then
+			seen[catName] = true
+			table.insert(rendered, string.format('[[Category:%s]]', catName))
+		end
+	end
+	return table.concat(rendered, '')
 end
 
 function p.main(frame)
@@ -443,171 +1442,113 @@ function p.main(frame)
 	local ret = infobox.new(args)
 
 	ret:defineParams {
-		-- images
-		{ name = 'image', func = { name = func.imagearg, params = { 'image' }, flag = 'p' } },
-		{ name = 'altimage', func = { name = func.imagearg, params = { 'altimage' }, flag = 'p' } },
-		{ name = 'noimgcat', func = { name = func.noimgcatarg, params = { 'noimgcat', 'image' }, flag = 'p' } },
+		{ name = 'image', func = { name = h.imagearg, params = { 'image' }, flag = 'p' } },
+		{ name = 'altimage', func = { name = h.imagearg, params = { 'altimage' }, flag = 'p' } },
+		{ name = 'noimgcat', func = { name = h.noimgcatarg, params = { 'noimgcat', 'image' }, flag = { 'p', 'p' } } },
+		{ name = 'requirements', func = h.requirementsarg },
+		{ name = 'slot', func = { name = h.slotarg, params = { 'slot' }, flag = 'd' } },
+		{ name = 'slot_bucket', func = { name = h.lowerName, params = { 'slot' }, flag = 'd' } },
+		{ name = 'slotimg', func = { name = h.fieldOf, params = { 'slot', 'image' }, flag = { 'd', 'r' } } },
+		{ name = 'class', func = { name = h.classarg, params = { 'class' }, flag = 'd' } },
+		{ name = 'classimg', func = { name = h.fieldOf, params = { 'class', 'image' }, flag = { 'd', 'r' } } },
+		{ name = 'class_link', func = { name = h.fieldOf, params = { 'class', 'link' }, flag = { 'd', 'r' } } },
+		{ name = 'class_bucket', func = { name = h.classbucketarg, params = { 'class' }, flag = 'd' } },
+		{ name = 'type', func = { name = h.typearg, params = { 'type' }, flag = 'd' } },
+		{ name = 'type_bucket', func = { name = h.lowerName, params = { 'type' }, flag = 'd' } },
+		{ name = 'type_link', func = { name = h.fieldOf, params = { 'type', 'link' }, flag = { 'd', 'r' } } },
+		{ name = 'charged_thrown', func = { name = h.chargedthrownarg, params = { 'chargedThrown' }, flag = 'p' } },
+		{ name = 'style', func = { name = h.stylearg, params = { 'style', 'type' }, flag = { 'd', 'd' } } },
+		{ name = 'has_offensive_panel', func = { name = h.hasstylearg, params = { 'style', 'slot', 'type' }, flag = { 'd', 'd', 'd' } } },
+		{ name = 'style_link', func = { name = h.fieldOf, params = { 'style', 'link' }, flag = { 'd', 'r' } } },
+		{ name = 'style_bucket', func = { name = h.bucketstylearg, params = { 'style' }, flag = 'd' } },
+		{ name = 'is_weapon', func = { name = h.isweaponarg, params = { 'type', 'style', 'slot' }, flag = { 'd', 'd', 'd' } } },
+		{ name = 'tier', func = h.tierarg },
+		{ name = 'damage', func = { name = h.fnumbers2, params = { 'damage' }, flag = 'p' } },
+		{ name = 'weapon_speed_ticks', func = { name = h.speedrawarg, params = { 'is_weapon', 'speed', 'aspeed' }, flag = { 'd', 'p', 'p' } } },
+		{ name = 'ability_damage_data', func = { name = h.abilitydamagearg, params = { 'damageTier', 'tier', 'damage', 'weapon_speed_ticks', 'slot', 'type', 'style', 'charged_thrown' }, flag = 'd' } },
+		{ name = 'ability_damage_disp', func = { name = h.abilitydamagedisp, params = { 'ability_damage_data' }, flag = 'd' } },
+		{ name = 'damage_tier', func = { name = h.pickIdx, params = { 'ability_damage_data', 2 }, flag = { 'd', 'r' } } },
+		{ name = 'accuracy', func = { name = h.weaponaccuracyarg, params = { 'accuracyTier', 'damage_tier', 'tier', 'accuracy', 'slot', 'type', 'style' }, flag = 'd' } },
+		{ name = 'accuracy_disp', func = { name = h.pickIdx, params = { 'accuracy', 1 }, flag = { 'd', 'r' } } },
+		{ name = 'accuracy_tier', func = { name = h.pickIdx, params = { 'accuracy', 2 }, flag = { 'd', 'r' } } },
+		{ name = 'weapon_range', func = { name = h.attackrangearg, params = { 'is_weapon', 'attack_range', 'attack range', 'attackrange' }, flag = { 'd', 'p', 'p', 'p' } } },
+		{ name = 'armour', func = { name = h.armourarg, params = { 'armourTier', 'tier', 'armour', 'slot', 'type' }, flag = { 'd', 'd', 'p', 'd', 'd' } } },
+		{ name = 'armour_disp', func = { name = h.armourdisp, params = { 'armour' }, flag = 'd' } },
+		{ name = 'armour_tier', func = { name = h.pickIdx, params = { 'armour', 2 }, flag = { 'd', 'r' } } },
+		{ name = 'life', func = { name = h.fnumbers2, params = { 'life' }, flag = 'p' } },
+		{ name = 'prayer', func = { name = h.fnumbers2, params = { 'prayer' }, flag = 'p' } },
+		{ name = 'reductionlevel', func = { name = h.reductionlevelarg, params = { 'reductionlevel', 'tier', 'requirements' }, flag = { 'p', 'd', 'd' } } },
+		{ name = 'inv_drain', func = { name = h.invdegradearg, params = { 'invtier', 'invslot', 'slot' }, flag = { 'd', 'd', 'd' } } },
+		{ name = 'inv_tooltip_inline', func = { name = h.invdegradetooltiparg, params = { 'invtier', 'invslot', 'slot', 1 }, flag = { 'd', 'd', 'd', 'r' } } },
+		{ name = 'inv_tooltip_detail', func = { name = h.invdegradetooltiparg, params = { 'invtier', 'invslot', 'slot', 2 }, flag = { 'd', 'd', 'd', 'r' } } },
+		{ name = 'norm_degrade', func = { name = h.normdegradearg, params = { 'degrades' }, flag = 'p' } },
+		{ name = 'degrade_mode', func = { name = h.degrademodearg, params = { 'norm_degrade', 'inv_drain' }, flag = { 'd', 'd' } } },
+		{ name = 'degrade_disp', func = { name = h.degradedisp, params = { 'degrade_mode', 'norm_degrade', 'inv_drain', 'inv_tooltip_inline' }, flag = 'd' } },
+		{ name = 'degrade_header', func = { name = h.degradeheader, params = { 'degrade_mode' }, flag = 'd' } },
+		{ name = 'charges', func = { name = h.chargesarg, params = { 'degrade_mode', 'norm_degrade' }, flag = { 'd', 'd' } } },
+		{ name = 'invtier', func = { name = h.invtierarg, params = { 'degrade_mode', 'invtier', 'tier' }, flag = { 'd', 'p', 'd' } } },
+		{ name = 'is_recolour', func = { name = h.recolourarg, params = { 'isrecolour' }, flag = 'p' } },
+		{ name = 'has_integer_bonus', func = { name = h.intbonusarg, params = { 'armour', 'damage', 'strength', 'ranged', 'magic' }, flag = 'p' } },
+	}
 
-		---
-		--- Requirements
-		---
-		{ name = 'requirements', func = func.requirementsarg },
+	for _, style in ipairs { 'strength', 'ranged', 'magic', 'necromancy' } do
+		local classStyle = style == 'strength' and 'melee' or style
+		ret:defineParams {
+			{ name = style, func = { name = h.armourdamagearg, params = { 'armourDamageTier', 'tier', style, 'slot', 'type' }, flag = { 'd', 'd', 'p', 'd', 'd' } } },
+			{ name = style .. '_bonus_disp', func = { name = h.stylebonusesarg, params = { style }, flag = 'd' } },
+			{ name = style .. '_bucket', func = { name = h.bucketNum, params = { style }, flag = 'd' } },
+			{ name = classStyle .. 'accuracy', func = { name = h.accuracybonusarg, params = { classStyle .. 'accuracy', classStyle, 'slot', 'is_weapon', 'class', 'armour' }, flag = { 'd', 'r', 'd', 'd', 'd', 'd' } } },
+			{ name = classStyle .. '_accuracy_disp', func = { name = h.accuracybonusstrarg, params = { classStyle .. 'accuracy' } }, flag = 'd' },
+		}
+	end
 
-		---
-		--- Slot
-		---
-		{ name = 'slot', func = { name = func.slotarg, params = { 'slot' }, flag = { 'd' } } },
-		{ name = 'slotimg', func = { name = func.slotimgarg, params = { 'slot' }, flag = { 'd' } } },
+	ret:defineParams {
+		{
+			name = 'armour_bonus_tier',
+			func = { name = h.armourdamagetieractual, params = { 'strength', 'ranged', 'magic', 'necromancy' }, flag = 'd' },
+		},
+	}
 
-		---
-		--- Type
-		---
-		{ name = 'class', func = { name = func.classarg, params = { 'class' }, flag = { 'd' } } },
-		{ name = 'classimg', func = { name = func.classimgarg, params = { 'class' }, flag = { 'd' } } },
-		{ name = 'classstr', func = { name = func.classstrarg, params = { 'class' }, flag = 'd' } },
-		{ name = 'class_bucket', func = { name = func.classbucketarg, params = { 'class' }, flag = { 'd' } } },
+	for _, mode in ipairs { 'pvm', 'pvp' } do
+		ret:defineParams {
+			{ name = mode .. '_reduction_val', func = { name = h.reductionarg, params = { 'reductionlevel', mode .. 'Reduction', 'type', 'slot', mode }, flag = { 'd', 'p', 'd', 'd', 'r' } } },
+			{ name = mode .. '_reduction_disp', func = { name = h.reductionstrarg, params = { mode .. '_reduction_val' }, flag = 'd' } },
+		}
+	end
 
-		{ name = 'type', func = { name = func.typearg, params = { 'type' }, flag = { 'd' } } },
-		{ name = 'type_disp', func = { name = func.type_display, params = { 'type' }, flag = { 'd' } } },
+	for _, entry in ipairs {
+		{ 'tier_bucket', h.bucketTier, 'tier' },
+		{ 'tier_bucket_damage', h.bucketTier, 'damage_tier' },
+		{ 'tier_bucket_accuracy', h.bucketTier, 'accuracy_tier' },
+		{ 'tier_bucket_armour', h.bucketTier, 'armour_tier' },
+		{ 'tier_bucket_armour_damage', h.bucketTier, 'armour_bonus_tier' },
+		{ 'armour_bucket', h.bucketNum, 'armour' },
+		{ 'life_bucket', h.bucketNum, 'life' },
+		{ 'prayer_bucket', h.bucketNum, 'prayer' },
+		{ 'accuracy_bucket', h.bucketNum, 'accuracy' },
+		{ 'damage_bucket', h.bucketNum, 'damage' },
+	} do
+		ret:defineParams {
+			{ name = entry[1], func = { name = entry[2], params = { entry[3] }, flag = 'd' } },
+		}
+	end
 
-		{ name = 'chargedThrown', func = { name = func.chargedthrownarg, params = { 'chargedThrown' }, flag = { 'd' } } },
-
-		{ name = 'style', func = { name = func.stylearg, params = { 'style', 'type' }, flag = 'd' } },
-		{ name = 'hasstyle', func = { name = func.hasstylearg, params = { 'style', 'slot', 'type' }, flag = 'd' } },
-		{ name = 'style_disp', func = { name = func.styledisp, params = { 'style' }, flag = 'd' } },
-		{ name = 'style_bucket', func = { name = func.bucketstylearg, params = { 'style' }, flag = 'd' } },
-
-		{ name = 'isweapon', func = { name = func.isweaponarg, params = { 'type', 'style' }, flag = 'd' } },
-
-		---
-		--- Tier
-		---
-		{ name = 'tier', func = func.tierarg },
-		{ name = 'tier_bucket', func = { name = func.buckettierarg, params = { 'tier' }, flag = 'd' } },
-
-		---
-		--- Weapon attributes
-		--- params: damageTier, accuracyTier, attackrange
-		---
-
-		-- Damage
-		-- 'Damage' and 'speed' are now hidden values
-		-- derived from melee_strength, magic_strength, ranged_strength, necromancy_strength
-		{ name = 'damage', func = { name = func.fnumbers2, params = { 'damage' }, flag = 'p' } },
-		-- derived from attackrate
-		-- current values: 3, 4, 5, 6, 12
-		{ name = 'speed', func = { name = func.speedarg, params = { 'isweapon', 'speed' }, flag = { 'd', 'p' } } },
-		{ name = 'speed_disp', func = { name = func.speeddisp, params = { 'speed' }, flag = 'd' } },
-
-		{ name = 'damage_tier_arg', func = { name = func.damagetierarg, params = { 'damageTier', 'tier' }, flag = 'd' } },
-		{ name = 'ability_damage', func = { name = func.abilitydamagearg, params = { 'damage_tier_arg', 'damage', 'speed', 'slot', 'type', 'style', 'chargedThrown' }, flag = 'd' } },
-		{ name = 'ability_damage_disp', func = { name = func.abilitydamagedisp, params = { 'ability_damage' }, flag = 'd' } },
-		{ name = 'damage_tier', func = { name = func.damagetieractual, params = { 'ability_damage' }, flag = 'd' } },
-
-		{ name = 'tier_bucket_damage', func = { name = func.buckettierarg, params = { 'damageTier' }, flag = 'd' } },
-		{ name = 'damage_bucket', func = { name = func.bucketnumbers, params = { 'damage' }, flag = 'd' } },
-
-		-- Accuracy
-		{ name = 'accuracy_tier_arg', func = { name = func.accuracytierarg, params = { 'damageTier', 'tier' }, flag = 'd' } },
-		{ name = 'accuracy', func = { name = func.weaponaccuracyarg, params = { 'accuracy_tier_arg', 'accuracy', 'slot', 'type', 'style' }, flag = 'd' } },
-		{ name = 'accuracy_disp', func = { name = func.weaponaccuracydisp, params = { 'accuracy' }, flag = 'd' } },
-		{ name = 'accuracy_tier', func = { name = func.accuracytieractual, params = { 'accuracy' }, flag = 'd' } },
-
-		{ name = 'tier_bucket_accuracy', func = { name = func.buckettierarg, params = { 'accuracyTier' }, flag = 'd' } },
-		{ name = 'accuracy_bucket', func = { name = func.bucketnumbers, params = { 'accuracy' }, flag = 'd' } },
-
-		-- Range
-		{ name = 'attackrange', func = { name = func.attackrangearg, params = { 'isweapon', 'attack_range', 'attack range', 'attackrange' }, flag = { 'd', 'p', 'p', 'p' } } },
-		{ name = 'attackrangebucket', func = { name = func.attackrangebucketarg, params = { 'attackrange' }, flag = 'd' } },
-
-		---
-		--- Armour attributes
-		---
-		-- Armour rating
-		{ name = 'armour_tier_arg', func = { name = func.armourtierarg, params = { 'armourTier', 'tier', 'type' } } },
-		{ name = 'armour', func = { name = func.armourarg, params = { 'armour_tier_arg', 'armour', 'slot', 'type' }, flag = p } },
-		{ name = 'armour_disp', func = { name = func.armourdisp, params = { 'armour' }, flag = 'd' } },
-		{ name = 'armour_tier', func = { name = func.armourtieractual, params = { 'armour' }, flag = 'd' } },
-
-		{ name = 'armour_bucket', func = { name = func.bucketnumbers2, params = { 'armour' }, flag = 'd' } },
-		{ name = 'tier_bucket_armour', func = { name = func.buckettierarg, params = { 'armourTier' }, flag = 'd' } },
-
-		-- Damage bonus
-		{ name = 'armour_damage_tier_arg', func = { name = func.armourdamagetierarg, params = { 'armourDamageTier', 'tier', 'type' } } },
-		{ name = 'strength', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'strength', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
-		{ name = 'ranged', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'ranged', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
-		{ name = 'magic', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'magic', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
-		{ name = 'necromancy', func = { name = func.armourdamagearg, params = { 'armour_damage_tier_arg', 'necromancy', 'slot', 'type' }, flag = { 'd', 'd', 'd', 'd' } } },
-		{ name = 'armour_damage_tier', func = { name = func.armourdamagetieractual, params = { 'strength', 'ranged', 'magic', 'necromancy' }, flag = 'd' } },
-
-		{ name = 'magicstr', func = { name = func.stylebonusesarg, params = { 'magic' }, flag = 'd' } },
-		{ name = 'necromancystr', func = { name = func.stylebonusesarg, params = { 'necromancy' }, flag = 'd' } },
-		{ name = 'strengthstr', func = { name = func.stylebonusesarg, params = { 'strength' }, flag = 'd' } },
-		{ name = 'rangedstr', func = { name = func.stylebonusesarg, params = { 'ranged' }, flag = 'd' } },
-
-		{ name = 'tier_bucket_armour_damage', func = { name = func.buckettierarg, params = { 'armour_damage_tier' }, flag = 'd' } },
-		{ name = 'magic_bucket', func = { name = func.bucketnumbers, params = { 'magic' }, flag = 'd' } },
-		{ name = 'strength_bucket', func = { name = func.bucketnumbers, params = { 'strength' }, flag = 'd' } },
-		{ name = 'ranged_bucket', func = { name = func.bucketnumbers, params = { 'ranged' }, flag = 'd' } },
-		{ name = 'necromancy_bucket', func = { name = func.bucketnumbers, params = { 'necromancy' }, flag = 'd' } },
-
-		-- Accuracy bonus/hybrid nerf
-		{ name = 'rangedaccuracy', func = { name = func.accuracybonusarg, params = { 'rangedaccuracy', 'ranged', 'slot', 'isweapon', 'class', 'armour' }, flag = { 'd', 'r', 'd', 'd', 'd' } } },
-		{ name = 'meleeaccuracy', func = { name = func.accuracybonusarg, params = { 'meleeaccuracy', 'melee', 'slot', 'isweapon', 'class', 'armour' }, flag = { 'd', 'r', 'd', 'd', 'd' } } },
-		{ name = 'magicaccuracy', func = { name = func.accuracybonusarg, params = { 'magicaccuracy', 'magic', 'slot', 'isweapon', 'class', 'armour' }, flag = { 'd', 'r', 'd', 'd', 'd' } } },
-		{ name = 'necromancyaccuracy', func = { name = func.accuracybonusarg, params = { 'necromancyaccuracy', 'necromancy', 'slot', 'isweapon', 'class', 'armour' }, flag = { 'd', 'r', 'd', 'd', 'd' } } },
-
-		{ name = 'rangedaccuracystr', func = { name = func.accuracybonusstrarg, params = { 'rangedaccuracy' } } },
-		{ name = 'meleeaccuracystr', func = { name = func.accuracybonusstrarg, params = { 'meleeaccuracy' } } },
-		{ name = 'magicaccuracystr', func = { name = func.accuracybonusstrarg, params = { 'magicaccuracy' } } },
-		{ name = 'necromancyaccuracystr', func = { name = func.accuracybonusstrarg, params = { 'necromancyaccuracy' } } },
-
-		-- Life point bonus
-		{ name = 'life', func = { name = func.fnumbers2, params = { 'life' }, flag = 'p' } },
-		{ name = 'life_bucket', func = { name = func.bucketnumbers2, params = { 'life' }, flag = 'd' } },
-
-		---
-		--- Damage reduction
-		---
-		{ name = 'reductionlevel', func = { name = func.reductionlevelarg, params = { 'reductionlevel', 'tier', 'requirements' }, flag = { 'p', 'd', 'd' } } },
-		{ name = 'pvmreduction', func = { name = func.reductionarg, params = { 'reductionlevel', 'pvmReduction', 'type', 'slot', 'pvm' }, flag = { 'd', 'p', 'd', 'd', 'r' } } },
-		{ name = 'pvpreduction', func = { name = func.reductionarg, params = { 'reductionlevel', 'pvpReduction', 'type', 'slot', 'pvp' }, flag = { 'd', 'p', 'd', 'd', 'r' } } },
-		{ name = 'pvmreductionstr', func = { name = func.reductionstrarg, params = { 'pvmreduction' }, flag = { 'd' } } },
-		{ name = 'pvpreductionstr', func = { name = func.reductionstrarg, params = { 'pvpreduction' }, flag = { 'd' } } },
-
-		---
-		--- Degradation
-		---
-		{ name = 'invdegrade', func = { name = func.invdegradearg, params = { 'invtier', 'invslot', 'slot' }, flag = 'd' } },
-		{ name = 'invdegrade_span', func = { name = func.invdegradetooltipspanarg, params = { 'invtier', 'invslot', 'slot' }, flag = 'd' } },
-		{ name = 'invdegrade_div', func = { name = func.nvdegradetooltipdivarg, params = { 'invtier', 'invslot', 'slot' }, flag = 'd' } },
-		{ name = 'normdegrades', func = { name = func.normdegradesarg, params = { 'degrades' }, flag = 'p' } },
-		{ name = 'degradetype', func = { name = func.degradestypearg, params = { 'normdegrades', 'invdegrade' }, flag = 'd' } },
-		{ name = 'degradestr', func = { name = func.degradesstrarg, params = { 'degradetype', 'normdegrades', 'invdegrade', 'invdegrade_span' }, flag = 'd' } },
-		{ name = 'degradeheader', func = { name = func.degradeheaderarg, params = { 'degradetype' }, flag = 'd' } },
-
-		{ name = 'charges', func = { name = func.chargesarg, params = { 'degradetype', 'normdegrades' }, flag = 'd' } },
-		{ name = 'invtier', func = { name = func.invtierarg, params = { 'degradetype', 'invtier' }, flag = { 'd', 'p' } } },
-
-		---
-		--- Prayer bonus
-		---
-		{ name = 'prayer', func = { name = func.fnumbers2, params = { 'prayer' }, flag = 'p' } },
-		{ name = 'prayer_bucket', func = { name = func.bucketnumbers2, params = { 'prayer' }, flag = 'd' } },
-
-		---
-		--- Cosmetic recolour
-		---
-		{ name = 'isrecolour', func = { name = func.recolourarg, params = { 'isrecolour' }, flag = 'd' } },
-
-		---
-		--- Bucket data
-		---
-		{ name = 'intbonus', func = { name = func.intbonusarg, params = { 'armour', 'damage', 'strength', 'ranged', 'magic' }, flag = 'p' } },
-
-		{ name = 'bucketJSON', func = { name = func.bucketjsonarg, params = { 'class', 'slot', 'style_bucket', 'type', 'damage_bucket', 'accuracy_bucket', 'attackrangebucket',
-			'armour_bucket', 'life_bucket', 'speedraw', 'prayer_bucket', 'strength_bucket', 'ranged_bucket', 'magic_bucket', 'necromancy_bucket', 'tier_bucket', 'tier_bucket_damage', 'tier_bucket_accuracy', 'tier_bucket_armour', 'tier_bucket_armour_damage', 'charges', 'invtier',
-			'ability_damage_raw', 'ability_damage_disp', 'requirements', 'meleeaccuracy', 'rangedaccuracy', 'magicaccuracy', 'necromancyaccuracy' }, flag = 'd' } },
+	ret:defineParams {
+		{
+			name = 'bucket_json',
+			func = {
+				name = h.bucketjsonarg,
+				params = {
+					'class', 'slot', 'style_bucket', 'type_bucket', 'damage_bucket', 'accuracy_bucket', 'weapon_range',
+					'armour_bucket', 'life_bucket', 'weapon_speed_ticks', 'prayer_bucket',
+					'strength_bucket', 'ranged_bucket', 'magic_bucket', 'necromancy_bucket',
+					'tier_bucket', 'tier_bucket_damage', 'tier_bucket_accuracy', 'tier_bucket_armour', 'tier_bucket_armour_damage',
+					'charges', 'invtier', 'ability_damage_data', 'ability_damage_disp', 'requirements',
+					'meleeaccuracy', 'rangedaccuracy', 'magicaccuracy', 'necromancyaccuracy',
+				},
+				flag = 'd',
+			},
+		},
 	}
 
 	ret:setMaxButtons(7)
@@ -615,21 +1556,19 @@ function p.main(frame)
 	ret:create()
 	ret:cleanParams()
 	ret:customButtonPlacement(true)
-
 	ret:defineLinks { hide = true }
-
 	ret:useBucket('infobox_bonuses', {
-		bucketJSON = 'json',
+		bucket_json = 'json',
 		class_bucket = 'combat_class',
-		slot = 'equipment_slot',
-		type = 'equipment_type',
+		slot_bucket = 'equipment_slot',
+		type_bucket = 'equipment_type',
 		damage_bucket = 'weapon_damage',
 		accuracy_bucket = 'weapon_accuracy',
 		style_bucket = 'attack_style',
-		attackrangebucket = 'attack_range',
+		weapon_range = 'attack_range',
 		armour_bucket = 'equipment_armour',
 		life_bucket = 'equipment_life_points',
-		speedraw = 'weapon_attack_speed',
+		weapon_speed_ticks = 'weapon_attack_speed',
 		prayer_bucket = 'prayer_bonus',
 		strength_bucket = 'strength_bonus',
 		ranged_bucket = 'ranged_bonus',
@@ -638,1328 +1577,159 @@ function p.main(frame)
 		tier_bucket = 'equipment_tier',
 		charges = 'degradation_charges',
 		invtier = 'invention_tier',
-		isrecolour = 'is_cosmetic_recolour',
-		intbonus = 'has_integer_bonuses',
-		pvmreduction = 'pvm_damage_reduction',
-		pvpreduction = 'pvp_damage_reduction',
+		is_recolour = 'is_cosmetic_recolour',
+		has_integer_bonus = 'has_integer_bonuses',
+		pvm_reduction_val = 'pvm_damage_reduction',
+		pvp_reduction_val = 'pvp_damage_reduction',
 	})
-
 	ret:addButtonsCaption()
-
 	ret:defineName('Infobox Bonuses')
-	ret:addClass('infobox-bonuses wikitable')
+	ret:addClass('infobox-bonuses wikitable infobox-outer')
 
-	-- lets just really mess around with the infobox
-	ret.rtable:addClass('infobox-outer')
-	local original_rtable = ret.rtable
-	local maincell = ret.rtable:tag('tr'):tag('td'):addClass('infobox-grid-container')
+	local originalTable = ret.rtable
+	local mainCell = ret.rtable:tag('tr'):tag('td'):addClass('infobox-grid-container')
 
-	-- panel 1 - info
-	ret.rtable = maincell:tag('table'):addClass('wikitable infobox-panel infobox-bonuses-panel-general')
-	local r1 = { { tag = 'th', content = 'Wearing requirements', colspan = 3 } }
-	local r2 = { { tag = 'argd', content = 'requirements', colspan = 3 } }
-	if infobox.isDefined(ret:param('degradetype', 'r')) then
-		r1[1].colspan = 2
-		r2[1].colspan = 2
-		r1[2] = { tag = 'argh', content = 'degradeheader' }
-		r2[2] = { tag = 'argd', content = 'degradestr' }
-		if ret:param('degradetype', 'r') == 'invention' then
-			ret:append(tostring(ret:param('invdegrade_div', 'r')))
+	local function addPanel(cls)
+		ret.rtable = mainCell:tag('table'):addClass('wikitable infobox-panel ' .. cls)
+		return ret
+	end
+
+	addPanel('infobox-bonuses-panel-general')
+	local hasDegrade = infobox.isDefined(ret:param('degrade_mode', 'r'))
+	local reqHeaderRow = { { tag = 'th', content = 'Wearing requirements', colspan = hasDegrade and 2 or 3 } }
+	local reqValueRow = { { tag = 'argd', content = 'requirements', colspan = hasDegrade and 2 or 3 } }
+	if hasDegrade then
+		reqHeaderRow[2] = { tag = 'argh', content = 'degrade_header' }
+		reqValueRow[2] = { tag = 'argd', content = 'degrade_disp' }
+		if ret:param('degrade_mode', 'r') == 'invention' then
+			local detail = ret:param('inv_tooltip_detail', 'r')
+			if infobox.isDefined(detail) then
+				ret:append(tostring(detail))
+			end
 		end
 	end
-	ret:addRow(r1):addRow(r2)
 
-	if ret:paramDefined('type') then
-		ret:addRow { { tag = 'th', content = 'Type', colspan = 3 } }
-			:addRow { { tag = 'argd', content = 'classstr', colspan = 2 }, { tag = 'argd', content = 'type_disp' } }
-	else
-		ret:addRow { { tag = 'th', content = 'Type', colspan = 3 } }
-			:addRow { { tag = 'argd', content = 'classstr', colspan = 3 } }
-	end
-	ret:addRow { { tag = 'th', content = 'Slot', colspan = 3 } }
+	ret:addRow(reqHeaderRow):addRow(reqValueRow)
+		:addRow { { tag = 'th', content = 'Type', colspan = 3 } }
+		:addRow(infobox.isDefined(ret:param('type', 'r'))
+			and { { tag = 'argd', content = 'class_link', colspan = 2 }, { tag = 'argd', content = 'type_link' } }
+			or { { tag = 'argd', content = 'class_link', colspan = 3 } })
+		:addRow { { tag = 'th', content = 'Slot', colspan = 3 } }
 		:addRow { { tag = 'argd', content = 'slotimg', colspan = 3 } }
 
-	local damage_tier = ret:param('damage_tier', 'r')
-	local accuracy_tier = ret:param('accuracy_tier', 'r')
-	local armour_tier = ret:param('armour_tier', 'r')
-	local armour_damage_tier = ret:param('armour_damage_tier', 'r')
-	if infobox.isDefined(damage_tier) or infobox.isDefined(accuracy_tier) or
-		infobox.isDefined(armour_tier) or infobox.isDefined(armour_damage_tier) then
+	local activeTiers = {}
+	for _, entry in ipairs {
+		{ 'damage_tier', '[[Ability damage|Damage]]' },
+		{ 'accuracy_tier', '[[Hit chance|Accuracy]]' },
+		{ 'armour_tier', '[[Armour#Attributes|Armour]]' },
+		{ 'armour_bonus_tier', '[[Armour#Damage bonus|Damage]]' },
+	} do
+		if h.isPositiveNum(ret:param(entry[1], 'r')) then
+			table.insert(activeTiers, entry)
+		end
+	end
+	if #activeTiers > 0 then
 		ret:addRow { { tag = 'th', content = '[[Equipment tier|Tier]]', colspan = 3 } }
-
-		if infobox.isDefined(damage_tier) then
-			ret:addRow { { tag = 'th', content = '[[Ability damage|Damage]]' }, { tag = 'argd', content = 'damage_tier', colspan = 2 } }
-		end
-
-		if infobox.isDefined(accuracy_tier) then
-			ret:addRow { { tag = 'th', content = '[[Hit chance|Accuracy]]' }, { tag = 'argd', content = 'accuracy_tier', colspan = 2 } }
-		end
-
-		if infobox.isDefined(armour_tier) then
-			ret:addRow { { tag = 'th', content = '[[Armour#Attributes|Armour]]' }, { tag = 'argd', content = 'armour_tier', colspan = 2 } }
-		end
-
-		if infobox.isDefined(armour_damage_tier) then
-			ret:addRow { { tag = 'th', content = '[[Armour#Damage bonus|Damage]]' }, { tag = 'argd', content = 'armour_damage_tier', colspan = 2 } }
+		for _, entry in ipairs(activeTiers) do
+			ret:addRow { { tag = 'th', content = entry[2] }, { tag = 'argd', content = entry[1], colspan = 2 } }
 		end
 	end
 
-	-- panel 2 - images
-	if ret:paramDefined('image') and ret:param('image', 'r') ~= 'no' then
-		ret.rtable = maincell:tag('table'):addClass('wikitable infobox-panel infobox-bonuses-panel-image')
-		local rimg = { { tag = 'argd', content = 'image' } }
-		if ret:paramDefined('altimage') then
-			rimg[2] = { tag = 'argd', content = 'altimage', css = { width = '50%' } }
+	local imageVal = ret:param('image', 'r')
+	if infobox.isDefined(imageVal) and imageVal ~= 'no' then
+		addPanel('infobox-bonuses-panel-image')
+		local imgRow = { { tag = 'argd', content = 'image' } }
+		if infobox.isDefined(ret:param('altimage', 'r')) then
+			imgRow[2] = { tag = 'argd', content = 'altimage', css = { width = '50%' } }
 		end
-		ret:addRow(rimg)
+		ret:addRow(imgRow)
 	end
 
-	-- panel 3 - offensive stats
-	if ret:param('hasstyle', 'r') then
-		ret.rtable = maincell:tag('table'):addClass('wikitable infobox-panel infobox-bonuses-panel-offensive')
-		ret:addRow { { tag = 'th', content = 'Offensive attributes', colspan = 3, class = 'offensive-header' } }
-		-- :addRow { { tag = 'th', content = '&nbsp;' }, { tag = 'th', content = '<span style="display:block;" class="hover-text" title="This hidden base damage value is used to calculate ability damage. See link for more information."><span>[[Template:Infobox_Bonuses/FAQ#What_is_\'Tooltip\'_damage_and_\'Speed\'?|Base]]</span></span>' }, { tag = 'th', content = '[[Abilities|Ability]]' } }
-			:addRow { { tag = 'th', content = 'Damage' }, { tag = 'argd', content = 'ability_damage_disp', colspan = 2 } }
-			:addRow { { tag = 'th', content = '[[Hit chance#Accuracy|Accuracy]]' }, { tag = 'argd', content = 'accuracy_disp', colspan = 2, class = ret:param('accuracy_disp', 'r') == 0 and 'table-na' or '' } }
-			:addRow { { tag = 'th', content = '[[Attack types|Style]]' }, { tag = 'argd', content = 'style_disp', colspan = 2 } }
-			:addRow { { tag = 'th', content = '[[Attack range|Range]]' }, { tag = 'argd', content = 'attackrange', colspan = 2 } }
-		-- Hide speed param after 2026 Combat Style Modernisation
-		-- As the patch notes says, it does not affect 'basic attack' speed but it still exists
-		--	if ret:param('speed', 'r') ~= 'N/A' then
-		--		ret:addRow{ {tag='th', content='<span style="display:block;" class="hover-text" title="The attack speed is only used to calculate ability damage and is not used by basic attacks, and is not visible in-game. See link for more information."><span>[[Template:Infobox_Bonuses/FAQ#What_is_\'Tooltip\'_damage_and_\'Speed\'?|Speed]]</span></span>' }, {tag='argd', content='speed', colspan=2, css = { padding = '0.2em' }} }
-		--	end
+	if ret:param('has_offensive_panel', 'r') == true then
+		addPanel('infobox-bonuses-panel-offensive')
+			:addRow { { tag = 'th', content = 'Offensive attributes', colspan = 3, class = 'offensive-header' } }
+			:addRow { { tag = 'th', content = 'Damage' }, { tag = 'argd', content = 'ability_damage_disp', colspan = 2, class = h.naClass(ret, 'ability_damage_disp') } }
+			:addRow { { tag = 'th', content = '[[Hit chance#Accuracy|Accuracy]]' }, { tag = 'argd', content = 'accuracy_disp', colspan = 2, class = h.naClass(ret, 'accuracy_disp', 0, true) } }
+			:addRow { { tag = 'th', content = '[[Attack types|Style]]' }, { tag = 'argd', content = 'style_link', colspan = 2, class = h.naClass(ret, 'style_link') } }
+
+		local isAmmoSlot = h.entryName(ret:param('slot', 'r')) == 'ammo'
+		if not isAmmoSlot and (ret:param('is_weapon', 'r') == true or infobox.isDefined(ret:param('weapon_range', 'r'))) then
+			ret:addRow { { tag = 'th', content = '[[Attack range|Range]]' }, { tag = 'argd', content = 'weapon_range', colspan = 2, class = h.naClass(ret, 'weapon_range') } }
+		end
 	end
 
-	-- panel 4 - style stats
-	if true then
-		ret.rtable = maincell:tag('table'):addClass('wikitable infobox-panel infobox-panel-small infobox-bonuses-panel-style')
-		ret:addRow { { tag = 'th', content = 'Style attributes', colspan = 5, class = 'style-header' } }
+	local kindVal = ret:param('type', 'r')
+	local isDefender = infobox.isDefined(kindVal) and type(kindVal) == 'table' and kindVal.defender == true
+	local isShieldOrArmour = infobox.isDefined(kindVal) and type(kindVal) == 'table' and (kindVal.shield or kindVal.armour)
+	local isPureWeaponOnly = ret:param('is_weapon', 'r') == true and not isDefender and not isShieldOrArmour
+
+	if not (isPureWeaponOnly or isDefender) then
+		local dmgRow = { { tag = 'th', content = '[[Damage bonus|Damage]]' } }
+		local accRow = { { tag = 'th', content = '[[Hit chance#Accuracy|Accuracy]]' } }
+		for _, cell in ipairs(h.statCells(ret, {
+			{ 'strength_bonus_disp', 'strength_bonus_disp' },
+			{ 'ranged_bonus_disp', 'ranged_bonus_disp' },
+			{ 'magic_bonus_disp', 'magic_bonus_disp' },
+			{ 'necromancy_bonus_disp', 'necromancy_bonus_disp' },
+		}, '0.0', true)) do
+			table.insert(dmgRow, cell)
+		end
+		for _, cell in ipairs(h.statCells(ret, {
+			{ 'melee_accuracy_disp', 'meleeaccuracy' },
+			{ 'ranged_accuracy_disp', 'rangedaccuracy' },
+			{ 'magic_accuracy_disp', 'magicaccuracy' },
+			{ 'necromancy_accuracy_disp', 'necromancyaccuracy' },
+		}, 0, true)) do
+			table.insert(accRow, cell)
+		end
+
+		addPanel('infobox-panel-small infobox-bonuses-panel-style')
+			:addRow { { tag = 'th', content = 'Style attributes', colspan = 5, class = 'style-header' } }
 			:addRow { { tag = 'th', content = '&nbsp;' }, { tag = 'th', content = '[[File:Melee style bonus.png|link=Melee|21x21px]]' }, { tag = 'th', content = '[[File:Ranged style bonus.png|link=Ranged|21x21px]]' }, { tag = 'th', content = '[[File:Magic style bonus.png|link=Magic|21x21px]]' }, { tag = 'th', content = '[[File:Necromancy style bonus.png|link=Necromancy|21x21px]]' } }
-			:addRow { { tag = 'th', content = '[[Damage bonus|Damage]]' },
-				{ tag = 'argd', content = 'strengthstr', class = ret:param('strengthstr', 'r') == '0.0' and 'table-na' or '' },
-				{ tag = 'argd', content = 'rangedstr', class = ret:param('rangedstr', 'r') == '0.0' and 'table-na' or '' },
-				{ tag = 'argd', content = 'magicstr', class = ret:param('magicstr', 'r') == '0.0' and 'table-na' or '' },
-				{ tag = 'argd', content = 'necromancystr', class = ret:param('necromancystr', 'r') == '0.0' and 'table-na' or '' },
-			}
-
-		ret:addRow { { tag = 'th', content = '[[Hit chance#Accuracy|Accuracy]]' },
-			{ tag = 'argd', content = 'meleeaccuracystr', class = ret:param('rangedaccuracy', 'r') == 0 and 'table-na' or '' },
-			{ tag = 'argd', content = 'rangedaccuracystr', class = ret:param('rangedaccuracy', 'r') == 0 and 'table-na' or '' },
-			{ tag = 'argd', content = 'magicaccuracystr', class = ret:param('magicaccuracy', 'r') == 0 and 'table-na' or '' },
-			{ tag = 'argd', content = 'necromancyaccuracystr', class = ret:param('necromancyaccuracy', 'r') == 0 and 'table-na' or '' },
-		}
+			:addRow(dmgRow)
+			:addRow(accRow)
 	end
 
-	-- panel 5 - defensive stats
-	if true then
-		ret.rtable = maincell:tag('table'):addClass('wikitable infobox-panel infobox-panel-small infobox-bonuses-panel-defensive')
-		ret:addRow { { tag = 'th', content = 'Defensive attributes', class = 'defensive-header', colspan = 4 } }
+	if isPureWeaponOnly and h.isPositiveNum(ret:param('prayer', 'r')) then
+		addPanel('infobox-panel-small infobox-bonuses-panel-prayer')
+			:addRow { { tag = 'th', content = '[[File:Prayer points.png|21x21px|link=Prayer#Prayer bonus]]&nbsp;[[Prayer#Prayer bonus|Prayer]]' }, { tag = 'argd', content = 'prayer', class = h.naClass(ret, 'prayer', 0, true) } }
+	end
+
+	if not isPureWeaponOnly then
+		addPanel('infobox-panel-small infobox-bonuses-panel-defensive')
+			:addRow { { tag = 'th', content = 'Defensive attributes', class = 'defensive-header', colspan = 4 } }
 			:addRow {
 				{ tag = 'th', content = '[[File:Shield icon.png|21x21px|link=Armour#Attributes]]&nbsp;[[Armour#Attributes|Armour]]' },
-				{ tag = 'argd', content = 'armour_disp', class = ret:param('armour_disp', 'r') == '0.0' and 'table-na' or '' },
+				{ tag = 'argd', content = 'armour_disp', class = h.naClass(ret, 'armour_disp', '0.0', true) },
 				{ tag = 'th', content = '[[Armour#Damage_reduction|Reduction]]', colspan = 2 },
 			}
 			:addRow {
 				{ tag = 'th', content = '[[File:Tooltip Life Points.png|21x21px|link=Life points]]&nbsp;[[Life points|LP]]' },
-				{ tag = 'argd', content = 'life', class = ret:param('life', 'r') == 0 and 'table-na' or '' },
-				{ tag = 'th', content = 'PvM' }, { tag = 'argd', content = 'pvmreductionstr', class = ret:param('pvmreductionstr', 'r') == '0%' and 'table-na' or '' } }
+				{ tag = 'argd', content = 'life', class = h.naClass(ret, 'life', 0, true) },
+				{ tag = 'th', content = 'PvM' },
+				{ tag = 'argd', content = 'pvm_reduction_disp', class = h.naClass(ret, 'pvm_reduction_disp', '0%', true) },
+			}
 			:addRow {
 				{ tag = 'th', content = '[[File:Prayer points.png|21x21px|link=Prayer#Prayer bonus]]&nbsp;[[Prayer#Prayer bonus|Prayer]]' },
-				{ tag = 'argd', content = 'prayer', class = ret:param('prayer', 'r') == 0 and 'table-na' or '' },
-				{ tag = 'th', content = 'PvP' }, { tag = 'argd', content = 'pvpreductionstr', class = ret:param('pvpreductionstr', 'r') == '0%' and 'table-na' or '' } }
+				{ tag = 'argd', content = 'prayer', class = h.naClass(ret, 'prayer', 0, true) },
+				{ tag = 'th', content = 'PvP' },
+				{ tag = 'argd', content = 'pvp_reduction_disp', class = h.naClass(ret, 'pvp_reduction_disp', '0%', true) },
+			}
 	end
 
-	ret.rtable = original_rtable
-	ret.rtable:tag('tr'):tag('td'):addClass('cioCompareLinkCell cioCompareLinkCellEmpty') -- for compare
+	h.appendAdvancedDataRows(ret, args)
+	h.appendItemChargeRows(ret, args.charges, args.charge_cost)
+
+	ret.rtable = originalTable
+	ret.rtable:tag('tr'):tag('td'):addClass('cioCompareLinkCell cioCompareLinkCellEmpty')
+
+	ret:finish()
 	if onmain() then
-		local a1 = ret:param('all')
-		local a2 = ret:categoryData()
-		local cats = func.addcategories(ret, a1, a2)
-		ret._categories_test = cats
+		local cats = h.addcategories(ret, ret:param('all'), ret:categoryData())
 		ret:wikitext(cats)
 	end
 
 	return ret:tostring()
-end
-
--- images
-function func.imagearg(f)
-	local height, width = 280, 220
-	if paramtest.is_empty(f) then
-		return nil
-	end
-	f = tostring(f)
-	if string.lower(f) == 'no' then
-		return 'no'
-	end
-	f = f:gsub('[Ff]ile:', ''):gsub('{{!}}', '|')
-	f = mw.text.split(f, '|')[1]
-	if mw.title.new(f, 'File').exists == true then
-		return string.format('[[File:%s|%sx%spx|frameless|alt=%s: %s equipped by a player]]', f, width, height, f, mw.title.getCurrentTitle().text)
-	else
-		local g = f:gsub('%.png', ''):gsub(' equipped', '')
-		return string.format('[[File:%s|%sx%spx|frameless|alt=Missing image for %s – help by uploading one!]][[Category:Needs equipped image]]', f, width, height, g)
-	end
-end
-
-function func.noimgcatarg(nocat, img)
-	if infobox.isDefined(nocat) then
-		return 'true'
-	end
-	if infobox.isDefined(img) then
-		if string.lower(img) == 'no' then
-			return 'true'
-		end
-	end
-	return nil
-end
-
---requirements
-function func.requirementsarg(r)
-	if infobox.isDefined(r) then
-		return mw.getCurrentFrame():preprocess(r)
-	end
-	return nil
-end
-
--- class
-function func.classarg(c)
-	if not infobox.isDefined(c) then
-		return nil
-	end
-
-	c = string.lower(c)
-	return accepted_class_args[c]
-end
-
-function func.classimgarg(c)
-	if not infobox.isDefined(c) then
-		return nil
-	end
-
-	return c.image
-end
-
--- style type slot
-function func.slotarg(c)
-	if not infobox.isDefined(c) then
-		return nil
-	end
-
-	c = string.lower(c)
-	return accepted_slot_args[c]
-end
-
-function func.slotimgarg(s)
-	if not infobox.isDefined(s) then
-		return nil
-	end
-
-	return s.image
-end
-
-function func.typearg(t)
-	if not infobox.isDefined(t) then
-		return nil
-	end
-
-	t = string.lower(t)
-	return accepted_type_args[t]
-end
-
-function func.type_display(t)
-	if not infobox.isDefined(t) then
-		return nil
-	end
-
-	return t.link
-end
-
-function func.chargedthrownarg(chargedThrown)
-	if not infobox.isDefined(chargedThrown) then
-		return false
-	end
-	return yesno(chargedThrown, false)
-end
-
-function func.stylearg(style, type)
-	if infobox.isDefined(style) then
-		style = string.lower(style)
-		style = accepted_style_args[style]
-		if style ~= nil then
-			return style
-		end
-	end
-
-	if infobox.isDefined(type) then
-		return type.attack_type
-	end
-
-	return nil
-end
-
-function func.hasstylearg(style, slot, type)
-	if infobox.isDefined(style) then
-		return true
-	end
-
-	if not infobox.isDefined(slot) then
-		return false
-	end
-
-	local slotname = slot.name
-	if slotname == 'main-hand' or slotname == 'two-handed' then
-		return true
-	elseif slotname == 'off-hand' then
-		if not infobox.isDefined(type) then
-			return true
-		end
-
-		return type.name ~= 'shield'
-	else
-		return false
-	end
-end
-
-function func.bucketstylearg(s)
-	if s ~= nil and s ~= '-' then
-		return string.lower(tostring(s))
-	end
-end
-
-function func.styledisp(s)
-	if not infobox.isDefined(s) then
-		return nil
-	end
-
-	return s.link
-end
-
-function func.classstrarg(c)
-	if not infobox.isDefined(c) then
-		return nil
-	end
-
-	return c.link
-end
-
-function func.classbucketarg(c)
-	if c == 'all' then
-		return 'hybrid'
-	end
-	return c
-end
-
--- tier
-function func.tierarg(t)
-	if not infobox.isDefined(t) then
-		return nil
-	end
-
-	t = tostring(t):lower()
-
-	if t == 'n/a' or t == 'no' or t == 'none' then
-		t = 0
-	end
-
-	return func.clean(t)
-end
-
-function func.armourtierarg(t, basetier, typ)
-	t = func.tierarg(t)
-	if t ~= nil then
-		return t
-	end
-
-	if not infobox.isDefined(typ) or not (typ.armour or typ.shield) then
-		return nil
-	end
-
-	basetier = func.tierarg(basetier)
-	if type(basetier) ~= 'number' then
-		return nil
-	end
-
-	if typ.shield then
-		return basetier
-	end
-
-	local typename = typ.name
-	if typename == 'tank armour' then
-		return basetier
-	elseif typename == 'power armour' then
-		return basetier - 5
-	elseif typename == 'hybrid armour' then
-		return basetier - 15
-	end
-
-	return nil
-end
-
-function func.accuracytierarg(accuracy_tier, tier)
-	if infobox.isDefined(tier) then
-		return tier
-	end
-
-	return func.tierarg(accuracy_tier)
-end
-
-function func.armourdamagetierarg(t, basetier, typ)
-	t = func.tierarg(t)
-	if t ~= nil then
-		return t
-	end
-
-	if not infobox.isDefined(typ) or not typ.armour then
-		return nil
-	end
-
-	local typename = typ.name
-	if typename == 'tank armour' then
-		return nil
-	end
-
-	basetier = func.tierarg(basetier)
-	if type(basetier) ~= 'number' then
-		return nil
-	end
-
-	if typename == 'power armour' or typename == 'hybrid armour' then
-		return basetier
-	end
-
-	return nil
-end
-
-function func.scaledFlooredDamaged(tier, ratio)
-	return math.floor(ratio * tier * 10) / 10
-end
-
-function func.findNearestArmourDamageTier(rating, ratio)
-	if not rating or not ratio or ratio <= 0 or rating < func.scaledFlooredDamaged(1, ratio) then
-		return nil
-	end
-
-	return math.floor((rating + 0.05) / ratio + 0.5)
-end
-
-function func.armourdamagearg(overrideTier, damage, slot, typ)
-	if typ.weapon or typ.shield or typ.defender then
-		return nil
-	end
-
-	if not infobox.isDefined(damage) then
-		return nil
-	end
-
-	local ratio = armour_ratios[slot.name]
-	if ratio == nil or ratio.damagebonus == nil then
-		return { damage, nil }
-	end
-
-	local armourTier
-	if infobox.isDefined(overrideTier) then
-		armourTier = overrideTier
-	else
-		armourTier = func.findNearestArmourDamageTier(damage, ratio)
-	end
-
-	local armourRating
-	if armourTier ~= nil then
-		armourRating = func.scaledFlooredDamaged(armourTier, ratio.damagebonus)
-	end
-
-	return { armourRating, armourTier }
-end
-
-function func.armourdamagetieractual(a1, a2, a3, a4)
-	local a = {}
-	if infobox.isDefined(a1) then
-		table.insert(a, a1[2])
-	elseif infobox.isDefined(a2) then
-		table.insert(a, a2[2])
-	elseif infobox.isDefined(a3) then
-		table.insert(a, a3[2])
-	elseif infobox.isDefined(a4) then
-		table.insert(a, a4[2])
-	end
-
-	if #a == 0 then
-		return nil
-	elseif #a == 1 then
-		return a[1]
-	end
-
-	local maxa = 0
-	for _, v in ipairs(a) do
-		maxa = math.max(maxa, v)
-	end
-
-	return maxa
-end
-
-function func.buckettierarg(t)
-	if type(t) == 'number' then
-		return t
-	end
-	return nil
-end
-
-function func.fnumbers2(x)
-	x = func.clean(x)
-	if x then
-		return x
-	end
-	return 0
-end
-
-function func.bucketnumbers(x)
-	if tonumber(x) then
-		return x
-	end
-
-	return 0
-end
-
-function func.bucketnumbers2(x)
-	if tonumber(x) then
-		return x
-	end
-	return 0
-end
-
---- Calculates rating from tier, rounded down to the nearest 0.1.
--- Formula:    ratio * (2.5 * (tier^3 / 1250 + 4 * tier + 40))
--- Simplified: ratio * (tier^3 + 5000 * tier + 50000) / 500
-function func.accuracyAndArmourRatingByTier(tier, ratio)
-	ratio = ratio or 1
-
-	-- + 1e-9 prevents IEEE 754 floating-point underflow (e.g., 3081.9999999999995 -> 3081)
-	local base = math.floor((tier ^ 3 + 5000 * tier + 50000) / 500 + 1e-9)
-	return math.floor(ratio * base + 1e-9)
-end
-
--- Finds the positive integer tier (t) that produces a target rating.
--- Solves: ratio * (2.5 * (tier^3 / 1250 + 4 * tier + 40)) = rating
-function func.findAccuracyAndArmourTier(rating, ratio)
-	ratio = ratio or 1
-	rating = math.floor(rating + 0.5)
-
-	-- Estimate unrounded cubic target and initial guess
-	local target = 500 * ((rating + 0.5) / ratio + 0.5)
-	local t = math.max(1, (math.max(0, target - 50000)) ^ (1 / 3))
-
-	-- Single-step Halley refinement (no loops, no repeated lines)
-	local f = t ^ 3 + 5000 * t + 50000 - target
-	local d = 3 * t ^ 2 + 5000
-	local candidate = math.floor(t - (2 * f * d) / (2 * d ^ 2 - 6 * t * f) + 0.5)
-
-	local function check(tier)
-		if tier >= 1 and tier <= 255 and func.accuracyAndArmourRatingByTier(tier, ratio) == rating then
-			return tier
-		end
-		return nil
-	end
-
-	return check(candidate) or check(candidate - 1) or check(candidate + 1)
-end
-
---  combatv2_weapon_level (tier -> accuracy)
-function func.weaponaccuracyarg(overrideTier, accuracy, slot, typ, style)
-	if not typ.weapon and not typ.ammo and not infobox.isDefined(style) then
-		return nil
-	end
-
-	if slot.name == 'off-hand' or slot.name == 'ammo' then
-		return { 0, nil }
-	end
-
-	if not infobox.isDefined(overrideTier) and not infobox.isDefined(accuracy) then
-		return nil
-	end
-
-	local accuracyTier
-	if infobox.isDefined(overrideTier) then
-		accuracyTier = overrideTier
-	else
-		accuracyTier = func.findAccuracyAndArmourTier(accuracy)
-	end
-
-	local weaponAccuracy
-	if accuracyTier ~= nil then
-		weaponAccuracy = func.accuracyAndArmourRatingByTier(accuracyTier)
-	end
-
-	return { weaponAccuracy, accuracyTier }
-end
-
-function func.weaponaccuracydisp(accuracy)
-	if infobox.isDefined(accuracy) then
-		return accuracy[1]
-	end
-
-	return nil
-end
-
-function func.accuracytieractual(a)
-	if not infobox.isDefined(a) then
-		return nil
-	end
-
-	return a[2]
-end
-
-function func.armourarg(overrideTier, armour, slot, typ)
-	if typ.weapon and (not typ.shield and not typ.defender) then
-		return nil
-	end
-
-	if not infobox.isDefined(overrideTier) and not infobox.isDefined(armour) then
-		return nil
-	end
-
-	local slotname = (typ.shield or typ.defender) and 'shield' or slot.name
-	local ratio = armour_ratios[slotname]
-	if ratio == nil or ratio.armour == nil then
-		return { armour, nil }
-	end
-
-	local armourTier
-	if infobox.isDefined(overrideTier) then
-		armourTier = overrideTier
-	else
-		armourTier = func.findAccuracyAndArmourTier(armour * 10, ratio.armour * 10)
-	end
-
-	local armourRating
-	if armourTier ~= nil then
-		armourRating = func.accuracyAndArmourRatingByTier(armourTier, ratio.armour * 10) / 10
-	end
-
-	return { armourRating, armourTier }
-end
-
-function func.armourdisp(a)
-	if infobox.isDefined(a) then
-		if a[1] ~= nil then
-			return fnum(a[1])
-		else
-			return nil
-		end
-	end
-
-	return '0.0'
-end
-
-function func.armourtieractual(a)
-	if not infobox.isDefined(a) then
-		return nil
-	end
-
-	return a[2]
-end
-
--- combatv2_1h_speed4_damagevalues (reversed, damage -> tier, minimum tier 5)
--- damage = tier x 9.6
--- ammo_arrow or ammo_bolt or 2h weapons => damage x 1.5
--- offhand => damage x 0.5
-function func.abilitydamagearg(damageTierOverride, damage, speed, slot, typ, style, chargedThrown)
-	local isTyp = infobox.isDefined(typ)
-	local isStyle = infobox.isDefined(style)
-	local isSlot = infobox.isDefined(slot)
-	local isAmmo = (isTyp and typ.ammo) or (not isTyp and isSlot and slot.name == 'ammo')
-	local isWeapon = (isTyp and typ.weapon) or (isStyle and not isAmmo)
-
-	if (not isWeapon and not isAmmo)
-		or (not infobox.isDefined(damageTierOverride) and not infobox.isDefined(damage)) then
-		return nil
-	end
-
-	local baseDamage = infobox.isDefined(damage) and damage or 0
-
-	-- For ammo
-	if not isWeapon then
-		if baseDamage <= 0 then
-			return { 0, nil }
-		end
-
-		local isArrowOrBolt = (isTyp and (typ.arrow or typ.bolt))
-			or (isStyle and (style.name == 'arrow' or style.name == 'bolt'))
-		local abilityDamage = isArrowOrBolt and (baseDamage * 1.5) or baseDamage
-		return { abilityDamage, math.max(5, baseDamage / 9.6) }
-	end
-
-	-- For all weapons
-	local isMagic = (isTyp and typ.magic_item) or (isStyle and style.magic_item)
-	local isRanged = (isTyp and typ.ranged_item) or (isStyle and style.ranged_item)
-
-	if baseDamage <= 0 and not (isMagic or isRanged) then
-		return nil
-	end
-
-	local isTwoHanded = isSlot and slot.name == 'two-handed' and not (isTyp and typ.shield)
-	local isOffhand = isSlot and slot.name == 'off-hand'
-	local mult = isOffhand and 0.5 or (isTwoHanded and 1.5 or 1)
-	local safeSpeed = infobox.isDefined(speed) and tonumber(speed) or 4
-	local speedDiff = math.max(4, safeSpeed) - 4
-
-	-- Reverse tier lookup from damage when it matches a valid tier multiple
-	local damageTier
-	if not isMagic and baseDamage > 0 then
-		local requiresAmmo2h = isTwoHanded and isRanged and not chargedThrown and not (isTyp and typ.name == 'chargebow')
-		local damagePerTier = (requiresAmmo2h and 0.5 or mult) * (9.6 + 2.65 * speedDiff)
-		local calcTier = math.floor(baseDamage / damagePerTier + 0.5)
-		local diff = baseDamage - calcTier * damagePerTier
-
-		if calcTier > 0 and diff >= -1e-9 and diff <= 0.1 + 1e-9 then
-			damageTier = calcTier
-		end
-	end
-
-	if not damageTier and infobox.isDefined(damageTierOverride) then
-		damageTier = (isTyp and typ.defender) and math.floor(damageTierOverride / 2) or damageTierOverride
-	end
-
-	if not damageTier or damageTier <= 0 then
-		return nil
-	end
-
-	local abilityDamage
-	if isMagic or isRanged then
-		abilityDamage = ((isMagic and baseDamage or 0) + 9.6 * damageTier) * mult
-	else
-		abilityDamage = math.max(0, baseDamage - 2.65 * speedDiff * damageTier * mult)
-		if isTwoHanded then
-			abilityDamage = math.floor(abilityDamage / 1.5) * 1.5
-		end
-	end
-
-	-- msg = string.format('<span class="hover-text" title="Assuming a tier %d or higher spell is used">%s</span>', damageTierOverride, fnum(abilityDamage))
-	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher ammunition is used">%s</span>', damageTier, abilityDamage)
-	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher dual wield/2h crossbow is used">%s</span>', damageTier, abilityDamage)
-	-- msg = string.format('<span class="hover-text" title="Assuming tier %d or higher bow is used">%s</span>', damageTier, abilityDamage)
-
-	return { abilityDamage, damageTier }
-end
-
-function func.abilitydamagedisp(t)
-	if not infobox.isDefined(t) then
-		return nil
-	end
-
-	return fnum(t[1])
-end
-
-function func.damagetieractual(t)
-	if not infobox.isDefined(t) then
-		return nil
-	end
-
-	return t[2]
-end
-
-function func.stylebonusesarg(x)
-	if not infobox.isDefined(x) then
-		return '0.0'
-	end
-
-	local s = tostring(x[1])
-
-	if s:find('%d%.%d') then
-		s = string.format('%.1f', x[1])
-	end
-
-	return s
-end
-
--- accuracy bonus (non-weapons)
-function func.accuracybonusarg(arg, accuracyclass, slot, weapon, armourclass, armour)
-	if infobox.isDefined(arg) then
-		-- if arg set, use that unquestioned
-		return tonumber(arg)
-	end
-
-	if weapon then
-		return 0
-	end
-
-	local armourclassname = armourclass.name
-	-- hybrid/all/same class skips the penalty
-	if armourclassname == 'hybrid' or armourclassname == 'all' or armourclassname == accuracyclass or not infobox.isDefined(armour) then
-		return 0
-	end
-
-	-- otherwise calc the accuracy penalty for off-style armour
-	-- this is 1.5x the armour value for armour of the style you are strong against (i.e., ranged armour when using melee), or non-necromancy armour when using necromancy
-	--   and 0.8x for the other two styles (necromancy armour or magic armour when using melee)
-	-- only applies to offhand + 5 main armour slots
-	local slotname = slot.name
-	if slotname == 'off-hand' or slotname == 'head' or slotname == 'torso' or slotname == 'legs' or slotname == 'hands' or slotname == 'feet' then
-		local mult = 0.8
-		if accuracyclass == 'necromancy' or
-			(accuracyclass == 'melee' and armourclassname == 'ranged') or
-			(accuracyclass == 'ranged' and armourclassname == 'magic') or
-			(accuracyclass == 'magic' and armourclassname == 'melee')
-		then
-			mult = 1.5
-		end
-
-		local val = math.floor(armour[1] * mult)
-		if val > 0 then
-			return -1 * val
-		end
-	end
-
-	return 0
-end
-
-function func.accuracybonusstrarg(arg)
-	local cls = 'acc-unk'
-	local a = tonumber(arg)
-	if a then
-		if a > 0 then
-			cls = 'acc-pos'
-		elseif a < 0 then
-			cls = 'acc-neg'
-		else
-			cls = 'acc-zero'
-		end
-	end
-	return '<span class="' .. cls .. '">' .. arg .. '</span>'
-end
-
--- isWeapon boolean
-function func.isweaponarg(t, style)
-	if infobox.isDefined(t) then
-		return t.weapon == true
-	elseif infobox.isDefined(style) then
-		return true
-	end
-
-	return false
-end
-
--- degradation
--- invention charge drain
-function func.invdegradearg(invtier, invslot, slot)
-	invtier = tonumber(invtier)
-	local ret = nil
-	if invtier then
-		invslot = accepted_slot_args[invslot] or invslot
-		invslot = inv_slots[invslot]
-		if not invslot then
-			invslot = inv_slots[slot]
-		end
-		ret = getChargeDrainModule().get_base(invtier, invslot)
-	end
-	return ret
-end
-
-function func.invdegradetooltipspanarg(invtier, invslot, slot)
-	invtier = tonumber(invtier)
-	if invtier then
-		invslot = accepted_slot_args[invslot] or invslot
-		invslot = inv_slots[invslot]
-		if not invslot then
-			invslot = inv_slots[slot]
-		end
-		local ret, _ = getChargeDrainModule().get_tooltip(invtier, invslot)
-		return tostring(ret)
-	end
-	return nil
-end
-
-function func.invdegradetooltipdivarg(invtier, invslot, slot)
-	invtier = tonumber(invtier)
-	if invtier then
-		invslot = accepted_slot_args[invslot] or invslot
-		invslot = inv_slots[invslot]
-		if not invslot then
-			invslot = inv_slots[slot]
-		end
-		local _, ret = getChargeDrainModule().get_tooltip(invtier, invslot)
-		return tostring(ret)
-	end
-	return nil
-end
-
--- normal degradation
-function func.normdegradesarg(deg)
-	local charges = func.clean(deg)
-	if charges then
-		return charges
-	end
-	if yesno(deg, false) then
-		return 'Yes'
-	end
-	return nil
-end
-
-function func.degradestypearg(deg, inv)
-	if infobox.isDefined(inv) and infobox.isDefined(deg) then
-		return 'both'
-	end
-	if infobox.isDefined(inv) then
-		return 'invention'
-	end
-	if infobox.isDefined(deg) then
-		return 'normal'
-	end
-	return nil
-end
-
--- string representation
-function func.degradesstrarg(dtype, deg, inv, invspan)
-	if dtype == 'invention' then
-		return mw.ustring.format('%s/s %s', inv, invspan)
-	end
-	if dtype == 'normal' or dtype == 'both' then
-		if type(deg) == 'number' then
-			return commas(deg) .. ' charges'
-		elseif deg == true then
-			return 'Yes'
-		else
-			return deg
-		end
-	end
-	return ''
-end
-
--- header
-function func.degradeheaderarg(dtype)
-	if dtype == 'invention' then
-		return '[[Charge pack|Charge drain]]'
-	end
-	if dtype == 'normal' or dtype == 'both' then
-		return '[[Equipment degradation|Degrades]]'
-	end
-	return ''
-end
-
---bucket
-function func.chargesarg(dt, c)
-	if dt == 'normal' then
-		if type(c) == 'number' then
-			return c
-		end
-	end
-	return nil
-end
-
-function func.invtierarg(dt, t)
-	if dt == 'invention' then
-		t = func.clean(t)
-		if t then
-			return t
-		end
-	end
-	return nil
-end
-
--- attack range
-function func.attackrangearg(w, r1, r2, r3)
-	if not infobox.isDefined(w) then
-		return nil
-	end
-
-	if not w then
-		return nil
-	end
-
-	if infobox.isDefined(r1) then
-		return func.clean(r1)
-	elseif infobox.isDefined(r2) then
-		return func.clean(r2)
-	elseif infobox.isDefined(r3) then
-		return func.clean(r3)
-	end
-
-	return nil
-end
-
-function func.attackrangebucketarg(a)
-	if not infobox.isDefined(a) then
-		return nil
-	end
-
-	return a
-end
-
--- reductions
-function func.reductionlevelarg(r, tier, reqs)
-	if r then
-		r = func.clean(r)
-		if r then
-			return r
-		end
-	end
-	local ret = tonumber(tier) or 0
-	if infobox.isDefined(reqs) then
-		local maxR = 0
-		for v in string.gmatch(reqs, '(%d+) %[%[') do
-			local numV = tonumber(v)
-			if numV and numV > maxR then
-				maxR = numV
-			end
-		end
-		if maxR > 0 then
-			ret = maxR
-		end
-	end
-	return ret
-end
-
-function func.reductionarg(reductionlevel, reduction, typ, slot, pvx)
-	reduction = func.clean(reduction)
-	if reduction then
-		--overridden
-		return reduction
-	end
-
-	if not infobox.isDefined(reductionlevel) then
-		--tier/reductionlevel not defined
-		return 0
-	end
-
-	local reduction_table
-	if infobox.isDefined(typ) then
-		-- check if we have a reduction for this type+slot
-
-		local typename = typ.name
-		if typename == 'tank armour' then
-			reduction_table = damage_reductions.tank[slot.name]
-		elseif typename == 'power armour' or typename == 'hybrid armour' then
-			reduction_table = damage_reductions.other[slot.name]
-		elseif typename == 'pvp armour' then
-			reduction_table = damage_reductions.pvp[slot.name]
-		elseif typ.shield then
-			reduction_table = damage_reductions.shield[slot.name]
-		else
-			reduction_table = damage_reductions.tank[slot]
-		end
-	end
-
-	if reduction_table then
-		return (reduction_table[pvx] or 0) * reductionlevel
-	end
-
-	-- didn't find anything
-	return 0
-end
-
-function func.reductionstrarg(r)
-	return tostring(r) .. '%'
-end
-
-function func.damagetierarg(damage_tier, tier)
-	if infobox.isDefined(tier) then
-		return tier
-	end
-
-	return func.tierarg(damage_tier)
-end
-
--- speed
-function func.speedarg(iswep, speed)
-	if not iswep or not infobox.isDefined(speed) then
-		return nil
-	end
-
-	local s = tonumber(speed)
-	if s then
-		return s
-	end
-
-	-- It could be something likes 'average', 'fast'
-	speed = string.lower(speed)
-
-	if speed == 'average' then
-		return 6
-	elseif speed == 'fast' then
-		return 5
-	elseif speed == 'fastest' then
-		return 4
-	end
-
-	return nil
-end
-
-function func.speeddisp(s)
-	if infobox.isDefined(s) then
-		if s == 'no' then
-			return 'N/A'
-		else
-			return tostring(attack_speed_bar(s):css("margin", "0 auto"))
-		end
-	end
-	return nil
-end
-
-function func.intbonusarg(...)
-	for _, v in ipairs { ... } do
-		if paramtest.has_content(v) then
-			if not v:match('%d%.%d') then
-				return 'true'
-			end
-		end
-	end
-	return nil
-end
-
-function func.recolourarg(arg)
-	-- string to ensure it correctly passes through infobox
-	return tostring(infobox.isDefined(arg) and yesno(arg, false))
-end
-
--- Removes all plus signs, commas, and percent signs
-function func.clean(number)
-	if not number then
-		return nil
-	else
-		number = tostring(number)
-		number = number:gsub('[+,%%]', '')
-		return tonumber(number, 10)
-	end
-end
-
---[=[ 		{ name = 'bucketJSON', func = { name = bucketjsonarg, params = { 'class', 'slot', 'style_bucket', 'type', 'damage_bucket', 'accuracy_bucket', 'attackrangebucket',
-			'armour_bucket', 'life_bucket', 'speedraw', 'prayer_bucket', 'strength_bucket', 'ranged_bucket', 'magic_bucket', 'necromancy_bucket', 'tier_bucket', 'tier_bucket_damage', 'tier_bucket_accuracy', 'tier_bucket_armour', 'tier_bucket_armour_damage', 'charges', 'invtier',
-			'ability_damage_raw', 'ability_damage_disp', 'requirements', 'meleeaccuracy', 'rangedaccuracy', 'magicaccuracy', 'necromancyaccuracy' }, flag = 'd' } }
---]=]
-function func.bucketjsonarg(class, slot, style, itype, damage, accuracy, attack_range,
-							armour, life, speed, prayer, strength, ranged, magic, necromancy, tier, tier_damage, tier_accuracy, tier_armour, tier_armour_damage,
-							charges, invtier, abilDmg, abilDmgNote, requirements, meleeaccuracy, rangedaccuracy, magicaccuracy, necromancyaccuracy)
-	local json = {
-		class = class,
-		slot = slot,
-		type = itype,
-		damage = damage,
-		accuracy = accuracy,
-		style = style,
-		attack_range = attack_range,
-		armour = armour,
-		lp = life,
-		speed = speed,
-		prayer = prayer,
-		strength = strength,
-		ranged = ranged,
-		magic = magic,
-		necromancy = necromancy,
-		meleeaccuracy = meleeaccuracy,
-		rangedaccuracy = rangedaccuracy,
-		magicaccuracy = magicaccuracy,
-		necromancyaccuracy = necromancyaccuracy,
-		tier = tier,
-		tier_damage = tier_damage,
-		tier_accuracy = tier_accuracy,
-		tier_armour = tier_armour,
-		tier_armour_damage = tier_armour_damage,
-		charges = charges,
-		invention = invtier,
-		ability_damage = abilDmg,
-		ability_damage_note = abilDmgNote,
-		requirements = requirements,
-	}
-	for k, v in pairs(json) do
-		if not infobox.isDefined(v) then
-			json[k] = nil
-		elseif type(v) == "string" then
-			json[k] = v:gsub(infobox.splitpoint, ", ")
-		end
-	end
-	local jsonGood, encoded = pcall(mw.text.jsonEncode, json)
-	if jsonGood then
-		return encoded
-	end
-	return nil
-end
-
--- categories
-function func.addcategories(ibox, args, catargs)
-	local cats = { 'Equipment' }
-	local versions = ibox.versions
-	local function forAllSwitches(func, param1, param2, param3)
-		local r = {}
-		param2 = param2 or {}
-		param3 = param3 or {}
-		local p1, p2, p3
-		p1 = param1.d
-		p2 = param2.d
-		p3 = param3.d
-		if versions == 0 or not (param1.switches or param2.switches or param3.switches) then
-			table.insert(r, func(p1, p2, p3))
-		else
-			local p1s, p2s, p3s
-			for i = 1, versions, 1 do
-				p1s = p1
-				if param1.switches then
-					p1s = param1.switches[i]
-					if p1s == infobox.nil_param then
-						p1s = p1
-					end
-				end
-				p2s = p2
-				if param2.switches then
-					p2s = param2.switches[i]
-					if p2s == infobox.nil_param then
-						p2s = p2
-					end
-				end
-				p3s = p3
-				if param3.switches then
-					p3s = param3.switches[i]
-					if p3s == infobox.nil_param then
-						p3s = p3
-					end
-				end
-				local ret = func(p1s, p2s, p3s)
-				if type(ret) == 'table' then
-					for ir, vr in ipairs(ret) do
-						table.insert(r, vr)
-					end
-				else
-					table.insert(r, ret)
-				end
-			end
-		end
-		return r
-	end
-	local function append(a)
-		if type(a) == 'table' then
-			for i, v in ipairs(a) do
-				table.insert(cats, v)
-			end
-		else
-			table.insert(cats, a)
-		end
-	end
-
-	-- slot missing
-	if not catargs.slot.all_defined then
-		append('Missing slot information')
-	end
-
-	-- tiers
-	append(forAllSwitches(function(v)
-		if type(v) == 'number' then
-			if v == 0 then
-				return 'Tierless equipment'
-			elseif v > 0 then
-				return 'Tier ' .. v .. ' equipment'
-			end
-		end
-		return 'Missing equipment tier'
-	end, args.tier_bucket))
-
-	-- type
-	append(forAllSwitches(function(v)
-		local out = {}
-		if type(v) == 'string' then
-			for i in mw.text.gsplit(v, infobox.splitpoint) do
-				i = i:lower()
-				if armour_types[i] then
-					table.insert(out, armour_types[i][2])
-				end
-			end
-		end
-		return out
-	end, args.type))
-
-	-- slots
-	append(forAllSwitches(function(v)
-		v = string.lower(tostring(v))
-		if v == 'off-hand weapon' then
-			local k = mw.title.getCurrentTitle().fullText:gsub('[Oo]ff[%- ]?hand ?', '')
-			return 'Off-hand slot weapons|' .. k
-		elseif slot_cats[v] then
-			return slot_cats[v]
-		end
-		return 'Missing slot information'
-	end, args.slot))
-
-	-- style
-	append(forAllSwitches(function(v)
-		return style_cats[v]
-	end, args.style))
-
-	-- degrades
-	if catargs.normdegrades.one_defined then
-		append('Degrading equipment')
-	end
-
-	-- class
-	append(forAllSwitches(function(c, w, s)
-		local cat = class_cats[c]
-		if cat then
-			if s == 'ammo' then
-				return nil
-			end
-			if w == 'true' then
-				if cat == 'Hybrid' then
-					cat = 'Typeless'
-				end
-				return cat .. ' weapons'
-			end
-			return cat .. ' armour'
-		end
-		return nil
-	end, args.class, args.isweapon, args.slot))
-
-	-- prayer
-	append(forAllSwitches(function(p)
-		if tonumber(p) then
-			if tonumber(p) > 0 then
-				return 'Items with a prayer bonus'
-			end
-		end
-		return nil
-	end, args.prayer_bucket))
-
-	-- range
-	if not catargs.attackrange.all_defined then
-		append('Missing attack range')
-	end
-
-	-- speed
-	append(forAllSwitches(function(s)
-		if s == '' then
-			return 'Missing attack rate'
-		end
-		return nil
-	end, args.speedraw))
-
-	-- integer equipment bonuses
-	if catargs.intbonus.one_defined then
-		append('Integer equipment bonus')
-	end
-
-	-- equipped image
-	append(forAllSwitches(function(i, s, n)
-		if infobox.isDefined(n) then
-			return nil
-		end
-		if s == 'ammo' or s == 'pocket' or s == 'ring' or s == 'sigil' then
-			return nil
-		end
-		if not infobox.isDefined(i) then
-			return 'Needs equipped image'
-		end
-		return nil
-	end, args.image, args.slot, args.noimgcat))
-
-	local _cats = {}
-	for i, v in ipairs(cats) do
-		if type(v) == 'table' then
-			for j, u in ipairs(v) do
-				if paramtest.has_content(u) then
-					table.insert(_cats, string.format('[[Category:%s]]', u))
-				end
-			end
-		elseif paramtest.has_content(v) then
-			table.insert(_cats, string.format('[[Category:%s]]', v))
-		end
-	end
-	return table.concat(_cats, '')
 end
 
 return p

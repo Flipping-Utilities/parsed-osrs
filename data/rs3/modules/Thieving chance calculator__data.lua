@@ -264,11 +264,11 @@ return {
         high = 160
     },
     {
-        name = "Menaphite Thug",
-        link = "Menaphite Thug",
-        image = "Menaphite Thug chathead",
-        text = "Menaphite Thug",
-        level = 65.1,
+        name = "Menaphite thug",
+        link = "Menaphite thug",
+        image = "Menaphite thug chathead",
+        text = "Menaphite thug",
+        level = 65,
         xp = 57.9,
         trade = 0,
         members = true,

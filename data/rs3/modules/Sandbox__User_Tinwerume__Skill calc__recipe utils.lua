@@ -61,6 +61,7 @@ local function extract_data_from_bucket(skill, names)
     local rows = bucket("recipe")
         .select("page_name", "page_name_sub", "production_json")
         .where("uses_skill", skill)
+        .where("production_json", '!=', bucket.Null())
         .where(bucket.Or(unpack(conditions)))
         .limit(5000)
         .run()
@@ -75,28 +76,32 @@ local function extract_data_from_bucket(skill, names)
     local recipes = {}
     for _, name in ipairs(names) do
         local row = by_sub_name[name] or first_on_page[name]
-        local production = mw.text.jsonDecode(row.production_json)
-        local recipe = {
-            name = row.page_name,
-            icon = string.match(production.outputs[1].image or "", "^(.-)%.png"),
-            members = production.members == "Yes",
-            product_priced = production.outputs[1].cost_method == "gemw",
-            output_count = tonumber(production.outputs[1].quantity),
-            materials = {},
-        }
-        for _, requirement in ipairs(production.skills) do
-            if string.lower(requirement.name) == string.lower(skill) then
-                recipe.level = tonumber(requirement.level)
-                recipe.xp = tonumber(requirement.experience)
-            end
-        end
-        for _, material in ipairs(production.materials) do
-            recipe.materials[material.name] = {
-                count = tonumber(material.quantity),
-                priced = material.cost_method == "gemw",
+        if row == nil then
+            mw.log('No data found for ' .. name)
+        else
+            local production = mw.text.jsonDecode(row.production_json)
+            local recipe = {
+                name = row.page_name,
+                icon = string.match(production.outputs[1].image or "", "^(.-)%.png"),
+                members = production.members == "Yes",
+                product_priced = production.outputs[1].cost_method == "gemw",
+                output_count = tonumber(production.outputs[1].quantity),
+                materials = {},
             }
+            for _, requirement in ipairs(production.skills) do
+                if string.lower(requirement.name) == string.lower(skill) then
+                    recipe.level = tonumber(requirement.level)
+                    recipe.xp = tonumber(requirement.experience)
+                end
+            end
+            for _, material in ipairs(production.materials) do
+                recipe.materials[material.name] = {
+                    count = tonumber(material.quantity),
+                    priced = material.cost_method == "gemw",
+                }
+            end
+            table.insert(recipes, recipe)
         end
-        table.insert(recipes, recipe)
     end
     return recipes
 end
@@ -177,25 +182,31 @@ local function recipe_chains(skill, chains)
     for _, chain in ipairs(chains) do
         local final_product_name = chain.recipes[1]
         local final_recipe = recipe_contents[final_product_name]
-        -- Base entry to accumulate over
-        local entry = {
-            name = final_recipe.name,
-            icon = final_recipe.icon,
-            title = chain.name,
-            level = 0,
-            xp = 0,
-            members = false,
-            product_priced = final_recipe.product_priced,
-            output_count = final_recipe.output_count,
-            materials = {},
-        }
-        --
-        local chain_products = {}
-        for _, recipe in ipairs(chain.recipes) do
-            chain_products[recipe_contents[recipe].name] = recipe
+        
+        if final_recipe then
+            -- Base entry to accumulate over
+            local entry = {
+                name = final_recipe.name,
+                icon = final_recipe.icon,
+                title = chain.name,
+                level = 0,
+                xp = 0,
+                members = false,
+                product_priced = final_recipe.product_priced,
+                output_count = final_recipe.output_count,
+                materials = {},
+            }
+            --
+            local chain_products = {}
+            for _, recipe in ipairs(chain.recipes) do
+                local recipe_name = recipe_contents[recipe] and recipe_contents[recipe].name
+                if recipe_name then
+                    chain_products[recipe_name] = recipe
+                end
+            end
+            add_recipe(entry, recipe_contents, chain_products, final_product_name, final_recipe.output_count)
+            table.insert(combined, entry)
         end
-        add_recipe(entry, recipe_contents, chain_products, final_product_name, final_recipe.output_count)
-        table.insert(combined, entry)
     end
     return combined
 end

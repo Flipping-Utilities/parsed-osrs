@@ -458,6 +458,7 @@ end
 function itemsDisp(items)
     local node = mw.html.create()
         :tag('i')
+        :wikitext("Due to recent updates to the [[tool belt]] some required tools may not be listed. You can edit the page, '''give feedback''', or join the '''[https://discord.gg/ZSunSgYWqE wiki Discord]''' to contribute any new information.")
         :done()
 
     if not infobox.isDefined(items) then

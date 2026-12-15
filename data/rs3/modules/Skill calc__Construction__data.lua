@@ -14,7 +14,7 @@
         * wood:     Type of wood required
 --]=]
 local skillData = {}
-local recipe_utils = require("Module:Sandbox/User:Tinwerume/Skill calc/recipe_utils")
+local recipe_utils = require("Module:Skill calc/recipeUtils")
 
 local function supplies_methods()
     return {
@@ -98,7 +98,7 @@ local function furniture_methods()
         "Bandos altar (furniture)",
         "Bandos rug",
         "Banner making stand",
-        "Banquet",
+        "Banquet table",
         "Basic decorative armour stand",
         "Basic jewellery box",
         "Basic potion cauldron",
@@ -261,14 +261,6 @@ local function furniture_methods()
         "Flower planter#Flower planter (wood, chrysanthemum)_2",
         "Flower planter#Flower planter (wood, rose)_3",
         "Flower planter#Flower planter (wood, sunflower)_1",
-        "Flowerbed trim (stone) (2-tile)",
-        "Flowerbed trim (stone) (4-tile)",
-        "Flowerbed trim (stone) (6-tile)",
-        "Flowerbed trim (stone) (8-tile)",
-        "Flowerbed trim (wood) (2-tile)",
-        "Flowerbed trim (wood) (4-tile)",
-        "Flowerbed trim (wood) (6-tile)",
-        "Flowerbed trim (wood) (8-tile)",
         "Fur rug",
         "Garden bench",
         "Gilded altar",
@@ -550,6 +542,10 @@ local function furniture_methods()
         "Stone fireplace",
         "Stone planter",
         "Stone trim",
+        "Stone trim (2-tile)",
+        "Stone trim (4-tile)",
+        "Stone trim (6-tile)",
+        "Stone trim (8-tile)",
         "Stone trim (corner)",
         "Stone trim (post)",
         "Stool",
@@ -635,6 +631,10 @@ local function furniture_methods()
         "Willow tree (furniture)",
         "Wizard's tower sandcastle (furniture)",
         "Wood trim",
+        "Wood trim (2-tile)",
+        "Wood trim (4-tile)",
+        "Wood trim (6-tile)",
+        "Wood trim (8-tile)",
         "Wood trim (corner)",
         "Wood trim (post)",
         "Wooden armchair",
@@ -687,7 +687,7 @@ end
 local function fort_forinthry_processing_methods()
     local woods = { { plank = "Plank", refined = "Refined planks", frame = "Wooden frame" } }
     for _, wood in ipairs({ "Oak", "Willow", "Teak", "Maple", "Acadia", "Mahogany", "Yew", "Magic", "Elder", "Eternal" }) do
-        table.insert(woods, { plank = wood .. " plank", refined = "Refined " .. wood .. " planks", frame = wood .. " frame" })
+        table.insert(woods, { plank = wood .. " plank", refined = "Refined " .. string.lower(wood) .. " planks", frame = wood .. " frame" })
     end
 
     local planks = {}
