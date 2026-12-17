@@ -3367,7 +3367,7 @@
     "drops": []
   },
   {
-    "name": "Ticket Dispenser",
+    "name": "Ticket dispenser",
     "skill": "Agility",
     "aliases": [
       "Darts (Brimhaven Agility Arena)"
@@ -3400,7 +3400,7 @@
     ]
   },
   {
-    "name": "Ticket Dispenser",
+    "name": "Ticket dispenser",
     "skill": "Agility",
     "aliases": [],
     "level": 1,
@@ -13338,6 +13338,46 @@
         "itemId": 34703,
         "quantity": "1",
         "rarity": "Rare",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 2,
+    "xp": 15,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Raw davio",
+        "itemId": 51306,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Fishing spot",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": 1,
+    "xp": 12,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Raw minnow",
+        "itemId": 30076,
+        "quantity": "1",
+        "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -46942,7 +46982,7 @@
     "drops": []
   },
   {
-    "name": "Food Stall",
+    "name": "Food stall",
     "skill": "Thieving",
     "aliases": [],
     "level": 5,
@@ -47219,7 +47259,7 @@
     ]
   },
   {
-    "name": "General Stall",
+    "name": "General stall",
     "skill": "Thieving",
     "aliases": [
       "General stall"
@@ -50687,7 +50727,7 @@
     "drops": []
   },
   {
-    "name": "Magic Stall",
+    "name": "Magic stall",
     "skill": "Thieving",
     "aliases": [
       "Magic stall"
@@ -54975,7 +55015,7 @@
     ]
   },
   {
-    "name": "Scimitar Stall",
+    "name": "Scimitar stall",
     "skill": "Thieving",
     "aliases": [
       "Scimitar stall",

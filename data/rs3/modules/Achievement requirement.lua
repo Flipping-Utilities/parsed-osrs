@@ -1,6 +1,6 @@
 local p = {}
 
-local getArgs = require("Module:Arguments").getArgs;
+local getArgs = require("Module:Arguments").getArgs
 local yesno = require('Module:Yesno')
 local arr_insert = require('Module:Array').insert
 local has_content = require('Module:Paramtest').has_content
@@ -51,12 +51,33 @@ p.skill_names = {
 	summoning = 'Summoning',
 	thieving = 'Thieving',
 	woodcutting = 'Woodcutting',
+}
 
-	-- special one
+-- Separate non-skill stat requirements handled via a dedicated whitelist
+p.stat_names = {
 	['combat level'] = 'combat level',
 	['total level'] = 'total level',
 	['quest points'] = 'quest points',
 }
+
+local function stat_unit(stat, level, notes)
+	local found_stat = p.stat_names[stat:lower()]
+	if found_stat == nil then
+		return nil
+	end
+
+	level = tonumber(level)
+	if level == nil then
+		return nil
+	end
+
+	return {
+		type = 'stat',
+		name = found_stat,
+		level = level,
+		notes = has_content(notes) and mw.text.trim(notes) or nil,
+	}
+end
 
 local function skill_unit(skill, level, boostable, notes)
 	local found_skill = p.skill_names[skill:lower()]
@@ -75,7 +96,7 @@ local function skill_unit(skill, level, boostable, notes)
 		name = found_skill,
 		level = level,
 		boostable = boostable,
-		notes = has_content(notes) and mw.text.trim(notes) or nil
+		notes = has_content(notes) and mw.text.trim(notes) or nil,
 	}
 end
 
@@ -106,7 +127,7 @@ local function quest_unit(name, partial, notes)
 		page_name = quest.page_name,
 		icon = quest['quest.icon'],
 		partial = partial,
-		notes = has_content(notes) and mw.text.trim(notes) or nil
+		notes = has_content(notes) and mw.text.trim(notes) or nil,
 	}
 end
 
@@ -136,7 +157,7 @@ local function achievement_unit(cheevo, partial, notes)
 		id = achievement.id,
 		icon = achievement.icon,
 		partial = partial,
-		notes = has_content(notes) and mw.text.trim(notes) or nil
+		notes = has_content(notes) and mw.text.trim(notes) or nil,
 	}
 end
 
@@ -158,37 +179,43 @@ local function req_unit(args)
 	end
 	local req_notes = args.notes or args[4]
 
-	-- is it a skill?
-	local ret = skill_unit(req_name, req_num, req_boostable, req_notes)
+	-- Check whether it is a stat first
+	local ret = stat_unit(req_name, req_num, req_notes)
+	if ret ~= nil then
+		return ret
+	end
+
+	-- Check whether it is a skill
+	ret = skill_unit(req_name, req_num, req_boostable, req_notes)
 	if ret ~= nil then
 		return ret
 	end
 
 	local req_partial = yesno(args.partial) or args[2] == 'partial'
-	-- is it a quest?
+	-- Check whether it is a quest
 	ret = quest_unit(req_name, req_partial, req_notes)
 	if ret ~= nil then
 		return ret
 	end
 
-	-- is it a achievement?
+	-- Check whether it is an achievement
 	ret = achievement_unit(req_name, req_partial, req_notes)
 	if ret ~= nil then
 		return ret
 	end
 
-	-- potential free text
+	-- Potential free text
 	return nil
 end
 
 local function save_unit(content)
-	local jsg, json = pcall(mw.text.jsonEncode, content)
-	if jsg == nil then
-		-- no pcall this time
-		json = mw.text.jsonEncode({
+	local ok, json_or_err = pcall(mw.text.jsonEncode, content)
+	local json = json_or_err
+	if not ok then
+		json = mw.text.jsonEncode {
 			type = 'error',
-			message = '`pcall(mw.text.jsonDecode, unit)` failed: ' .. json,
-		})
+			message = '`pcall(mw.text.jsonEncode, content)` failed: ' .. tostring(json_or_err),
+		}
 	end
 
 	local unit_id = 'AREQ--' .. mw.hash.hashValue('md5', json) .. '-QERA'
@@ -197,14 +224,18 @@ local function save_unit(content)
 end
 
 local function parse_partial_completion(extra)
-	-- plain '(partial)'
-	local idx, idx_end = extra:find('%(partial%)')
+	if not has_content(extra) then
+		return false, nil
+	end
+
+	-- Plain '(partial)'
+	local idx, idx_end = extra:find('(partial)', 1, true)
 	if idx ~= nil then
 		return true, idx_end
 	end
 
-	-- 'partial'
-	idx, idx_end = extra:find('partial')
+	-- Plain 'partial'
+	idx, idx_end = extra:find('partial', 1, true)
 	if idx ~= nil then
 		return true, idx_end
 	end
@@ -214,8 +245,8 @@ local function parse_partial_completion(extra)
 end
 
 local function parse_quest_and_achievement_with_notes(name, extra)
-	local partial, idx_end = parse_partial_completion(extra)
-	local notes = extra:match('^%(? ?,? ?(.-)%)?$', idx_end and idx_end + 1 or nil)
+	local partial, idx_end = parse_partial_completion(extra or '')
+	local notes = (extra or ''):match('^%(? ?,? ?(.-)%)?$', idx_end and idx_end + 1 or nil)
 	local ret = quest_unit(name, partial, notes)
 	if ret ~= nil then
 		return ret
@@ -225,6 +256,10 @@ local function parse_quest_and_achievement_with_notes(name, extra)
 end
 
 local function parse_skill_boostable(extra)
+	if not has_content(extra) then
+		return nil, nil
+	end
+
 	-- {{Boostable|yes}}
 	local idx, idx_end = extra:find(boostable_tmpl.yes, 1, true)
 	if idx ~= nil then
@@ -249,26 +284,26 @@ local function parse_skill_boostable(extra)
 		return false, idx_end
 	end
 
-	-- plain '(not boostable)'
-	idx, idx_end = extra:find('%(not boostable%)')
+	-- Plain '(not boostable)'
+	idx, idx_end = extra:find('(not boostable)', 1, true)
 	if idx ~= nil then
 		return false, idx_end
 	end
 
-	-- plain 'not boostable'
-	idx, idx_end = extra:find('not boostable')
+	-- Plain 'not boostable'
+	idx, idx_end = extra:find('not boostable', 1, true)
 	if idx ~= nil then
 		return false, idx_end
 	end
 
-	-- plain '(boostable)'
-	idx, idx_end = extra:find('%(boostable%)')
+	-- Plain '(boostable)'
+	idx, idx_end = extra:find('(boostable)', 1, true)
 	if idx ~= nil then
 		return true, idx_end
 	end
 
-	-- plain 'boostable'
-	idx, idx_end = extra:find('boostable')
+	-- Plain 'boostable'
+	idx, idx_end = extra:find('boostable', 1, true)
 	if idx ~= nil then
 		return true, idx_end
 	end
@@ -290,10 +325,45 @@ local function parse_skill_boostable(extra)
 end
 
 local function parse_skill_with_notes(level, skill, extra)
-	local boostable, idx_end = parse_skill_boostable(extra)
-	local notes = extra:match('^ ?,? ?(.-)$', idx_end and idx_end + 1 or nil)
-	notes = notes:gsub('^%( ?(.-) ?%)$', '%1')
+	local safe_extra = extra or ''
+	local boostable, idx_end = parse_skill_boostable(safe_extra)
+	local notes = safe_extra:match('^ ?,? ?(.-)$', idx_end and idx_end + 1 or nil)
+	if notes ~= nil then
+		notes = notes:gsub('^%( ?(.-) ?%)$', '%1')
+	end
 	return skill_unit(skill, level, boostable, notes)
+end
+
+local function parse_stat_with_notes(level, stat, extra)
+	local notes = (extra or ''):match('^ ?,? ?(.-)$')
+	if notes ~= nil then
+		notes = notes:gsub('^%( ?(.-) ?%)$', '%1')
+	end
+	return stat_unit(stat, level, notes)
+end
+
+local function match_number_and_name(line)
+	-- Attempt two-word names first (e.g. combat level, total level, quest points)
+	local level, name, extra = line:match('^(%d+) ([a-zA-Z]+ [a-zA-Z]+) ?(.-)$')
+	if level ~= nil and name ~= nil then
+		local ret = parse_stat_with_notes(level, name, extra)
+		if ret ~= nil then
+			return ret
+		end
+
+		ret = parse_skill_with_notes(level, name, extra)
+		if ret ~= nil then
+			return ret
+		end
+	end
+
+	-- Fall back to single-word skill matching and notes parsing
+	level, name, extra = line:match('^(%d+) (%a+) ?(.-)$')
+	if level ~= nil or name ~= nil then
+		return parse_skill_with_notes(level, name, extra)
+	end
+
+	return nil
 end
 
 local function parse_req_unit(line)
@@ -302,7 +372,7 @@ local function parse_req_unit(line)
 	end
 
 	-- Remove consecutive spaces
-	arg = line:gsub(' +', ' ')
+	line = line:gsub(' +', ' ')
 	-- Remove '* ' pattern
 	line = line:gsub('%* *', '')
 	-- Remove bold pattern
@@ -310,72 +380,74 @@ local function parse_req_unit(line)
 	-- Remove italic pattern
 	line = line:gsub("''", '')
 
-	-- level skill
-	local level, skill, skill_extra = line:match('^(%d+) (%a+) ?(.-)$')
-	if level ~= nil or skill ~= nil then
-		local ret = parse_skill_with_notes(level, skill, skill_extra)
-		if ret ~= nil then
-			return ret
-		end
-	end
-
-	-- {{Skillreq}}
-	level = line:match('data%-level=\"(%d+)\"')
-	skill = line:match('data%-skill=\"([a-zA-Z %-]+)\"')
-
-	if level ~= nil and skill ~= nil then
-		skill_extra = line:match('</%a[%w%-]*> ?(.-)$')
-
-		local ret = parse_skill_with_notes(level, skill, skill_extra)
-		if ret ~= nil then
-			return ret
-		end
-	end
-
-	-- linked quest or achievement
-	local link, link_extra = line:match('^%[%[([^|%[%]]*)|?[^%[%]]-%]%] ?(.-)$')
-	if link ~= nil then
-		local ret = parse_quest_and_achievement_with_notes(link, link_extra)
-		if ret ~= nil then
-			return ret
-		end
-	end
-
-	-- quest or achievement (with notes)
-	local partial_quest_name, partial_extra = line:match('^(.-) %((.-)%)$')
-	if partial_quest_name ~= nil then
-		local ret = parse_quest_and_achievement_with_notes(partial_quest_name, partial_extra)
-		if ret ~= nil then
-			return ret
-		end
-	end
-
-	-- plain quest or achievement
-	local ret = quest_unit(line, false)
+	-- Level stat or skill
+	local ret = match_number_and_name(line)
 	if ret ~= nil then
 		return ret
 	end
 
-	-- is it a achievement?
+	-- {{Skillreq}}
+	local level = line:match('data%-level=\"(%d+)\"')
+	local skill = line:match('data%-skill=\"([a-zA-Z %-]+)\"')
+
+	if level ~= nil and skill ~= nil then
+		local skill_extra = line:match('</%a[%w%-]*> ?(.-)$')
+
+		ret = parse_stat_with_notes(level, skill, skill_extra)
+		if ret ~= nil then
+			return ret
+		end
+
+		ret = parse_skill_with_notes(level, skill, skill_extra)
+		if ret ~= nil then
+			return ret
+		end
+	end
+
+	-- Linked quest or achievement
+	local link, link_extra = line:match('^%[%[([^|%[%]]*)|?[^%[%]]-%]%] ?(.-)$')
+	if link ~= nil then
+		ret = parse_quest_and_achievement_with_notes(link, link_extra)
+		if ret ~= nil then
+			return ret
+		end
+	end
+
+	-- Quest or achievement (with notes)
+	local partial_quest_name, partial_extra = line:match('^(.-) %((.-)%)$')
+	if partial_quest_name ~= nil then
+		ret = parse_quest_and_achievement_with_notes(partial_quest_name, partial_extra)
+		if ret ~= nil then
+			return ret
+		end
+	end
+
+	-- Plain quest or achievement
+	ret = quest_unit(line, false)
+	if ret ~= nil then
+		return ret
+	end
+
+	-- Check whether it is an achievement
 	ret = achievement_unit(line)
 	if ret ~= nil then
 		return ret
 	end
 
-	-- intangible
+	-- Intangible
 	return { type = 'intangible', content = line }
 end
 
 local function parse_req_units_from_string(arg)
 	local units = {}
 
-	-- Replace line break
-	arg = arg:gsub('<br%/?>', '\n')
+	-- Replace line breaks
+	arg = arg:gsub('<br%s*/?>', '\n')
 	for line in mw.text.gsplit(arg, '\n') do
-		-- areq unit
+		-- AREQ unit
 		local unit_id = line:match(p.unit_id_pattern)
 		if unit_id ~= nil then
-			-- retrieve the unit by id
+			-- Retrieve the unit by ID
 			local unit = p._get_unit(unit_id)
 			table.insert(units, unit)
 		else
@@ -392,13 +464,13 @@ end
 local function parse_req_units_in_op(arg)
 	local units = {}
 
-	-- Replace line break
-	arg = arg:gsub('<br>', '\n')
+	-- Replace line breaks
+	arg = arg:gsub('<br%s*/?>', '\n')
 	for line in mw.text.gsplit(arg, '\n') do
-		-- areq unit
+		-- AREQ unit
 		local unit_id = line:match(p.unit_id_pattern)
 		if unit_id ~= nil then
-			-- keep the unit id
+			-- Keep the unit ID
 			table.insert(units, unit_id)
 		else
 			local unit = parse_req_unit(line)
@@ -414,7 +486,7 @@ end
 local function req_op_or(args)
 	local units = {}
 
-	-- group all content in an argument into an 'and' operator
+	-- Group all content in an argument into an 'and' operator
 	for _, arg in ipairs(args) do
 		local subunits = parse_req_units_in_op(arg)
 
@@ -423,10 +495,10 @@ local function req_op_or(args)
 		if subunits_length == 0 then
 			-- Almost impossible
 		elseif subunits_length == 1 then
-			-- fallback to single unit
+			-- Fall back to single unit
 			content = subunits[1]
 		else
-			-- fallback to and units
+			-- Fall back to 'and' units
 			content = {
 				type = 'and',
 				units = subunits,
@@ -440,10 +512,10 @@ local function req_op_or(args)
 		-- Almost impossible
 		return nil
 	elseif unit_length == 1 then
-		-- fallback to single unit
+		-- Fall back to single unit
 		return save_unit(units[1])
 	else
-		-- multiple units
+		-- Multiple units
 		local content = {
 			type = 'or',
 			units = units,
@@ -453,13 +525,13 @@ local function req_op_or(args)
 end
 
 local function req_op_and(args)
-	-- potential single areq
+	-- Potential single AREQ
 	local unit = req_unit(args)
 	if unit ~= nil then
 		return save_unit(unit)
 	end
 
-	-- potential free text
+	-- Potential free text
 	local units = {}
 	for _, arg in ipairs(args) do
 		local subunits = parse_req_units_in_op(arg)
@@ -471,10 +543,10 @@ local function req_op_and(args)
 		-- Almost impossible
 		return nil
 	elseif unit_length == 1 then
-		-- fallback to single unit
+		-- Fall back to single unit
 		return save_unit(units[1])
 	else
-		-- multiple units
+		-- Multiple units
 		local content = {
 			type = 'and',
 			units = units,
@@ -533,10 +605,10 @@ function p._get_units_from_string(arg)
 		-- Almost impossible
 		return nil
 	elseif unit_length == 1 then
-		-- fallback to single unit
+		-- Fall back to single unit
 		return units[1]
 	else
-		-- multiple units, fallback to 'and' unit
+		-- Multiple units, fall back to 'and' unit
 		return {
 			type = 'and',
 			units = units,
@@ -553,6 +625,14 @@ local function display_requirement_content(unit)
 			content = content .. ' ' .. boostable_tmpl.n
 		end
 
+		if unit.notes ~= nil then
+			content = content .. ' (' .. unit.notes .. ')'
+		end
+
+		return content
+	elseif unit.type == 'stat' then
+		-- Follow standard skill requirement formatting
+		local content = skillreq(unit.name, unit.level)
 		if unit.notes ~= nil then
 			content = content .. ' (' .. unit.notes .. ')'
 		end
@@ -670,6 +750,8 @@ end
 local function should_qc_active_for_content(unit)
 	if unit.type == 'skill' then
 		return true
+	elseif unit.type == 'stat' then
+		return true
 	elseif unit.type == 'quest' then
 		return true
 	elseif unit.type == 'achievement' then
@@ -707,43 +789,32 @@ function p.should_qc_active(arg)
 end
 
 function p.format_requirements(frame)
-	local args = getArgs(frame);
+	local args = getArgs(frame)
 	return p._format_requirements(args[1])
 end
 
--- see [[Module:Infobox Achievement#requirements_arg]]
+-- See [[Module:Infobox Achievement#requirements_arg]]
 local function parse_requirements(arg)
 	if not has_content(arg) then
-		return nil;
+		return nil
 	end
 
-	arg = string.gsub(mw.text.trim(arg), ' +', ' ');
+	arg = mw.text.trim(arg):gsub(' +', ' ')
 	local req = arg:lower()
 	if req == 'no' or req == 'none' or req == '* none' then
-		return nil;
+		return nil
 	end
 
-	return p._get_units_from_string(arg);
+	return p._get_units_from_string(arg)
 end
 
 function p._format_requirements(reqs)
-	local req = parse_requirements(reqs);
-
-	local req_type = type(req);
-	if (req_type ~= "table") then
-		-- 'None' or something else
-		return req;
+	local parsed = parse_requirements(reqs)
+	if type(parsed) ~= 'table' then
+		return parsed
 	end
 
-	local ret
-	if (req_type ~= "table") then
-		ret = mw.html.create();
-		ret:tag('ul'):tag('li'):wikitext('None');
-	else
-		ret = p.display_top_level_requirement(req);
-	end
-
-	return ret;
+	return p.display_top_level_requirement(parsed)
 end
 
 return p

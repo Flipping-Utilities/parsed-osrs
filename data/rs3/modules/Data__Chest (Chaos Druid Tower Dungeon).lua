@@ -14,4 +14,7 @@ return {
 	{ total = 153, blood = 302, chaos = 201, ess = 522, coins = 37000, staff = 14, enchant5 = 0, enchant6 = 1, evidence = '', username = 'null', timestamp = '2026-10-05 09:44:36' },
 	{ total = 121, blood = 188, chaos = 94, ess = 462, coins = 29442, staff = 10, enchant5 = 1, enchant6 = 2, evidence = 'Fresh tracker, empty coin pouch', username = 'Faae', timestamp = '2026-10-27 09:59:13' },
 	{ total = 130, blood = 297, chaos = 116, ess = 200, coins = 35925, staff = 10, enchant5 = 1, enchant6 = 1, evidence = 'https://cdn.discordapp.com/attachments/1138439661044387930/1579864425907753152/image.png?ex=6b1962e7&is=6b181167&hm=6bd0be7be213a9815c159e938b6c53f65839bf7c953ed19071a137d83bdf2b49&', username = 'Windspinks', timestamp = '2026-12-08 14:17:24' },
+	{ total = 230, blood = 448, chaos = 297, ess = 688, coins = 46792, staff = 20, enchant5 = 1, enchant6 = 0, evidence = '', username = 'JooDiv2', timestamp = '2026-12-16 13:00:13' },
+	{ total = 193, blood = 325, chaos = 222, ess = 549, coins = 51860, staff = 20, enchant5 = 0, enchant6 = 0, evidence = '', username = 'JooDiv2', timestamp = '2026-12-16 15:40:25' },
+	{ total = 55, blood = 130, chaos = 45, ess = 83, coins = 13905, staff = 6, enchant5 = 0, enchant6 = 1, evidence = '', username = 'JooDiv2', timestamp = '2026-12-16 18:03:49' },
 }

@@ -577,11 +577,11 @@ function graceperiod_disp(graceperiod, gracestart)
 end
 
 function difficulty_arg(arg, subcategory)
-	if not isDefined(arg) then
+	if not isDefined(arg) or not isDefined(subcategory) then
 		return nil
 	end
 
-	if subcategory:lower() == 'new varrock' then
+	if tostring(subcategory):lower() == 'new varrock' then
 		return arg
 	end
 
@@ -652,15 +652,15 @@ function requirements_disp(req, ironman_req, cgim_req)
 		ret:node(ironman_concerns_disp(ironman_ret,
 			"[[File:Ironman badge.png|link=]] [[File:Hardcore Ironman badge.png|link=]] '''Ironmen:'''"))
 
-		shouldQcActive = shouldQcActive or areq.should_qc_active(req)
+		shouldQcActive = shouldQcActive or areq.should_qc_active(ironman_req)
 	end
 
 	if cgim_req_type == 'table' then
-		local ironman_ret = areq.display_top_level_requirement(cgim_req)
-		ret:node(ironman_concerns_disp(ironman_ret,
+		local cgim_ret = areq.display_top_level_requirement(cgim_req)
+		ret:node(ironman_concerns_disp(cgim_ret,
 			"[[File:Competitive Group Ironman badge.png|link=]] '''Competitive Group Ironmen:'''"))
 
-		shouldQcActive = shouldQcActive or areq.should_qc_active(req)
+		shouldQcActive = shouldQcActive or areq.should_qc_active(cgim_req)
 	end
 
 	return { content = tostring(ret), class = shouldQcActive and 'qc-active' or '' }
@@ -828,7 +828,7 @@ end
 function add_formatted_category_from_args(tbl, args, format)
 	for _, v in ipairs(args_to_list(args)) do
 		if v ~= nil then
-			add_formatted_category(tbl, args.d, format)
+			add_formatted_category(tbl, v, format)
 		end
 	end
 end
@@ -910,7 +910,7 @@ function addcategories(args, catargs)
 	}
 
 	for _, x in ipairs(args_to_list(args.milestone)) do
-		if x == false then
+		if x == false or string.lower(tostring(x)) == 'false' then
 			cat_map.notdefined.maincategory = 'Uncategorised achievements'
 		end
 	end
@@ -957,21 +957,28 @@ function addcategories(args, catargs)
 	end
 
 	-- Add category if description matches "solve this mystery." AND leagueRegion is not defined
-	    if catargs.leagueRegion and catargs.leagueRegion.all_defined == false then
-        	for _, x in ipairs(args_to_list(args['description'])) do
-            if string.lower(tostring(x)) == 'solve this mystery.' then
-                table.insert(ret, 'Needs League region/Mystery')
-          	  end
-        	end
-    	end
-	-- combine table and format category wikicode
-	for i, v in ipairs(ret) do
-		if (v ~= '') then
-			ret[i] = string.format('[[Category:%s]]', v)
+	if catargs.leagueRegion and catargs.leagueRegion.all_defined == false then
+		for _, x in ipairs(args_to_list(args['description'])) do
+			if string.lower(mw.text.trim(tostring(x))) == 'solve this mystery.' then
+				table.insert(ret, 'Needs League region/Mystery')
+			end
 		end
 	end
 
-	return table.concat(ret, '')
+	-- Filter empty entries, deduplicate, and format category wikicode
+	local cleaned = {}
+	for _, v in ipairs(ret) do
+		if v ~= nil and v ~= '' then
+			table.insert(cleaned, v)
+		end
+	end
+	cleaned = unique(cleaned, function(x) return x end)
+
+	for i, v in ipairs(cleaned) do
+		cleaned[i] = string.format('[[Category:%s]]', v)
+	end
+
+	return table.concat(cleaned, '')
 end
 
 return p

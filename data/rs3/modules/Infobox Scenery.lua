@@ -163,7 +163,7 @@ function p.main(frame)
 
     -- PARAMETER: quest
     ret:addRow {
-        { tag = 'th',   content = '[[Quests|Quest]]', colspan = '8' },
+        { tag = 'th',   content = '[[Quests|Quest]]<sup title="Exclusively involved in the quests" style="cursor:help;text-decoration:underline dotted">[?]</sup>', colspan = '8' },
         { tag = 'argd', content = 'quest',            colspan = '12' }
     }
 

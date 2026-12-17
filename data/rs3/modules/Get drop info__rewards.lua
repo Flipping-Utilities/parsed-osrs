@@ -338,6 +338,11 @@ local p = {
 	['Bursting trick or treat bag'] = { 'N/A', 'Bursting trick or treat bag.png' },
 	['Bursting trick or treat bag#Ironman Mode'] = { 'N/A', 'Bursting trick or treat bag.png' },
 	['Anniversary Celebration Pack item box'] = { 'N/A', 'Anniversary Celebration Pack item box.png' },
+	['Festive reward casket (hard)'] = { 'N/A', 'Festive reward casket (hard).png' },
+	['Festive reward casket (elite)'] = { 'N/A', 'Festive reward casket (elite).png' },
+	['Festive reward casket (master)'] = { 'N/A', 'Festive reward casket (master).png' },
+	['Christmas Present (2026)'] = { 'N/A', 'Christmas Present (2026).png' },
+	['Christmas Present (2026)#Ironman Mode'] = { 'N/A', 'Christmas Present (2026).png' },
 	-- Impling jars
 	['Baby impling jar'] = { 'N/A', 'Baby impling jar.png' },
 	['Young impling jar'] = { 'N/A', 'Young impling jar.png' },

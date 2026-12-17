@@ -1243,6 +1243,28 @@
     "drops": []
   },
   {
+    "name": "Debris",
+    "skill": "Agility",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Plank",
+        "level": 65,
+        "xp": 0
+      },
+      {
+        "name": "Pallet",
+        "level": 65,
+        "xp": 3
+      }
+    ],
+    "drops": []
+  },
+  {
     "name": "Doorway",
     "skill": "Agility",
     "aliases": [
@@ -19794,6 +19816,45 @@
     "time": "",
     "variants": [],
     "drops": []
+  },
+  {
+    "name": "Stream",
+    "skill": "Fishing",
+    "aliases": [],
+    "level": null,
+    "xp": null,
+    "tool": "",
+    "time": "",
+    "variants": [
+      {
+        "name": "Bream",
+        "level": 20,
+        "xp": 0
+      },
+      {
+        "name": "Leechfin",
+        "level": 78,
+        "xp": 33.2
+      }
+    ],
+    "drops": [
+      {
+        "name": "Raw bream",
+        "itemId": 29216,
+        "quantity": "1-2",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Leechfin",
+        "itemId": 33621,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
   },
   {
     "name": "Swamp weed",

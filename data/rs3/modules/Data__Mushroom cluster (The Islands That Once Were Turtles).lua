@@ -69,4 +69,5 @@ return {
 	{ total = 2329, wushroom = 1784, lactarius = 203, paraspore = 235, purpleBellow = 104, toastool = 2, gloomshroomZygomite = 1, evidence = 'https://imgur.com/a/1B0SuAy', username = 'null', timestamp = '2026-02-27 22:53:00' },
 	{ total = 60, wushroom = 45, lactarius = 4, paraspore = 9, purpleBellow = 2, toastool = 0, gloomshroomZygomite = 0, evidence = '', username = 'null', timestamp = '2026-07-01 03:27:10' },
 	{ total = 1809, wushroom = 1373, lactarius = 171, paraspore = 173, purpleBellow = 91, toastool = 1, gloomshroomZygomite = 0, evidence = 'https://cdn.discordapp.com/attachments/1564294803141693462/1564295004560691331/image.png?ex=6ae0bec0&is=6adf6d40&hm=5a42fedd42042918be7f42d181dfe40e1c2905369e3a39af3d6b031592880367&', username = '~2026-AhabsRuniteTainted22037', timestamp = '2026-10-26 15:13:54' },
+	{ total = 995, wushroom = 758, lactarius = 97, paraspore = 99, purpleBellow = 39, toastool = 1, gloomshroomZygomite = 1, evidence = '', username = 'null', timestamp = '2026-12-15 10:39:02' },
 }

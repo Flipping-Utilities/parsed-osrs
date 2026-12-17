@@ -173,17 +173,21 @@ local function makeLine(idx, item_name, data, source_currently_unavailable, sour
     else
         local dropDisp = {}
         for i, dropType in ipairs(dropTypes) do
-            local img = images[dropType]
-            if img == nil then
-                return nil
-            end
+			local img = images[dropType]
+			if img == nil then
+				return nil
+			end
 
-            local disp, sort = cmb(dropLevels[i])
+			local disp, sort = cmb(dropLevels[i])
 
-            table.insert(dropDisp, disp .. ' ' .. img)
-            if levelSort == nil then
-                levelSort = sort
-            end
+			if dropType == "slayer" and disp == "1" then
+				-- skip level 1 slayer reqs
+			else
+				table.insert(dropDisp, disp .. ' ' .. img)
+			end
+			if levelSort == nil then
+				levelSort = sort
+			end
         end
         levelDisp = table.concat(dropDisp, '; ')
     end
@@ -230,7 +234,6 @@ end
 
 local function makeTable(item_name, args)
     local limit = tonumber(args.limit) or default_query_limit
-    mw.logObject(item_name, "item to look for")
     local query = bucket("dropsline")
         .select("page_name", "page_name_sub", "drop_json", "Category:Events")
         .where("item_name", item_name)
@@ -544,7 +547,7 @@ local function qty(quantity)
     elseif quantity == 'Varies (noted)' then
         return 'Varies' .. _noted
     end
-    mw.log(quantity)
+
     -- en dashes are the proper dash for number ranges
     -- replace all hyphens and em dashes with en
     -- strip *all* whitespace

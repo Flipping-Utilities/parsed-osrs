@@ -5211,7 +5211,7 @@
   },
   {
     "id": 3099,
-    "name": "Alchemy Guardian",
+    "name": "Alchemy guardian",
     "aliases": [
       "Alchemy guardian"
     ],
@@ -8022,7 +8022,7 @@
       "Anushka",
       "Annya"
     ],
-    "members": false,
+    "members": true,
     "race": "Vampyre",
     "location": "Amberfell, Blighted Cave, Shuruk-Ba, Shrine of Inanna",
     "quest": "Heralds of Crimson",
@@ -8050,7 +8050,7 @@
       "Anushka",
       "Annya"
     ],
-    "members": false,
+    "members": true,
     "race": "Vampyre",
     "location": "Varies",
     "quest": "Heralds of Crimson",
@@ -8080,7 +8080,7 @@
       "Anushka",
       "Annya"
     ],
-    "members": false,
+    "members": true,
     "race": "Vampyre",
     "location": "Shuruk-Ba",
     "quest": "No",
@@ -9607,7 +9607,7 @@
     "gender": "Male",
     "options": [
       "Talk to",
-      "Teleport"
+      "Teleport (Rune Essence Mine)"
     ],
     "examine": "Master of the Wizards' Tower.",
     "leagueRegion": "Misthalin"
@@ -28813,7 +28813,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Captain of the Imperial Guard."
+    "examine": "Captain of the Imperial Guard.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 3812,
@@ -29944,7 +29945,7 @@
     "leagueRegion": "Misthalin"
   },
   {
-    "id": 14872,
+    "id": 33001,
     "name": "Carwen Essencebinder",
     "aliases": [
       "Carwen",
@@ -32812,7 +32813,7 @@
   },
   {
     "id": 3104,
-    "name": "Charmed Warrior",
+    "name": "Charmed warrior",
     "aliases": [
       "Charmed warrior"
     ],
@@ -32825,11 +32826,12 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Equipment that moves by itself!"
+    "examine": "Equipment that moves by itself!",
+    "leagueRegion": "Desert"
   },
   {
     "id": 3104,
-    "name": "Charmed Warrior",
+    "name": "Charmed warrior",
     "aliases": [
       "Charmed warrior"
     ],
@@ -32842,11 +32844,12 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Equipment that moves by itself!"
+    "examine": "Equipment that moves by itself!",
+    "leagueRegion": "Desert"
   },
   {
     "id": 3104,
-    "name": "Charmed Warrior",
+    "name": "Charmed warrior",
     "aliases": [
       "Charmed warrior"
     ],
@@ -32859,11 +32862,12 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Equipment that moves by itself!"
+    "examine": "Equipment that moves by itself!",
+    "leagueRegion": "Desert"
   },
   {
     "id": 3104,
-    "name": "Charmed Warrior",
+    "name": "Charmed warrior",
     "aliases": [
       "Charmed warrior"
     ],
@@ -32876,7 +32880,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Equipment that moves by itself!"
+    "examine": "Equipment that moves by itself!",
+    "leagueRegion": "Desert"
   },
   {
     "id": 23139,
@@ -50746,7 +50751,7 @@
     "leagueRegion": "Fremennik"
   },
   {
-    "id": 16976,
+    "id": 15116,
     "name": "Druid",
     "aliases": [
       "Druic",
@@ -50757,14 +50762,35 @@
     ],
     "members": true,
     "race": "Human",
-    "location": "Guthix's Cave",
-    "quest": "The World Wakes",
+    "location": "Taverley",
+    "quest": "No",
     "gender": "Male",
     "options": [
-      "Talk to"
+      "Examine"
     ],
-    "examine": "A druid tending to Guthix's shrine.",
-    "leagueRegion": "Kandarin"
+    "examine": "A male druid and resident of Taverley.",
+    "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 15117,
+    "name": "Druid",
+    "aliases": [
+      "Druic",
+      "High druid",
+      "Durid",
+      "Driud",
+      "Druid rs3"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Taverley",
+    "quest": "No",
+    "gender": "Male",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A male druid and resident of Taverley.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 17170,
@@ -56971,7 +56997,7 @@
   },
   {
     "id": 3100,
-    "name": "Enchantment Guardian",
+    "name": "Enchantment guardian",
     "aliases": [
       "Enchantment guardian"
     ],
@@ -57997,7 +58023,7 @@
   },
   {
     "id": 3097,
-    "name": "Entrance Guardian",
+    "name": "Entrance guardian",
     "aliases": [
       "Entrance guardian"
     ],
@@ -60910,7 +60936,7 @@
     "gender": "Male",
     "options": [
       "Talk to",
-      "Info-ores",
+      "Guide price ores",
       "Examine"
     ],
     "examine": "The son of Ali M!",
@@ -74445,7 +74471,8 @@
     "quest": "Once Upon a Time in Gielinor: Flashback",
     "gender": "Male",
     "options": [],
-    "examine": "A goblin that can annoy at a distance. Just what was needed."
+    "examine": "A goblin that can annoy at a distance. Just what was needed.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 27775,
@@ -74459,7 +74486,8 @@
     "quest": "Once Upon a Time in Gielinor: Finale",
     "gender": "Male",
     "options": [],
-    "examine": "A legend!"
+    "examine": "A legend!",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 6409,
@@ -76707,7 +76735,7 @@
   },
   {
     "id": 3101,
-    "name": "Graveyard Guardian",
+    "name": "Graveyard guardian",
     "aliases": [
       "Graveyard guardian"
     ],
@@ -79795,7 +79823,7 @@
     "gender": "Male",
     "options": [
       "Talk to",
-      "Travel to Ashdale"
+      "Travel (Ashdale)"
     ],
     "examine": "An old but sturdy dwarf.",
     "leagueRegion": "Asgarnia"
@@ -111967,7 +111995,7 @@
   },
   {
     "id": 3102,
-    "name": "Maze Guardian",
+    "name": "Maze guardian",
     "aliases": [
       "Maze guardian"
     ],
@@ -120396,19 +120424,20 @@
     "leagueRegion": "No"
   },
   {
-    "id": 25860,
+    "id": 901,
     "name": "Mouse",
     "aliases": [
       "Mouse (95)"
     ],
     "members": false,
     "race": "Mouse",
-    "location": "Taverley",
-    "quest": "Witch's House",
-    "gender": "N/A",
-    "options": [],
-    "examine": "Deceptively mouse shaped.",
-    "leagueRegion": "Kandarin,Asgarnia"
+    "location": "Varies",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Deceptively mouse shaped."
   },
   {
     "id": 25860,
@@ -120421,9 +120450,26 @@
     "race": "Mouse",
     "location": "Manor Farm",
     "quest": "No",
-    "gender": "Hide",
+    "gender": "",
     "options": [],
-    "examine": "* A mouse out the house.\n* A mouse in the house."
+    "examine": "A mouse out the house.",
+    "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 25861,
+    "name": "Mouse",
+    "aliases": [
+      "Mouse (Player-owned farm)",
+      "Mouse (pof)"
+    ],
+    "members": true,
+    "race": "Mouse",
+    "location": "Manor Farm",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "A mouse in the house.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 5825,
@@ -121775,7 +121821,7 @@
     "gender": "Male",
     "options": [
       "Talk to",
-      "Info-runes",
+      "Guide price runes",
       "Combine"
     ],
     "examine": "You can never miss a pirate in disguise.",
@@ -133935,7 +133981,8 @@
       "Trade",
       "Find Obelisk"
     ],
-    "examine": "He's a very important druid."
+    "examine": "He's a very important druid.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 7952,
@@ -133965,7 +134012,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "A very important druid."
+    "examine": "A very important druid.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 2040,
@@ -144780,7 +144828,7 @@
   },
   {
     "id": 3103,
-    "name": "Rewards Guardian",
+    "name": "Rewards guardian",
     "aliases": [
       "Rewards guardian"
     ],
@@ -169761,7 +169809,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Grouchy, obstreperous, green."
+    "examine": "Grouchy, obstreperous, green.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 8056,
@@ -169773,7 +169822,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Grouchy, obstreperous, green."
+    "examine": "Grouchy, obstreperous, green.",
+    "leagueRegion": "Asgarnia&Kandarin"
   },
   {
     "id": 7152,
@@ -172140,7 +172190,7 @@
   },
   {
     "id": 3098,
-    "name": "Telekinetic Guardian",
+    "name": "Telekinetic guardian",
     "aliases": [
       "Telekinetic guardian"
     ],
@@ -172149,7 +172199,9 @@
     "location": "Mage Training Arena",
     "quest": "No",
     "gender": "None",
-    "options": [],
+    "options": [
+      "Talk to"
+    ],
     "examine": "A guardian of the arena.",
     "leagueRegion": "Desert"
   },
@@ -193518,13 +193570,14 @@
     "members": false,
     "race": "Goblin",
     "location": "Deserted Mine",
-    "quest": "No",
+    "quest": "Heralds of Crimson",
     "gender": "Male",
     "options": [
       "Talk to",
       "Examine"
     ],
-    "examine": "Responsible for 99% of thefts in the Burnt Lobster Tavern."
+    "examine": "Responsible for 99% of thefts in the Burnt Lobster Tavern.",
+    "leagueRegion": "Havenhythe"
   },
   {
     "id": 26410,
@@ -197308,7 +197361,7 @@
     "options": [
       "Talk to",
       "Teleport",
-      "Find Wizard",
+      "Find wizard",
       "Examine"
     ],
     "examine": "He's doing arcane research.",
@@ -197331,7 +197384,7 @@
     "options": [
       "Talk to",
       "Teleport",
-      "Find Wizard",
+      "Find wizard",
       "Examine"
     ],
     "examine": "He's doing arcane research.",
@@ -197354,7 +197407,7 @@
     "options": [
       "Talk to",
       "Teleport",
-      "Find Wizard",
+      "Find wizard",
       "Examine"
     ],
     "examine": "She's doing arcane research.",
@@ -197377,7 +197430,7 @@
     "options": [
       "Talk to",
       "Teleport",
-      "Find Wizard",
+      "Find wizard",
       "Examine"
     ],
     "examine": "She's doing arcane research.",
@@ -197404,6 +197457,60 @@
       "Examine"
     ],
     "examine": "He's doing arcane research.",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 16195,
+    "name": "Wizard",
+    "aliases": [
+      "Wizard (NPC)",
+      "Wizard (Wizards' Tower",
+      "Wizard (Wizards Tower",
+      "Wizard (Wizards Tower)"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Wizards' Tower",
+    "quest": "No",
+    "gender": "Male",
+    "options": [],
+    "examine": "* Slightly magical. * Slightly magical, slightly panicked.",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 16195,
+    "name": "Wizard",
+    "aliases": [
+      "Wizard (NPC)",
+      "Wizard (Wizards' Tower",
+      "Wizard (Wizards Tower",
+      "Wizard (Wizards Tower)"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Wizards' Tower",
+    "quest": "No",
+    "gender": "Female",
+    "options": [],
+    "examine": "* Slightly magical. * Slightly magical, slightly panicked.",
+    "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 16195,
+    "name": "Wizard",
+    "aliases": [
+      "Wizard (NPC)",
+      "Wizard (Wizards' Tower",
+      "Wizard (Wizards Tower",
+      "Wizard (Wizards Tower)"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Wizards' Tower",
+    "quest": "No",
+    "gender": "Female",
+    "options": [],
+    "examine": "* Slightly magical. * Slightly magical, slightly panicked.",
     "leagueRegion": "Misthalin"
   },
   {
@@ -198226,7 +198333,7 @@
     "gender": "Female",
     "options": [
       "Talk to",
-      "Trade"
+      "Make splitbark"
     ],
     "examine": "The tower's armourer.",
     "leagueRegion": "Misthalin"
