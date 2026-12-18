@@ -102,6 +102,7 @@ function renderMapPreview(splitJson, parsedArgs)
 		for i, tileMarker in pairs(tiles) do
 			local worldX, worldY = extractCoordsFromTilemarker(tileMarker)
 			local color, opacity = extractColorFromTilemarker(tileMarker)
+			local label = extractLabelFromTilemarker(tileMarker)
 			
 			local anonArgsStr = 'mtype:rectangle,rectX:1,rectY:1,stroke-width:1.5,'
 			
@@ -112,6 +113,9 @@ function renderMapPreview(splitJson, parsedArgs)
 			else
 				local stripped = string.gsub(parsedArgs['jsonPage'], "%A", "")
 				anonArgsStr = anonArgsStr .. 'group:' .. stripped .. ','
+			end
+			if label ~= nil then
+				anonArgsStr = anonArgsStr .. 'desc:' .. label .. ','
 			end
 			
 			if color ~= nil then
@@ -160,6 +164,15 @@ function extractColorFromTilemarker(tileMarker)
     local opacityPercent = tonumber(opacity, 16) / 255
     
     return color, opacityPercent
+end
+
+function extractLabelFromTilemarker(tileMarker)
+	local rawLabel = tileMarker['label'] or ''
+	if rawLabel == nil then
+		return nil
+	end
+
+	return string.gsub(string.gsub(rawLabel, ",", "\\,"), ":", "\\:")
 end
 
 function splitOnPlane(json)

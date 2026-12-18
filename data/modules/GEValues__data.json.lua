@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1797479957,
-	"%LAST_UPDATE_F%": "17 December 2026 03:59:17 (UTC)",
+	"%LAST_UPDATE%": 1797571547,
+	"%LAST_UPDATE_F%": "18 December 2026 05:25:47 (UTC)",
 	"3rd Age amulet": 50500,
 	"3rd Age axe": 55000,
 	"3rd Age bow": 150000,
