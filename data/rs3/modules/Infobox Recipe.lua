@@ -9,7 +9,6 @@ require("strict")
 local geprice = require('Module:ExchangeLite').price
 local plink = require("Module:Plink")._plink
 local coins = require('Module:Coins')._amount
-local coins_image = require('Module:Coins image')
 local yesno = require('Module:Yesno')
 local params = require('Module:Paramtest')
 local ucfirst = params.ucfirst
@@ -64,7 +63,7 @@ do
 	glyphTypes = _data.glyphTypes
 end
 
-local TOOLBELT_TAG = ' <sup>(<span class="hover-text" title="This item can be added to the tool belt. Some items are automatically added by default."}}>tb</span>)</sup>'
+local TOOLBELT_TAG = ' <sup>(<span class="hover-text" title="This item can be added to the tool belt and is usually used automatically from the tool belt."}}>tb</span>)</sup>'
 
 -- forward declarations
 local calculateCostByMethod
@@ -121,10 +120,13 @@ local function round(num, dp)
 	end
 
 	local mult = 10 ^ (dp or 0)
-	if num >= 0 then
-		return math.floor(num * mult + 0.5) / mult
+	-- ensure a non-zero value doesn't round to 0
+	if num > 0 then
+		return math.max(1, math.floor(num * mult + 0.5) / mult)
+	elseif num < 0 then
+		return math.min(-1, math.ceil(num * mult - 0.5) / mult)
 	else
-		return math.ceil(num * mult - 0.5) / mult
+		return 0
 	end
 end
 
@@ -626,7 +628,7 @@ local function lookupArgs(args, prefix, default_key)
 
 	for key, value in pairs(args) do
 		local matched_id, matched_key = string.match(key, prefix .. '(%d+)(.*)')
-		matched_id = tonumber(matched_id);
+		matched_id = tonumber(matched_id)
 		if matched_id ~= nil then
 			if items[matched_id] == nil then
 				items[matched_id] = {}
@@ -1069,7 +1071,7 @@ local function make_mat_row(item_data)
 
 	local price = item_data.price
 	local currency = item_data.cost_unit
-	local price_total = item_data.price_total
+	local price_total = round(item_data.price_total, 0)
 
 	local mat_disp, mat_title
 	if currency ~= nil and price ~= nil then
@@ -1209,6 +1211,7 @@ local function generate_total_cost_row(has_materials, item_costs)
 
 	for i, v in next, item_costs, nil do
 		local curr_txt = ''
+		v = round(v, 0)
 		if i == 'coins' then
 			if misc_costs_count > 0 and v ~= 0 then
 				curr_txt = coins(v)
@@ -1254,7 +1257,7 @@ end
 -- @return {bool} True if a note was added to the profit indicating questionable profits. False otherwise.
 --
 local function generate_profit_row(coins_profit)
-	local profit = round(coins_profit, 2)
+	local profit = round(coins_profit, 0)
 
 	local profclass = 'coins-zero'
 	if profit < 0 then

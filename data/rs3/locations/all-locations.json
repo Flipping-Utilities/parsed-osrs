@@ -1203,6 +1203,28 @@
     }
   },
   {
+    "name": "Arandar",
+    "aliases": [
+      "Arrandar",
+      "Arander",
+      "Arandar gate",
+      "Arandor",
+      "Galarpos",
+      "Impassable Mountain Terrain",
+      "Galarpos mountain",
+      "Arandar mountains",
+      "Galarpos Mountains"
+    ],
+    "type": "",
+    "members": true,
+    "region": "Between Kandarin and Tirannwn",
+    "leagueRegion": "Kandarin,Tirannwn",
+    "position": {
+      "x": 2388,
+      "y": 3250
+    }
+  },
+  {
     "name": "Arandar Pass mine",
     "aliases": [
       "Elf limestone mine",
@@ -1608,7 +1630,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Falador"
+    "region": "Falador",
+    "leagueRegion": "no"
   },
   {
     "name": "Artisans' Workshop",
@@ -2592,7 +2615,11 @@
     "type": "",
     "members": true,
     "region": "Havenhythe",
-    "leagueRegion": "Havenhythe"
+    "leagueRegion": "Havenhythe",
+    "position": {
+      "x": 4563,
+      "y": 3347
+    }
   },
   {
     "name": "Betty's basement",
@@ -7968,7 +7995,11 @@
     "type": "",
     "members": true,
     "region": "Havenhythe",
-    "leagueRegion": "Havenhythe"
+    "leagueRegion": "Havenhythe",
+    "position": {
+      "x": 4623,
+      "y": 3227
+    }
   },
   {
     "name": "Fight Arena",
@@ -8595,27 +8626,6 @@
     }
   },
   {
-    "name": "Galarpos Mountains",
-    "aliases": [
-      "Arrandar",
-      "Arander",
-      "Arandar gate",
-      "Arandor",
-      "Galarpos",
-      "Impassable Mountain Terrain",
-      "Galarpos mountain",
-      "Arandar mountains",
-      "Galarpos Mountains"
-    ],
-    "type": "",
-    "members": true,
-    "region": "Between Kandarin and Tirannwn",
-    "position": {
-      "x": 2388,
-      "y": 3250
-    }
-  },
-  {
     "name": "Gamers' Grotto",
     "aliases": [
       "Gamer's Grotto",
@@ -8811,6 +8821,7 @@
     "type": "",
     "members": true,
     "region": "Kandarin",
+    "leagueRegion": "Kandarin",
     "position": {
       "x": 2558,
       "y": 3444
@@ -8979,6 +8990,7 @@
     "type": "",
     "members": false,
     "region": "Asgarnia",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 2956,
       "y": 3502
@@ -10277,7 +10289,11 @@
     "type": "",
     "members": true,
     "region": "Havenhythe",
-    "leagueRegion": "Havenhythe"
+    "leagueRegion": "Havenhythe",
+    "position": {
+      "x": 4568,
+      "y": 3470
+    }
   },
   {
     "name": "Heathervein bank",
@@ -14950,6 +14966,7 @@
     "type": "",
     "members": true,
     "region": "Kethsi",
+    "leagueRegion": "Kandarin&Misthalin",
     "position": {
       "x": 4767,
       "y": 6047
@@ -16769,6 +16786,7 @@
     "type": "",
     "members": true,
     "region": "Polypore Dungeon",
+    "leagueRegion": "Misthalin",
     "position": {
       "x": 4661,
       "y": 5491
@@ -19417,7 +19435,8 @@
     ],
     "type": "",
     "members": true,
-    "region": "Zamorak's hideout"
+    "region": "Zamorak's hideout",
+    "leagueRegion": "Misthalin&Fremennik"
   },
   {
     "name": "Stone slab mine",
@@ -20631,6 +20650,7 @@
     "type": "",
     "members": true,
     "region": "The Arc",
+    "leagueRegion": "Asgarnia",
     "position": {
       "x": 4174,
       "y": 1802

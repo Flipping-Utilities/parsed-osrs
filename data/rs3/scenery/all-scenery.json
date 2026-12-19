@@ -174,7 +174,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "100% Sanguine bogolin protection for your home."
   },
   {
     "id": 73668,
@@ -2990,7 +2990,7 @@
     "ids": [
       9736
     ],
-    "name": "Aggie's Cauldron",
+    "name": "Aggie's cauldron",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -9332,8 +9332,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Check-health",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "A fully grown apple tree."
   },
@@ -9356,8 +9355,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-apple",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are six apples on this apple tree."
   },
@@ -9380,8 +9378,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-apple",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are five apples on this apple tree."
   },
@@ -9404,8 +9401,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-apple",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are four apples on this apple tree."
   },
@@ -9428,8 +9424,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-apple",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are three apples on this apple tree."
   },
@@ -9452,8 +9447,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-apple",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are two apples on this apple tree."
   },
@@ -9476,8 +9470,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-apple",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There is a single apple on this apple tree."
   },
@@ -9500,8 +9493,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Chop-down",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "A fully grown apple tree."
   },
@@ -9554,8 +9546,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Clear",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "This apple tree has been cut down."
   },
@@ -12465,7 +12456,7 @@
     "ids": [
       8154
     ],
-    "name": "Asgarnian Hops",
+    "name": "Asgarnian hops",
     "aliases": [
       "Asgarnian Hops (Plant)",
       "Asgarnian Hops (plant)",
@@ -12482,7 +12473,7 @@
     "ids": [
       8155
     ],
-    "name": "Asgarnian Hops",
+    "name": "Asgarnian hops",
     "aliases": [
       "Asgarnian Hops (Plant)",
       "Asgarnian Hops (plant)",
@@ -12499,7 +12490,7 @@
     "ids": [
       8156
     ],
-    "name": "Asgarnian Hops",
+    "name": "Asgarnian hops",
     "aliases": [
       "Asgarnian Hops (Plant)",
       "Asgarnian Hops (plant)",
@@ -12516,7 +12507,7 @@
     "ids": [
       8157
     ],
-    "name": "Asgarnian Hops",
+    "name": "Asgarnian hops",
     "aliases": [
       "Asgarnian Hops (Plant)",
       "Asgarnian Hops (plant)",
@@ -12533,7 +12524,7 @@
     "ids": [
       8158
     ],
-    "name": "Asgarnian Hops",
+    "name": "Asgarnian hops",
     "aliases": [
       "Asgarnian Hops (Plant)",
       "Asgarnian Hops (plant)",
@@ -12550,7 +12541,7 @@
     "ids": [
       8159
     ],
-    "name": "Asgarnian Hops",
+    "name": "Asgarnian hops",
     "aliases": [
       "Asgarnian Hops (Plant)",
       "Asgarnian Hops (plant)",
@@ -12560,7 +12551,7 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "These are fully grown Asgarnian Hops."
+    "examine": "These are fully grown Asgarnian hops."
   },
   {
     "id": 66711,
@@ -20209,40 +20200,6 @@
     "examine": "This is rigged to blow!"
   },
   {
-    "id": 12209,
-    "ids": [
-      12209
-    ],
-    "name": "Barrel",
-    "aliases": [
-      "Empty Barrel"
-    ],
-    "members": false,
-    "quest": "No",
-    "location": "Garden of Kharid",
-    "options": [
-      "None"
-    ],
-    "examine": "Could probably fit an average sized person in here."
-  },
-  {
-    "id": 12215,
-    "ids": [
-      12215
-    ],
-    "name": "Barrel",
-    "aliases": [
-      "Empty Barrel"
-    ],
-    "members": false,
-    "quest": "No",
-    "location": "Garden of Kharid",
-    "options": [
-      "None"
-    ],
-    "examine": "Could probably fit an average sized dwarf in here."
-  },
-  {
     "id": 113530,
     "ids": [
       113530
@@ -24782,7 +24739,22 @@
     "aliases": [],
     "members": false,
     "quest": "No",
-    "location": "Amberfell, Wendlewick",
+    "location": "Wendlewick",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A sword for every day of the week."
+  },
+  {
+    "id": 136273,
+    "ids": [
+      136273
+    ],
+    "name": "Barrel of swords",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Amberfell",
     "options": [
       "Examine"
     ],
@@ -32455,7 +32427,7 @@
     "ids": [
       10101
     ],
-    "name": "Blindweed Patch",
+    "name": "Blindweed patch",
     "aliases": [],
     "members": true,
     "quest": "Rum Deal",
@@ -32471,7 +32443,7 @@
     "ids": [
       10102
     ],
-    "name": "Blindweed Patch",
+    "name": "Blindweed patch",
     "aliases": [],
     "members": true,
     "quest": "Rum Deal",
@@ -32488,7 +32460,7 @@
     "ids": [
       10097
     ],
-    "name": "Blindweed Patch",
+    "name": "Blindweed patch",
     "aliases": [],
     "members": true,
     "quest": "Rum Deal",
@@ -32505,7 +32477,7 @@
     "ids": [
       10098
     ],
-    "name": "Blindweed Patch",
+    "name": "Blindweed patch",
     "aliases": [],
     "members": true,
     "quest": "Rum Deal",
@@ -32522,7 +32494,7 @@
     "ids": [
       10099
     ],
-    "name": "Blindweed Patch",
+    "name": "Blindweed patch",
     "aliases": [],
     "members": true,
     "quest": "Rum Deal",
@@ -32539,12 +32511,13 @@
     "ids": [
       10100
     ],
-    "name": "Blindweed Patch",
+    "name": "Blindweed patch",
     "aliases": [],
     "members": true,
     "quest": "Rum Deal",
     "location": "Braindeath Island",
     "options": [
+      "Plant",
       "Inspect",
       "Examine"
     ],
@@ -35809,8 +35782,7 @@
     "quest": "No",
     "location": "Mushroom patch",
     "options": [
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Bogwart spores have been sown in this farming patch."
   },
@@ -35825,8 +35797,7 @@
     "quest": "No",
     "location": "Mushroom patch",
     "options": [
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Bogwart are growing in this farming patch."
   },
@@ -35842,8 +35813,7 @@
     "quest": "No",
     "location": "Mushroom patch",
     "options": [
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Bogwart are growing in this farming patch."
   },
@@ -35859,8 +35829,7 @@
     "quest": "No",
     "location": "Mushroom patch",
     "options": [
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Bogwart are growing in this farming patch."
   },
@@ -35881,8 +35850,7 @@
     "options": [
       "Pick",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "A patch of Bogwart."
   },
@@ -36085,7 +36053,7 @@
     "ids": [
       16048
     ],
-    "name": "Bone Chain",
+    "name": "Bone chain",
     "aliases": [
       "Bone chain"
     ],
@@ -36100,7 +36068,7 @@
     "ids": [
       16174
     ],
-    "name": "Bone Chain",
+    "name": "Bone chain",
     "aliases": [
       "Bone chain"
     ],
@@ -36893,7 +36861,7 @@
     "ids": [
       48837
     ],
-    "name": "Bonzo's Table",
+    "name": "Bonzo's table",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -49033,6 +49001,7 @@
     "quest": "No",
     "location": "Tai Bwo Wannai",
     "options": [
+      "Plant",
       "Inspect"
     ],
     "examine": "You can grow a Calquat Tree in this Farming patch."
@@ -51728,7 +51697,7 @@
     "ids": [
       138307
     ],
-    "name": "Canifis portal",
+    "name": "Canifis Portal",
     "aliases": [
       "Kharyll portal",
       "Kharyrll portal",
@@ -52131,7 +52100,7 @@
     "quest": "None",
     "location": "Various along the River Lum",
     "options": [
-      "Chop-down"
+      "Chop down"
     ],
     "examine": "You can create a canoe here."
   },
@@ -52167,7 +52136,7 @@
     "quest": "None",
     "location": "Various along the River Lum",
     "options": [
-      "Shape-canoe"
+      "Shape canoe"
     ],
     "examine": "You can create a canoe here."
   },
@@ -55024,6 +54993,37 @@
     "examine": "A giant cave exit!"
   },
   {
+    "id": 19425,
+    "ids": [
+      19425
+    ],
+    "name": "Cave",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Uzer Hunter area",
+    "options": [
+      "Enter",
+      "Examine"
+    ],
+    "examine": "A cave leading outside and to peace!"
+  },
+  {
+    "id": 19797,
+    "ids": [
+      19797
+    ],
+    "name": "Cave",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Uzer Hunter area",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Deep scratches seem to have been made in the lip of the cave entrance."
+  },
+  {
     "id": 97446,
     "ids": [
       97446,
@@ -56986,6 +56986,22 @@
       "Examine"
     ],
     "examine": "The exit to the outside."
+  },
+  {
+    "id": 32738,
+    "ids": [
+      32738
+    ],
+    "name": "Cave Exit",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Eadgar's cave",
+    "options": [
+      "Exit",
+      "Examine"
+    ],
+    "examine": "The way out."
   },
   {
     "id": 116636,
@@ -64221,7 +64237,7 @@
     "ids": [
       10376
     ],
-    "name": "Choc Ice Stall",
+    "name": "Choc ice stall",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -65885,6 +65901,22 @@
     "examine": "A decorative floor covering."
   },
   {
+    "id": 38592,
+    "ids": [
+      38592
+    ],
+    "name": "Circus exit",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Balthazar Beauregard's Big Top Bonanza",
+    "options": [
+      "Exit",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
     "id": 121163,
     "ids": [
       121163
@@ -66221,6 +66253,24 @@
     "examine": "For heating ores into bars and melting metals."
   },
   {
+    "id": 10377,
+    "ids": [
+      10377
+    ],
+    "name": "Clay oven",
+    "aliases": [
+      "Clay Oven (Nardah)",
+      "Clay Oven",
+      "Clay oven (Nardah)",
+      "Clay oven (Neitiznot)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Nardah",
+    "options": [],
+    "examine": "A clay oven for cooking with."
+  },
+  {
     "id": 21302,
     "ids": [
       21302
@@ -66250,24 +66300,6 @@
     "location": "Witchaven, Fishing Platform",
     "options": [],
     "examine": "Doesn't look like it works."
-  },
-  {
-    "id": 10377,
-    "ids": [
-      10377
-    ],
-    "name": "Clay Oven",
-    "aliases": [
-      "Clay Oven (Nardah)",
-      "Clay Oven",
-      "Clay oven (Nardah)",
-      "Clay oven (Neitiznot)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Nardah",
-    "options": [],
-    "examine": "A clay oven for cooking with."
   },
   {
     "id": 113032,
@@ -87203,13 +87235,187 @@
     ],
     "name": "Danger sign",
     "aliases": [],
-    "members": null,
-    "quest": "No",
-    "location": "Ourania Cave",
+    "members": false,
+    "quest": "NNo",
+    "location": "",
     "options": [
       "Examine"
     ],
-    "examine": "Danger!"
+    "examine": ""
+  },
+  {
+    "id": 3741,
+    "ids": [
+      3741
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 3742,
+    "ids": [
+      3742
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Read",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 5127,
+    "ids": [
+      5127
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Read",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 16083,
+    "ids": [
+      16083,
+      16117,
+      16151
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 29373,
+    "ids": [
+      29373
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 35555,
+    "ids": [
+      35555
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 76651,
+    "ids": [
+      76651
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Read",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 76652,
+    "ids": [
+      76652
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Read",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 82593,
+    "ids": [
+      82593
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Read",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 82594,
+    "ids": [
+      82594
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Read",
+      "Examine"
+    ],
+    "examine": ""
+  },
+  {
+    "id": 104636,
+    "ids": [
+      104636
+    ],
+    "name": "Danger sign",
+    "aliases": [],
+    "members": false,
+    "quest": "NNo",
+    "location": "",
+    "options": [
+      "Read",
+      "Examine"
+    ],
+    "examine": ""
   },
   {
     "id": 113020,
@@ -88668,7 +88874,7 @@
     "ids": [
       16152
     ],
-    "name": "Dead Explorer",
+    "name": "Dead explorer",
     "aliases": [
       "Dead explorer"
     ],
@@ -89281,8 +89487,7 @@
     "location": "Tree patch",
     "options": [
       "Clear",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "This Magic Tree has become diseased and died."
   },
@@ -97595,7 +97800,7 @@
       8421,
       8422
     ],
-    "name": "Diseased Magic Tree",
+    "name": "Diseased magic tree",
     "aliases": [
       "Magic tree farming",
       "Magic tree farm",
@@ -97617,8 +97822,7 @@
     "options": [
       "Prune",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "To remove all signs of disease, prune the tree with secateurs."
   },
@@ -107416,7 +107620,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some dwarf weed seeds have been planted in this patch."
@@ -107433,7 +107636,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Dwarf weed is growing in this patch."
@@ -107450,7 +107652,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Dwarf weed is growing in this patch."
@@ -107467,7 +107668,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Dwarf weed is growing in this patch."
@@ -107486,7 +107686,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown dwarf weed."
@@ -109400,7 +109599,7 @@
       10389,
       10439
     ],
-    "name": "Elidinis Statuette",
+    "name": "Elidinis statuette",
     "aliases": [
       "Shrine to Elindis",
       "Shrine to She",
@@ -109956,6 +110155,57 @@
       "None"
     ],
     "examine": "You salvaged some gunpowder from here."
+  },
+  {
+    "id": 12209,
+    "ids": [
+      12209
+    ],
+    "name": "Empty Barrel",
+    "aliases": [
+      "Empty Barrel"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Garden of Kharid",
+    "options": [
+      "None"
+    ],
+    "examine": "Could probably fit an average sized person in here."
+  },
+  {
+    "id": 12215,
+    "ids": [
+      12215
+    ],
+    "name": "Empty Barrel",
+    "aliases": [
+      "Empty Barrel"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "Garden of Kharid",
+    "options": [
+      "None"
+    ],
+    "examine": "Could probably fit an average sized dwarf in here."
+  },
+  {
+    "id": 12211,
+    "ids": [
+      12211
+    ],
+    "name": "Empty Barrel",
+    "aliases": [
+      "Empty Barrel"
+    ],
+    "members": false,
+    "quest": "No",
+    "location": "N/A",
+    "options": [
+      "None"
+    ],
+    "examine": "N/A"
   },
   {
     "id": 134179,
@@ -128142,7 +128392,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some fellstalk seeds have been sown in this patch."
@@ -128161,7 +128410,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Fellstalk is growing in this patch."
@@ -128180,7 +128428,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Fellstalk is growing in this patch."
@@ -128199,7 +128446,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Fellstalk is growing in this patch."
@@ -128220,7 +128466,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown fellstalk."
@@ -136924,6 +137169,89 @@
     "examine": "Full of nutritious food for the flowers."
   },
   {
+    "id": 7840,
+    "ids": [
+      7840
+    ],
+    "name": "Flower patch",
+    "aliases": [
+      "Flower patch",
+      "Flower (patch)",
+      "Flower patches",
+      "Flower patch - Falador",
+      "Wilderness flower patch",
+      "Flower plot",
+      "Flower allotment",
+      "Marigold patch",
+      "Farming flower patch",
+      "Planting flowers",
+      "Flowerpatch",
+      "Flowers patch",
+      "Farming flower",
+      "Flower plots",
+      "Flower patch location",
+      "Flower patch\\",
+      "Flower patchs",
+      "Flower patch rs3",
+      "Flower patch locations",
+      "Flower spot",
+      "Rs3 flower patch",
+      "Starbloom patch",
+      "Flower bed",
+      "Flower patc",
+      "Flowerbed"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "See Locations",
+    "options": [],
+    "examine": "You can grow flowers in this Farming patch."
+  },
+  {
+    "id": 7841,
+    "ids": [
+      7841,
+      7842,
+      7843,
+      7844,
+      7845,
+      7846
+    ],
+    "name": "Flower patch",
+    "aliases": [
+      "Flower patch",
+      "Flower (patch)",
+      "Flower patches",
+      "Flower patch - Falador",
+      "Wilderness flower patch",
+      "Flower plot",
+      "Flower allotment",
+      "Marigold patch",
+      "Farming flower patch",
+      "Planting flowers",
+      "Flowerpatch",
+      "Flowers patch",
+      "Farming flower",
+      "Flower plots",
+      "Flower patch location",
+      "Flower patch\\",
+      "Flower patchs",
+      "Flower patch rs3",
+      "Flower patch locations",
+      "Flower spot",
+      "Rs3 flower patch",
+      "Starbloom patch",
+      "Flower bed",
+      "Flower patc",
+      "Flowerbed"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "See Locations",
+    "options": [],
+    "examine": "You can grow flowers in this Farming patch."
+  },
+  {
     "id": 37846,
     "ids": [
       37846
@@ -136975,89 +137303,6 @@
     "location": "Spirit Realm",
     "options": [],
     "examine": "It would be difficult to grow anything here."
-  },
-  {
-    "id": 7840,
-    "ids": [
-      7840
-    ],
-    "name": "Flower Patch",
-    "aliases": [
-      "Flower patch",
-      "Flower (patch)",
-      "Flower patches",
-      "Flower patch - Falador",
-      "Wilderness flower patch",
-      "Flower plot",
-      "Flower allotment",
-      "Marigold patch",
-      "Farming flower patch",
-      "Planting flowers",
-      "Flowerpatch",
-      "Flowers patch",
-      "Farming flower",
-      "Flower plots",
-      "Flower patch location",
-      "Flower patch\\",
-      "Flower patchs",
-      "Flower patch rs3",
-      "Flower patch locations",
-      "Flower spot",
-      "Rs3 flower patch",
-      "Starbloom patch",
-      "Flower bed",
-      "Flower patc",
-      "Flowerbed"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "See Locations",
-    "options": [],
-    "examine": "You can grow flowers in this Farming patch."
-  },
-  {
-    "id": 7841,
-    "ids": [
-      7841,
-      7842,
-      7843,
-      7844,
-      7845,
-      7846
-    ],
-    "name": "Flower Patch",
-    "aliases": [
-      "Flower patch",
-      "Flower (patch)",
-      "Flower patches",
-      "Flower patch - Falador",
-      "Wilderness flower patch",
-      "Flower plot",
-      "Flower allotment",
-      "Marigold patch",
-      "Farming flower patch",
-      "Planting flowers",
-      "Flowerpatch",
-      "Flowers patch",
-      "Farming flower",
-      "Flower plots",
-      "Flower patch location",
-      "Flower patch\\",
-      "Flower patchs",
-      "Flower patch rs3",
-      "Flower patch locations",
-      "Flower spot",
-      "Rs3 flower patch",
-      "Starbloom patch",
-      "Flower bed",
-      "Flower patc",
-      "Flowerbed"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "See Locations",
-    "options": [],
-    "examine": "You can grow flowers in this Farming patch."
   },
   {
     "id": 129402,
@@ -141618,6 +141863,180 @@
     "examine": "A secret recipe detailing how to make fruit and nut chocolate."
   },
   {
+    "id": 8047,
+    "ids": [
+      8047
+    ],
+    "name": "Fruit tree patch",
+    "aliases": [
+      "Fruit tree patch",
+      "Fruit tree",
+      "Fruit tree patches",
+      "Fruit patch",
+      "Fruit patches",
+      "Fruit tree locations",
+      "Fruit tree location",
+      "Fruit tree patch locations",
+      "Fruit tree patchs",
+      "Fruit Tree patch",
+      "Fruit tree plot",
+      "Fruit tree plots",
+      "Fruit location",
+      "Friut tree",
+      "Friut tree patch",
+      "Fruit treee patch",
+      "Fruit tre patch",
+      "Fruite tree patch",
+      "Fruit tre",
+      "Fuit tree patch",
+      "Fruit tree path",
+      "Tree fruit patch",
+      "Tree fruit",
+      "Fruit tree ptch",
+      "Fruit treepatch",
+      "Fruit tree spot",
+      "Fruit tree spots",
+      "Fruit tree pathc",
+      "Fruit tree ptach",
+      "Fruit tree patcj",
+      "Fruit tree patchj",
+      "Fruit tree patche",
+      "Fruit tree patc",
+      "Fruit tree pat",
+      "Fruit tree pach",
+      "Fruit tree oatch",
+      "Fruit tree patch location",
+      "Frut tree patch",
+      "Fruti tree patch",
+      "Fruit tree allotment",
+      "Fruittree patch",
+      "Fruit patch tree",
+      "Fruit free patch",
+      "Frui tree patch",
+      "Palm tree patch",
+      "Palm tree patches",
+      "Fruittree",
+      "Fruit tree patch\\",
+      "Frut tree",
+      "Fruit ree patch",
+      "Fruit tress",
+      "Fruit trees patch",
+      "Fruit plot",
+      "Farming fruit trees",
+      "Fruit treee",
+      "Fruit tree rs3",
+      "Fruit tree p",
+      "Fruit tree pa",
+      "Fruit tree patch rs3",
+      "Fruit trree",
+      "Fruite tree",
+      "Fruti tree",
+      "Fruity tree",
+      "Fruit trees location",
+      "Furit tree",
+      "Furit tree patch",
+      "Fruit tee patch",
+      "Fruit tree aptch",
+      "Palm tree plot",
+      "Fuirt tree patch",
+      "Papaya patch",
+      "Druit tree patch"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "See Locations",
+    "options": [],
+    "examine": "You can grow in this Farming patch."
+  },
+  {
+    "id": 8048,
+    "ids": [
+      8048,
+      8049,
+      8050
+    ],
+    "name": "Fruit tree patch",
+    "aliases": [
+      "Fruit tree patch",
+      "Fruit tree",
+      "Fruit tree patches",
+      "Fruit patch",
+      "Fruit patches",
+      "Fruit tree locations",
+      "Fruit tree location",
+      "Fruit tree patch locations",
+      "Fruit tree patchs",
+      "Fruit Tree patch",
+      "Fruit tree plot",
+      "Fruit tree plots",
+      "Fruit location",
+      "Friut tree",
+      "Friut tree patch",
+      "Fruit treee patch",
+      "Fruit tre patch",
+      "Fruite tree patch",
+      "Fruit tre",
+      "Fuit tree patch",
+      "Fruit tree path",
+      "Tree fruit patch",
+      "Tree fruit",
+      "Fruit tree ptch",
+      "Fruit treepatch",
+      "Fruit tree spot",
+      "Fruit tree spots",
+      "Fruit tree pathc",
+      "Fruit tree ptach",
+      "Fruit tree patcj",
+      "Fruit tree patchj",
+      "Fruit tree patche",
+      "Fruit tree patc",
+      "Fruit tree pat",
+      "Fruit tree pach",
+      "Fruit tree oatch",
+      "Fruit tree patch location",
+      "Frut tree patch",
+      "Fruti tree patch",
+      "Fruit tree allotment",
+      "Fruittree patch",
+      "Fruit patch tree",
+      "Fruit free patch",
+      "Frui tree patch",
+      "Palm tree patch",
+      "Palm tree patches",
+      "Fruittree",
+      "Fruit tree patch\\",
+      "Frut tree",
+      "Fruit ree patch",
+      "Fruit tress",
+      "Fruit trees patch",
+      "Fruit plot",
+      "Farming fruit trees",
+      "Fruit treee",
+      "Fruit tree rs3",
+      "Fruit tree p",
+      "Fruit tree pa",
+      "Fruit tree patch rs3",
+      "Fruit trree",
+      "Fruite tree",
+      "Fruti tree",
+      "Fruity tree",
+      "Fruit trees location",
+      "Furit tree",
+      "Furit tree patch",
+      "Fruit tee patch",
+      "Fruit tree aptch",
+      "Palm tree plot",
+      "Fuirt tree patch",
+      "Papaya patch",
+      "Druit tree patch"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "See Locations",
+    "options": [],
+    "examine": "You can grow in this Farming patch."
+  },
+  {
     "id": 38155,
     "ids": [
       38155,
@@ -141633,180 +142052,6 @@
       "Examine"
     ],
     "examine": "You can grow fruit trees in this tree patch."
-  },
-  {
-    "id": 8047,
-    "ids": [
-      8047
-    ],
-    "name": "Fruit Tree Patch",
-    "aliases": [
-      "Fruit tree patch",
-      "Fruit tree",
-      "Fruit tree patches",
-      "Fruit patch",
-      "Fruit patches",
-      "Fruit tree locations",
-      "Fruit tree location",
-      "Fruit tree patch locations",
-      "Fruit tree patchs",
-      "Fruit Tree patch",
-      "Fruit tree plot",
-      "Fruit tree plots",
-      "Fruit location",
-      "Friut tree",
-      "Friut tree patch",
-      "Fruit treee patch",
-      "Fruit tre patch",
-      "Fruite tree patch",
-      "Fruit tre",
-      "Fuit tree patch",
-      "Fruit tree path",
-      "Tree fruit patch",
-      "Tree fruit",
-      "Fruit tree ptch",
-      "Fruit treepatch",
-      "Fruit tree spot",
-      "Fruit tree spots",
-      "Fruit tree pathc",
-      "Fruit tree ptach",
-      "Fruit tree patcj",
-      "Fruit tree patchj",
-      "Fruit tree patche",
-      "Fruit tree patc",
-      "Fruit tree pat",
-      "Fruit tree pach",
-      "Fruit tree oatch",
-      "Fruit tree patch location",
-      "Frut tree patch",
-      "Fruti tree patch",
-      "Fruit tree allotment",
-      "Fruittree patch",
-      "Fruit patch tree",
-      "Fruit free patch",
-      "Frui tree patch",
-      "Palm tree patch",
-      "Palm tree patches",
-      "Fruittree",
-      "Fruit tree patch\\",
-      "Frut tree",
-      "Fruit ree patch",
-      "Fruit tress",
-      "Fruit trees patch",
-      "Fruit plot",
-      "Farming fruit trees",
-      "Fruit treee",
-      "Fruit tree rs3",
-      "Fruit tree p",
-      "Fruit tree pa",
-      "Fruit tree patch rs3",
-      "Fruit trree",
-      "Fruite tree",
-      "Fruti tree",
-      "Fruity tree",
-      "Fruit trees location",
-      "Furit tree",
-      "Furit tree patch",
-      "Fruit tee patch",
-      "Fruit tree aptch",
-      "Palm tree plot",
-      "Fuirt tree patch",
-      "Papaya patch",
-      "Druit tree patch"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "See Locations",
-    "options": [],
-    "examine": "You can grow Fruit Trees in this Farming patch."
-  },
-  {
-    "id": 8048,
-    "ids": [
-      8048,
-      8049,
-      8050
-    ],
-    "name": "Fruit Tree Patch",
-    "aliases": [
-      "Fruit tree patch",
-      "Fruit tree",
-      "Fruit tree patches",
-      "Fruit patch",
-      "Fruit patches",
-      "Fruit tree locations",
-      "Fruit tree location",
-      "Fruit tree patch locations",
-      "Fruit tree patchs",
-      "Fruit Tree patch",
-      "Fruit tree plot",
-      "Fruit tree plots",
-      "Fruit location",
-      "Friut tree",
-      "Friut tree patch",
-      "Fruit treee patch",
-      "Fruit tre patch",
-      "Fruite tree patch",
-      "Fruit tre",
-      "Fuit tree patch",
-      "Fruit tree path",
-      "Tree fruit patch",
-      "Tree fruit",
-      "Fruit tree ptch",
-      "Fruit treepatch",
-      "Fruit tree spot",
-      "Fruit tree spots",
-      "Fruit tree pathc",
-      "Fruit tree ptach",
-      "Fruit tree patcj",
-      "Fruit tree patchj",
-      "Fruit tree patche",
-      "Fruit tree patc",
-      "Fruit tree pat",
-      "Fruit tree pach",
-      "Fruit tree oatch",
-      "Fruit tree patch location",
-      "Frut tree patch",
-      "Fruti tree patch",
-      "Fruit tree allotment",
-      "Fruittree patch",
-      "Fruit patch tree",
-      "Fruit free patch",
-      "Frui tree patch",
-      "Palm tree patch",
-      "Palm tree patches",
-      "Fruittree",
-      "Fruit tree patch\\",
-      "Frut tree",
-      "Fruit ree patch",
-      "Fruit tress",
-      "Fruit trees patch",
-      "Fruit plot",
-      "Farming fruit trees",
-      "Fruit treee",
-      "Fruit tree rs3",
-      "Fruit tree p",
-      "Fruit tree pa",
-      "Fruit tree patch rs3",
-      "Fruit trree",
-      "Fruite tree",
-      "Fruti tree",
-      "Fruity tree",
-      "Fruit trees location",
-      "Furit tree",
-      "Furit tree patch",
-      "Fruit tee patch",
-      "Fruit tree aptch",
-      "Palm tree plot",
-      "Fuirt tree patch",
-      "Papaya patch",
-      "Druit tree patch"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "See Locations",
-    "options": [],
-    "examine": "You can grow Fruit Trees in this Farming patch."
   },
   {
     "id": 114220,
@@ -143904,8 +144149,8 @@
     "location": "Edgeville",
     "options": [
       "Smelt",
-      "Deposit-All (Into Metal Bank)",
-      "Withdraw-All (From Metal Bank)",
+      "Deposit-all (into metal bank)",
+      "Withdraw-all (from metal bank)",
       "Inspect",
       "Examine"
     ],
@@ -148616,8 +148861,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Godly grapevine seeds have been sown in this farming patch."
   },
@@ -148638,8 +148882,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Godly grapevines are growing in this farming patch."
   },
@@ -148660,8 +148903,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Godly grapevines are growing in this farming patch."
   },
@@ -148682,8 +148924,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Godly grapevines are growing in this farming patch."
   },
@@ -151654,8 +151895,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Grapevine seeds have been sown in this farming patch."
   },
@@ -151682,8 +151922,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Grapevines are growing in this farming patch."
   },
@@ -151710,8 +151949,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Grapevines are growing in this farming patch."
   },
@@ -151738,8 +151976,7 @@
     "location": "Hops patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "Grapevines are growing in this farming patch."
   },
@@ -156552,7 +156789,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some guam seeds have been sown in this patch."
@@ -156569,7 +156805,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Guam is growing in this patch."
@@ -156586,7 +156821,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Guam is growing in this patch."
@@ -156603,7 +156837,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Guam is growing in this patch."
@@ -156622,7 +156855,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown guam."
@@ -157873,7 +158105,7 @@
     "ids": [
       8177
     ],
-    "name": "Hammerstone Hops",
+    "name": "Hammerstone hops",
     "aliases": [
       "Hammerstone Hops (Plant)",
       "Hammerstone Hops (plant)",
@@ -157884,14 +158116,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Hammerstone Hop seeds have been sown in this farming patch."
+    "examine": "Hammerstone hop seeds have been sown in this farming patch."
   },
   {
     "id": 8178,
     "ids": [
       8178
     ],
-    "name": "Hammerstone Hops",
+    "name": "Hammerstone hops",
     "aliases": [
       "Hammerstone Hops (Plant)",
       "Hammerstone Hops (plant)",
@@ -157902,14 +158134,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Hammerstone Hops are growing in this farming patch."
+    "examine": "Hammerstone hops are growing in this farming patch."
   },
   {
     "id": 8179,
     "ids": [
       8179
     ],
-    "name": "Hammerstone Hops",
+    "name": "Hammerstone hops",
     "aliases": [
       "Hammerstone Hops (Plant)",
       "Hammerstone Hops (plant)",
@@ -157920,14 +158152,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Hammerstone Hops are growing in this farming patch."
+    "examine": "Hammerstone hops are growing in this farming patch."
   },
   {
     "id": 8180,
     "ids": [
       8180
     ],
-    "name": "Hammerstone Hops",
+    "name": "Hammerstone hops",
     "aliases": [
       "Hammerstone Hops (Plant)",
       "Hammerstone Hops (plant)",
@@ -157938,14 +158170,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Hammerstone Hops are growing in this farming patch."
+    "examine": "Hammerstone hops are growing in this farming patch."
   },
   {
     "id": 8181,
     "ids": [
       8181
     ],
-    "name": "Hammerstone Hops",
+    "name": "Hammerstone hops",
     "aliases": [
       "Hammerstone Hops (Plant)",
       "Hammerstone Hops (plant)",
@@ -157956,7 +158188,7 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "These are fully grown Hammerstone Hops."
+    "examine": "These are fully grown Hammerstone hops."
   },
   {
     "id": 104042,
@@ -159346,7 +159578,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some harralander seeds have been sown in this patch."
@@ -159363,7 +159594,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Harralander is growing in this patch."
@@ -159380,7 +159610,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Harralander is growing in this patch."
@@ -159397,7 +159626,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Harralander is growing in this patch."
@@ -159416,7 +159644,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown harralander."
@@ -159879,7 +160106,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Do not shake. It does that itself!"
   },
   {
     "id": 73693,
@@ -161079,6 +161306,30 @@
     "examine": "Like a living wall."
   },
   {
+    "id": 69353,
+    "ids": [
+      69353,
+      69354,
+      69355,
+      69356,
+      69357,
+      69361,
+      69363
+    ],
+    "name": "Hedge",
+    "aliases": [
+      "Hedges",
+      "Box hedge"
+    ],
+    "members": false,
+    "quest": "Witch's House",
+    "location": "Taverley",
+    "options": [
+      "None"
+    ],
+    "examine": "N/A"
+  },
+  {
     "id": 119802,
     "ids": [
       119802,
@@ -161095,7 +161346,9 @@
     "members": false,
     "quest": "No",
     "location": "Davendale, Fort Forinthry",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "Lush."
   },
   {
@@ -161111,7 +161364,9 @@
     "members": false,
     "quest": "No",
     "location": "Kandarin, Marigold Farm, Wendlewick",
-    "options": [],
+    "options": [
+      "Examine"
+    ],
     "examine": "Lush."
   },
   {
@@ -165046,7 +165301,7 @@
     "ids": [
       8207
     ],
-    "name": "Hops Patch",
+    "name": "Hops patch",
     "aliases": [
       "Hops patches",
       "Hop patch",
@@ -165073,10 +165328,13 @@
       "Hops patchs",
       "Hops patch rs3"
     ],
-    "members": true,
+    "members": false,
     "quest": "No",
     "location": "See Locations",
-    "options": [],
+    "options": [
+      "Plant",
+      "Inspect"
+    ],
     "examine": "You can grow hops in this Farming patch."
   },
   {
@@ -165086,7 +165344,7 @@
       8209,
       8210
     ],
-    "name": "Hops Patch",
+    "name": "Hops patch",
     "aliases": [
       "Hops patches",
       "Hop patch",
@@ -165113,10 +165371,13 @@
       "Hops patchs",
       "Hops patch rs3"
     ],
-    "members": true,
+    "members": false,
     "quest": "No",
     "location": "See Locations",
-    "options": [],
+    "options": [
+      "Rake",
+      "Inspect"
+    ],
     "examine": "You can grow hops in this Farming patch."
   },
   {
@@ -171743,8 +172004,7 @@
     "options": [
       "Check-health",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "A fully grown jade vine."
   },
@@ -171776,8 +172036,7 @@
     "location": "Jade vine patch",
     "options": [
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "A fully grown jade vine."
   },
@@ -171810,8 +172069,7 @@
     "options": [
       "Prune",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "There is a single branch on this jade vine."
   },
@@ -171844,8 +172102,7 @@
     "options": [
       "Prune",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "There are two branches on this jade vine."
   },
@@ -171878,8 +172135,7 @@
     "options": [
       "Prune",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "There are three branches on this jade vine."
   },
@@ -171912,8 +172168,7 @@
     "options": [
       "Prune",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "There are four branches on this jade vine."
   },
@@ -171946,8 +172201,7 @@
     "options": [
       "Prune",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
     "examine": "There are five branches on this jade vine."
   },
@@ -171993,8 +172247,8 @@
     "quest": "",
     "location": "Handelmort Mansion, see Locations",
     "options": [
-      "Inspect",
-      "Guide"
+      "Plant",
+      "Inspect"
     ],
     "examine": "You can grow a jade vine in this Farming patch."
   },
@@ -172012,8 +172266,7 @@
     "location": "Handelmort Mansion, see Locations",
     "options": [
       "Rake",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "You can grow a jade vine in this Farming patch."
   },
@@ -173727,14 +173980,16 @@
     "ids": [
       8865
     ],
-    "name": "Kelda Hops",
+    "name": "Kelda hops",
     "aliases": [
       "Kelda Hops (plant)"
     ],
     "members": true,
     "quest": "Forgettable Tale of a Drunken Dwarf",
-    "location": "See Kelda Hops Patch",
-    "options": [],
+    "location": "Kelda hops patch",
+    "options": [
+      "Inspect"
+    ],
     "examine": ""
   },
   {
@@ -173744,14 +173999,16 @@
       8867,
       8868
     ],
-    "name": "Kelda Hops",
+    "name": "Kelda hops",
     "aliases": [
       "Kelda Hops (plant)"
     ],
     "members": true,
     "quest": "Forgettable Tale of a Drunken Dwarf",
-    "location": "See Kelda Hops Patch",
-    "options": [],
+    "location": "Kelda hops patch",
+    "options": [
+      "Inspect"
+    ],
     "examine": ""
   },
   {
@@ -173759,14 +174016,17 @@
     "ids": [
       8869
     ],
-    "name": "Kelda Hops",
+    "name": "Kelda hops",
     "aliases": [
       "Kelda Hops (plant)"
     ],
     "members": true,
     "quest": "Forgettable Tale of a Drunken Dwarf",
-    "location": "See Kelda Hops Patch",
-    "options": [],
+    "location": "Kelda hops patch",
+    "options": [
+      "Harvest",
+      "Inspect"
+    ],
     "examine": ""
   },
   {
@@ -173774,7 +174034,7 @@
     "ids": [
       8861
     ],
-    "name": "Kelda Hops Patch",
+    "name": "Kelda hops patch",
     "aliases": [],
     "members": true,
     "quest": "Forgettable Tale of a Drunken Dwarf",
@@ -173789,7 +174049,7 @@
       8863,
       8864
     ],
-    "name": "Kelda Hops Patch",
+    "name": "Kelda hops patch",
     "aliases": [],
     "members": true,
     "quest": "Forgettable Tale of a Drunken Dwarf",
@@ -175666,7 +175926,7 @@
     "ids": [
       8211
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175682,7 +175942,7 @@
     "ids": [
       8212
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175691,14 +175951,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Krandorian Hops are growing in this farming patch."
+    "examine": "Krandorian hops are growing in this farming patch."
   },
   {
     "id": 8213,
     "ids": [
       8213
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175707,14 +175967,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Krandorian Hops are growing in this farming patch."
+    "examine": "Krandorian hops are growing in this farming patch."
   },
   {
     "id": 8214,
     "ids": [
       8214
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175723,14 +175983,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Krandorian Hops are growing in this farming patch."
+    "examine": "Krandorian hops are growing in this farming patch."
   },
   {
     "id": 8215,
     "ids": [
       8215
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175739,14 +175999,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Krandorian Hops are growing in this farming patch."
+    "examine": "Krandorian hops are growing in this farming patch."
   },
   {
     "id": 8216,
     "ids": [
       8216
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175755,14 +176015,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Krandorian Hops are growing in this farming patch."
+    "examine": "Krandorian hops are growing in this farming patch."
   },
   {
     "id": 8217,
     "ids": [
       8217
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175771,14 +176031,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Krandorian Hops are growing in this farming patch."
+    "examine": "Krandorian hops are growing in this farming patch."
   },
   {
     "id": 8218,
     "ids": [
       8218
     ],
-    "name": "Krandorian Hops",
+    "name": "Krandorian hops",
     "aliases": [
       "Krandorian Hops (plant)",
       "Diseased Krandorian Hops"
@@ -175787,7 +176047,7 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "These are fully grown Krandorian Hops."
+    "examine": "These are fully grown Krandorian hops."
   },
   {
     "id": 49772,
@@ -189189,6 +189449,136 @@
     "examine": "The tree shimmers with a magical force."
   },
   {
+    "id": 8396,
+    "ids": [
+      8396
+    ],
+    "name": "Magic tree",
+    "aliases": [
+      "Magic tree farming",
+      "Magic tree farm",
+      "Dead magic tree",
+      "Magic tree (Farming)",
+      "Magic tree stump",
+      "Magic Tree Stump",
+      "Magic tree growth",
+      "Magic tree payment",
+      "Magic tree grow time",
+      "Magic tree growth time",
+      "Magic tree protection",
+      "Plant magic tree",
+      "Planting magic tree"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [
+      "Inspect"
+    ],
+    "examine": "A magic tree sapling has been planted in this tree patch."
+  },
+  {
+    "id": 8397,
+    "ids": [
+      8397,
+      8398,
+      8399,
+      8400,
+      8401,
+      8402,
+      8403,
+      8404,
+      8405,
+      8406,
+      8407
+    ],
+    "name": "Magic tree",
+    "aliases": [
+      "Magic tree farming",
+      "Magic tree farm",
+      "Dead magic tree",
+      "Magic tree (Farming)",
+      "Magic tree stump",
+      "Magic Tree Stump",
+      "Magic tree growth",
+      "Magic tree payment",
+      "Magic tree grow time",
+      "Magic tree growth time",
+      "Magic tree protection",
+      "Plant magic tree",
+      "Planting magic tree"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [
+      "Inspect"
+    ],
+    "examine": "A magic tree is growing in this tree patch."
+  },
+  {
+    "id": 8408,
+    "ids": [
+      8408
+    ],
+    "name": "Magic tree",
+    "aliases": [
+      "Magic tree farming",
+      "Magic tree farm",
+      "Dead magic tree",
+      "Magic tree (Farming)",
+      "Magic tree stump",
+      "Magic Tree Stump",
+      "Magic tree growth",
+      "Magic tree payment",
+      "Magic tree grow time",
+      "Magic tree growth time",
+      "Magic tree protection",
+      "Plant magic tree",
+      "Planting magic tree"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [
+      "Check-health",
+      "Inspect",
+      "Clear"
+    ],
+    "examine": "A fully grown magic tree."
+  },
+  {
+    "id": 8409,
+    "ids": [
+      8409
+    ],
+    "name": "Magic tree",
+    "aliases": [
+      "Magic tree farming",
+      "Magic tree farm",
+      "Dead magic tree",
+      "Magic tree (Farming)",
+      "Magic tree stump",
+      "Magic Tree Stump",
+      "Magic tree growth",
+      "Magic tree payment",
+      "Magic tree grow time",
+      "Magic tree growth time",
+      "Magic tree protection",
+      "Plant magic tree",
+      "Planting magic tree"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [
+      "Chop down",
+      "Inspect",
+      "Clear"
+    ],
+    "examine": "A fully grown magic tree."
+  },
+  {
     "id": 92440,
     "ids": [
       92440
@@ -189223,140 +189613,6 @@
     "examine": "The tree shimmers with a magical force."
   },
   {
-    "id": 8396,
-    "ids": [
-      8396
-    ],
-    "name": "Magic Tree",
-    "aliases": [
-      "Magic tree farming",
-      "Magic tree farm",
-      "Dead magic tree",
-      "Magic tree (Farming)",
-      "Magic tree stump",
-      "Magic Tree Stump",
-      "Magic tree growth",
-      "Magic tree payment",
-      "Magic tree grow time",
-      "Magic tree growth time",
-      "Magic tree protection",
-      "Plant magic tree",
-      "Planting magic tree"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [
-      "Inspect",
-      "Guide"
-    ],
-    "examine": "A Magic Tree sapling has been planted in this tree patch."
-  },
-  {
-    "id": 8397,
-    "ids": [
-      8397,
-      8398,
-      8399,
-      8400,
-      8401,
-      8402,
-      8403,
-      8404,
-      8405,
-      8406,
-      8407
-    ],
-    "name": "Magic Tree",
-    "aliases": [
-      "Magic tree farming",
-      "Magic tree farm",
-      "Dead magic tree",
-      "Magic tree (Farming)",
-      "Magic tree stump",
-      "Magic Tree Stump",
-      "Magic tree growth",
-      "Magic tree payment",
-      "Magic tree grow time",
-      "Magic tree growth time",
-      "Magic tree protection",
-      "Plant magic tree",
-      "Planting magic tree"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [
-      "Inspect",
-      "Guide"
-    ],
-    "examine": "A Magic Tree is growing in this tree patch."
-  },
-  {
-    "id": 8408,
-    "ids": [
-      8408
-    ],
-    "name": "Magic Tree",
-    "aliases": [
-      "Magic tree farming",
-      "Magic tree farm",
-      "Dead magic tree",
-      "Magic tree (Farming)",
-      "Magic tree stump",
-      "Magic Tree Stump",
-      "Magic tree growth",
-      "Magic tree payment",
-      "Magic tree grow time",
-      "Magic tree growth time",
-      "Magic tree protection",
-      "Plant magic tree",
-      "Planting magic tree"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [
-      "Check-health",
-      "Inspect",
-      "Clear",
-      "Guide"
-    ],
-    "examine": "A fully grown Magic Tree."
-  },
-  {
-    "id": 8409,
-    "ids": [
-      8409
-    ],
-    "name": "Magic Tree",
-    "aliases": [
-      "Magic tree farming",
-      "Magic tree farm",
-      "Dead magic tree",
-      "Magic tree (Farming)",
-      "Magic tree stump",
-      "Magic Tree Stump",
-      "Magic tree growth",
-      "Magic tree payment",
-      "Magic tree grow time",
-      "Magic tree growth time",
-      "Magic tree protection",
-      "Plant magic tree",
-      "Planting magic tree"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [
-      "Chop down",
-      "Inspect",
-      "Clear",
-      "Guide"
-    ],
-    "examine": "A fully grown Magic Tree."
-  },
-  {
     "id": 92441,
     "ids": [
       92441
@@ -189374,7 +189630,7 @@
     "ids": [
       8410
     ],
-    "name": "Magic Tree Stump",
+    "name": "Magic tree Stump",
     "aliases": [
       "Magic tree farming",
       "Magic tree farm",
@@ -189395,8 +189651,7 @@
     "location": "Tree patch",
     "options": [
       "Clear",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "You can uproot this stump with a spade."
   },
@@ -193332,6 +193587,38 @@
     "examine": "A large map of Falador."
   },
   {
+    "id": 46277,
+    "ids": [
+      46277
+    ],
+    "name": "Maple",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Miscellania",
+    "options": [
+      "Chop down",
+      "Examine"
+    ],
+    "examine": "I bet this makes good syrup!"
+  },
+  {
+    "id": 4674,
+    "ids": [
+      4674
+    ],
+    "name": "Maple",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Miscellania",
+    "options": [
+      "Chop down",
+      "Examine"
+    ],
+    "examine": "I bet this makes good syrup!"
+  },
+  {
     "id": 136863,
     "ids": [
       136863
@@ -193413,6 +193700,142 @@
     "examine": "A lovely addition to the garden."
   },
   {
+    "id": 8435,
+    "ids": [
+      8435
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree sapling has been planted in this tree patch."
+  },
+  {
+    "id": 8436,
+    "ids": [
+      8436
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree is growing in this tree patch."
+  },
+  {
+    "id": 8437,
+    "ids": [
+      8437
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree is growing in this tree patch."
+  },
+  {
+    "id": 8438,
+    "ids": [
+      8438
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree is growing in this tree patch."
+  },
+  {
+    "id": 8439,
+    "ids": [
+      8439
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree is growing in this tree patch."
+  },
+  {
+    "id": 8440,
+    "ids": [
+      8440
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree is growing in this tree patch."
+  },
+  {
+    "id": 8441,
+    "ids": [
+      8441
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree is growing in this tree patch."
+  },
+  {
+    "id": 8442,
+    "ids": [
+      8442
+    ],
+    "name": "Maple tree",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "A maple tree is growing in this tree patch."
+  },
+  {
     "id": 138078,
     "ids": [
       138078
@@ -193472,142 +193895,6 @@
     "location": "See",
     "options": [],
     "examine": "I bet this makes good syrup!"
-  },
-  {
-    "id": 8435,
-    "ids": [
-      8435
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree sapling has been planted in this tree patch."
-  },
-  {
-    "id": 8436,
-    "ids": [
-      8436
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree is growing in this tree patch."
-  },
-  {
-    "id": 8437,
-    "ids": [
-      8437
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree is growing in this tree patch."
-  },
-  {
-    "id": 8438,
-    "ids": [
-      8438
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree is growing in this tree patch."
-  },
-  {
-    "id": 8439,
-    "ids": [
-      8439
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree is growing in this tree patch."
-  },
-  {
-    "id": 8440,
-    "ids": [
-      8440
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree is growing in this tree patch."
-  },
-  {
-    "id": 8441,
-    "ids": [
-      8441
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree is growing in this tree patch."
-  },
-  {
-    "id": 8442,
-    "ids": [
-      8442
-    ],
-    "name": "Maple Tree",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "A Maple tree is growing in this tree patch."
   },
   {
     "id": 96648,
@@ -193938,7 +194225,6 @@
     "options": [
       "Water",
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "A marigold is growing in this patch."
@@ -193960,7 +194246,6 @@
     "options": [
       "Water",
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "A marigold is growing in this patch."
@@ -193982,7 +194267,6 @@
     "options": [
       "Water",
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "A marigold is growing in this patch."
@@ -194004,7 +194288,6 @@
     "options": [
       "Water",
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "A marigold is growing in this patch."
@@ -194027,7 +194310,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "A fully grown marigold."
@@ -194616,7 +194898,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some marrentill seeds have been sown in this patch."
@@ -194633,7 +194914,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Marrentill is growing in this patch."
@@ -194650,7 +194930,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Marrentill is growing in this patch."
@@ -194667,7 +194946,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Marrentill is growing in this patch."
@@ -194686,7 +194964,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown marrentill."
@@ -194932,7 +195209,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A festive pile of presents."
   },
   {
     "id": 44348,
@@ -210605,86 +210882,6 @@
     "examine": "This is what is left of an oak tree."
   },
   {
-    "id": 8462,
-    "ids": [
-      8462
-    ],
-    "name": "Oak",
-    "aliases": [
-      "Oak tree farming",
-      "Oak tree stump",
-      "Diseased Oak",
-      "Oak tree (Farming)",
-      "Oak Tree (Farming)",
-      "Oak farming"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "An Oak sapling has been planted in this tree patch."
-  },
-  {
-    "id": 8463,
-    "ids": [
-      8463
-    ],
-    "name": "Oak",
-    "aliases": [
-      "Oak tree farming",
-      "Oak tree stump",
-      "Diseased Oak",
-      "Oak tree (Farming)",
-      "Oak Tree (Farming)",
-      "Oak farming"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "An Oak tree is growing in this tree patch."
-  },
-  {
-    "id": 8464,
-    "ids": [
-      8464
-    ],
-    "name": "Oak",
-    "aliases": [
-      "Oak tree farming",
-      "Oak tree stump",
-      "Diseased Oak",
-      "Oak tree (Farming)",
-      "Oak Tree (Farming)",
-      "Oak farming"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "An Oak tree is growing in this tree patch."
-  },
-  {
-    "id": 8465,
-    "ids": [
-      8465
-    ],
-    "name": "Oak",
-    "aliases": [
-      "Oak tree farming",
-      "Oak tree stump",
-      "Diseased Oak",
-      "Oak tree (Farming)",
-      "Oak Tree (Farming)",
-      "Oak farming"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Tree patch",
-    "options": [],
-    "examine": "An Oak tree is growing in this tree patch."
-  },
-  {
     "id": 138263,
     "ids": [
       138263
@@ -211618,6 +211815,86 @@
     "examine": "A beautiful oak tree."
   },
   {
+    "id": 8462,
+    "ids": [
+      8462
+    ],
+    "name": "Oak tree",
+    "aliases": [
+      "Oak tree farming",
+      "Oak tree stump",
+      "Diseased Oak",
+      "Oak tree (Farming)",
+      "Oak Tree (Farming)",
+      "Oak farming"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "An oak sapling has been planted in this tree patch."
+  },
+  {
+    "id": 8463,
+    "ids": [
+      8463
+    ],
+    "name": "Oak tree",
+    "aliases": [
+      "Oak tree farming",
+      "Oak tree stump",
+      "Diseased Oak",
+      "Oak tree (Farming)",
+      "Oak Tree (Farming)",
+      "Oak farming"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "An oak tree is growing in this tree patch."
+  },
+  {
+    "id": 8464,
+    "ids": [
+      8464
+    ],
+    "name": "Oak tree",
+    "aliases": [
+      "Oak tree farming",
+      "Oak tree stump",
+      "Diseased Oak",
+      "Oak tree (Farming)",
+      "Oak Tree (Farming)",
+      "Oak farming"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "An oak tree is growing in this tree patch."
+  },
+  {
+    "id": 8465,
+    "ids": [
+      8465
+    ],
+    "name": "Oak tree",
+    "aliases": [
+      "Oak tree farming",
+      "Oak tree stump",
+      "Diseased Oak",
+      "Oak tree (Farming)",
+      "Oak Tree (Farming)",
+      "Oak farming"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Tree patch",
+    "options": [],
+    "examine": "An oak tree is growing in this tree patch."
+  },
+  {
     "id": 138076,
     "ids": [
       138076
@@ -212381,7 +212658,10 @@
     "members": false,
     "quest": "No",
     "location": "Various",
-    "options": [],
+    "options": [
+      "Infuse-pouch",
+      "Renew-points"
+    ],
     "examine": "Glowing with barely-suppressed energies."
   },
   {
@@ -220962,8 +221242,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Check-health",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "A fully grown palm tree."
   },
@@ -220984,8 +221263,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-coconut",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are six coconuts on this palm tree."
   },
@@ -221006,8 +221284,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-coconut",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are five coconuts on this palm tree."
   },
@@ -221028,8 +221305,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-coconut",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are four coconuts on this palm tree."
   },
@@ -221050,8 +221326,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-coconut",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are three coconuts on this palm tree."
   },
@@ -221072,8 +221347,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-coconut",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are two coconuts on this palm tree."
   },
@@ -221094,8 +221368,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-coconut",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There is a single coconut on this palm tree."
   },
@@ -221116,8 +221389,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Chop-down",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "A fully grown palm tree."
   },
@@ -221328,8 +221600,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Clear",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "This palm tree has been cut down."
   },
@@ -221424,8 +221695,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Check-health",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "A fully grown papaya tree."
   },
@@ -221448,8 +221718,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-fruit",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are six papaya fruits on this tree."
   },
@@ -221472,8 +221741,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-fruit",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are five papaya fruits on this tree."
   },
@@ -221496,8 +221764,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-fruit",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are four papaya fruits on this tree."
   },
@@ -221520,8 +221787,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-fruit",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are three papaya fruits on this tree."
   },
@@ -221544,8 +221810,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-fruit",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There are two papaya fruits on this tree."
   },
@@ -221568,8 +221833,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Pick-fruit",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "There is a single papaya fruit on this tree."
   },
@@ -221592,8 +221856,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Chop-down",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "A fully grown papaya tree."
   },
@@ -221616,8 +221879,7 @@
     "location": "Fruit tree patch",
     "options": [
       "Clear",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
     "examine": "This papaya tree has been cut down."
   },
@@ -228306,6 +228568,22 @@
     "examine": "A pipe you can squeeze through."
   },
   {
+    "id": 41679,
+    "ids": [
+      41679
+    ],
+    "name": "Pipe",
+    "aliases": [],
+    "members": true,
+    "quest": "Myths of the White Lands",
+    "location": "Land of Snow",
+    "options": [
+      "Shout",
+      "Examine"
+    ],
+    "examine": "I can make lots of noise with this."
+  },
+  {
     "id": 5287,
     "ids": [
       5287
@@ -231141,6 +231419,7 @@
     "quest": "No",
     "location": "Varrock Palace",
     "options": [
+      "Plant",
       "Inspect",
       "Examine"
     ],
@@ -231157,6 +231436,7 @@
     "quest": "No",
     "location": "Varrock Palace",
     "options": [
+      "Plant",
       "Inspect",
       "Examine"
     ],
@@ -245100,7 +245380,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some ranarr seeds have been sown in this patch."
@@ -245117,7 +245396,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Ranarr is growing in this patch."
@@ -245134,7 +245412,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Ranarr is growing in this patch."
@@ -245151,7 +245428,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Ranarr is growing in this patch."
@@ -245170,7 +245446,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown ranarr."
@@ -247670,9 +247945,29 @@
     "name": "Registry strongbox",
     "aliases": [],
     "members": true,
-    "quest": "A Guild of Our Own",
+    "quest": "A Guild of Our Own (miniquest)",
     "location": "East Ardougne",
-    "options": [],
+    "options": [
+      "Open",
+      "Check",
+      "Examine"
+    ],
+    "examine": "Contains the dues paid to the Guild Registry."
+  },
+  {
+    "id": 51824,
+    "ids": [
+      51824
+    ],
+    "name": "Registry strongbox",
+    "aliases": [],
+    "members": true,
+    "quest": "A Guild of Our Own (miniquest)",
+    "location": "East Ardougne",
+    "options": [
+      "Open",
+      "Examine"
+    ],
     "examine": "Contains the dues paid to the Guild Registry."
   },
   {
@@ -251842,7 +252137,7 @@
     "ids": [
       10440
     ],
-    "name": "Rock Chair",
+    "name": "Rock chair",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -258577,7 +258872,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A what now?"
   },
   {
     "id": 80318,
@@ -262917,7 +263212,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A festive Santa's chair."
   },
   {
     "id": 128609,
@@ -276037,7 +276332,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "Sit here and rule all you survey."
   },
   {
     "id": 113749,
@@ -278774,7 +279069,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "A small pile of gold on display."
   },
   {
     "id": 138582,
@@ -279844,7 +280139,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": ""
@@ -279861,7 +280155,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": ""
@@ -279878,7 +280171,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": ""
@@ -279895,7 +280187,6 @@
     "location": "See Herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": ""
@@ -279914,7 +280205,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown snapdragon."
@@ -285535,6 +285825,328 @@
     "examine": "This spirit tree looks very happy."
   },
   {
+    "id": 8343,
+    "ids": [
+      8343
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8344,
+    "ids": [
+      8344
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8345,
+    "ids": [
+      8345
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8346,
+    "ids": [
+      8346
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8347,
+    "ids": [
+      8347
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8348,
+    "ids": [
+      8348
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8349,
+    "ids": [
+      8349
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8350,
+    "ids": [
+      8350
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8351,
+    "ids": [
+      8351
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8352,
+    "ids": [
+      8352
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8353,
+    "ids": [
+      8353
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8354,
+    "ids": [
+      8354
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8356,
+    "ids": [
+      8356
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
+    "id": 8355,
+    "ids": [
+      8355
+    ],
+    "name": "Spirit tree",
+    "aliases": [
+      "Plant spirit tree",
+      "Farming spirit tree",
+      "Spirit tree farm",
+      "Spirit tree plots",
+      "Spirit seed patch",
+      "Sprit tree patch",
+      "Karamja spirit tree",
+      "Spirit tree planting",
+      "Brimhaven spirit tree"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Spirit Tree Patch",
+    "options": [],
+    "examine": "A Spirit Tree."
+  },
+  {
     "id": 138362,
     "ids": [
       138362
@@ -285583,333 +286195,11 @@
     "examine": "A particularly large spirit tree."
   },
   {
-    "id": 8343,
-    "ids": [
-      8343
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8344,
-    "ids": [
-      8344
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8345,
-    "ids": [
-      8345
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8346,
-    "ids": [
-      8346
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8347,
-    "ids": [
-      8347
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8348,
-    "ids": [
-      8348
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8349,
-    "ids": [
-      8349
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8350,
-    "ids": [
-      8350
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8351,
-    "ids": [
-      8351
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8352,
-    "ids": [
-      8352
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8353,
-    "ids": [
-      8353
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8354,
-    "ids": [
-      8354
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8356,
-    "ids": [
-      8356
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
-    "id": 8355,
-    "ids": [
-      8355
-    ],
-    "name": "Spirit Tree",
-    "aliases": [
-      "Plant spirit tree",
-      "Farming spirit tree",
-      "Spirit tree farm",
-      "Spirit tree plots",
-      "Spirit seed patch",
-      "Sprit tree patch",
-      "Karamja spirit tree",
-      "Spirit tree planting",
-      "Brimhaven spirit tree"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Spirit Tree Patch",
-    "options": [],
-    "examine": "A Spirit Tree."
-  },
-  {
     "id": 8339,
     "ids": [
       8339
     ],
-    "name": "Spirit Tree Patch",
+    "name": "Spirit tree patch",
     "aliases": [
       "Spirit tree patch",
       "Spirit tree patches",
@@ -285932,7 +286222,7 @@
       8341,
       8342
     ],
-    "name": "Spirit Tree Patch",
+    "name": "Spirit tree patch",
     "aliases": [
       "Spirit tree patch",
       "Spirit tree patches",
@@ -285960,7 +286250,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some spirit weed seeds have been sown in this patch."
@@ -285977,7 +286266,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Spirit weed is growing in this patch."
@@ -285994,7 +286282,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Spirit weed is growing in this patch."
@@ -286011,7 +286298,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Spirit weed is growing in this patch."
@@ -286030,7 +286316,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown spirit weed."
@@ -296515,7 +296800,7 @@
       10389,
       10438
     ],
-    "name": "Statuette Plinth",
+    "name": "Statuette plinth",
     "aliases": [
       "Shrine to Elindis",
       "Shrine to She",
@@ -298991,6 +299276,36 @@
       "Examine"
     ],
     "examine": "It looks like there should be something sitting on top of this."
+  },
+  {
+    "id": 10508,
+    "ids": [
+      10508
+    ],
+    "name": "Stone pew",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Nardah",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Some stone temple seating."
+  },
+  {
+    "id": 27314,
+    "ids": [
+      27314
+    ],
+    "name": "Stone pew",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Goblin Temple",
+    "options": [
+      "Examine"
+    ],
+    "examine": "It doesn't look very comfortable."
   },
   {
     "id": 14556,
@@ -302364,6 +302679,22 @@
       "Examine"
     ],
     "examine": "For cooking."
+  },
+  {
+    "id": 12269,
+    "ids": [
+      12269
+    ],
+    "name": "Stove",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Edgeville",
+    "options": [
+      "Cook at",
+      "Examine"
+    ],
+    "examine": "Hmmmm... home cooking."
   },
   {
     "id": 15398,
@@ -310824,7 +311155,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some tarromin seeds have been sown in this patch."
@@ -310841,7 +311171,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tarromin is growing in this patch."
@@ -310858,7 +311187,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tarromin is growing in this patch."
@@ -310875,7 +311203,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tarromin is growing in this patch."
@@ -310894,7 +311221,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown tarromin."
@@ -317120,7 +317446,6 @@
     "location": "Mushroom patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tombshroom spores have been sown in this farming patch."
@@ -317141,7 +317466,6 @@
     "location": "Mushroom patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tombshrooms are growing in this farming patch."
@@ -317162,7 +317486,6 @@
     "location": "Mushroom patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tombshrooms are growing in this farming patch."
@@ -317183,7 +317506,6 @@
     "location": "Mushroom patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tombshrooms are growing in this farming patch."
@@ -317204,7 +317526,6 @@
     "location": "Mushroom patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tombshrooms are growing in this farming patch."
@@ -317225,7 +317546,6 @@
     "location": "Mushroom patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Tombshrooms are growing in this farming patch."
@@ -317248,7 +317568,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "A patch of tombshrooms."
@@ -321444,6 +321763,21 @@
       "Examine"
     ],
     "examine": "For normal sized chinchompas only."
+  },
+  {
+    "id": 10103,
+    "ids": [
+      10103
+    ],
+    "name": "Trashed patch",
+    "aliases": [],
+    "members": true,
+    "quest": "Rum Deal",
+    "location": "Braindeath Island",
+    "options": [
+      "Examine"
+    ],
+    "examine": "Weedy, wrecked and infertile."
   },
   {
     "id": 130319,
@@ -325707,7 +326041,7 @@
       "Move",
       "Examine"
     ],
-    "examine": ""
+    "examine": "It's fun to walk through. Now with extra space!"
   },
   {
     "id": 22725,
@@ -328222,6 +328556,7 @@
     "quest": "A Tail of Two Cats",
     "location": "Unferth's house",
     "options": [
+      "Plant",
       "Examine"
     ],
     "examine": "This is Unferth's patch for growing potatoes."
@@ -331381,6 +331716,7 @@
     "quest": "Garden of Tranquillity",
     "location": "Varrock Palace",
     "options": [
+      "Plant",
       "Inspect",
       "Examine"
     ],
@@ -332844,11 +333180,11 @@
     "examine": "I wonder where this leads."
   },
   {
-    "id": 41,
+    "id": 48844,
     "ids": [
-      41
+      48844
     ],
-    "name": "Wall Pipe",
+    "name": "Wall pipe",
     "aliases": [
       "Wall pipe"
     ],
@@ -332859,9 +333195,9 @@
     "examine": "Looks like an outlet pipe to the lake."
   },
   {
-    "id": 48844,
+    "id": 41,
     "ids": [
-      48844
+      41
     ],
     "name": "Wall Pipe",
     "aliases": [
@@ -334892,7 +335228,7 @@
       10393,
       10409
     ],
-    "name": "Water Channel",
+    "name": "Water channel",
     "aliases": [],
     "members": true,
     "quest": "Spirits of the Elid",
@@ -334906,7 +335242,7 @@
       10393,
       10410
     ],
-    "name": "Water Channel",
+    "name": "Water channel",
     "aliases": [],
     "members": true,
     "quest": "Spirits of the Elid",
@@ -337390,24 +337726,6 @@
     "examine": "Looks like this well has been dry for a while, what with all the dusty footprints around the edge."
   },
   {
-    "id": 28715,
-    "ids": [
-      28715
-    ],
-    "name": "Well",
-    "aliases": [
-      "Wishing Well"
-    ],
-    "members": true,
-    "quest": "None",
-    "location": "Nature Grotto",
-    "options": [
-      "Make-wish",
-      "Examine"
-    ],
-    "examine": "Make a wish."
-  },
-  {
     "id": 3485,
     "ids": [
       3485
@@ -338582,92 +338900,87 @@
     "ids": [
       136766
     ],
-    "name": "Wendlewick Hops",
+    "name": "Wendlewick hops",
     "aliases": [],
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
-    "examine": "Wendlewick Hop seeds have been planted in this farming patch."
+    "examine": "Wendlewick hop seeds have been planted in this farming patch."
   },
   {
     "id": 136767,
     "ids": [
       136767
     ],
-    "name": "Wendlewick Hops",
+    "name": "Wendlewick hops",
     "aliases": [],
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
-    "examine": "Wendlewick Hops are growing in this farming patch."
+    "examine": "Wendlewick hops are growing in this farming patch."
   },
   {
     "id": 136768,
     "ids": [
       136768
     ],
-    "name": "Wendlewick Hops",
+    "name": "Wendlewick hops",
     "aliases": [],
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
-    "examine": "Wendlewick Hops are growing in this farming patch."
+    "examine": "Wendlewick hops are growing in this farming patch."
   },
   {
     "id": 136769,
     "ids": [
       136769
     ],
-    "name": "Wendlewick Hops",
+    "name": "Wendlewick hops",
     "aliases": [],
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
-    "examine": "Wendlewick Hops are growing in this farming patch."
+    "examine": "Wendlewick hops are growing in this farming patch."
   },
   {
     "id": 136770,
     "ids": [
       136770
     ],
-    "name": "Wendlewick Hops",
+    "name": "Wendlewick hops",
     "aliases": [],
     "members": true,
     "quest": "No",
     "location": "Hops Patch",
     "options": [
       "Water",
-      "Inspect",
-      "Guide"
+      "Inspect"
     ],
-    "examine": "Wendlewick Hops are growing in this farming patch."
+    "examine": "Wendlewick hops are growing in this farming patch."
   },
   {
     "id": 136771,
     "ids": [
       136771
     ],
-    "name": "Wendlewick Hops",
+    "name": "Wendlewick hops",
     "aliases": [],
     "members": true,
     "quest": "No",
@@ -338675,10 +338988,9 @@
     "options": [
       "Harvest",
       "Inspect",
-      "Clear",
-      "Guide"
+      "Clear"
     ],
-    "examine": "Wendlewick Hops are growing in this farming patch."
+    "examine": "Wendlewick hops are growing in this farming patch."
   },
   {
     "id": 136458,
@@ -338732,7 +339044,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Some wergali seeds have been sown in this patch."
@@ -338751,7 +339062,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Wergali is growing in this patch."
@@ -338770,7 +339080,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Wergali is growing in this patch."
@@ -338789,7 +339098,6 @@
     "location": "See herb patch",
     "options": [
       "Inspect",
-      "Guide",
       "Examine"
     ],
     "examine": "Wergali is growing in this patch."
@@ -338810,7 +339118,6 @@
       "Pick",
       "Inspect",
       "Clear",
-      "Guide",
       "Examine"
     ],
     "examine": "Fully grown wergali."
@@ -339758,7 +340065,7 @@
     "ids": [
       8257
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339775,7 +340082,7 @@
     "ids": [
       8258
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339785,14 +340092,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Wildblood Hops are growing in this farming patch."
+    "examine": "Wildblood hops are growing in this farming patch."
   },
   {
     "id": 8259,
     "ids": [
       8259
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339802,14 +340109,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Wildblood Hops are growing in this farming patch."
+    "examine": "Wildblood hops are growing in this farming patch."
   },
   {
     "id": 8260,
     "ids": [
       8260
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339819,14 +340126,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Wildblood Hops are growing in this farming patch."
+    "examine": "Wildblood hops are growing in this farming patch."
   },
   {
     "id": 8261,
     "ids": [
       8261
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339836,14 +340143,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Wildblood Hops are growing in this farming patch."
+    "examine": "Wildblood hops are growing in this farming patch."
   },
   {
     "id": 8262,
     "ids": [
       8262
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339853,14 +340160,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Wildblood Hops are growing in this farming patch."
+    "examine": "Wildblood hops are growing in this farming patch."
   },
   {
     "id": 8263,
     "ids": [
       8263
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339870,14 +340177,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Wildblood Hops are growing in this farming patch."
+    "examine": "Wildblood hops are growing in this farming patch."
   },
   {
     "id": 8264,
     "ids": [
       8264
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339887,14 +340194,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Wildblood Hops are growing in this farming patch."
+    "examine": "Wildblood hops are growing in this farming patch."
   },
   {
     "id": 8265,
     "ids": [
       8265
     ],
-    "name": "Wildblood Hops",
+    "name": "Wildblood hops",
     "aliases": [
       "Wildblood Hops (Plant)",
       "Wildblood Hops (plant)",
@@ -339904,7 +340211,7 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "These are fully grown Wildblood Hops."
+    "examine": "These are fully grown Wildblood hops."
   },
   {
     "id": 49828,
@@ -340326,7 +340633,10 @@
   {
     "id": 38616,
     "ids": [
-      38616
+      38616,
+      38627,
+      58006,
+      125487
     ],
     "name": "Willow",
     "aliases": [
@@ -340359,7 +340669,7 @@
       "Where are willow trees"
     ],
     "members": false,
-    "quest": "",
+    "quest": "No",
     "location": "See",
     "options": [
       "Chop down",
@@ -340368,9 +340678,9 @@
     "examine": "These trees are found near water."
   },
   {
-    "id": 38627,
+    "id": 125488,
     "ids": [
-      38627
+      125488
     ],
     "name": "Willow",
     "aliases": [
@@ -340403,7 +340713,7 @@
       "Where are willow trees"
     ],
     "members": false,
-    "quest": "",
+    "quest": "No",
     "location": "See",
     "options": [
       "Chop down",
@@ -340414,7 +340724,8 @@
   {
     "id": 135576,
     "ids": [
-      135576
+      135576,
+      135582
     ],
     "name": "Willow",
     "aliases": [
@@ -340447,7 +340758,7 @@
       "Where are willow trees"
     ],
     "members": false,
-    "quest": "",
+    "quest": "No",
     "location": "See",
     "options": [
       "Chop down",
@@ -340491,7 +340802,7 @@
       "Where are willow trees"
     ],
     "members": false,
-    "quest": "",
+    "quest": "No",
     "location": "See",
     "options": [
       "Chop down",
@@ -340535,7 +340846,7 @@
       "Where are willow trees"
     ],
     "members": false,
-    "quest": "",
+    "quest": "No",
     "location": "See",
     "options": [
       "Chop down",
@@ -340660,7 +340971,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Willow sapling has been planted in this tree patch."
+    "examine": "A willow sapling has been planted in this tree patch."
   },
   {
     "id": 8482,
@@ -340677,7 +340988,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Willow tree is growing in this tree patch."
+    "examine": "A willow tree is growing in this tree patch."
   },
   {
     "id": 8483,
@@ -340694,7 +341005,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Willow tree is growing in this tree patch."
+    "examine": "A willow tree is growing in this tree patch."
   },
   {
     "id": 8484,
@@ -340711,7 +341022,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Willow tree is growing in this tree patch."
+    "examine": "A willow tree is growing in this tree patch."
   },
   {
     "id": 8485,
@@ -340728,7 +341039,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Willow tree is growing in this tree patch."
+    "examine": "A willow tree is growing in this tree patch."
   },
   {
     "id": 8486,
@@ -340745,7 +341056,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Willow tree is growing in this tree patch."
+    "examine": "A willow tree is growing in this tree patch."
   },
   {
     "id": 96375,
@@ -341847,6 +342158,24 @@
     "examine": "I should check this twice."
   },
   {
+    "id": 28715,
+    "ids": [
+      28715
+    ],
+    "name": "Wishing well",
+    "aliases": [
+      "Wishing Well"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Nature Grotto",
+    "options": [
+      "Make-wish",
+      "Examine"
+    ],
+    "examine": "Make a wish."
+  },
+  {
     "id": 105169,
     "ids": [
       105169
@@ -342089,6 +342418,21 @@
     "location": "Flower patch",
     "options": [],
     "examine": "A woad plant is growing in this patch."
+  },
+  {
+    "id": 7923,
+    "ids": [
+      7923
+    ],
+    "name": "Woad plant",
+    "aliases": [
+      "Diseased woad plant"
+    ],
+    "members": true,
+    "quest": "No",
+    "location": "Flower patch",
+    "options": [],
+    "examine": "A fully grown woad plant."
   },
   {
     "id": 140658,
@@ -345081,7 +345425,7 @@
     "ids": [
       8288
     ],
-    "name": "Yanillian Hops",
+    "name": "Yanillian hops",
     "aliases": [
       "Yanillian Hops (plant)",
       "Diseased Yanillian Hops"
@@ -345097,7 +345441,7 @@
     "ids": [
       8289
     ],
-    "name": "Yanillian Hops",
+    "name": "Yanillian hops",
     "aliases": [
       "Yanillian Hops (plant)",
       "Diseased Yanillian Hops"
@@ -345106,14 +345450,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Yanillian Hops are growing in this farming patch."
+    "examine": "Yanillian hops are growing in this farming patch."
   },
   {
     "id": 8290,
     "ids": [
       8290
     ],
-    "name": "Yanillian Hops",
+    "name": "Yanillian hops",
     "aliases": [
       "Yanillian Hops (plant)",
       "Diseased Yanillian Hops"
@@ -345122,14 +345466,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Yanillian Hops are growing in this farming patch."
+    "examine": "Yanillian hops are growing in this farming patch."
   },
   {
     "id": 8291,
     "ids": [
       8291
     ],
-    "name": "Yanillian Hops",
+    "name": "Yanillian hops",
     "aliases": [
       "Yanillian Hops (plant)",
       "Diseased Yanillian Hops"
@@ -345138,14 +345482,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Yanillian Hops are growing in this farming patch."
+    "examine": "Yanillian hops are growing in this farming patch."
   },
   {
     "id": 8292,
     "ids": [
       8292
     ],
-    "name": "Yanillian Hops",
+    "name": "Yanillian hops",
     "aliases": [
       "Yanillian Hops (plant)",
       "Diseased Yanillian Hops"
@@ -345154,14 +345498,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Yanillian Hops are growing in this farming patch."
+    "examine": "Yanillian hops are growing in this farming patch."
   },
   {
     "id": 8293,
     "ids": [
       8293
     ],
-    "name": "Yanillian Hops",
+    "name": "Yanillian hops",
     "aliases": [
       "Yanillian Hops (plant)",
       "Diseased Yanillian Hops"
@@ -345170,14 +345514,14 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "Yanillian Hops are growing in this farming patch."
+    "examine": "Yanillian hops are growing in this farming patch."
   },
   {
     "id": 8294,
     "ids": [
       8294
     ],
-    "name": "Yanillian Hops",
+    "name": "Yanillian hops",
     "aliases": [
       "Yanillian Hops (plant)",
       "Diseased Yanillian Hops"
@@ -345186,7 +345530,7 @@
     "quest": "No",
     "location": "Hops patch",
     "options": [],
-    "examine": "These are fully grown Yanillian Hops."
+    "examine": "These are fully grown Yanillian hops."
   },
   {
     "id": 100830,
@@ -346387,7 +346731,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew sapling has been planted in this tree patch."
+    "examine": "A yew sapling has been planted in this tree patch."
   },
   {
     "id": 13422,
@@ -346431,7 +346775,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8504,
@@ -346449,7 +346793,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8505,
@@ -346467,7 +346811,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8506,
@@ -346485,7 +346829,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8507,
@@ -346503,7 +346847,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8508,
@@ -346521,7 +346865,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8509,
@@ -346539,7 +346883,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8510,
@@ -346557,7 +346901,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 8511,
@@ -346575,7 +346919,7 @@
     "quest": "No",
     "location": "Tree patch",
     "options": [],
-    "examine": "A Yew tree is growing in this tree patch."
+    "examine": "A yew tree is growing in this tree patch."
   },
   {
     "id": 138079,

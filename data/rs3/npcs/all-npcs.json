@@ -2739,7 +2739,8 @@
       "Interact",
       "Examine"
     ],
-    "examine": "They're good dogs, Kenton."
+    "examine": "They're good dogs, Kenton.",
+    "leagueRegion": "No"
   },
   {
     "id": 29085,
@@ -13986,7 +13987,8 @@
     "quest": "Rune Memories",
     "gender": "Female",
     "options": [],
-    "examine": "Master of the Green Order."
+    "examine": "Master of the Green Order.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 32813,
@@ -15465,6 +15467,42 @@
     "gender": "",
     "options": [],
     "examine": "How's it so angular? Square breaths."
+  },
+  {
+    "id": 3473,
+    "name": "Balloon Toad",
+    "aliases": [
+      "Balloon Toad",
+      "Ballon-Kröte",
+      "Crapaud ballon",
+      "Sapo balão"
+    ],
+    "members": true,
+    "race": "Toad",
+    "location": "N/A",
+    "quest": "Recipe for Disaster: Freeing Skrach Uglogwee",
+    "gender": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A toad inflated with swamp gas and tied up like a balloon."
+  },
+  {
+    "id": 3474,
+    "name": "Balloon Toad",
+    "aliases": [
+      "Balloon toad (grey",
+      "Balloon toad (limestone)"
+    ],
+    "members": true,
+    "race": "Toad",
+    "location": "N/A",
+    "quest": "Recipe for Disaster: Freeing Skrach Uglogwee",
+    "gender": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A toad inflated with swamp gas and tied up like a balloon."
   },
   {
     "id": 7047,
@@ -38704,7 +38742,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "His raspy voice and sputtering cough suggest a lifetime of carelessly breathing in stone dust."
+    "examine": "His raspy voice and sputtering cough suggest a lifetime of carelessly breathing in stone dust.",
+    "leagueRegion": "Tirannwn, Kandarin, Asgarnia, Morytania"
   },
   {
     "id": 5076,
@@ -44413,7 +44452,8 @@
     "options": [
       "Talk to"
     ],
-    "examine": "* He's here to guard the wizard.\n* Doesn't look too bright, but he's only here as Movario's bodyguard."
+    "examine": "* He's here to guard the wizard.\n* Doesn't look too bright, but he's only here as Movario's bodyguard.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 5100,
@@ -93182,7 +93222,7 @@
     "options": [
       "Examine"
     ],
-    "examine": "* In a player-owned house: Jeffy the effigy!\n* Following a player: A self-aware ancient effigy. But at what cost? [Player] has opened [number] effigies."
+    "examine": "Jeffy the effigy!\n* In a player-owned house: Jeffy the effigy!\n* Following a player: A self-aware ancient effigy. But at what cost? [Player] has opened [number] effigies."
   },
   {
     "id": 25232,
@@ -114637,7 +114677,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "A little imp, trapped in a binding spell."
+    "examine": "A little imp, trapped in a binding spell.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 26957,
@@ -114664,7 +114705,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "A little imp that you freed from a binding spell."
+    "examine": "A little imp that you freed from a binding spell.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 7993,
@@ -146206,7 +146248,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A rocky outcrop."
+    "examine": "A rocky outcrop.",
+    "leagueRegion": "Fremennik"
   },
   {
     "id": 23202,
@@ -166704,7 +166747,7 @@
     ],
     "members": false,
     "race": "",
-    "location": "City of Um ritual site",
+    "location": "Um ritual site, Ungael ritual site",
     "quest": "No",
     "gender": "",
     "options": [
@@ -166712,7 +166755,8 @@
       "Check durability",
       "Examine"
     ],
-    "examine": "A swirling storm of souls. They don't look very happy."
+    "examine": "A swirling storm of souls. They don't look very happy.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 31108,
@@ -179586,7 +179630,8 @@
     "options": [
       "Check"
     ],
-    "examine": "A type of tortoise, native to the Wushanko Isles. This one seems to be suffering from gastronomic distress."
+    "examine": "A type of tortoise, native to the Wushanko Isles. This one seems to be suffering from gastronomic distress.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 23543,
@@ -200162,7 +200207,8 @@
       "Interact",
       "Examine"
     ],
-    "examine": "A yak who dreams of nothing moore than travelling the stars."
+    "examine": "A yak who dreams of nothing moore than travelling the stars.",
+    "leagueRegion": "No"
   },
   {
     "id": 12337,

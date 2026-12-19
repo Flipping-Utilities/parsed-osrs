@@ -8065,12 +8065,12 @@
 	},
 	{
 		"id": 114,
-		"internal_name": "olympics_2012_cheese_rolling",
+		"internal_name": "deprecated_2012_cheese_rolling",
 		"name": "Cheese rolling",
 		"origin": {
 			"plane": 0,
-			"x": 1248,
-			"y": 5280
+			"x": 64,
+			"y": 64
 		},
 		"background": "#000000",
 		"listed": true,
@@ -8080,28 +8080,28 @@
 			{
 				"plane": 0,
 				"src": {
-					"x1": 1216,
-					"y1": 5184,
-					"x2": 1279,
-					"y2": 5375
+					"x1": 64,
+					"y1": 64,
+					"x2": 127,
+					"y2": 127
 				},
 				"dst": {
-					"x1": 1216,
-					"y1": 5184,
-					"x2": 1279,
-					"y2": 5375
+					"x1": 64,
+					"y1": 64,
+					"x2": 127,
+					"y2": 127
 				}
 			}
 		]
 	},
 	{
 		"id": 115,
-		"internal_name": "olympics_2012_race",
+		"internal_name": "deprecated_2012_race",
 		"name": "Racetrack",
 		"origin": {
 			"plane": 0,
-			"x": 1376,
-			"y": 5280
+			"x": 64,
+			"y": 64
 		},
 		"background": "#000000",
 		"listed": true,
@@ -8111,28 +8111,28 @@
 			{
 				"plane": 0,
 				"src": {
-					"x1": 1344,
-					"y1": 5184,
-					"x2": 1407,
-					"y2": 5375
+					"x1": 64,
+					"y1": 64,
+					"x2": 127,
+					"y2": 127
 				},
 				"dst": {
-					"x1": 1344,
-					"y1": 5184,
-					"x2": 1407,
-					"y2": 5375
+					"x1": 64,
+					"y1": 64,
+					"x2": 127,
+					"y2": 127
 				}
 			}
 		]
 	},
 	{
 		"id": 116,
-		"internal_name": "olympics_2012_resource_race",
+		"internal_name": "deprecated_2012_resource_race",
 		"name": "Resource race",
 		"origin": {
 			"plane": 0,
-			"x": 1504,
-			"y": 5216
+			"x": 64,
+			"y": 64
 		},
 		"background": "#000000",
 		"listed": true,
@@ -8142,16 +8142,16 @@
 			{
 				"plane": 0,
 				"src": {
-					"x1": 1472,
-					"y1": 5184,
-					"x2": 1535,
-					"y2": 5247
+					"x1": 64,
+					"y1": 64,
+					"x2": 127,
+					"y2": 127
 				},
 				"dst": {
-					"x1": 1472,
-					"y1": 5184,
-					"x2": 1535,
-					"y2": 5247
+					"x1": 64,
+					"y1": 64,
+					"x2": 127,
+					"y2": 127
 				}
 			}
 		]
@@ -14377,7 +14377,7 @@
 	{
 		"id": 275,
 		"internal_name": "rune_essence_mine",
-		"name": "Rune Essence mine",
+		"name": "Rune Essence Mine",
 		"origin": {
 			"plane": 0,
 			"x": 2912,
@@ -30481,7 +30481,7 @@
 	{
 		"id": 689,
 		"internal_name": "tutisland_underwater",
-		"name": "Sunken tutorial island",
+		"name": "Sunken Tutorial Island",
 		"origin": {
 			"plane": 0,
 			"x": 5216,
@@ -32222,7 +32222,7 @@
 	{
 		"id": 720,
 		"internal_name": "arch_site_kharidet",
-		"name": "Dig Site: Kharid-et",
+		"name": "Kharid-et Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2432,
@@ -32328,7 +32328,7 @@
 	{
 		"id": 721,
 		"internal_name": "arch_site_kharidet_partial_1",
-		"name": "Dig Site: Kharid-et",
+		"name": "Kharid-et Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2432,
@@ -32419,7 +32419,7 @@
 	{
 		"id": 722,
 		"internal_name": "arch_site_kharidet_praetorium",
-		"name": "Dig Site: Kharid-et",
+		"name": "Kharid-et Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2624,
@@ -32450,7 +32450,7 @@
 	{
 		"id": 723,
 		"internal_name": "arch_site_everlight",
-		"name": "Dig Site: Everlight",
+		"name": "Everlight Dig Site",
 		"origin": {
 			"plane": 1,
 			"x": 2304,
@@ -32496,7 +32496,7 @@
 	{
 		"id": 724,
 		"internal_name": "arch_site_infernalsource",
-		"name": "Dig Site: Infernal Source",
+		"name": "Infernal Source Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2560,
@@ -32782,7 +32782,7 @@
 	{
 		"id": 725,
 		"internal_name": "arch_site_infernalsource_partial_1",
-		"name": "Dig Site: Infernal Source",
+		"name": "Infernal Source Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2560,
@@ -32813,7 +32813,7 @@
 	{
 		"id": 726,
 		"internal_name": "arch_site_infernalsource_partial_2",
-		"name": "Dig Site: Infernal Source",
+		"name": "Infernal Source Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2560,
@@ -32859,7 +32859,7 @@
 	{
 		"id": 727,
 		"internal_name": "arch_site_stormguard_workshop",
-		"name": "Dig Site: Stormguard - Howl's Workshop",
+		"name": "Stormguard Citadel Dig Site - Howl's Workshop",
 		"origin": {
 			"plane": 3,
 			"x": 2304,
@@ -32890,7 +32890,7 @@
 	{
 		"id": 728,
 		"internal_name": "arch_site_stormguard",
-		"name": "Dig Site: Stormguard Citadel",
+		"name": "Stormguard Citadel Dig Site",
 		"origin": {
 			"plane": 1,
 			"x": 2304,
@@ -32921,7 +32921,7 @@
 	{
 		"id": 729,
 		"internal_name": "arch_site_warforge",
-		"name": "Dig Site: Warforge",
+		"name": "Warforge Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2240,
@@ -32967,7 +32967,7 @@
 	{
 		"id": 730,
 		"internal_name": "arch_site_warforge_partial_1",
-		"name": "Dig Site: Warforge",
+		"name": "Warforge Dig Site",
 		"origin": {
 			"plane": 0,
 			"x": 2368,
@@ -32998,7 +32998,7 @@
 	{
 		"id": 731,
 		"internal_name": "arch_site_orthen",
-		"name": "Dig Site: Orthen",
+		"name": "Orthen Dig Site",
 		"origin": {
 			"plane": 2,
 			"x": 1151,
@@ -33089,7 +33089,7 @@
 	{
 		"id": 732,
 		"internal_name": "arch_site_orthen_partial_1",
-		"name": "Dig Site: Orthen",
+		"name": "Orthen Dig Site",
 		"origin": {
 			"plane": 2,
 			"x": 1151,
@@ -33150,7 +33150,7 @@
 	{
 		"id": 733,
 		"internal_name": "arch_site_orthen_partial_2",
-		"name": "Dig Site: Orthen",
+		"name": "Orthen Dig Site",
 		"origin": {
 			"plane": 2,
 			"x": 1151,
@@ -35525,7 +35525,7 @@
 	{
 		"id": 768,
 		"internal_name": "arch_moonrise_interior",
-		"name": "Dig Site: Moonrise",
+		"name": "Moonrise Dig Site",
 		"origin": {
 			"plane": 1,
 			"x": 3744,
@@ -35611,6 +35611,223 @@
 					"y1": 1984,
 					"x2": 4223,
 					"y2": 2303
+				}
+			}
+		]
+	},
+	{
+		"id": 771,
+		"internal_name": "championships_2012_cheese_rolling",
+		"name": "Cheese rolling",
+		"origin": {
+			"plane": 0,
+			"x": 1248,
+			"y": 5280
+		},
+		"background": "#000000",
+		"listed": true,
+		"zoom": 100,
+		"buildarea": 0,
+		"subarea": [
+			{
+				"plane": 0,
+				"src": {
+					"x1": 1216,
+					"y1": 5184,
+					"x2": 1279,
+					"y2": 5375
+				},
+				"dst": {
+					"x1": 1216,
+					"y1": 5184,
+					"x2": 1279,
+					"y2": 5375
+				}
+			}
+		]
+	},
+	{
+		"id": 772,
+		"internal_name": "championships_2012_race",
+		"name": "Racetrack",
+		"origin": {
+			"plane": 0,
+			"x": 1376,
+			"y": 5280
+		},
+		"background": "#000000",
+		"listed": true,
+		"zoom": 100,
+		"buildarea": 0,
+		"subarea": [
+			{
+				"plane": 0,
+				"src": {
+					"x1": 1344,
+					"y1": 5184,
+					"x2": 1407,
+					"y2": 5375
+				},
+				"dst": {
+					"x1": 1344,
+					"y1": 5184,
+					"x2": 1407,
+					"y2": 5375
+				}
+			}
+		]
+	},
+	{
+		"id": 773,
+		"internal_name": "championships_2012_resource_race",
+		"name": "Resource race",
+		"origin": {
+			"plane": 0,
+			"x": 1504,
+			"y": 5216
+		},
+		"background": "#000000",
+		"listed": true,
+		"zoom": 100,
+		"buildarea": 0,
+		"subarea": [
+			{
+				"plane": 0,
+				"src": {
+					"x1": 1472,
+					"y1": 5184,
+					"x2": 1535,
+					"y2": 5247
+				},
+				"dst": {
+					"x1": 1472,
+					"y1": 5184,
+					"x2": 1535,
+					"y2": 5247
+				}
+			}
+		]
+	},
+	{
+		"id": 774,
+		"internal_name": "effigy_incubator",
+		"name": "Effigy Incubator",
+		"origin": {
+			"plane": 1,
+			"x": 5536,
+			"y": 2976
+		},
+		"background": "#000000",
+		"listed": true,
+		"zoom": 100,
+		"buildarea": 0,
+		"subarea": [
+			{
+				"plane": 1,
+				"src": {
+					"x1": 5504,
+					"y1": 2944,
+					"x2": 5567,
+					"y2": 3007
+				},
+				"dst": {
+					"x1": 5504,
+					"y1": 2944,
+					"x2": 5567,
+					"y2": 3007
+				}
+			}
+		]
+	},
+	{
+		"id": 775,
+		"internal_name": "pvm_hub",
+		"name": "War's Retreat",
+		"origin": {
+			"plane": 0,
+			"x": 3294,
+			"y": 10142
+		},
+		"background": "#000000",
+		"listed": true,
+		"zoom": 100,
+		"buildarea": 0,
+		"subarea": [
+			{
+				"plane": 0,
+				"src": {
+					"x1": 3264,
+					"y1": 10112,
+					"x2": 3327,
+					"y2": 10175
+				},
+				"dst": {
+					"x1": 3264,
+					"y1": 10112,
+					"x2": 3327,
+					"y2": 10175
+				}
+			}
+		]
+	},
+	{
+		"id": 776,
+		"internal_name": "deaths_office",
+		"name": "Death's Office",
+		"origin": {
+			"plane": 0,
+			"x": 416,
+			"y": 672
+		},
+		"background": "#000000",
+		"listed": true,
+		"zoom": 100,
+		"buildarea": 0,
+		"subarea": [
+			{
+				"plane": 0,
+				"src": {
+					"x1": 384,
+					"y1": 640,
+					"x2": 447,
+					"y2": 703
+				},
+				"dst": {
+					"x1": 384,
+					"y1": 640,
+					"x2": 447,
+					"y2": 703
+				}
+			}
+		]
+	},
+	{
+		"id": 777,
+		"internal_name": "river_noumenon",
+		"name": "River Noumenon",
+		"origin": {
+			"plane": 1,
+			"x": 4576,
+			"y": 6880
+		},
+		"background": "#000000",
+		"listed": true,
+		"zoom": 100,
+		"buildarea": 0,
+		"subarea": [
+			{
+				"plane": 1,
+				"src": {
+					"x1": 4544,
+					"y1": 6848,
+					"x2": 4607,
+					"y2": 6975
+				},
+				"dst": {
+					"x1": 4544,
+					"y1": 6848,
+					"x2": 4607,
+					"y2": 6975
 				}
 			}
 		]

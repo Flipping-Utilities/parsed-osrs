@@ -4982,7 +4982,7 @@
     ]
   },
   {
-    "name": "Blindweed Patch",
+    "name": "Blindweed patch",
     "skill": "Farming",
     "aliases": [],
     "level": 1,
@@ -6297,7 +6297,7 @@
     ]
   },
   {
-    "name": "Kelda Hops Patch",
+    "name": "Kelda hops patch",
     "skill": "Farming",
     "aliases": [],
     "level": 1,
@@ -15078,7 +15078,7 @@
       "Manta ray fishing",
       "Raw manta rays"
     ],
-    "level": 68,
+    "level": null,
     "xp": 200,
     "tool": "",
     "time": "",
@@ -15088,7 +15088,8 @@
         "level": 81
       },
       {
-        "name": "Swarm/Whirlpool"
+        "name": "Swarm/Whirlpool",
+        "level": 72
       }
     ],
     "drops": []
@@ -35737,6 +35738,80 @@
     ],
     "level": 50,
     "xp": 100,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
+    "name": "Corrupted ore",
+    "skill": "Smithing",
+    "aliases": [
+      "Corruption (ore)",
+      "Corruption ore",
+      "Corrupt ore",
+      "Corupted ore",
+      "Currupted ore",
+      "Seren ore",
+      "Corrupted bar",
+      "Corruped ore",
+      "Corrupted Ore",
+      "Corrupted ore (vos)",
+      "Corrputed ore",
+      "Corrupted ores",
+      "Curropted ore",
+      "Corrupted or",
+      "Corruted ore",
+      "Cursed ore",
+      "Courrupted ore",
+      "Corrrupted ore",
+      "Corruptd ore",
+      "Corrupte ore",
+      "Currupt ore",
+      "Corrupter ore",
+      "Corruptedore",
+      "Corrpted ore",
+      "Coruppted ore",
+      "Corupt ore",
+      "Corrupeted ore",
+      "Corrupted pre",
+      "Corrupted ire",
+      "Corruptted ore",
+      "Correupted ore",
+      "Corropted ore",
+      "Courupted ore",
+      "Smelting corrupted ore",
+      "Smelt corrupted ore",
+      "Verdorbenes erz",
+      "Corrutped ore",
+      "Corruppted ore",
+      "Corrupt ores",
+      "Corrupt stone",
+      "Corrupted ore rs3",
+      "Corrupted ore\\",
+      "Corrupted ored",
+      "Corrupting ore",
+      "Smithing corrupted ore",
+      "Curropt ore",
+      "Currpted ore",
+      "Minerai corrompu",
+      "Corruoted ore",
+      "Correpted ore",
+      "Corrupted opre",
+      "Courrpted ore",
+      "Orrupted ore",
+      "Corrup ore",
+      "Corrupted orre",
+      "Corrupted roe",
+      "Corrupyed ore",
+      "Cprrupted ore",
+      "Corr ore",
+      "Crupted ore",
+      "Corripted ore",
+      "Corrumpted ore"
+    ],
+    "level": 89,
+    "xp": 160,
     "tool": "",
     "time": "",
     "variants": [],
@@ -63932,7 +64007,7 @@
     ],
     "level": 27,
     "xp": 60,
-    "tool": "Axe",
+    "tool": "Hatchets",
     "time": "",
     "variants": [],
     "drops": []
@@ -64959,7 +65034,7 @@
     ],
     "level": 12,
     "xp": 30,
-    "tool": "Axe",
+    "tool": "Hatchets",
     "time": "",
     "variants": [],
     "drops": []
@@ -65315,6 +65390,71 @@
     "drops": []
   },
   {
+    "name": "Maple",
+    "skill": "Woodcutting",
+    "aliases": [],
+    "level": 40,
+    "xp": null,
+    "tool": "Hatchet",
+    "time": "13.2 seconds",
+    "variants": [
+      {
+        "xp": 0.1
+      }
+    ],
+    "drops": [
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Maple tree",
+    "skill": "Woodcutting",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "level": 40,
+    "xp": null,
+    "tool": "Hatchet",
+    "time": "13.2 seconds",
+    "variants": [
+      {
+        "name": "Standard",
+        "xp": 100
+      },
+      {
+        "name": "Seers' headband 2",
+        "xp": 110
+      }
+    ],
+    "drops": [
+      {
+        "name": "Maple logs",
+        "itemId": 1517,
+        "quantity": "1",
+        "rarity": "Always",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
     "name": "Maple Tree",
     "skill": "Woodcutting",
     "aliases": [
@@ -65388,39 +65528,6 @@
         "itemId": 42007,
         "quantity": "1",
         "rarity": "30/300000",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Maple Tree",
-    "skill": "Woodcutting",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "level": 40,
-    "xp": null,
-    "tool": "Hatchet",
-    "time": "13.2 seconds",
-    "variants": [
-      {
-        "name": "Standard",
-        "xp": 100
-      },
-      {
-        "name": "Seers' headband 2",
-        "xp": 110
-      }
-    ],
-    "drops": [
-      {
-        "name": "Maple logs",
-        "itemId": 1517,
-        "quantity": "1",
-        "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
       }
@@ -66164,7 +66271,7 @@
     ],
     "level": 42,
     "xp": 90,
-    "tool": "Axe",
+    "tool": "Hatchets",
     "time": "",
     "variants": [],
     "drops": []
@@ -66704,7 +66811,7 @@
     ],
     "level": 57,
     "xp": 150,
-    "tool": "Axe",
+    "tool": "Hatchets",
     "time": "",
     "variants": [],
     "drops": []
@@ -67037,31 +67144,6 @@
   {
     "name": "Yew",
     "skill": "Woodcutting",
-    "aliases": [
-      "Yew tree farming",
-      "Yew tree (farming)",
-      "Farming yew tree",
-      "Yew tree stump"
-    ],
-    "level": 70,
-    "xp": 187.5,
-    "tool": "Hatchet",
-    "time": "1 Minute and 29 Seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Yew logs",
-        "itemId": 1515,
-        "quantity": "1",
-        "rarity": "Always",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Yew",
-    "skill": "Woodcutting",
     "aliases": [],
     "level": 70,
     "xp": 187.5,
@@ -67130,6 +67212,31 @@
         "itemId": 42010,
         "quantity": "1",
         "rarity": "20/30000000",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Yew tree",
+    "skill": "Woodcutting",
+    "aliases": [
+      "Yew tree farming",
+      "Yew tree (farming)",
+      "Farming yew tree",
+      "Yew tree stump"
+    ],
+    "level": 70,
+    "xp": 187.5,
+    "tool": "Hatchet",
+    "time": "1 minute and 29 seconds",
+    "variants": [],
+    "drops": [
+      {
+        "name": "Yew logs",
+        "itemId": 1515,
+        "quantity": "1",
+        "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
       }

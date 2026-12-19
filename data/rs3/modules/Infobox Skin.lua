@@ -93,12 +93,14 @@ function p.main(frame)
 		-- deprecated end
 		{ name = 'description', func = 'has_content' },
 		{ name = 'pvp', func = { name = pvparg, params = { 'pvp' }, flag = { 'd' } } },
-		-- not used; only for categories
-		{ name = 'id', func = { name = iddisp, params = { 'id' }, flag = 'p' } },
-		{ name = 'id_bucket', func = { name = idbucket, params = { 'id' }, flag = 'd' } },
+		-- IDs, Bucket data and Chisel links
+		{ name = 'struct_id', func = { name = iddisp, params = { 'struct_id' }, flag = 'p' } },
+		{ name = 'struct_id_bucket', func = { name = idbucket, params = { 'struct_id' }, flag = 'd' } },
+		{ name = 'item_id', func = { name = iddisp, params = { 'item_id' }, flag = 'p' } },
+		{ name = 'item_id_bucket', func = { name = idbucket, params = { 'item_id' }, flag = 'd' } },
 		{ name = 'dbrow_id', func = { name = iddisp, params = { 'dbrow_id' }, flag = 'p' } },
 		{ name = 'dbrow_id_bucket', func = { name = idbucket, params = { 'dbrow_id' }, flag = 'd' } },
-		{ name = 'chisel_links', func = { name = make_chisel_links, params = { 'id_bucket', 'dbrow_id_bucket' }, flag = 'd' } },
+		{ name = 'chisel_links', func = { name = make_chisel_links, params = { 'struct_id_bucket', 'dbrow_id_bucket', 'item_id_bucket' }, flag = 'd' } },
 	}
 
 	ret:create()
@@ -116,7 +118,10 @@ function p.main(frame)
 		dbrow_id_bucket = 'id'
 	})
 	ret:useBucket('struct_id', {
-		id_bucket = 'id'
+		struct_id_bucket = 'id'
+	})
+	ret:useBucket('item_id', {
+		item_id_bucket = 'id'
 	})
 
 	-- Define Infobox name ({{Template:arg}})
@@ -250,16 +255,24 @@ function p.main(frame)
 
 	ret:addRow {
 		{ tag = 'th', content = 'Struct ID', colspan = '8' },
-		{ tag = 'argd', content = 'id', colspan = '12' },
+		{ tag = 'argd', content = 'struct_id', colspan = '12' },
 		meta = { addClass = 'advanced-data' }
 	}
 
-		:addRow {
-			{ tag = 'th', content = 'Links', colspan = '8' },
-			{ tag = 'argd', content = 'chisel_links', colspan = '12' },
+	if ret:paramDefined('item_id') then
+		ret:addRow {
+			{ tag = 'th', content = 'Item ID', colspan = '8' },
+			{ tag = 'argd', content = 'item_id', colspan = '12' },
 			meta = { addClass = 'advanced-data' }
 		}
-		:pad(20, 'advanced-data')
+	end
+
+	ret:addRow {
+		{ tag = 'th', content = 'Links', colspan = '8' },
+		{ tag = 'argd', content = 'chisel_links', colspan = '12' },
+		meta = { addClass = 'advanced-data' }
+	}
+	:pad(20, 'advanced-data')
 
 	-- Finalise template
 	ret:finish()
@@ -381,24 +394,34 @@ function idbucket(id)
 	return nil
 end
 
-function make_chisel_links(struct_id, dbrow_id)
+function make_chisel_links(struct_id, dbrow_id, item_id)
 	local link_structs = 'https://chisel.weirdgloop.org/structs_rs3/index.html?type=structs'
 	local link_dbrows = 'https://chisel.weirdgloop.org/structs_rs3/index.html?type=dbrows'
+	local link_items = 'https://chisel.weirdgloop.org/structs_rs3/index.html?type=items'
 	local has_struct_id = infobox.isDefined(struct_id)
 	local has_dbrow_id = infobox.isDefined(dbrow_id)
+	local has_item_id = infobox.isDefined(item_id)
 	if has_struct_id then
 		link_structs = string.format('%s&id=%s', link_structs, struct_id)
 	end
 	if has_dbrow_id then
 		link_dbrows = string.format('%s&id=%s', link_dbrows, dbrow_id)
 	end
-	if has_struct_id and has_dbrow_id then
-		return string.format('[%s Dbrows]&nbsp;&bull;&nbsp;[%s Structs]', link_dbrows, link_structs)
-	elseif has_dbrow_id then
-		return string.format('[%s Dbrows]', link_dbrows)
-	else
-		return string.format('[%s Structs]', link_structs)
+	if has_item_id then
+		link_items = string.format('%s&id=%s', link_items, item_id)
 	end
+	local links
+	if has_struct_id and has_dbrow_id then
+		links = string.format('[%s Dbrows]&nbsp;&bull;&nbsp;[%s Structs]', link_dbrows, link_structs)
+	elseif has_dbrow_id then
+		links = string.format('[%s Dbrows]', link_dbrows)
+	else
+		links = string.format('[%s Structs]', link_structs)
+	end
+	if has_item_id then
+		links = links .. string.format('&nbsp;&bull;&nbsp;[%s Items]', link_items)
+	end
+	return links
 end
 
 -- Categories
@@ -435,12 +458,17 @@ function addcategories(args, catargs)
 	end
 
 	-- struct ids
-	if not catargs.id.all_defined then
+	if not catargs.struct_id.all_defined then
 		table.insert(ret, 'Cosmetic overrides without ID')
 	end
 
 	-- dbrow ids
 	if not catargs.dbrow_id.all_defined then
+		table.insert(ret, 'Cosmetic overrides without ID')
+	end
+
+	-- item ids
+	if not catargs.item_id.all_defined then
 		table.insert(ret, 'Cosmetic overrides without ID')
 	end
 
