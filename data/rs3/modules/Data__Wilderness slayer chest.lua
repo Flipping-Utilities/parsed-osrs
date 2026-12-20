@@ -1,0 +1,3 @@
+return {
+	{ total = 2000, wildernessHilt = 163, ancientWarriorsEquipmentPatch = 91, inertAdrenaline = 123, sirenicScale = 75, dragonTrinkets = 11370, metallicDragonTrinkets = 5550, dragonkinLaboratoryCharm = 386, zamorakianUndercityCharm = 195, tinyBladedNecroniumSalvage = 332, smallPlatedNecroniumSalvage = 113, mediumPlatedNecroniumSalvage = 102, largeBluntNecroniumSalvage = 41, hugeSpikyNecroniumSalvage = 30, soulReaperRefresh = 24, annihalation = 28, decimation = 19, obliteration = 20, evidence = '', username = 'Karu', timestamp = '2026-12-19 23:22:38' },
+}

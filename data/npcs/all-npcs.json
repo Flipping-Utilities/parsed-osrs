@@ -20371,6 +20371,33 @@
     }
   },
   {
+    "id": 16821,
+    "name": "Captain Harlan",
+    "aliases": [
+      "Harlan",
+      "Melee Instructor",
+      "Melee tutor",
+      "Melee instructor",
+      "Melee combat tutor",
+      "Captain harlan"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Lumbridge",
+    "quest": "",
+    "gender": "Male",
+    "options": [
+      "Talk-to",
+      "Claim-weapons"
+    ],
+    "examine": "An expert in swordplay.",
+    "leagueRegion": "Misthalin",
+    "position": {
+      "x": 3218,
+      "y": 3238
+    }
+  },
+  {
     "id": 7000,
     "name": "Captain Janaway",
     "aliases": [
@@ -33087,7 +33114,11 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "A frosty crab ready to grab presents with its claws."
+    "examine": "A frosty crab ready to grab presents with its claws.",
+    "position": {
+      "x": 3207,
+      "y": 3408
+    }
   },
   {
     "id": 13026,
@@ -65993,7 +66024,11 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "A fiendish commander of Anti-Santa's minions."
+    "examine": "A fiendish commander of Anti-Santa's minions.",
+    "position": {
+      "x": 3219,
+      "y": 3430
+    }
   },
   {
     "id": 13929,
@@ -86046,32 +86081,6 @@
     "position": {
       "x": 2096,
       "y": 3907
-    }
-  },
-  {
-    "id": 3216,
-    "name": "Melee combat tutor",
-    "aliases": [
-      "Harlan",
-      "Melee Instructor",
-      "Melee tutor",
-      "Melee instructor",
-      "Melee combat tutor",
-      "Captain harlan"
-    ],
-    "members": false,
-    "race": "Human",
-    "location": "Lumbridge",
-    "quest": "",
-    "gender": "Male",
-    "options": [
-      "Talk-to"
-    ],
-    "examine": "Harlan, ready to teach swordplay.",
-    "leagueRegion": "Misthalin",
-    "position": {
-      "x": 3218,
-      "y": 3238
     }
   },
   {
@@ -123788,7 +123797,11 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "Seems like it would be good at climbing down chimneys to break into joyous houses."
+    "examine": "Seems like it would be good at climbing down chimneys to break into joyous houses.",
+    "position": {
+      "x": 3243,
+      "y": 3404
+    }
   },
   {
     "id": 12513,
@@ -127784,7 +127797,7 @@
     "id": 16486,
     "name": "Talia",
     "aliases": [],
-    "members": true,
+    "members": false,
     "race": "Human",
     "location": "South-West of Edgeville Monastery",
     "quest": "A Ruff Situation",

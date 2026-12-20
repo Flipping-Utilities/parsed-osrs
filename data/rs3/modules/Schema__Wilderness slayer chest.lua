@@ -29,132 +29,24 @@ return {
 			["quantity"] = 1,
 			["page"] = "Ancient warriors' equipment patch"
 		},
-	    {
-			["name"] = "brawlersAgility",
+	    		{
+			["name"] = "inertAdrenaline",
 			["type"] = "number",
-			["icon"] = "Brawling gloves (Agility).png",
-			["label"] = "Brawling gloves (Agility)",
-			["info"] = "The total amount of agility brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Agility)"
+			["icon"] = "Inert adrenaline crystal.png",
+			["label"] = "Inert adrenaline crystal",
+			["info"] = "The total amount of inert adrenaline crystals obtained",
+			["quantity"] = 3,
+			["page"] = "Inert adrenaline crystal"
 		},
-	    {
-			["name"] = "brawlersCooking",
+		{
+			["name"] = "sirenicScale",
 			["type"] = "number",
-			["icon"] = "Brawling gloves (Cooking).png",
-			["label"] = "Brawling gloves (Cooking)",
-			["info"] = "The total amount of cooking brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Cooking)"
-		},
-	    {
-			["name"] = "brawlersFishing",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Fishing).png",
-			["label"] = "Brawling gloves (Fishing)",
-			["info"] = "The total amount of fishing brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Fishing)"
-		},
-	    {
-			["name"] = "brawlersFiremaking",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Firemaking).png",
-			["label"] = "Brawling gloves (Firemaking)",
-			["info"] = "The total amount of firemaking brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Firemaking)"
-		},
-	    {
-			["name"] = "brawlersHunter",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Hunter).png",
-			["label"] = "Brawling gloves (Hunter)",
-			["info"] = "The total amount of hunter brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Hunter)"
-		},
-	    {
-			["name"] = "brawlersMagic",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Magic).png",
-			["label"] = "Brawling gloves (Magic)",
-			["info"] = "The total amount of magic brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Magic)"
-		},
-	    {
-			["name"] = "brawlersMelee",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Melee).png",
-			["label"] = "Brawling gloves (Melee)",
-			["info"] = "The total amount of melee brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Melee)"
-		},
-	    {
-			["name"] = "brawlersMining",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Mining).png",
-			["label"] = "Brawling gloves (Mining)",
-			["info"] = "The total amount of mining brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Mining)"
-		},
-	    {
-			["name"] = "brawlersPrayer",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Prayer).png",
-			["label"] = "Brawling gloves (Prayer)",
-			["info"] = "The total amount of prayer brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Prayer)"
-		},
-	    {
-			["name"] = "brawlersRanged",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Ranged).png",
-			["label"] = "Brawling gloves (Ranged)",
-			["info"] = "The total amount of ranged brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Ranged)"
-		},
-	    {
-			["name"] = "brawlersSmithing",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Smithing).png",
-			["label"] = "Brawling gloves (Smithing)",
-			["info"] = "The total amount of smithing brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Smithing)"
-		},
-	    {
-			["name"] = "brawlersThieving",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Thieving).png",
-			["label"] = "Brawling gloves (Thieving)",
-			["info"] = "The total amount of thieving brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Thieving)"
-		},
-	    {
-			["name"] = "brawlersWoodcutting",
-			["type"] = "number",
-			["icon"] = "Brawling gloves (Woodcutting).png",
-			["label"] = "Brawling gloves (Woodcutting)",
-			["info"] = "The total amount of woodcutting brawling gloves obtained",
-			["quantity"] = 1,
-			["page"] = "Brawling gloves (Woodcutting)"
-		},
-	    {
-			["name"] = "deathtouchedDart",
-			["type"] = "number",
-			["icon"] = "Deathtouched dart.png",
-			["label"] = "Deathtouched dart",
-			["info"] = "The total amount of deathtouched darts obtained",
-			["quantity"] = 1,
-			["page"] = "Deathtouched dart"
-		},
+			["icon"] = "Sirenic scale.png",
+			["label"] = "Sirenic scale",
+			["info"] = "The total amount of sirenic scales obtained",
+			["quantity"] = 3,
+			["page"] = "Sirenic scale"
+		},		
 	    {
 			["name"] = "dragonTrinkets",
 			["type"] = "number",
@@ -217,16 +109,7 @@ return {
 			["info"] = "The total amount of medium plated necronium salvage obtained",
 			["quantity"] = 1,
 			["page"] = "Medium plated necronium salvage"
-		},		
-	    {
-			["name"] = "hugeSpikyNecroniumSalvage",
-			["type"] = "number",
-			["icon"] = "Huge spiky necronium salvage.png",
-			["label"] = "Huge spiky necronium salvage",
-			["info"] = "The total amount of huge spiky necronium salvage obtained",
-			["quantity"] = 1,
-			["page"] = "Huge spiky necronium salvage"
-		},
+		},	
 	    {
 			["name"] = "largeBluntNecroniumSalvage",
 			["type"] = "number",
@@ -235,6 +118,15 @@ return {
 			["info"] = "The total amount of large blunt necronium salvage obtained",
 			["quantity"] = 1,
 			["page"] = "Large blunt necronium salvage"
+		},	
+	    {
+			["name"] = "hugeSpikyNecroniumSalvage",
+			["type"] = "number",
+			["icon"] = "Huge spiky necronium salvage.png",
+			["label"] = "Huge spiky necronium salvage",
+			["info"] = "The total amount of huge spiky necronium salvage obtained",
+			["quantity"] = 1,
+			["page"] = "Huge spiky necronium salvage"
 		},
 	    {
 			["name"] = "soulReaperRefresh",

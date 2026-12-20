@@ -15505,6 +15505,20 @@
     "examine": "A toad inflated with swamp gas and tied up like a balloon."
   },
   {
+    "id": 3475,
+    "name": "Balloon Toad",
+    "aliases": [],
+    "members": true,
+    "race": "Toad",
+    "location": "N/A",
+    "quest": "Recipe for Disaster: Freeing Skrach Uglogwee",
+    "gender": "",
+    "options": [
+      "Examine"
+    ],
+    "examine": "A quickly deflating balloon toad."
+  },
+  {
     "id": 7047,
     "name": "Balnea",
     "aliases": [
@@ -16455,7 +16469,7 @@
     "race": "Human",
     "location": "Al Kharid",
     "quest": "Ode of the Devourer",
-    "gender": "",
+    "gender": "Male",
     "options": [],
     "examine": "Al Kharid is under attack!"
   },
@@ -16467,7 +16481,7 @@
     "race": "Human",
     "location": "Al Kharid",
     "quest": "Ode of the Devourer",
-    "gender": "",
+    "gender": "Female",
     "options": [],
     "examine": "Al Kharid is under attack!"
   },
@@ -16479,7 +16493,7 @@
     "race": "Human",
     "location": "Al Kharid",
     "quest": "Ode of the Devourer",
-    "gender": "",
+    "gender": "Male",
     "options": [],
     "examine": "Still recovering from the soul devourer attack."
   },
@@ -16491,7 +16505,7 @@
     "race": "Human",
     "location": "Al Kharid",
     "quest": "Ode of the Devourer",
-    "gender": "",
+    "gender": "Female",
     "options": [],
     "examine": "Still recovering from the soul devourer attack."
   },
@@ -94342,7 +94356,7 @@
       "Examine"
     ],
     "examine": "He knows nothing.",
-    "leagueRegion": "No"
+    "leagueRegion": "Tirannwn"
   },
   {
     "id": 1810,
@@ -104951,6 +104965,22 @@
     "gender": "Male",
     "options": [],
     "examine": "A cultist dressed in red-robes."
+  },
+  {
+    "id": 7843,
+    "name": "Locker Guard",
+    "aliases": [
+      "Locker guard"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "Rock Island Prison",
+    "quest": "Rocking Out",
+    "gender": "Male",
+    "options": [
+      "N/A"
+    ],
+    "examine": "N/A"
   },
   {
     "id": 7842,
@@ -170318,8 +170348,12 @@
     "location": "Al Kharid",
     "quest": "No",
     "gender": "Female",
-    "options": [],
-    "examine": "This doctor really knows her stuff."
+    "options": [
+      "Talk to",
+      "Heal"
+    ],
+    "examine": "This doctor really knows her stuff.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 31168,
@@ -170339,8 +170373,12 @@
     "location": "Al Kharid",
     "quest": "Ode of the Devourer",
     "gender": "Female",
-    "options": [],
-    "examine": "She's attending to wounded civilians."
+    "options": [
+      "Talk to",
+      "Examine"
+    ],
+    "examine": "She's attending to wounded civilians.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 5834,
@@ -201048,7 +201086,7 @@
     ],
     "members": false,
     "race": "Human",
-    "location": "South west of the Grand Exchange",
+    "location": "South-west of the Grand Exchange",
     "quest": "No",
     "gender": "Female",
     "options": [

@@ -22578,7 +22578,7 @@
       {
         "name": "Rumberry",
         "itemId": 38627,
-        "quantity": "3-6",
+        "quantity": "3-7",
         "rarity": "1/4",
         "altRarity": "",
         "rarityNotes": ""
@@ -42351,7 +42351,7 @@
     ]
   },
   {
-    "name": "Bakery Stall",
+    "name": "Bakery stall",
     "skill": "Thieving",
     "aliases": [
       "Bakers stall",
@@ -53999,21 +53999,6 @@
     ]
   },
   {
-    "name": "Reinforced Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chests upstairs in ardougne",
-      "Chest upstairs in ardougne",
-      "Chest (50 coins)"
-    ],
-    "level": 43,
-    "xp": 314.1,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
     "name": "Rhod",
     "skill": "Thieving",
     "aliases": [],
@@ -54052,21 +54037,6 @@
         "rarityNotes": ""
       }
     ]
-  },
-  {
-    "name": "Robust Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chests in hemenster",
-      "Hemenster chest",
-      "Chest (steel arrowheads)"
-    ],
-    "level": 47,
-    "xp": 372.4,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": []
   },
   {
     "name": "Rogue",
@@ -55507,25 +55477,7 @@
     ]
   },
   {
-    "name": "Secure Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (Nature rune)",
-      "Chest (nature rune)",
-      "Nature chest",
-      "Chest (nature runes)",
-      "Secure Chest (East Ardougne, Rellekka)",
-      "Secure Chest (East Ardougne)"
-    ],
-    "level": 28,
-    "xp": 159,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Seed Stall",
+    "name": "Seed stall",
     "skill": "Thieving",
     "aliases": [
       "Seed stall",
@@ -56029,20 +55981,6 @@
         "rarityNotes": ""
       }
     ]
-  },
-  {
-    "name": "Simple Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (10 coins)",
-      "Simple chests"
-    ],
-    "level": 13,
-    "xp": 79,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
   },
   {
     "name": "Sneaky Spy",
@@ -60090,7 +60028,7 @@
     ]
   },
   {
-    "name": "Vegetable Stalls",
+    "name": "Vegetable stalls",
     "skill": "Thieving",
     "aliases": [
       "Vegetable stalls",
@@ -60845,7 +60783,7 @@
     ]
   },
   {
-    "name": "Wine Stall",
+    "name": "Wine stall",
     "skill": "Thieving",
     "aliases": [
       "Wine stall",
@@ -65392,71 +65330,6 @@
   {
     "name": "Maple",
     "skill": "Woodcutting",
-    "aliases": [],
-    "level": 40,
-    "xp": null,
-    "tool": "Hatchet",
-    "time": "13.2 seconds",
-    "variants": [
-      {
-        "xp": 0.1
-      }
-    ],
-    "drops": [
-      {
-        "name": "Sealed clue scroll (easy)",
-        "itemId": 42006,
-        "quantity": "1",
-        "rarity": "70/300000",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Sealed clue scroll (medium)",
-        "itemId": 42007,
-        "quantity": "1",
-        "rarity": "30/300000",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Maple tree",
-    "skill": "Woodcutting",
-    "aliases": [
-      "Maple tree farming",
-      "Maple tree stump",
-      "Maple tree (Farming)"
-    ],
-    "level": 40,
-    "xp": null,
-    "tool": "Hatchet",
-    "time": "13.2 seconds",
-    "variants": [
-      {
-        "name": "Standard",
-        "xp": 100
-      },
-      {
-        "name": "Seers' headband 2",
-        "xp": 110
-      }
-    ],
-    "drops": [
-      {
-        "name": "Maple logs",
-        "itemId": 1517,
-        "quantity": "1",
-        "rarity": "Always",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Maple Tree",
-    "skill": "Woodcutting",
     "aliases": [
       "Maple trees",
       "Where to find maple trees",
@@ -65528,6 +65401,71 @@
         "itemId": 42007,
         "quantity": "1",
         "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Maple",
+    "skill": "Woodcutting",
+    "aliases": [],
+    "level": 40,
+    "xp": null,
+    "tool": "Hatchet",
+    "time": "13.2 seconds",
+    "variants": [
+      {
+        "xp": 0.1
+      }
+    ],
+    "drops": [
+      {
+        "name": "Sealed clue scroll (easy)",
+        "itemId": 42006,
+        "quantity": "1",
+        "rarity": "70/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      },
+      {
+        "name": "Sealed clue scroll (medium)",
+        "itemId": 42007,
+        "quantity": "1",
+        "rarity": "30/300000",
+        "altRarity": "",
+        "rarityNotes": ""
+      }
+    ]
+  },
+  {
+    "name": "Maple tree",
+    "skill": "Woodcutting",
+    "aliases": [
+      "Maple tree farming",
+      "Maple tree stump",
+      "Maple tree (Farming)"
+    ],
+    "level": 40,
+    "xp": null,
+    "tool": "Hatchet",
+    "time": "13.2 seconds",
+    "variants": [
+      {
+        "name": "Standard",
+        "xp": 100
+      },
+      {
+        "name": "Seers' headband 2",
+        "xp": 110
+      }
+    ],
+    "drops": [
+      {
+        "name": "Maple logs",
+        "itemId": 1517,
+        "quantity": "1",
+        "rarity": "Always",
         "altRarity": "",
         "rarityNotes": ""
       }
