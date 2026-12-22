@@ -1,7 +1,34 @@
-import { createClient, type Client } from '@libsql/client';
-import { drizzle } from 'drizzle-orm/libsql';
+/**
+ * Builds a relational SQLite snapshot of the extracted OSRS JSON (items,
+ * equipment stats, sets, spawns, shops, recipes, monsters and drops).
+ *
+ * Usage: npm run build:db [-- --data <dir>] [-- --out <file>]
+ *   --data  folder holding items/ and monsters/ (default: data)
+ *   --out   output file (default: dist/wiki.sqlite)
+ *
+ * The schema comes from src/modules/database/output-schema.ts (the DDL is
+ * generated from it with drizzle-kit). The database is built in memory in one
+ * transaction, then written to the output file with VACUUM INTO.
+ * Rows whose primary key was already inserted (duplicate item / monster ids
+ * on the wiki) and null recipe materials are skipped and counted.
+ *
+ * Refuses to overwrite a scraper page store (a file with a `wiki_page`
+ * table), so it can never wipe data/database.sqlite.
+ */
+import { createClient, type Client } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
+import type { SQLiteTable } from "drizzle-orm/sqlite-core";
+import * as fs from "fs";
+import * as path from "path";
 
-import {
+import * as outputSchema from "../src/modules/database/output-schema";
+import type { Item, ItemSpawn } from "../src/types/item";
+import type { Monster } from "../src/types/monster";
+import type { Recipe, RecipeMaterial } from "../src/types/recipe";
+import type { Set as ItemSetData } from "../src/types/sets";
+import type { Shop } from "../src/types/shops";
+
+const {
   item,
   equipmentStats,
   monster,
@@ -15,547 +42,480 @@ import {
   itemSet,
   setComponent,
   itemSpawn,
-} from '../src/modules/database/output-schema';
-import type { Item, ItemSpawn } from '../src/types/item';
-import type { Monster } from '../src/types/monster';
-import type { Shop } from '../src/types/shops';
-import type { Recipe } from '../src/types/recipe';
-import type { Set as ItemSetData } from '../src/types/sets';
-import * as fs from 'fs';
-import * as path from 'path';
+} = outputSchema;
 
-const DB_PATH = path.resolve(__dirname, '../data/database.sqlite');
-const DATA_DIR = path.resolve(__dirname, '../data');
-const BATCH_SIZE = 500;
+const ROOT = path.resolve(__dirname, "..");
+export const DEFAULT_DATA_DIR = path.join(ROOT, "data");
+export const DEFAULT_OUT_PATH = path.join(ROOT, "dist", "wiki.sqlite");
+// Rows per INSERT; the widest table (monster) has ~50 columns, which keeps a
+// statement far below SQLite's 32766 bound-parameter limit.
+const BATCH_SIZE = 200;
 
-function readJsonFile<T>(filePath: string): T[] | null {
+export interface BuildOptions {
+  dataDir?: string;
+  outPath?: string;
+  log?: (msg: string) => void;
+}
+
+export interface BuildResult {
+  outPath: string;
+  /** Rows per table, counted in the finished database. */
+  tables: Record<string, number>;
+  /** Source records that were not inserted, by reason. */
+  skipped: Record<string, number>;
+}
+
+function readJsonFile<T>(filePath: string, log: (msg: string) => void): T[] | null {
   if (!fs.existsSync(filePath)) {
-    console.log(`  Skipping ${path.basename(filePath)} (not found)`);
+    log(`  Skipping ${path.relative(ROOT, filePath)} (not found)`);
     return null;
   }
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  return JSON.parse(raw) as T[];
+  return JSON.parse(fs.readFileSync(filePath, "utf-8")) as T[];
 }
 
-function batchInsert(
-  rows: unknown[],
-  label: string,
-  doInsert: (batch: unknown[]) => void,
-) {
-  if (rows.length === 0) {
-    console.log(`  ${label}: 0 rows`);
-    return;
+/** Keeps the first record for each id; returns the kept records and the number dropped. */
+export function dedupeById<T extends { id: number }>(rows: T[]): { kept: T[]; duplicates: number } {
+  const seen = new Set<number>();
+  const kept: T[] = [];
+  for (const row of rows) {
+    if (seen.has(row.id)) continue;
+    seen.add(row.id);
+    kept.push(row);
   }
-  for (let i = 0; i < rows.length; i += BATCH_SIZE) {
-    doInsert(rows.slice(i, i + BATCH_SIZE));
-  }
-  console.log(`  ${label}: ${rows.length} rows`);
+  return { kept, duplicates: rows.length - kept.length };
 }
 
-function toItemRows(items: Item[]) {
-  const itemRows: unknown[] = [];
-  const statsRows: unknown[] = [];
+// Files are only ever touched through ATTACH / VACUUM INTO on an in-memory
+// connection: a libsql file connection keeps its handle open after close()
+// until garbage collection, which blocks deleting the file on Windows.
+async function hasTable(filePath: string, table: string): Promise<boolean> {
+  const client = createClient({ url: ":memory:" });
+  try {
+    await client.execute({ sql: "ATTACH DATABASE ? AS target", args: [filePath] });
+    try {
+      const res = await client.execute({
+        sql: "SELECT 1 FROM target.sqlite_master WHERE type = 'table' AND name = ?",
+        args: [table],
+      });
+      return res.rows.length > 0;
+    } finally {
+      await client.execute("DETACH DATABASE target");
+    }
+  } finally {
+    client.close();
+  }
+}
 
-  for (const it of items) {
-    itemRows.push({
-      id: it.id,
-      name: it.name,
-      examine: it.examine,
-      image: it.image ?? null,
-      aliases: it.aliases ?? [],
-      isTradeable: it.isTradeable,
-      isOnGrandExchange: it.isOnGrandExchange,
-      isMembers: it.isMembers,
-      isStackable: it.isStackable,
-      isEquipable: it.isEquipable,
-      isAlchable: it.isAlchable,
-      isEdible: it.isEdible,
-      isBankable: it.isBankable,
-      isNoteable: it.isNoteable,
-      stacksInBank: it.stacksInBank,
-      isPlaceholder: it.isPlaceholder,
-      isInMainGame: it.isInMainGame,
-      value: it.value,
-      weight: it.weight,
-      limit: it.limit,
-      quest: it.quest,
-      drop: it.drop,
-      geName: it.geName,
-      respawnTime: it.respawnTime,
-      options: it.options,
-      wornOptions: it.wornOptions,
-      relatedItems: it.relatedItems,
+/** Throws unless `filePath` is absent or a database this script may replace. */
+export async function assertReplaceable(filePath: string): Promise<void> {
+  if (!fs.existsSync(filePath)) return;
+  let isPageStore: boolean;
+  try {
+    isPageStore = await hasTable(filePath, "wiki_page");
+  } catch (err) {
+    throw new Error(`Refusing to overwrite ${filePath}: not a readable SQLite file (${err})`, {
+      cause: err,
     });
-
-    if (it.equipmentStats) {
-      const s = it.equipmentStats;
-      statsRows.push({
-        itemId: it.id,
-        attackStab: s.attackStab,
-        attackSlash: s.attackSlash,
-        attackCrush: s.attackCrush,
-        attackMagic: s.attackMagic,
-        attackRanged: s.attackRanged,
-        defendStab: s.defendStab,
-        defendSlash: s.defendSlash,
-        defendCrush: s.defendCrush,
-        defendMagic: s.defendMagic,
-        defendRanged: s.defendRanged,
-        strength: s.strength,
-        rangedStrength: s.rangedStrength,
-        magicDamage: s.magicDamage,
-        prayer: s.prayer,
-        slot: s.slot,
-        speed: s.speed,
-        attackRange: s.attackRange,
-        combatStyle: s.combatStyle,
-      });
-    }
   }
-
-  return { itemRows, statsRows };
+  if (isPageStore) {
+    throw new Error(
+      `Refusing to overwrite ${filePath}: it has a wiki_page table (scraper page store). Pick another --out.`,
+    );
+  }
 }
 
-function toMonsterRows(monsters: Monster[]) {
-  const monsterRows: unknown[] = [];
-  const dropRows: unknown[] = [];
-  const dropTableRows: unknown[] = [];
-
-  for (const m of monsters) {
-    monsterRows.push({
-      id: m.id,
-      name: m.name,
-      examine: m.examine,
-      aliases: m.aliases,
-      combatLevel: m.combatLevel,
-      hitpoints: m.hitpoints,
-      attackLevel: m.attackLevel,
-      strengthLevel: m.strengthLevel,
-      defenceLevel: m.defenceLevel,
-      magicLevel: m.magicLevel,
-      rangedLevel: m.rangedLevel,
-      attackSpeed: m.attackSpeed,
-      attackStyle: m.attackStyle,
-      maxHit: m.maxHit,
-      attackBonus: m.attackBonus,
-      strengthBonus: m.strengthBonus,
-      magicAttackBonus: m.magicAttackBonus,
-      magicDamageBonus: m.magicDamageBonus,
-      rangedAttackBonus: m.rangedAttackBonus,
-      rangedStrengthBonus: m.rangedStrengthBonus,
-      stabDefence: m.stabDefence,
-      slashDefence: m.slashDefence,
-      crushDefence: m.crushDefence,
-      magicDefence: m.magicDefence,
-      lightRangedDefence: m.lightRangedDefence,
-      standardRangedDefence: m.standardRangedDefence,
-      heavyRangedDefence: m.heavyRangedDefence,
-      flatArmour: m.flatArmour,
-      elementalWeaknessType: m.elementalWeaknessType,
-      elementalWeaknessPercent: m.elementalWeaknessPercent,
-      slayerLevel: m.slayerLevel,
-      slayerXp: m.slayerXp,
-      slayerCategory: m.slayerCategory,
-      assignedBy: m.assignedBy,
-      immuneToPoison: m.immuneToPoison,
-      immuneToVenom: m.immuneToVenom,
-      immuneToCannon: m.immuneToCannon,
-      immuneToThrall: m.immuneToThrall,
-      immuneToBurn: m.immuneToBurn,
-      freezeResistance: m.freezeResistance,
-      isMembers: m.isMembers,
-      aggressive: m.aggressive,
-      poisonous: typeof m.poisonous === 'boolean' ? JSON.stringify(m.poisonous) : m.poisonous,
-      size: m.size,
-      attributes: m.attributes,
-      xpBonus: m.xpBonus,
-    });
-
-    for (const d of m.drops) {
-      dropRows.push({
-        monsterId: m.id,
-        name: d.name,
-        itemId: d.itemId,
-        quantity: d.quantity ?? '',
-        rarity: d.rarity ?? '',
-      });
-    }
-
-    for (const dt of m.dropTables) {
-      dropTableRows.push({
-        monsterId: m.id,
-        type: dt.type,
-        rarity: dt.rarity ?? '',
-        rolls: dt.rolls ?? '',
-        combat: dt.combat ?? '',
-        hitpoints: dt.hitpoints ?? '',
-        boss: dt.boss ?? false,
-        superior: dt.superior ?? false,
-        chaosTalisman: dt.chaosTalisman ?? false,
-        natureTalisman: dt.natureTalisman ?? false,
-      });
-    }
+function removeDbFiles(filePath: string) {
+  for (const suffix of ["", "-journal", "-wal", "-shm"]) {
+    fs.rmSync(filePath + suffix, { force: true });
   }
-
-  return { monsterRows, dropRows, dropTableRows };
 }
 
-function createSchema(client: Client) {
-  const ddl = [
-    `CREATE TABLE IF NOT EXISTS item (
-      id INTEGER PRIMARY KEY NOT NULL,
-      name TEXT NOT NULL,
-      examine TEXT NOT NULL DEFAULT '',
-      image TEXT,
-      aliases TEXT NOT NULL DEFAULT '[]',
-      is_tradeable INTEGER NOT NULL DEFAULT 0,
-      is_on_grand_exchange INTEGER NOT NULL DEFAULT 0,
-      is_members INTEGER,
-      is_stackable INTEGER NOT NULL DEFAULT 0,
-      is_equipable INTEGER NOT NULL DEFAULT 0,
-      is_alchable INTEGER NOT NULL DEFAULT 0,
-      is_edible INTEGER NOT NULL DEFAULT 0,
-      is_bankable INTEGER NOT NULL DEFAULT 1,
-      is_noteable INTEGER NOT NULL DEFAULT 0,
-      stacks_in_bank INTEGER NOT NULL DEFAULT 1,
-      is_placeholder INTEGER NOT NULL DEFAULT 0,
-      is_in_main_game INTEGER,
-      value INTEGER NOT NULL DEFAULT 0,
-      weight INTEGER,
-      "limit" INTEGER NOT NULL DEFAULT 0,
-      quest TEXT NOT NULL DEFAULT '',
-      drop_action TEXT NOT NULL DEFAULT '',
-      ge_name TEXT NOT NULL DEFAULT '',
-      respawn_time INTEGER NOT NULL DEFAULT 0,
-      options TEXT NOT NULL DEFAULT '[]',
-      worn_options TEXT NOT NULL DEFAULT '[]',
-      related_items TEXT NOT NULL DEFAULT '[]'
-    )`,
-    `CREATE TABLE IF NOT EXISTS equipment_stats (
-      item_id INTEGER PRIMARY KEY NOT NULL REFERENCES item(id) ON DELETE CASCADE,
-      attack_stab INTEGER NOT NULL DEFAULT 0,
-      attack_slash INTEGER NOT NULL DEFAULT 0,
-      attack_crush INTEGER NOT NULL DEFAULT 0,
-      attack_magic INTEGER NOT NULL DEFAULT 0,
-      attack_ranged INTEGER NOT NULL DEFAULT 0,
-      defend_stab INTEGER NOT NULL DEFAULT 0,
-      defend_slash INTEGER NOT NULL DEFAULT 0,
-      defend_crush INTEGER NOT NULL DEFAULT 0,
-      defend_magic INTEGER NOT NULL DEFAULT 0,
-      defend_ranged INTEGER NOT NULL DEFAULT 0,
-      strength INTEGER NOT NULL DEFAULT 0,
-      ranged_strength INTEGER NOT NULL DEFAULT 0,
-      magic_damage INTEGER NOT NULL DEFAULT 0,
-      prayer INTEGER NOT NULL DEFAULT 0,
-      slot TEXT NOT NULL DEFAULT '',
-      speed INTEGER NOT NULL DEFAULT 0,
-      attack_range INTEGER NOT NULL DEFAULT 0,
-      combat_style TEXT NOT NULL DEFAULT ''
-    )`,
-    `CREATE TABLE IF NOT EXISTS item_set (
-      id INTEGER PRIMARY KEY NOT NULL,
-      name TEXT NOT NULL
-    )`,
-    `CREATE TABLE IF NOT EXISTS set_component (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      set_id INTEGER NOT NULL REFERENCES item_set(id) ON DELETE CASCADE,
-      item_id INTEGER NOT NULL
-    )`,
-    `CREATE TABLE IF NOT EXISTS item_spawn (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      item_id INTEGER NOT NULL,
-      name TEXT NOT NULL DEFAULT '',
-      quantity INTEGER NOT NULL DEFAULT 0,
-      x INTEGER NOT NULL DEFAULT 0,
-      y INTEGER NOT NULL DEFAULT 0,
-      plane INTEGER NOT NULL DEFAULT 0,
-      location TEXT NOT NULL DEFAULT '',
-      members INTEGER NOT NULL DEFAULT 0
-    )`,
-    `CREATE TABLE IF NOT EXISTS shop (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      name TEXT NOT NULL,
-      page_id INTEGER,
-      sell_percent INTEGER NOT NULL DEFAULT 0,
-      buy_percent INTEGER NOT NULL DEFAULT 0,
-      buy_change_percent INTEGER NOT NULL DEFAULT 0
-    )`,
-    `CREATE TABLE IF NOT EXISTS shop_item (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      shop_id INTEGER NOT NULL REFERENCES shop(id) ON DELETE CASCADE,
-      item_id INTEGER,
-      base_quantity INTEGER NOT NULL DEFAULT 0,
-      restock_time INTEGER NOT NULL DEFAULT 0
-    )`,
-    `CREATE TABLE IF NOT EXISTS recipe (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      name TEXT NOT NULL DEFAULT '',
-      notes TEXT NOT NULL DEFAULT '',
-      facility TEXT NOT NULL DEFAULT '',
-      members INTEGER NOT NULL DEFAULT 0,
-      ticks INTEGER,
-      ticks_note TEXT NOT NULL DEFAULT '',
-      tool_ids TEXT NOT NULL DEFAULT '[]'
-    )`,
-    `CREATE TABLE IF NOT EXISTS recipe_skill (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      recipe_id INTEGER NOT NULL REFERENCES recipe(id) ON DELETE CASCADE,
-      name TEXT NOT NULL DEFAULT '',
-      level INTEGER NOT NULL DEFAULT 0,
-      boostable INTEGER NOT NULL DEFAULT 0,
-      xp INTEGER NOT NULL DEFAULT 0
-    )`,
-    `CREATE TABLE IF NOT EXISTS recipe_material (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      recipe_id INTEGER NOT NULL REFERENCES recipe(id) ON DELETE CASCADE,
-      direction TEXT NOT NULL DEFAULT 'input',
-      item_id INTEGER,
-      quantity INTEGER NOT NULL DEFAULT 0,
-      cost INTEGER,
-      notes TEXT NOT NULL DEFAULT '',
-      text TEXT NOT NULL DEFAULT '',
-      sub_text TEXT NOT NULL DEFAULT ''
-    )`,
-    `CREATE TABLE IF NOT EXISTS monster (
-      id INTEGER PRIMARY KEY NOT NULL,
-      name TEXT NOT NULL,
-      examine TEXT NOT NULL DEFAULT '',
-      aliases TEXT NOT NULL DEFAULT '[]',
-      combat_level INTEGER NOT NULL DEFAULT 0,
-      hitpoints INTEGER NOT NULL DEFAULT 0,
-      attack_level INTEGER NOT NULL DEFAULT 0,
-      strength_level INTEGER NOT NULL DEFAULT 0,
-      defence_level INTEGER NOT NULL DEFAULT 0,
-      magic_level INTEGER NOT NULL DEFAULT 0,
-      ranged_level INTEGER NOT NULL DEFAULT 0,
-      attack_speed INTEGER NOT NULL DEFAULT 0,
-      attack_style TEXT NOT NULL DEFAULT '',
-      max_hit TEXT NOT NULL DEFAULT '',
-      attack_bonus INTEGER NOT NULL DEFAULT 0,
-      strength_bonus INTEGER NOT NULL DEFAULT 0,
-      magic_attack_bonus INTEGER NOT NULL DEFAULT 0,
-      magic_damage_bonus INTEGER NOT NULL DEFAULT 0,
-      ranged_attack_bonus INTEGER NOT NULL DEFAULT 0,
-      ranged_strength_bonus INTEGER NOT NULL DEFAULT 0,
-      stab_defence INTEGER NOT NULL DEFAULT 0,
-      slash_defence INTEGER NOT NULL DEFAULT 0,
-      crush_defence INTEGER NOT NULL DEFAULT 0,
-      magic_defence INTEGER NOT NULL DEFAULT 0,
-      light_ranged_defence INTEGER NOT NULL DEFAULT 0,
-      standard_ranged_defence INTEGER NOT NULL DEFAULT 0,
-      heavy_ranged_defence INTEGER NOT NULL DEFAULT 0,
-      flat_armour INTEGER NOT NULL DEFAULT 0,
-      elemental_weakness_type TEXT NOT NULL DEFAULT '',
-      elemental_weakness_percent INTEGER NOT NULL DEFAULT 0,
-      slayer_level INTEGER NOT NULL DEFAULT 0,
-      slayer_xp INTEGER NOT NULL DEFAULT 0,
-      slayer_category TEXT NOT NULL DEFAULT '',
-      assigned_by TEXT NOT NULL DEFAULT '[]',
-      immune_to_poison INTEGER NOT NULL DEFAULT 0,
-      immune_to_venom INTEGER NOT NULL DEFAULT 0,
-      immune_to_cannon INTEGER NOT NULL DEFAULT 0,
-      immune_to_thrall INTEGER NOT NULL DEFAULT 0,
-      immune_to_burn TEXT NOT NULL DEFAULT '',
-      freeze_resistance INTEGER NOT NULL DEFAULT 0,
-      is_members INTEGER NOT NULL DEFAULT 0,
-      aggressive INTEGER NOT NULL DEFAULT 0,
-      poisonous TEXT NOT NULL DEFAULT '',
-      size INTEGER NOT NULL DEFAULT 1,
-      attributes TEXT NOT NULL DEFAULT '',
-      xp_bonus INTEGER NOT NULL DEFAULT 0
-    )`,
-    `CREATE TABLE IF NOT EXISTS monster_drop (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      monster_id INTEGER NOT NULL REFERENCES monster(id) ON DELETE CASCADE,
-      name TEXT NOT NULL DEFAULT '',
-      item_id INTEGER,
-      quantity TEXT NOT NULL DEFAULT '',
-      rarity TEXT NOT NULL DEFAULT ''
-    )`,
-    `CREATE TABLE IF NOT EXISTS monster_drop_table (
-      id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-      monster_id INTEGER NOT NULL REFERENCES monster(id) ON DELETE CASCADE,
-      type TEXT NOT NULL DEFAULT '',
-      rarity TEXT NOT NULL DEFAULT '',
-      rolls TEXT NOT NULL DEFAULT '',
-      combat TEXT NOT NULL DEFAULT '',
-      hitpoints TEXT NOT NULL DEFAULT '',
-      boss INTEGER NOT NULL DEFAULT 0,
-      superior INTEGER NOT NULL DEFAULT 0,
-      chaos_talisman INTEGER NOT NULL DEFAULT 0,
-      nature_talisman INTEGER NOT NULL DEFAULT 0
-    )`,
-  ];
+/** CREATE TABLE statements generated from output-schema.ts. */
+async function outputSchemaDdl(): Promise<string[]> {
+  const { generateSQLiteDrizzleJson, generateSQLiteMigration } = await import("drizzle-kit/api");
+  const empty = await generateSQLiteDrizzleJson({});
+  const current = await generateSQLiteDrizzleJson(outputSchema as Record<string, unknown>);
+  return generateSQLiteMigration(empty, current);
+}
 
-  for (const stmt of ddl) {
-    client.execute(stmt);
+type Insertable<T extends SQLiteTable> = T["$inferInsert"];
+
+function toItemRow(it: Item): Insertable<typeof item> {
+  return {
+    id: it.id,
+    historical: it.historical ?? false,
+    name: it.name ?? "",
+    examine: it.examine ?? "",
+    image: it.image ?? null,
+    aliases: it.aliases ?? [],
+    isTradeable: it.isTradeable,
+    isOnGrandExchange: it.isOnGrandExchange,
+    isOnDmmGrandExchange: it.isOnDmmGrandExchange ?? false,
+    isMembers: it.isMembers,
+    isStackable: it.isStackable,
+    isEquipable: it.isEquipable,
+    isAlchable: it.isAlchable,
+    isEdible: it.isEdible,
+    isBankable: it.isBankable,
+    isNoteable: it.isNoteable,
+    stacksInBank: it.stacksInBank,
+    isPlaceholder: it.isPlaceholder,
+    isInMainGame: it.isInMainGame,
+    value: it.value,
+    weight: it.weight ?? null,
+    limit: it.limit,
+    quest: it.quest ?? "",
+    drop: it.drop ?? "",
+    geName: it.geName ?? "",
+    respawnTime: it.respawnTime,
+    options: it.options ?? [],
+    wornOptions: it.wornOptions ?? [],
+    relatedItems: it.relatedItems ?? [],
+  };
+}
+
+function toMonsterRow(m: Monster): Insertable<typeof monster> {
+  return {
+    id: m.id,
+    name: m.name ?? "",
+    examine: m.examine ?? "",
+    aliases: m.aliases ?? [],
+    combatLevel: m.combatLevel,
+    hitpoints: m.hitpoints,
+    attackLevel: m.attackLevel,
+    strengthLevel: m.strengthLevel,
+    defenceLevel: m.defenceLevel,
+    magicLevel: m.magicLevel,
+    rangedLevel: m.rangedLevel,
+    attackSpeed: m.attackSpeed,
+    attackStyle: m.attackStyle,
+    maxHit: m.maxHit,
+    attackBonus: m.attackBonus,
+    strengthBonus: m.strengthBonus,
+    magicAttackBonus: m.magicAttackBonus,
+    magicDamageBonus: m.magicDamageBonus,
+    rangedAttackBonus: m.rangedAttackBonus,
+    rangedStrengthBonus: m.rangedStrengthBonus,
+    stabDefence: m.stabDefence,
+    slashDefence: m.slashDefence,
+    crushDefence: m.crushDefence,
+    magicDefence: m.magicDefence,
+    lightRangedDefence: m.lightRangedDefence,
+    standardRangedDefence: m.standardRangedDefence,
+    heavyRangedDefence: m.heavyRangedDefence,
+    flatArmour: m.flatArmour,
+    elementalWeaknessType: m.elementalWeaknessType,
+    elementalWeaknessPercent: m.elementalWeaknessPercent,
+    slayerLevel: m.slayerLevel,
+    slayerXp: m.slayerXp,
+    slayerCategory: m.slayerCategory,
+    assignedBy: m.assignedBy ?? [],
+    immuneToPoison: m.immuneToPoison,
+    immuneToVenom: m.immuneToVenom,
+    immuneToCannon: m.immuneToCannon,
+    immuneToThrall: m.immuneToThrall,
+    immuneToBurn: m.immuneToBurn,
+    freezeResistance: m.freezeResistance,
+    isMembers: m.isMembers,
+    aggressive: m.aggressive,
+    poisonous: typeof m.poisonous === "boolean" ? JSON.stringify(m.poisonous) : (m.poisonous ?? ""),
+    size: m.size,
+    attributes: m.attributes,
+    xpBonus: m.xpBonus,
+  };
+}
+
+function toMaterialRow(
+  recipeId: number,
+  direction: "input" | "output",
+  mat: RecipeMaterial,
+): Insertable<typeof recipeMaterial> {
+  return {
+    recipeId,
+    direction,
+    itemId: mat.id,
+    quantity: mat.quantity,
+    cost: mat.cost ?? null,
+    notes: mat.notes ?? "",
+    text: mat.text ?? "",
+    subText: mat.subText ?? "",
+  };
+}
+
+export async function buildDatabase(opts: BuildOptions = {}): Promise<BuildResult> {
+  const dataDir = path.resolve(opts.dataDir ?? DEFAULT_DATA_DIR);
+  const outPath = path.resolve(opts.outPath ?? DEFAULT_OUT_PATH);
+  const log = opts.log ?? console.log;
+  const skipped: Record<string, number> = {};
+  const skip = (reason: string, n = 1) => {
+    if (n > 0) skipped[reason] = (skipped[reason] ?? 0) + n;
+  };
+
+  await assertReplaceable(outPath);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+
+  log(`Reading JSON from ${dataDir}`);
+  const items = readJsonFile<Item>(path.join(dataDir, "items/all-items.json"), log);
+  const monsters = readJsonFile<Monster>(path.join(dataDir, "monsters/all-monsters.json"), log);
+  const shops = readJsonFile<Shop>(path.join(dataDir, "items/all-shops.json"), log);
+  const recipes = readJsonFile<Recipe>(path.join(dataDir, "items/all-recipes.json"), log);
+  const sets = readJsonFile<ItemSetData>(path.join(dataDir, "items/all-sets.json"), log);
+  const spawns = readJsonFile<ItemSpawn>(path.join(dataDir, "items/all-spawns.json"), log);
+
+  // Built in memory, then written out with VACUUM INTO (compact, no -wal/-shm).
+  const client: Client = createClient({ url: ":memory:" });
+  try {
+    await client.execute("PRAGMA foreign_keys = ON");
+    for (const stmt of await outputSchemaDdl()) {
+      await client.execute(stmt);
+    }
+    const db = drizzle(client);
+
+    // One transaction on the client's own connection: client.transaction() /
+    // db.transaction() would open a second connection, i.e. another
+    // in-memory database.
+    await client.execute("BEGIN");
+    try {
+      async function insertAll<T extends SQLiteTable>(table: T, rows: Insertable<T>[]) {
+        for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+          await db
+            .insert(table)
+            .values(rows.slice(i, i + BATCH_SIZE))
+            .run();
+        }
+      }
+
+      if (items) {
+        const { kept, duplicates } = dedupeById(items);
+        skip("item: duplicate id", duplicates);
+        await insertAll(item, kept.map(toItemRow));
+        await insertAll(
+          equipmentStats,
+          kept
+            .filter((it) => it.equipmentStats)
+            .map((it) => ({ itemId: it.id, ...it.equipmentStats! })),
+        );
+        skip(
+          "equipment_stats: item id was a duplicate",
+          items.filter((it) => it.equipmentStats).length -
+            kept.filter((it) => it.equipmentStats).length,
+        );
+      }
+
+      if (sets) {
+        const { kept, duplicates } = dedupeById(sets);
+        skip("item_set: duplicate id", duplicates);
+        await insertAll(
+          itemSet,
+          kept.map((s) => ({ id: s.id, name: s.name })),
+        );
+        const components = kept.flatMap((s) =>
+          (s.componentIds ?? []).map((itemId) => ({ setId: s.id, itemId })),
+        );
+        const valid = components.filter((c) => c.itemId != null);
+        skip("set_component: null item id", components.length - valid.length);
+        await insertAll(setComponent, valid);
+      }
+
+      if (spawns) {
+        await insertAll(
+          itemSpawn,
+          spawns.map((s) => ({
+            itemId: s.id,
+            name: s.name ?? "",
+            quantity: s.quantity,
+            x: s.x,
+            y: s.y,
+            plane: s.plane,
+            location: s.location ?? "",
+            members: s.members,
+          })),
+        );
+      }
+
+      if (shops) {
+        await insertAll(
+          shop,
+          shops.map((s, i) => ({
+            id: i + 1,
+            name: s.name ?? "",
+            pageId: s.pageId,
+            sellPercent: s.sellPercent,
+            buyPercent: s.buyPercent,
+            buyChangePercent: s.buyChangePercent,
+            location: s.location ?? "",
+            owner: s.owner ?? "",
+            isMembers: s.isMembers ?? null,
+            currency: s.currency ?? "",
+            specialty: s.specialty ?? "",
+          })),
+        );
+        await insertAll(
+          shopItem,
+          shops.flatMap((s, i) =>
+            s.inventory.map((inv) => ({
+              shopId: i + 1,
+              itemId: inv.itemId,
+              baseQuantity: inv.baseQuantity,
+              restockTime: inv.restockTime,
+              buyPrice: inv.buyPrice ?? null,
+              sellPrice: inv.sellPrice ?? null,
+              cost: inv.cost ?? null,
+              isOnGrandExchange: inv.isOnGrandExchange ?? null,
+            })),
+          ),
+        );
+      }
+
+      if (recipes) {
+        await insertAll(
+          recipe,
+          recipes.map((r, i) => ({
+            id: i + 1,
+            name: r.name ?? "",
+            notes: r.notes ?? "",
+            facility: r.facility ?? "",
+            members: r.members,
+            ticks: r.ticks ?? null,
+            ticksNote: r.ticksNote ?? "",
+            toolIds: r.toolIds ?? [],
+          })),
+        );
+        await insertAll(
+          recipeSkill,
+          recipes.flatMap((r, i) =>
+            r.skills.map((sk) => ({
+              recipeId: i + 1,
+              name: sk.name,
+              level: sk.lvl,
+              boostable: sk.boostable,
+              xp: sk.xp,
+            })),
+          ),
+        );
+        const materials: Insertable<typeof recipeMaterial>[] = [];
+        recipes.forEach((r, i) => {
+          for (const [direction, list] of [
+            ["input", r.inputs],
+            ["output", r.outputs],
+          ] as const) {
+            for (const mat of list) {
+              if (mat == null) {
+                skip(`recipe_material: null ${direction}`);
+                continue;
+              }
+              materials.push(toMaterialRow(i + 1, direction, mat));
+            }
+          }
+        });
+        await insertAll(recipeMaterial, materials);
+      }
+
+      if (monsters) {
+        const { kept, duplicates } = dedupeById(monsters);
+        skip("monster: duplicate id", duplicates);
+        const keptSet = new Set(kept);
+        const dropped = monsters.filter((m) => !keptSet.has(m));
+        skip(
+          "monster_drop: monster id was a duplicate",
+          dropped.reduce((n, m) => n + (m.drops?.length ?? 0), 0),
+        );
+        skip(
+          "monster_drop_table: monster id was a duplicate",
+          dropped.reduce((n, m) => n + (m.dropTables?.length ?? 0), 0),
+        );
+        await insertAll(monster, kept.map(toMonsterRow));
+        await insertAll(
+          monsterDrop,
+          kept.flatMap((m) =>
+            (m.drops ?? []).map((d) => ({
+              monsterId: m.id,
+              name: d.name ?? "",
+              itemId: d.itemId ?? null,
+              quantity: d.quantity ?? "",
+              rarity: d.rarity ?? "",
+            })),
+          ),
+        );
+        await insertAll(
+          monsterDropTable,
+          kept.flatMap((m) =>
+            (m.dropTables ?? []).map((dt) => ({
+              monsterId: m.id,
+              type: dt.type ?? "",
+              rarity: dt.rarity ?? "",
+              rolls: dt.rolls ?? "",
+              combat: dt.combat ?? "",
+              hitpoints: dt.hitpoints ?? "",
+              boss: dt.boss ?? false,
+              superior: dt.superior ?? false,
+              chaosTalisman: dt.chaosTalisman ?? false,
+              natureTalisman: dt.natureTalisman ?? false,
+            })),
+          ),
+        );
+      }
+      await client.execute("COMMIT");
+    } catch (err) {
+      await client.execute("ROLLBACK");
+      throw err;
+    }
+
+    const tables: Record<string, number> = {};
+    const names = await client.execute(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+    );
+    for (const row of names.rows) {
+      const name = String(row.name);
+      const res = await client.execute(`SELECT count(*) AS n FROM "${name}"`);
+      tables[name] = Number(res.rows[0].n);
+    }
+
+    // Re-check right before replacing: the guard above ran before the build.
+    await assertReplaceable(outPath);
+    removeDbFiles(outPath);
+    await client.execute({ sql: "VACUUM INTO ?", args: [outPath] });
+
+    return { outPath, tables, skipped };
+  } finally {
+    client.close();
   }
+}
+
+function parseArgs(argv: string[]): BuildOptions {
+  const opts: BuildOptions = {};
+  for (let i = 0; i < argv.length; i++) {
+    const value = argv[i + 1];
+    if (argv[i] === "--data" && value) {
+      opts.dataDir = value;
+      i++;
+    } else if (argv[i] === "--out" && value) {
+      opts.outPath = value;
+      i++;
+    } else {
+      throw new Error(`Unknown argument: ${argv[i]} (expected --data <dir> or --out <file>)`);
+    }
+  }
+  return opts;
 }
 
 async function main() {
-  console.log('Building database...');
-  console.time('Total');
-
-  if (fs.existsSync(DB_PATH)) {
-    fs.unlinkSync(DB_PATH);
-    console.log('Deleted existing database');
+  console.time("Total");
+  const result = await buildDatabase(parseArgs(process.argv.slice(2)));
+  for (const [table, n] of Object.entries(result.tables)) {
+    console.log(`  ${table}: ${n} rows`);
   }
-
-  const dbUrl = DB_PATH.replace(/\\/g, '/');
-  const client = createClient({ url: `file:${dbUrl}` });
-  const db = drizzle(client);
-
-  client.execute('PRAGMA foreign_keys = ON;');
-  client.execute('PRAGMA journal_mode = WAL;');
-  client.execute('PRAGMA synchronous = OFF;');
-
-  createSchema(client);
-  console.log('Schema created');
-
-  console.log('Reading JSON files...');
-  const items = readJsonFile<Item>(path.join(DATA_DIR, 'items/all-items.json'));
-  const monsters = readJsonFile<Monster>(path.join(DATA_DIR, 'monsters/all-monsters.json'));
-  const shops = readJsonFile<Shop>(path.join(DATA_DIR, 'items/all-shops.json'));
-  const recipes = readJsonFile<Recipe>(path.join(DATA_DIR, 'items/all-recipes.json'));
-  const sets = readJsonFile<ItemSetData>(path.join(DATA_DIR, 'items/all-sets.json'));
-  const spawns = readJsonFile<ItemSpawn>(path.join(DATA_DIR, 'items/all-spawns.json'));
-
-  console.log('Inserting data...');
-
-  if (items) {
-    const { itemRows, statsRows } = toItemRows(items);
-    batchInsert(itemRows, 'item', (batch) => { db.insert(item).values(batch as typeof item.$inferInsert[]).run(); });
-    batchInsert(statsRows, 'equipment_stats', (batch) => { db.insert(equipmentStats).values(batch as typeof equipmentStats.$inferInsert[]).run(); });
+  for (const [reason, n] of Object.entries(result.skipped)) {
+    console.log(`  skipped ${n} (${reason})`);
   }
-
-  if (sets) {
-    const setRows: unknown[] = [];
-    const componentRows: unknown[] = [];
-    for (const s of sets) {
-      setRows.push({ id: s.id, name: s.name });
-      for (const cid of s.componentIds) {
-        componentRows.push({ setId: s.id, itemId: cid });
-      }
-    }
-    batchInsert(setRows, 'item_set', (batch) => { db.insert(itemSet).values(batch as typeof itemSet.$inferInsert[]).run(); });
-    batchInsert(componentRows, 'set_component', (batch) => { db.insert(setComponent).values(batch as typeof setComponent.$inferInsert[]).run(); });
-  }
-
-  if (spawns) {
-    const spawnRows = spawns.map(s => ({
-      itemId: s.id,
-      name: s.name,
-      quantity: s.quantity,
-      x: s.x,
-      y: s.y,
-      plane: s.plane,
-      location: s.location,
-      members: s.members,
-    }));
-    batchInsert(spawnRows, 'item_spawn', (batch) => { db.insert(itemSpawn).values(batch as typeof itemSpawn.$inferInsert[]).run(); });
-  }
-
-  if (shops) {
-    const shopItemRows: unknown[] = [];
-    let shopIdCounter = 1;
-
-    for (const s of shops) {
-      const currentShopId = shopIdCounter++;
-      db.insert(shop).values({
-        name: s.name,
-        pageId: s.pageId,
-        sellPercent: s.sellPercent,
-        buyPercent: s.buyPercent,
-        buyChangePercent: s.buyChangePercent,
-      }).run();
-
-      for (const inv of s.inventory) {
-        shopItemRows.push({
-          shopId: currentShopId,
-          itemId: inv.itemId,
-          baseQuantity: inv.baseQuantity,
-          restockTime: inv.restockTime,
-        });
-      }
-    }
-    console.log(`  shop: ${shops.length} rows`);
-    batchInsert(shopItemRows, 'shop_item', (batch) => { db.insert(shopItem).values(batch as typeof shopItem.$inferInsert[]).run(); });
-  }
-
-  if (recipes) {
-    const skillRows: unknown[] = [];
-    const materialRows: unknown[] = [];
-    let recipeIdCounter = 1;
-
-    for (const r of recipes) {
-      const currentRecipeId = recipeIdCounter++;
-      db.insert(recipe).values({
-        name: r.name ?? '',
-        notes: r.notes ?? '',
-        facility: r.facility ?? '',
-        members: r.members,
-        ticks: r.ticks,
-        ticksNote: r.ticksNote ?? '',
-        toolIds: r.toolIds,
-      }).run();
-
-      for (const sk of r.skills) {
-        skillRows.push({
-          recipeId: currentRecipeId,
-          name: sk.name,
-          level: sk.lvl,
-          boostable: sk.boostable,
-          xp: sk.xp,
-        });
-      }
-
-      for (const inp of r.inputs) {
-        materialRows.push({
-          recipeId: currentRecipeId,
-          direction: 'input' as const,
-          itemId: inp.id,
-          quantity: inp.quantity,
-          cost: inp.cost ?? null,
-          notes: inp.notes ?? '',
-          text: inp.text ?? '',
-          subText: inp.subText ?? '',
-        });
-      }
-
-      for (const out of r.outputs) {
-        materialRows.push({
-          recipeId: currentRecipeId,
-          direction: 'output' as const,
-          itemId: out.id,
-          quantity: out.quantity,
-          cost: out.cost ?? null,
-          notes: out.notes ?? '',
-          text: out.text ?? '',
-          subText: out.subText ?? '',
-        });
-      }
-    }
-    console.log(`  recipe: ${recipes.length} rows`);
-    batchInsert(skillRows, 'recipe_skill', (batch) => { db.insert(recipeSkill).values(batch as typeof recipeSkill.$inferInsert[]).run(); });
-    batchInsert(materialRows, 'recipe_material', (batch) => { db.insert(recipeMaterial).values(batch as typeof recipeMaterial.$inferInsert[]).run(); });
-  }
-
-  if (monsters) {
-    const { monsterRows, dropRows, dropTableRows } = toMonsterRows(monsters);
-    batchInsert(monsterRows, 'monster', (batch) => { db.insert(monster).values(batch as typeof monster.$inferInsert[]).run(); });
-    batchInsert(dropRows, 'monster_drop', (batch) => { db.insert(monsterDrop).values(batch as typeof monsterDrop.$inferInsert[]).run(); });
-    batchInsert(dropTableRows, 'monster_drop_table', (batch) => { db.insert(monsterDropTable).values(batch as typeof monsterDropTable.$inferInsert[]).run(); });
-  }
-
-  client.execute('PRAGMA synchronous = NORMAL;');
-
-  console.log('');
-  console.log('Database built successfully');
-  console.log(`  Location: ${DB_PATH}`);
-  console.timeEnd('Total');
+  console.log(`Database built: ${result.outPath}`);
+  console.timeEnd("Total");
 }
 
-main().catch((err) => {
-  console.error('Failed to build database:', err);
-  process.exit(1);
-});
+// Run only when executed directly (`tsx scripts/build-database.ts`), not when imported by tests.
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
+  main().catch((err) => {
+    console.error("Failed to build database:", err);
+    process.exit(1);
+  });
+}
