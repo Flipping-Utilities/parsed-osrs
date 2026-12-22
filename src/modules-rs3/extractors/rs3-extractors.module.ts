@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { Rs3DatabaseModule } from "../database/rs3-database.module";
 import { Rs3DumpersModule } from "../dumpers/rs3-dumpers.module";
+import { Rs3WikiModule } from "../wiki/rs3-wiki.module";
 import { Rs3ActivitiesExtractor } from "./rs3-activities.extractor";
 import { Rs3ItemsExtractor } from "./rs3-items.extractor";
 import { Rs3LocationsExtractor } from "./rs3-locations.extractor";
@@ -29,7 +30,7 @@ import { Rs3TemplateExtractor } from "./rs3-template.extractor";
  * empty results — those extractors can later be specialised per-game.
  */
 @Module({
-  imports: [Rs3DumpersModule, Rs3DatabaseModule],
+  imports: [Rs3WikiModule, Rs3DumpersModule, Rs3DatabaseModule],
   providers: [
     Rs3ActivitiesExtractor,
     Rs3ItemsExtractor,

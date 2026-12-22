@@ -218,10 +218,13 @@ Output paths live in `src/constants/rs3-paths.ts` rooted at `data/rs3/`.
 
 Each RS3 extractor delegates its parsing to the **OSRS pure function** (e.g.
 `parseItemFromWikiData`, `parseMonsterFromContent`) and only re-implements
-the orchestration layer (DB read → parse → JSON write). RS3-specific markup
-differences (e.g. RS3 has no `{{LocLine}}`, no `Module:GELimits`) are noted
-inline per extractor and yield null/empty fields until a specialised RS3
-parser is written.
+the orchestration layer (DB read → parse → JSON write). Shared item helpers
+(`loadGELimits`, `buildItemIdMap`, `buildItemNameMap`) are exported from the
+OSRS `items.extractor.ts` and called by `rs3-items.extractor.ts`, so GE-limit
+loading and id/name lookups (current items win over historical ids) stay in
+one place. RS3-specific markup differences (e.g. RS3 has no `{{LocLine}}`)
+are noted inline per extractor and yield null/empty fields until a
+specialised RS3 parser is written.
 
 ### RS3-specific tweaks already applied
 
@@ -234,8 +237,12 @@ parser is written.
 - **Recipes**: RS3 uses `{{Infobox Recipe}}` (not `{{Recipe}}`). The RS3
   extractor normalises RS3 param names (`mat1qty` → `mat1quantity`, `tool`
   → `tools`, etc.) then delegates to the OSRS `parseRecipeProperties`.
-- **GE limits**: RS3 has no `Module:GELimits/data.json` counterpart — every
-  RS3 item gets `limit = 0`.
+- **GE limits**: RS3 has its own `Module:GELimits/data.json` (same
+  name -> limit shape as OSRS). Both games fetch it live through their wiki
+  client (`action=raw`); if that fails they fall back to the dumped
+  `GELimits__data.json.lua` in `data/modules/` (OSRS) or `data/rs3/modules/`
+  (RS3), and if neither is usable the
+  items step throws rather than writing every item with `limit = 0`.
 - **Music / news URLs**: the OSRS pure parsers hardcode
   `oldschool.runescape.wiki`; the RS3 extractors post-process the host to
   `runescape.wiki`.

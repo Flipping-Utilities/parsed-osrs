@@ -1,28 +1,33 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
-import { ALL_ITEMS } from "../../constants/rs3-paths";
+import { ALL_ITEMS, MODULES_FOLDER } from "../../constants/rs3-paths";
 import { Item } from "../../types";
 import {
+  GELimitsModuleFile,
+  buildItemIdMap,
+  buildItemNameMap,
   extractImagesFromHtml,
+  loadGELimits,
   parseItemFromWikiData,
 } from "../../modules/extractors/items.extractor";
 import { parseWikitext } from "../../utils/wikitext-parser";
 import { Rs3PageContentDumper } from "../dumpers/rs3-page-content.dumper";
 import { Rs3PageListDumper } from "../dumpers/rs3-page-list.dumper";
+import { Rs3WikiRequestService } from "../wiki/rs3-wiki-request.service";
 
 /**
  * RS3 counterpart of {@link ItemsExtractor}.
  *
- * Reuses the OSRS pure parsing functions (`parseItemFromWikiData`,
- * `extractImagesFromHtml`) since the `{{Infobox Item}}` shape is broadly
+ * Reuses the OSRS pure functions (`parseItemFromWikiData`,
+ * `extractImagesFromHtml`, `loadGELimits`, `buildItemIdMap`,
+ * `buildItemNameMap`) since the `{{Infobox Item}}` shape is broadly
  * compatible. The orchestration (DB read, JSON write) is RS3-specific: pages
  * come from the RS3 DB and the result lands in `data/rs3/items/all-items.json`.
  *
- * RS3-specific notes:
- * - No `Module:GELimits/data.json` counterpart on the RS3 wiki — every item
- *   gets `limit = 0`. If/when an RS3 GE-limits source is identified, fetch
- *   it here and populate the record before calling `parseItemFromWikiData`.
+ * GE limits come from the RS3 wiki's own `Module:GELimits/data.json` (same
+ * shape as OSRS), fetched through {@link Rs3WikiRequestService}, with the
+ * dumped `data/rs3/modules/GELimits__data.json.lua` as fallback.
  */
 @Injectable()
 export class Rs3ItemsExtractor {
@@ -35,14 +40,18 @@ export class Rs3ItemsExtractor {
   constructor(
     private pageListDumper: Rs3PageListDumper,
     private readonly pageContentDumper: Rs3PageContentDumper,
+    private readonly wikiRequestService: Rs3WikiRequestService,
   ) {}
 
   public async extractAllItems() {
     this.logger.log("Starting to extract all items (RS3)");
     const itemsPageList = await this.pageListDumper.getPagesFromTag("item");
 
-    // RS3 has no Module:GELimits equivalent — pass an empty record.
-    const GELimitsRecord: Record<string, number> = {};
+    const GELimitsRecord = await loadGELimits(
+      this.wikiRequestService,
+      `${MODULES_FOLDER}/${GELimitsModuleFile}`,
+      this.logger,
+    );
 
     const itemsFromPage = await Promise.all(
       itemsPageList.map((item) => this.extractItemFromPageId(item.id, GELimitsRecord)),
@@ -58,7 +67,13 @@ export class Rs3ItemsExtractor {
     this.logger.log("Completed extracting all items (RS3)");
 
     items.sort((a, b) => a?.name?.localeCompare(b.name) || 0);
-    await safeWriteFileSync(ALL_ITEMS, JSON.stringify(items));
+    if (items.length) {
+      await safeWriteFileSync(ALL_ITEMS, JSON.stringify(items));
+    } else {
+      // Same guard as OSRS: an empty result means the DB has no item page
+      // content — don't wipe a previously good snapshot with [].
+      this.logger.warn("No items extracted — keeping existing all-items.json (RS3)");
+    }
   }
 
   public getAllItems(): Item[] | null {
@@ -87,10 +102,8 @@ export class Rs3ItemsExtractor {
   }
 
   private fillItemIdMap() {
-    const m: Map<number, Item> = new Map();
-    this.getAllItems()?.forEach((i) => m.set(i.id, i));
-    this.itemIdMap = m;
-    return m;
+    this.itemIdMap = buildItemIdMap(this.getAllItems() ?? []);
+    return this.itemIdMap;
   }
 
   public getGEItems() {
@@ -106,25 +119,7 @@ export class Rs3ItemsExtractor {
 
   public getItemByName(candidateName: string): Item | null {
     if (this.itemNameMap.size === 0) {
-      this.itemNameMap = new Map();
-      this.getAllItems()?.forEach((item) => {
-        if (!this.itemNameMap.has(item.name)) {
-          this.itemNameMap.set(item.name, item);
-        } else {
-          const otherItem = this.itemNameMap.get(item.name);
-          const score =
-            Number(item.isInMainGame) * 3 +
-            Number(item.isOnGrandExchange) +
-            Number(item.isTradeable);
-          const otherScore =
-            Number(otherItem?.isInMainGame) * 3 +
-            Number(otherItem?.isOnGrandExchange) +
-            Number(otherItem?.isTradeable);
-          if (score > otherScore) {
-            this.itemNameMap.set(item.name, item);
-          }
-        }
-      });
+      this.itemNameMap = buildItemNameMap(this.getAllItems() ?? []);
     }
 
     if (!this.itemNameMap.has(candidateName)) {

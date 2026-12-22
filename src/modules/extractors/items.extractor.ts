@@ -2,7 +2,7 @@ import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
 import { load } from "cheerio";
-import { ALL_ITEMS } from "../../constants/paths";
+import { ALL_ITEMS, MODULES_FOLDER } from "../../constants/paths";
 import { EquipmentStats, Item } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
 import { WikiRequestService } from "../wiki/wikiRequest.service";
@@ -15,7 +15,10 @@ import {
   wikiString,
 } from "../../utils/wiki-coercion";
 
-const GELimitsModulePath = "/w/Module:GELimits/data.json";
+/** `Module:GELimits/data.json` (item name -> GE buy limit); exists on both the OSRS and RS3 wikis. */
+export const GELimitsModulePath = "/w/Module:GELimits/data.json";
+/** Where the module dumper stores that page (`sanitizeModuleFilename("Module:GELimits/data.json")`). */
+export const GELimitsModuleFile = "GELimits__data.json.lua";
 
 const STRING_STAT_KEYS = new Set<keyof EquipmentStats>(["slot", "combatStyle"]);
 
@@ -64,7 +67,10 @@ function bonusVersionIndex(bonusData: Record<string, string>, version: ItemVersi
  * Equipment stats from the page's {{Infobox Bonuses}}. With a version, a versioned
  * value (`dstab2`) wins over the shared one (`dstab`).
  */
-export function parseEquipmentStats(pageText: string, version?: ItemVersion): EquipmentStats | null {
+export function parseEquipmentStats(
+  pageText: string,
+  version?: ItemVersion,
+): EquipmentStats | null {
   const parsed = parseWikitext(pageText);
   const bonusData = parsed.getInfobox("bonuses");
   if (!bonusData) return null;
@@ -120,7 +126,8 @@ export function parseAlchable(val: unknown): boolean {
 }
 
 /** "exchange = dmm": listed only on the Deadman Mode Grand Exchange. */
-const isDmmExchange = (val: unknown) => typeof val === "string" && val.trim().toLowerCase() === "dmm";
+const isDmmExchange = (val: unknown) =>
+  typeof val === "string" && val.trim().toLowerCase() === "dmm";
 
 export function parseItemFromWikiData(
   parsed: Record<string, string>,
@@ -324,6 +331,99 @@ export function extractImagesFromHtml(html: string): Map<number, string> {
   return images;
 }
 
+/**
+ * Parses `Module:GELimits/data.json` into an item name -> GE limit record.
+ * Keeps numeric entries only (drops the `%LAST_UPDATE%` metadata keys).
+ * Throws when the text is not a JSON object holding at least one limit.
+ */
+export function parseGELimits(text: string): Record<string, number> {
+  const parsed: unknown = JSON.parse(text);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("GELimits module is not a JSON object");
+  }
+  const limits: Record<string, number> = {};
+  for (const [name, limit] of Object.entries(parsed)) {
+    if (!name.startsWith("%") && typeof limit === "number" && Number.isFinite(limit)) {
+      limits[name] = limit;
+    }
+  }
+  if (Object.keys(limits).length === 0) {
+    throw new Error("GELimits module has no limits");
+  }
+  return limits;
+}
+
+/**
+ * Loads the GE limits for a game: live `Module:GELimits/data.json` through the
+ * game's wiki client, else the copy the module dumper last wrote to
+ * `fallbackFile`. Throws when neither is usable, so the items step fails
+ * instead of publishing every item with `limit = 0`.
+ */
+export async function loadGELimits(
+  wiki: Pick<WikiRequestService, "getRawText">,
+  fallbackFile: string,
+  logger: Pick<Logger, "warn">,
+): Promise<Record<string, number>> {
+  let liveError: unknown = "empty response";
+  const live = await wiki.getRawText(GELimitsModulePath, { action: "raw" });
+  if (live) {
+    try {
+      return parseGELimits(live);
+    } catch (e) {
+      liveError = e;
+    }
+  }
+  logger.warn(`GELimits module fetch failed (${String(liveError)}); trying ${fallbackFile}`);
+
+  if (existsSync(fallbackFile)) {
+    const text = readFileSync(fallbackFile, "utf8");
+    try {
+      const limits = parseGELimits(text);
+      const updated = text.match(/"%LAST_UPDATE_F%"\s*:\s*"([^"]*)"/)?.[1] ?? "unknown date";
+      logger.warn(`Using dumped GE limits from ${fallbackFile} (last updated ${updated})`);
+      return limits;
+    } catch (e) {
+      throw new Error(
+        `GE limits unavailable: live fetch failed and ${fallbackFile} is invalid (${String(e)})`,
+      );
+    }
+  }
+  throw new Error(`GE limits unavailable: live fetch failed and ${fallbackFile} does not exist`);
+}
+
+/** Item id -> item. A historical id reused by a current item resolves to the current one. */
+export function buildItemIdMap(items: readonly Item[]): Map<number, Item> {
+  const m: Map<number, Item> = new Map();
+  items.forEach((i) => {
+    // A historical id may have been reused by a current item: keep the current one.
+    if (i.historical && m.has(i.id)) return;
+    m.set(i.id, i);
+  });
+  return m;
+}
+
+/** How likely an item is to be the one a name refers to: current, main game, GE, tradeable. */
+export function itemNameScore(item: Item): number {
+  return (
+    Number(!item.historical) * 5 +
+    Number(item.isInMainGame) * 3 +
+    Number(item.isOnGrandExchange) +
+    Number(item.isTradeable)
+  );
+}
+
+/** Item name -> item; on duplicate names the highest {@link itemNameScore} wins (first on ties). */
+export function buildItemNameMap(items: readonly Item[]): Map<string, Item> {
+  const m: Map<string, Item> = new Map();
+  items.forEach((item) => {
+    if (!m.has(item.name) || itemNameScore(item) > itemNameScore(m.get(item.name)!)) {
+      // Item most likely to be current and used takes the place
+      m.set(item.name, item);
+    }
+  });
+  return m;
+}
+
 @Injectable()
 export class ItemsExtractor {
   private logger: Logger = new Logger(ItemsExtractor.name);
@@ -343,18 +443,11 @@ export class ItemsExtractor {
     this.logger.log("Starting to extract all items");
     const itemsPageList = await this.pageListDumper.getPagesFromTag("item");
 
-    const GELimits = await this.wikiRequestService.getRawText(GELimitsModulePath, {
-      action: "raw",
-    });
-    if (GELimits) {
-      try {
-        this.GELimitsRecord = JSON.parse(GELimits);
-      } catch (e) {
-        this.logger.warn(`Failed to parse GELimits module JSON; proceeding without GE limits`, e);
-      }
-    } else {
-      this.logger.warn(`GELimits module fetch returned empty; proceeding without GE limits`);
-    }
+    this.GELimitsRecord = await loadGELimits(
+      this.wikiRequestService,
+      `${MODULES_FOLDER}/${GELimitsModuleFile}`,
+      this.logger,
+    );
 
     const itemsFromPage = await Promise.all(
       itemsPageList.map((item) => this.extractItemFromPageId(item.id)),
@@ -410,14 +503,8 @@ export class ItemsExtractor {
   }
 
   private fillItemIdMap() {
-    const m: Map<number, Item> = new Map();
-    this.getAllItems()?.forEach((i) => {
-      // A historical id may have been reused by a current item: keep the current one.
-      if (i.historical && m.has(i.id)) return;
-      m.set(i.id, i);
-    });
-    this.itemIdMap = m;
-    return m;
+    this.itemIdMap = buildItemIdMap(this.getAllItems() ?? []);
+    return this.itemIdMap;
   }
 
   public getGEItems() {
@@ -435,29 +522,7 @@ export class ItemsExtractor {
 
   public getItemByName(candidateName: string): Item | null {
     if (this.itemNameMap.size === 0) {
-      this.itemNameMap = new Map();
-      this.getAllItems()!.forEach((item) => {
-        if (!this.itemNameMap.has(item.name)) {
-          this.itemNameMap.set(item.name, item);
-        } else {
-          const otherItem = this.itemNameMap.get(item.name);
-          // Score depending on the amount of "true", with priority to being in the main game
-          const score =
-            Number(!item.historical) * 5 +
-            Number(item.isInMainGame) * 3 +
-            Number(item.isOnGrandExchange) +
-            Number(item.isTradeable);
-          const otherScore =
-            Number(!otherItem?.historical) * 5 +
-            Number(otherItem?.isInMainGame) * 3 +
-            Number(otherItem?.isOnGrandExchange) +
-            Number(otherItem?.isTradeable);
-          if (score > otherScore) {
-            // Item most likely to be current and used takes the place
-            this.itemNameMap.set(item.name, item);
-          }
-        }
-      });
+      this.itemNameMap = buildItemNameMap(this.getAllItems()!);
     }
 
     if (!this.itemNameMap.has(candidateName)) {
