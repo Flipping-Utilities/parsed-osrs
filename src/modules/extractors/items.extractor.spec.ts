@@ -5,6 +5,7 @@ import {
   parseEquipmentStats,
   parseItemFromWikiData,
   parseAlchable,
+  parseExchange,
   extractImagesFromHtml,
   compareItems,
   dedupeExactItems,
@@ -229,6 +230,32 @@ describe("parseItemFromWikiData additional fields", () => {
     expect(a.isOnDmmGrandExchange).toBe(true);
     expect(b.isOnGrandExchange).toBe(true);
     expect(b.isOnDmmGrandExchange).toBeUndefined();
+  });
+
+  it.each([
+    ["yes", true],
+    ["Yes", true],
+    ["gemw", true],
+    ["GEMW", true],
+    [" gemw ", true],
+    ["no", false],
+    ["dmm", false],
+    ["", false],
+    [undefined, false],
+  ])("parseExchange(%j) is %s", (val, expected) => {
+    expect(parseExchange(val)).toBe(expected);
+  });
+
+  it("reads the RS3 'exchange = gemw' as on the Grand Exchange", () => {
+    const info = { name: "Abyssal whip", id: "4151", exchange: "gemw", tradeable: "yes" };
+    const [item] = parseItemFromWikiData(info, "Abyssal whip", "", [], {});
+    expect(item.isOnGrandExchange).toBe(true);
+    expect(item.isOnDmmGrandExchange).toBeUndefined();
+
+    const versions = { name: "Test item", version1: "A", version2: "B", id1: "1", id2: "2", exchange1: "gemw", exchange2: "no" };
+    const [a, b] = parseItemFromWikiData(versions, "Test item", "", [], {});
+    expect(a.isOnGrandExchange).toBe(true);
+    expect(b.isOnGrandExchange).toBe(false);
   });
 
   it("extracts geName from gemwname on Woven top (brown)", () => {

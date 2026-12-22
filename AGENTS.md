@@ -235,6 +235,8 @@ specialised RS3 parser is written.
 - **Monsters category**: RS3 uses `Category:Bestiary` (not
   `Category:Monsters` which has 0 pages).
 - **GE items**: `Category:Grand Exchange items` exists on RS3 (same as OSRS).
+  RS3 infoboxes write `exchange = gemw` (not `yes`) for GE items;
+  `parseExchange()` in `items.extractor.ts` maps both to `isOnGrandExchange: true`.
 - **Recipes**: RS3 uses `{{Infobox Recipe}}` (not `{{Recipe}}`). The RS3
   extractor normalises RS3 param names (`mat1qty` → `mat1quantity`, `tool`
   → `tools`, etc.) then delegates to the OSRS `parseRecipeProperties`.
