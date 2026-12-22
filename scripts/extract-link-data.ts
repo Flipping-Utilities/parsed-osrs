@@ -129,7 +129,7 @@ async function fetchNamespaceNames(): Promise<Set<string>> {
         if (name && name.trim()) ns.add(name.trim().toLowerCase());
       }
     }
-    console.log(`namespaces fetched: ${[...ns].length} names`);
+    console.log(`namespaces fetched: ${ns.size} names`);
   } catch (e) {
     console.log(`namespace fetch failed (${(e as Error).message}); using static fallback`);
   }

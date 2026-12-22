@@ -582,7 +582,7 @@ function buildGraph(
   for (const v of include) {
     if (!groupOf.has(v)) groupOf.set(v, 4);
   }
-  for (const v of [...include]) {
+  for (const v of include) {
     if ((groupOf.get(v) ?? 0) === 4) {
       const s = succ[v];
       const sameCluster = s >= 0 && include.has(s) && groupOf.get(s) === 4 && !cycSet.has(v);
