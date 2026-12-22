@@ -1337,7 +1337,7 @@ return function(trainMethod)
             }, {
                 name        = "Willow shortbow (unstrung)",
                 level       = 20,
-                xp          = 16,
+                xp          = 16.5,
                 ticks       = 3,
                 material    = {1, "Willow logs"},
                 mcount      = 2,
@@ -1361,7 +1361,7 @@ return function(trainMethod)
             }, {
                 name        = "Maple shortbow (unstrung)",
                 level       = 40,
-                xp          = 41,
+                xp          = 41.5,
                 ticks       = 3,
                 material    = {1, "Maple logs"},
                 mcount      = 2,
@@ -1385,7 +1385,7 @@ return function(trainMethod)
             }, {
                 name        = "Acadia longbow (unstrung)",
                 level       = 55,
-                xp          = 58,
+                xp          = 58.3,
                 ticks       = 3,
                 material    = {1, "Acadia logs"},
                 mcount      = 2,
@@ -1409,7 +1409,7 @@ return function(trainMethod)
             }, {
                 name        = "Magic shortbow (unstrung)",
                 level       = 80,
-                xp          = 83.0,
+                xp          = 83.3,
                 ticks       = 3,
                 material    = {1, "Magic logs"},
                 mcount      = 2,
@@ -1457,7 +1457,7 @@ return function(trainMethod)
             }, {
                 name        = "Eternal magic longbow (unstrung)",
                 level       = 105,
-                xp          = 106,
+                xp          = 58.5,
                 ticks       = 3,
                 material    = {1, "Eternal magic logs"},
                 mcount      = 1,
@@ -1546,7 +1546,7 @@ return function(trainMethod)
             }, {
                 name        = "Oak longbow",
                 level       = 15,
-                xp          = 25,
+                xp          = 14.7,
                 ticks       = 2,
                 material    = {1, "Oak longbow (unstrung)", 1, "Bowstring"},
                 mcount      = 2,
@@ -1554,7 +1554,7 @@ return function(trainMethod)
             }, {
                 name        = "Willow shortbow",
                 level       = 20,
-                xp          = 16,
+                xp          = 16.5,
                 ticks       = 2,
                 material    = {1, "Willow shortbow (unstrung)", 1, "Bowstring"},
                 mcount      = 2,
@@ -1653,7 +1653,7 @@ return function(trainMethod)
             }, {
                 name        = "Maple shortbow",
                 level       = 40,
-                xp          = 41,
+                xp          = 41.5,
                 ticks       = 2,
                 material    = {1, "Maple shortbow (unstrung)", 1, "Bowstring"},
                 mcount      = 2,
@@ -1685,7 +1685,7 @@ return function(trainMethod)
             }, {
                 name        = "Maple longbow",
                 level       = 45,
-                xp          = 58.2,
+                xp          = 46,
                 ticks       = 2,
                 material    = {1, "Maple longbow (unstrung)", 1, "Bowstring"},
                 mcount      = 2,
@@ -1818,7 +1818,7 @@ return function(trainMethod)
             }, {
                 name        = "Magic shortbow",
                 level       = 80,
-                xp          = 83.2,
+                xp          = 83.3,
                 ticks       = 2,
                 material    = {1, "Magic shortbow (unstrung)", 1, "Bowstring"},
                 mcount      = 2,
@@ -2013,7 +2013,7 @@ return function(trainMethod)
             }, {
                 name        = "Oak longbow",
                 level       = 15,
-                xp          = 39.7,
+                xp          = 29.4,
                 ticks       = 5,
                 material    = {1, "Oak logs", 1, "Bowstring"},
                 mcount      = 2,
@@ -2021,7 +2021,7 @@ return function(trainMethod)
             }, {
                 name        = "Willow shortbow",
                 level       = 20,
-                xp          = 32,
+                xp          = 33,
                 ticks       = 5,
                 material    = {1, "Willow logs", 1, "Bowstring"},
                 mcount      = 2,
@@ -2111,7 +2111,7 @@ return function(trainMethod)
             }, {
                 name        = "Maple shortbow",
                 level       = 40,
-                xp          = 82,
+                xp          = 83,
                 ticks       = 5,
                 material    = {1, "Maple logs", 1, "Bowstring"},
                 mcount      = 2,
@@ -2140,7 +2140,7 @@ return function(trainMethod)
             }, {
                 name        = "Maple longbow",
                 level       = 45,
-                xp          = 104.2,
+                xp          = 92,
                 ticks       = 5,
                 material    = {1, "Maple logs", 1, "Bowstring"},
                 mcount      = 2,
@@ -2177,7 +2177,7 @@ return function(trainMethod)
             }, {
                 name        = "Acadia longbow",
                 level       = 55,
-                xp          = 116.3,
+                xp          = 116.6,
                 ticks       = 5,
                 material    = {1, "Acadia logs", 1, "Bowstring"},
                 mcount      = 2,
@@ -2264,7 +2264,7 @@ return function(trainMethod)
             }, {
                 name        = "Magic shortbow",
                 level       = 80,
-                xp          = 83.0 + 83.2,
+                xp          = 166.6,
                 ticks       = 5,
                 material    = {1, "Magic logs", 1, "Bowstring"},
                 mcount      = 2,

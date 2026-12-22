@@ -203,11 +203,12 @@ function p.main(frame)
 		{ tag = 'argd', content = 'pvp', colspan = '20',
 			css = { ['max-width'] = '300px', ['text-align'] = 'center' } } }
 
-	ret:addRow {
-		{ tag = 'th', content = 'Advanced data', class = 'infobox-subheader', colspan = '20' },
-		meta = { addClass = 'advanced-data' }
-	}
-		:pad(20, 'advanced-data')
+	if ret:paramDefined('currency') or ret:paramDefined('freeprice') or ret:paramDefined('memberprice') or ret:paramDefined('loyaltyprice') then
+		ret:pad(20)
+		ret:addRow {
+			{ tag = 'th', content = 'Cost', class = 'infobox-subheader', colspan = '20' } }
+		ret:pad(20)
+	end
 
 	-- PARAMETER: currency
 	if ret:paramDefined('currency') then
@@ -244,6 +245,14 @@ function p.main(frame)
 			meta = { addClass = 'advanced-data' }
 		}
 	end
+
+	ret:pad(20)
+
+	ret:addRow {
+		{ tag = 'th', content = 'Advanced data', class = 'infobox-subheader', colspan = '20' },
+		meta = { addClass = 'advanced-data' }
+	}
+		:pad(20, 'advanced-data')
 
 	if ret:paramDefined('dbrow_id') then
 		ret:addRow {

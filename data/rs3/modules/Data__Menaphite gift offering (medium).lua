@@ -1,1 +1,2 @@
-return {}
+return {	{ total = 100, goldCharm = 1013, greenCharm = 417, crimsonCharm = 92, blueCharm = 35, bucketOfSand = 86, cactusSpine = 115, papayaTreeSeed = 0, potatoCactus = 9, chocolateBar = 13, cupOfTea = 18, sapphireRing = 17, sapphireNecklace = 16, rubyRing = 8, rubyNecklace = 10, diamondRing = 13, diamondNecklace = 13, coconut = 87, slayerTicket = 55, chimes = 4059, ugthankiKebab = 18, kebab = 10, spring = 119, potOfCream = 8, uncutDragonstone = 0, uncutOnyx = 0, onyxNecklace = 0, onyxRing = 0, uncutOnyxNoted = 0, taijitu = 0, goatHornDust = 11, magicStone = 0, papayaSapling = 0, palmSapling = 0, magicSapling = 1, goldLeaf = 0, cabbage = 14, evidence = 'no ring of wealth*', username = 'Karu', timestamp = '2026-12-21 18:59:25' },
+}

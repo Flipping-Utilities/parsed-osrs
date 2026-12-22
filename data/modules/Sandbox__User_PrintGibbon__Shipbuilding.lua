@@ -132,8 +132,10 @@ local function addFacility(totals, facilityId, tier)
         local tierData = facility.tiers[normalize(tier)]
 
         if not tierData then
-            return false, "Invalid tier for facility: " .. facilityId
-        end
+		    return false,
+		        "Invalid tier '" .. tostring(tier)
+		        .. "' for facility: " .. facilityId
+		end
 
         addMaterials(totals, tierData.materials)
     else
@@ -143,7 +145,39 @@ local function addFacility(totals, facilityId, tier)
     return true
 end
 
+local facilityTierGroups = {
+    cargoHold = "cargo",
+
+    cannon = "metal",
+    salvagingHook = "metal",
+
+    trawlingNet = "net",
+
+    chumStation = "chum",
+    windCatcher = "wind",
+    teleportationFocus = "teleport",
+    fathomStone = "fathom",
+}
+
+local function debugArguments(args)
+    local output = {}
+
+    for key, value in pairs(args) do
+        if tostring(key):find("facility") then
+            table.insert(
+                output,
+                tostring(key) .. " = " .. tostring(value)
+            )
+        end
+    end
+
+    table.sort(output)
+
+    return table.concat(output, "\n")
+end
+
 local function processFacilities(args, boatSize, totals)
+	mw.log("SHIPBUILDING FACILITY ARGUMENTS:\n" .. debugArguments(args))
     local errors = {}
     local counts = {
         cannon = 0,
@@ -164,6 +198,7 @@ local function processFacilities(args, boatSize, totals)
                     errors,
                     "Unknown facility in hotspot " .. slotData.slot
                 )
+
             elseif not isAllowedFacility(
                 boatSize,
                 slotData.slot,
@@ -175,10 +210,32 @@ local function processFacilities(args, boatSize, totals)
                         .. " is not allowed in hotspot "
                         .. slotData.slot
                 )
+
             else
                 counts[facilityId] = (counts[facilityId] or 0) + 1
 
-                local tier = getArg(args, slotData.tierKey)
+                -- Determine the tier parameter from the facility
+                local tierGroup = facilityTierGroups[facilityId]
+				local tier = nil
+				
+				if tierGroup then
+				    local tierKey = slotData.key .. "_" .. tierGroup
+				    tier = getArg(args, tierKey)
+				
+				    if tier == nil or tier == "" then
+				        table.insert(
+				            errors,
+				            "DEBUG: Missing tier for "
+				                .. facilityId
+				                .. " | Expected parameter: "
+				                .. tierKey
+				                .. " | Received: "
+				                .. tostring(tier)
+				        )
+				    end
+				end
+
+                -- Add facility materials
                 local success, err = addFacility(
                     totals,
                     facilityId,
@@ -192,6 +249,7 @@ local function processFacilities(args, boatSize, totals)
         end
     end
 
+    -- Enforce maximum facility counts
     for facilityId, count in pairs(counts) do
         if count > 2 then
             table.insert(
@@ -311,6 +369,54 @@ local function buildSelections(args)
     return table.concat(output, "\n"), selections
 end
 
+local function buildMaterialsTable(totals)
+    local output = {}
+
+    table.insert(
+        output,
+        '{| class="wikitable mw-collapsible lighttable sortable"'
+    )
+    table.insert(output, "|+ Shipbuilding materials list")
+    table.insert(output, "!colspan=2 |Item")
+    table.insert(output, "!Quantity")
+    table.insert(output, "!Cost")
+
+    -- Sort materials alphabetically.
+    local items = {}
+
+    for item, quantity in pairs(totals) do
+        table.insert(items, {
+            name = item,
+            quantity = quantity,
+        })
+    end
+
+    table.sort(items, function(a, b)
+        return a.name < b.name
+    end)
+
+    -- Generate one row per material.
+    for _, entry in ipairs(items) do
+        local item = entry.name
+        local quantity = entry.quantity
+
+        table.insert(output, "|-")
+        table.insert(
+            output,
+            "|{{Plinkt|" .. item .. "|pic=" .. item .. ""
+        )
+        table.insert(output, "|" .. quantity)
+        table.insert(
+            output,
+            "|Coins|GEPrice|" .. item .. "|" .. quantity .. ""
+        )
+    end
+
+    table.insert(output, "|}")
+
+    return table.concat(output, "\n")
+end
+
 -- Main calculator entry point.
 function p.boat(frame)
     local args = frame.args
@@ -385,26 +491,20 @@ function p.boat(frame)
 	    table.insert(errors, facilityError)
 	end
 	
-    -- Display calculation errors or required materials.
-    if #errors > 0 then
-        output = output
-            .. "\n\n'''Calculation errors'''\n"
-
-        for _, err in ipairs(errors) do
-            output = output .. "* " .. mw.text.nowiki(err) .. "\n"
-        end
-    else
-        output = output
-            .. "\n\n'''Required materials'''\n"
-
-        for item, quantity in pairs(totals) do
-            output = output
-                .. "* " .. mw.text.nowiki(item)
-                .. ": " .. quantity .. "\n"
-        end
-    end
-
-    return output
+	-- Display calculation errors or required materials.
+	if #errors > 0 then
+	    output = output
+	        .. "\n\n'''Calculation errors'''\n"
+	
+	    for _, err in ipairs(errors) do
+	        output = output .. "* " .. mw.text.nowiki(err) .. "\n"
+	    end
+	else
+	    output = output
+	        .. buildMaterialsTable(totals)
+	end
+	
+	return output
 end
 
 return p

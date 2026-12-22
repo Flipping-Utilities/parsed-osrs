@@ -292,6 +292,18 @@ return {
 			["estimatedRarity"] = "Common"
 		},
 		{
+			["name"] = "uncutDragonstone",
+			["type"] = "number",
+			["icon"] = "Uncut dragonstone.png",
+			["label"] = "Uncut dragonstone",
+			["placeholder"] = "# uncut dragonstone",
+			["info"] = "The amount of uncut dragonstone you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Uncut dragonstone",
+			["estimatedRarity"] = "Very rare"
+		},
+		{
 			["name"] = "uncutOnyx",
 			["type"] = "number",
 			["icon"] = "Uncut onyx.png",
@@ -423,6 +435,19 @@ return {
 			["quantity"] = 1,
 			["page"] = "Gold leaf",
 			["estimatedRarity"] = "Very rare"
+		},
+		{
+			["name"] = "cabbage",
+			["type"] = "number",
+			["icon"] = "Cabbage.png",
+			["label"] = "Cabbage",
+			["placeholder"] = "# cabbage",
+			["info"] = "The amount of cabbage you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Cabbage",
+			["estimatedRarity"] = "",
+			["rarityNotes"] = "{{DropNote|Replacing unknown drops after 2026 microtransaction items changes.}}",
 		},
 		{
 			["name"] = "evidence",

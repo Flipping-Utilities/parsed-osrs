@@ -563,14 +563,22 @@ p.optionalComponents = {
     eternalbrazier = {
 		hasTiers = false,
 		materials = {
-			
-		}
+	        ["Ironwood plank"] = 4,
+	        ["Rune nails"] = 16,
+	        ["Runite bar"] = 6,
+	        ["Cupronickel bar"] = 6,
+	        ["Te salt"] = 250,
+	        ["Efh salt"] = 250,
+	        ["Urt salt"] = 250,
+    	},
 	},
     inoculationstation = {
 		hasTiers = false,
 		materials = {
-			
-		}
+	        ["Teak plank"] = 8,
+	        ["Steel nails"] = 32,
+	        ["Relicym's balm(4)"] = 6,
+	    },
 	},
 }
 p.facilities = {
@@ -918,25 +926,59 @@ p.facilities = {
 			},
 		},
 	crystalExtractor = {
-		hasTiers = false,
-	},
-	bosunsWorkbench = {
-		hasTiers = false,
-	},
-	ballisticAttractor = {
-		hasTiers = false,
-	},
-	salvagingStation = {
-		hasTiers = false,
-	},
-	range = {
-		hasTiers = false,
-	},
-	keg = {
-		hasTiers = false,
+	    hasTiers = false,
+	    materials = {
+	        ["Ironwood plank"] = 6,
+	        ["Cupronickel bar"] = 5,
+	        ["Magic stone"] = 2,
+	    },
 	},
 	
-    -- Remaining facilities
+	range = {
+	    hasTiers = false,
+	    materials = {
+	        ["Steel bar"] = 4,
+	        ["Charcoal"] = 2,
+	        ["Tinderbox"] = 1,
+	    },
+	},
+	
+	keg = {
+	    hasTiers = false,
+	    materials = {
+	        ["Oak plank"] = 5,
+	        ["Iron nails"] = 20,
+	    },
+	},
+	
+	anchor = {
+	    hasTiers = false,
+	    materials = {
+	        ["Steel bar"] = 8,
+	        ["Lead bar"] = 6,
+	        ["Rope"] = 1,
+	    },
+	},
+	
+	ballisticAttractor = {
+	    hasTiers = false,
+	    materials = {
+	        ["Mahogany plank"] = 10,
+	        ["Water rune"] = 5000,
+	        ["Law rune"] = 1000,
+	        ["Lead bar"] = 5,
+	        ["Steel bar"] = 5,
+	    },
+	},
+	
+	bosunsWorkbench = {
+	    hasTiers = false,
+	    materials = {
+	        ["Camphor plank"] = 6,
+	        ["Adamantite nails"] = 24,
+	        ["Lead bar"] = 5,
+	    },
+	},
 }
 
 p.facilityGroups = {
