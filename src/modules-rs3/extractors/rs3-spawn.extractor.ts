@@ -5,7 +5,7 @@ import { ALL_SPAWNS } from "../../constants/rs3-paths";
 import { ItemSpawn } from "../../types";
 import { PageTags } from "../../constants/tags";
 import { parseWikitext } from "../../utils/wikitext-parser";
-import { wikiBool, wikiNumber } from "../../utils/wiki-coercion";
+import { firstListNumber, wikiBool, wikiNumber } from "../../utils/wiki-coercion";
 import { Rs3PageContentDumper } from "../dumpers/rs3-page-content.dumper";
 import { Rs3PageListDumper } from "../dumpers/rs3-page-list.dumper";
 
@@ -86,7 +86,7 @@ export class Rs3SpawnExtractor {
     };
 
     if (itemInfobox.id) {
-      itemIds[(itemInfobox.name ?? "").toLowerCase()] = wikiNumber(itemInfobox.id);
+      itemIds[(itemInfobox.name ?? "").toLowerCase()] = firstListNumber(itemInfobox.id);
     } else {
       Object.keys(itemInfobox)
         .filter((key) => key.startsWith("id"))
@@ -96,7 +96,7 @@ export class Rs3SpawnExtractor {
           if (!itemInfobox[nameKey]) {
             nameKey = "name";
           }
-          itemIds[(itemInfobox[nameKey] ?? "").toLowerCase()] = wikiNumber(itemInfobox[idKey]);
+          itemIds[(itemInfobox[nameKey] ?? "").toLowerCase()] = firstListNumber(itemInfobox[idKey]);
         });
     }
 

@@ -258,4 +258,29 @@ describe("explicit StoreLine prices", () => {
     expect(parseStorePrice("1,300")).toBe(1300);
     expect(parseStorePrice("0")).toBe(0);
   });
+
+  it("parseStorePrice only accepts whole non-negative amounts", () => {
+    expect(parseStorePrice(" 99,000 ")).toBe(99000);
+    expect(parseStorePrice("-1")).toBeUndefined();
+    expect(parseStorePrice("4.99")).toBeUndefined();
+    expect(parseStorePrice("1000;200")).toBeUndefined();
+    expect(parseStorePrice("5, 10")).toBeUndefined();
+    expect(parseStorePrice("220 each role")).toBeUndefined();
+  });
+
+  it("reads thousands-separated stock and cost in full", () => {
+    const shop = parseShopFromContent(
+      [
+        "{{StoreTableHead|sellmultiplier=1000|buymultiplier=600|delta=10}}",
+        "{{StoreLine|name=Rope|stock=1,000|restock=1,200|cost=12,500}}",
+        "{{StoreTableBottom}}",
+      ].join("\n"),
+      "Test shop",
+      1,
+      (n) => (n === "Rope" ? { id: 954 } : null),
+    );
+    expect(shop!.inventory).toEqual([
+      { itemId: 954, baseQuantity: 1000, restockTime: 1200, cost: 12500 },
+    ]);
+  });
 });
