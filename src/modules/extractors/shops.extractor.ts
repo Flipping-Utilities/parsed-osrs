@@ -7,7 +7,7 @@ import { PageContentDumper, PageListDumper } from "../dumpers";
 import { ItemsExtractor } from "./items.extractor";
 import { PageTags } from "../../constants/tags";
 import { parseWikitext } from "../../utils/wikitext-parser";
-import { wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
+import { parseWikiNumber, wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
 
 function parseStoreItemGemw(val: unknown): boolean | undefined {
   if (val === null || val === undefined || val === "") return undefined;
@@ -19,14 +19,13 @@ function parseStoreItemGemw(val: unknown): boolean | undefined {
 
 /**
  * Parses an explicit StoreLine price (`buy=` / `sell=`). Returns undefined for
- * absent or non-numeric values ("N/A", templates). Thousands separators are
- * stripped ("1,300" → 1300); wikiNumber would read that as 1.
+ * absent or non-numeric values ("N/A", templates, "1000;200"). Thousands
+ * separators are stripped ("1,300" → 1300). Only whole non-negative amounts
+ * count: RS3 Marketplace rows use "-1" and real-money prices like "4.99".
  */
 export function parseStorePrice(val: unknown): number | undefined {
-  if (val === null || val === undefined) return undefined;
-  const s = String(val).trim();
-  if (!/^\d{1,3}(,\d{3})+$|^\d+$/.test(s)) return undefined;
-  return Number(s.replace(/,/g, ""));
+  const n = parseWikiNumber(val);
+  return n !== undefined && Number.isInteger(n) && n >= 0 ? n : undefined;
 }
 
 /** Store row templates: the generic {{StoreLine}} and the TzHaar shops' {{Tzhaar shop row}}. */

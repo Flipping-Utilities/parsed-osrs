@@ -5,7 +5,7 @@ import { safeWriteFileSync } from "../../utils/safe-write";
 import { ALL_SPAWNS } from "../../constants/paths";
 import { ItemSpawn } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
-import { wikiBool, wikiNumber } from "../../utils/wiki-coercion";
+import { firstListNumber, wikiBool, wikiNumber } from "../../utils/wiki-coercion";
 import { parseWikitext } from "../../utils/wikitext-parser";
 
 @Injectable()
@@ -79,7 +79,7 @@ export class SpawnExtractor {
     };
 
     if (itemInfobox.id) {
-      itemIds[(itemInfobox.name ?? "").toLowerCase()] = wikiNumber(itemInfobox.id);
+      itemIds[(itemInfobox.name ?? "").toLowerCase()] = firstListNumber(itemInfobox.id);
     } else {
       // Item variations
       Object.keys(itemInfobox)
@@ -90,7 +90,7 @@ export class SpawnExtractor {
           if (!itemInfobox[nameKey]) {
             nameKey = "name";
           }
-          itemIds[(itemInfobox[nameKey] ?? "").toLowerCase()] = wikiNumber(itemInfobox[idKey]);
+          itemIds[(itemInfobox[nameKey] ?? "").toLowerCase()] = firstListNumber(itemInfobox[idKey]);
         });
     }
 

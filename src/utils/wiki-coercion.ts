@@ -21,7 +21,7 @@
  * wikiBool(true);        // true
  * wikiBool('Yes');       // true
  * wikiBool('yes');       // true
- * wikiBool('YES');       // false (not exactly 'Yes')
+ * wikiBool('YES');       // true (case-insensitive)
  * wikiBool(false);       // false
  * wikiBool('No');        // false
  * wikiBool(null);        // false
@@ -48,14 +48,60 @@ export function wikiBool(val: unknown, fallback = false): boolean {
   return false;
 }
 
+/** A single decimal number with comma thousands separators: `1,000`, `-12,500.5`. */
+const THOUSANDS_NUMBER = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
+
+/** A single plain decimal number: `82`, `+82`, `-15`, `1.8`, `.5`. */
+const PLAIN_NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+
 /**
- * Converts a wiki value to a number with fallback for invalid values.
+ * Parses one wiki number, strictly: a plain decimal (`'82'`, `'+82'`, `'-15'`,
+ * `'0.5'`) or a thousands-separated one (`'1,000'`, `'12,500.5'`), surrounding
+ * whitespace allowed. Returns `undefined` for anything else: empty strings,
+ * lists (`'5, 10'`, `'2,3,4'`), units (`'1.5 kg'`), ranges, templates, text.
+ *
+ * Note that `'100,102'` has the thousands shape and reads as 100102; callers
+ * whose field holds an id list must use {@link firstListNumber} instead.
+ */
+export function parseWikiNumber(val: unknown): number | undefined {
+  if (typeof val === "number") return Number.isFinite(val) ? val : undefined;
+  if (typeof val !== "string") return undefined;
+  const s = val.trim();
+  let n: number;
+  if (THOUSANDS_NUMBER.test(s)) n = Number(s.replace(/,/g, ""));
+  else if (PLAIN_NUMBER.test(s)) n = Number(s);
+  else return undefined;
+  return Number.isFinite(n) ? n : undefined;
+}
+
+/**
+ * Reads the first element of a comma-separated list as a number, e.g. an
+ * infobox `id = 1234,5678` → `1234`. No thousands-separator handling: in a
+ * list field `'100,102'` is two ids. Empty, missing or non-numeric first
+ * elements → `fallback`.
+ */
+export function firstListNumber(val: unknown, fallback = 0): number {
+  if (val === null || val === undefined) return fallback;
+  const first = String(val).split(",")[0].trim();
+  if (first === "") return fallback;
+  const n = Number(first);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/**
+ * Converts a wiki quantity (stock, cost, xp, level, weight, stat...) to a
+ * number with fallback for invalid values.
  *
  * Handles:
- * - Numeric strings: `'+82'` → `82`, `'-15'` → `-15`, `'1.8'` → `1.8`
- * - Comma-separated values: `'2,3,4'` → `2` (returns first value)
- * - `null`/`undefined` → `fallback`
- * - Invalid values (`NaN`, `Infinity`) → `fallback`
+ * - Numeric strings: `'+82'` → `82`, `'-15'` → `-15`, `'1.8'` → `1.8`, `' 7 '` → `7`
+ * - Thousands separators: `'1,000'` → `1000`, `'12,500'` → `12500`
+ * - Other comma values are lists; the first element wins: `'2,3,4'` → `2`,
+ *   `'5, 10'` → `5`, `'1,2345'` → `1` (same as before thousands support)
+ * - `null`/`undefined`/empty or whitespace-only string → `fallback`
+ * - Invalid values (`NaN`, `Infinity`, text, units like `'1.5 kg'`) → `fallback`
+ *
+ * For id lists use {@link firstListNumber} / {@link wikiId}: an id value like
+ * `'100,102'` must not be read as 100102.
  *
  * @param val - The value to coerce
  * @param fallback - The fallback value for invalid inputs (default: 0)
@@ -64,14 +110,12 @@ export function wikiBool(val: unknown, fallback = false): boolean {
  * @example
  * ```typescript
  * wikiNumber('+82');          // 82
- * wikiNumber('-15');          // -15
- * wikiNumber('1.8');          // 1.8
+ * wikiNumber('1,000');        // 1000
  * wikiNumber('2,3,4');        // 2
  * wikiNumber(42);             // 42
  * wikiNumber(null);           // 0
- * wikiNumber(undefined);      // 0
+ * wikiNumber('', 1);          // 1
  * wikiNumber('invalid');      // 0
- * wikiNumber('2,3,4', 100);   // 2
  * ```
  */
 export function wikiNumber(val: unknown, fallback = 0): number {
@@ -79,33 +123,19 @@ export function wikiNumber(val: unknown, fallback = 0): number {
     return fallback;
   }
 
-  let strVal: string;
-  if (typeof val === "number") {
-    strVal = String(val);
-  } else if (typeof val === "string") {
-    strVal = val;
-  } else {
-    strVal = String(val);
-  }
+  const parsed = parseWikiNumber(val);
+  if (parsed !== undefined) return parsed;
+
+  const strVal = String(val).trim();
+  if (strVal === "") return fallback;
 
   if (strVal.includes(",")) {
-    const parts = strVal.split(",");
-    const firstPart = parts[0].trim();
-    const firstResult = Number(firstPart);
-    if (!Number.isNaN(firstResult) && Number.isFinite(firstResult)) {
-      return firstResult;
-    }
+    return firstListNumber(strVal, fallback);
   }
 
-  // Strip commas from numeric strings (e.g., "1,000" → "1000")
-  const normalized = strVal.replace(/,/g, "");
-  const result = Number(normalized);
-
-  if (Number.isNaN(result) || !Number.isFinite(result)) {
-    return fallback;
-  }
-
-  return result;
+  // Anything else Number() accepts (e.g. "1e3"), as before.
+  const result = Number(strVal);
+  return Number.isFinite(result) ? result : fallback;
 }
 
 /**
@@ -143,19 +173,23 @@ export function wikiString(val: unknown): string {
 
   let str = String(val);
 
-  // Remove [[File:...]] references entirely
-  str = str.replace(/\[\[File:[^\]]+\]\]/gi, "");
+  // Remove [[File:...]] references entirely, including captions holding a
+  // nested [[link]] (one level), which used to leave a stray "]]" behind.
+  str = str.replace(/\[\[File:(?:[^[\]]|\[\[[^\]]*\]\])*\]\]/gi, "");
 
   // Handle [[target|display text]] → display text
   // Handle [[link]] → link
   str = str.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, "$2");
   str = str.replace(/\[\[([^\]]+)\]\]/g, "$1");
 
-  // Handle ''italic'' → italic
-  str = str.replace(/''([^']+)''/g, "$1");
+  // Handle '''bold''' → bold. Must run before italic, or the italic pass
+  // turns '''bold''' into 'bold'. Single apostrophes may appear inside
+  // ("'''don't'''"), as may an italic run ("'''''both'''''").
+  str = str.replace(/'''((?:[^'\n]|'(?!''))+)'''/g, "$1");
 
-  // Handle '''bold''' → bold
-  str = str.replace(/'''([^']+)'''/g, "$1");
+  // Handle ''italic'' → italic, again allowing single apostrophes inside
+  // ("''He didn't see it.''").
+  str = str.replace(/''((?:[^'\n]|'(?!'))+)''/g, "$1");
 
   return str.trim();
 }
@@ -207,7 +241,7 @@ export function parseWikiIds(val: unknown): WikiIdToken[] {
 /**
  * Resolves an infobox `id` value to the single id an extractor emits.
  *
- * - No `hist` token: identical to `wikiNumber(val)` (first id), not historical.
+ * - No `hist` token: identical to `firstListNumber(val)` (first id), not historical.
  * - Mixed current + `hist` ids: the first current id, not historical (the
  *   version still exists in game under that id).
  * - Only `hist` ids: the first one, flagged historical.
@@ -215,7 +249,7 @@ export function parseWikiIds(val: unknown): WikiIdToken[] {
 export function wikiId(val: unknown): WikiIdToken {
   const tokens = parseWikiIds(val);
   if (!tokens.some((t) => t.historical)) {
-    return { id: wikiNumber(val), historical: false };
+    return { id: firstListNumber(val), historical: false };
   }
   const current = tokens.find((t) => !t.historical);
   return current ? { id: current.id, historical: false } : { id: tokens[0].id, historical: true };

@@ -48,6 +48,29 @@ describe("parseSpellFromContent", () => {
     expect(spell).toBeNull();
   });
 
+  it("reads speed and xp with thousands separators", () => {
+    const text = [
+      "{{Infobox Spell",
+      "|name = Test Spell",
+      "|level = 1",
+      "|exp = 1,000.5",
+      "|speed = 1,200 ticks (approx)",
+      "}}",
+      "{{RuneReq|Air=1,000}}",
+    ].join("\n");
+
+    const spell = parseSpellFromContent(text, "Test Spell", [], runeLookup);
+
+    expect(spell!.exp).toBe(1000.5);
+    expect(spell!.speed).toBe(1200);
+    expect(spell!.runeCost).toEqual([{ itemId: 556, quantity: 1000 }]);
+  });
+
+  it("reads the leading tick count of a speed value", () => {
+    const text = "{{Infobox Spell\n|name = Plank Make\n|speed = 3 ticks (6 on autocast)\n}}";
+    expect(parseSpellFromContent(text, "Plank Make", [], runeLookup)!.speed).toBe(3);
+  });
+
   it("leaves itemId null when the rune is not in the lookup", () => {
     const page = loadTestPage(TestPages.WindStrike);
     const emptyLookup = () => null;

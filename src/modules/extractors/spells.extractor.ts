@@ -7,7 +7,7 @@ import { PageContentDumper, PageListDumper } from "../dumpers";
 import { PageTags } from "../../constants/tags";
 import { ItemsExtractor } from "./items.extractor";
 import { parseWikitext } from "../../utils/wikitext-parser";
-import { wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
+import { parseWikiNumber, wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
 
 const IGNORED_RUNE_REQ_KEYS = new Set(["template", "name"]);
 
@@ -36,10 +36,11 @@ function parseRuneCosts(
   return costs;
 }
 
+/** Leading tick count of a speed value: "5 ticks" → 5, "3 ticks (6 on autocast)" → 3. */
 function parseSpeed(value: unknown): number | undefined {
   if (value === null || value === undefined) return undefined;
-  const match = String(value).match(/\d+/);
-  return match ? Number(match[0]) : undefined;
+  const match = String(value).match(/\d{1,3}(?:,\d{3})+(?!\d)|\d+/);
+  return match ? parseWikiNumber(match[0]) : undefined;
 }
 
 export function parseSpellFromContent(
