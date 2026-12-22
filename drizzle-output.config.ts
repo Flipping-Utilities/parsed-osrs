@@ -7,6 +7,7 @@ export default defineConfig({
   schema: './src/modules/database/output-schema.ts',
   dialect: 'sqlite',
   dbCredentials: {
-    url: './data/database.sqlite',
+    // Output of `npm run build:db` (never the scraper's data/database.sqlite).
+    url: './dist/wiki.sqlite',
   },
 });

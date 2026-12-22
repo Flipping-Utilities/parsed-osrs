@@ -2,25 +2,26 @@
 # ────────────────────────────────────────────────────────────────────────────
 # Wiki scraper image.
 #
-# Default runtime config targets Turso (hosted libSQL). Local SQLite mode is
-# also supported — just leave LIBSQL_URL unset and bind-mount a directory
-# onto /app/data so DB_PATH can resolve to a writable file.
+# One-shot run of the pipeline (dump + extract); the container exits when it
+# is done. The daily publish job uses Dockerfile.cron instead.
+#
+# By default the page store is a local SQLite file: DB_PATH / DB_PATH_RS3,
+# default data/database.sqlite / data/database-rs3.sqlite under /app. Bind-mount
+# /app/data to keep the DBs and the extracted JSON between runs. Setting
+# LIBSQL_URL (+ LIBSQL_AUTH_TOKEN; *_RS3 for RS3) switches to a remote libSQL
+# database such as Turso instead.
 #
 # Build:   docker build -t wiki-scraper .
 # Run OSRS:
 #   docker run --rm \
-#     -e LIBSQL_URL=libsql://osrs-wiki-XXX.turso.io \
-#     -e LIBSQL_AUTH_TOKEN=eyJ... \
 #     -e DISCORD_USERNAME=yourname \
-#     -v "$PWD/data/osrs:/app/data" \
+#     -v "$PWD/data:/app/data" \
 #     wiki-scraper
 # Run RS3 (same image, different env):
 #   docker run --rm \
 #     -e GAME=rs3 \
-#     -e LIBSQL_URL_RS3=libsql://rs3-wiki-XXX.turso.io \
-#     -e LIBSQL_AUTH_TOKEN_RS3=eyJ... \
 #     -e DISCORD_USERNAME=yourname \
-#     -v "$PWD/data/rs3:/app/data/rs3" \
+#     -v "$PWD/data:/app/data" \
 #     wiki-scraper
 # ────────────────────────────────────────────────────────────────────────────
 

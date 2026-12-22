@@ -1,13 +1,25 @@
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+/**
+ * Relational schema of the optional SQLite snapshot built from the extracted
+ * JSON by `scripts/build-database.ts` (`npm run build:db`, default output
+ * `dist/wiki.sqlite`). Not the scraper's page store (that is `schema.ts`).
+ * Columns are `real` wherever the wiki data has fractional values (weights,
+ * xp, shop percentages, quantities).
+ */
 
 export const item = sqliteTable("item", {
   id: integer("id").primaryKey({ autoIncrement: false }).notNull(),
+  historical: integer("historical", { mode: "boolean" }).notNull().default(false),
   name: text("name").notNull(),
   examine: text("examine").notNull().default(""),
   image: text("image", { mode: "json" }).$type<string | string[] | null>(),
   aliases: text("aliases", { mode: "json" }).$type<string[]>().notNull().default([]),
   isTradeable: integer("is_tradeable", { mode: "boolean" }).notNull().default(false),
   isOnGrandExchange: integer("is_on_grand_exchange", { mode: "boolean" }).notNull().default(false),
+  isOnDmmGrandExchange: integer("is_on_dmm_grand_exchange", { mode: "boolean" })
+    .notNull()
+    .default(false),
   isMembers: integer("is_members", { mode: "boolean" }),
   isStackable: integer("is_stackable", { mode: "boolean" }).notNull().default(false),
   isEquipable: integer("is_equipable", { mode: "boolean" }).notNull().default(false),
@@ -19,7 +31,7 @@ export const item = sqliteTable("item", {
   isPlaceholder: integer("is_placeholder", { mode: "boolean" }).notNull().default(false),
   isInMainGame: integer("is_in_main_game", { mode: "boolean" }),
   value: integer("value").notNull().default(0),
-  weight: integer("weight"),
+  weight: real("weight"),
   limit: integer("limit").notNull().default(0),
   quest: text("quest").notNull().default(""),
   drop: text("drop_action").notNull().default(""),
@@ -47,7 +59,7 @@ export const equipmentStats = sqliteTable("equipment_stats", {
   defendRanged: integer("defend_ranged").notNull().default(0),
   strength: integer("strength").notNull().default(0),
   rangedStrength: integer("ranged_strength").notNull().default(0),
-  magicDamage: integer("magic_damage").notNull().default(0),
+  magicDamage: real("magic_damage").notNull().default(0),
   prayer: integer("prayer").notNull().default(0),
   slot: text("slot").notNull().default(""),
   speed: integer("speed").notNull().default(0),
@@ -87,7 +99,7 @@ export const monster = sqliteTable("monster", {
   elementalWeaknessType: text("elemental_weakness_type").notNull().default(""),
   elementalWeaknessPercent: integer("elemental_weakness_percent").notNull().default(0),
   slayerLevel: integer("slayer_level").notNull().default(0),
-  slayerXp: integer("slayer_xp").notNull().default(0),
+  slayerXp: real("slayer_xp").notNull().default(0),
   slayerCategory: text("slayer_category").notNull().default(""),
   assignedBy: text("assigned_by", { mode: "json" }).$type<string[]>().notNull().default([]),
   immuneToPoison: integer("immune_to_poison", { mode: "boolean" }).notNull().default(false),
@@ -101,7 +113,7 @@ export const monster = sqliteTable("monster", {
   poisonous: text("poisonous").notNull().default(""),
   size: integer("size").notNull().default(1),
   attributes: text("attributes").notNull().default(""),
-  xpBonus: integer("xp_bonus").notNull().default(0),
+  xpBonus: real("xp_bonus").notNull().default(0),
 });
 
 export const monsterDrop = sqliteTable("monster_drop", {
@@ -135,9 +147,14 @@ export const shop = sqliteTable("shop", {
   id: integer("id").primaryKey({ autoIncrement: true }).notNull(),
   name: text("name").notNull(),
   pageId: integer("page_id"),
-  sellPercent: integer("sell_percent").notNull().default(0),
-  buyPercent: integer("buy_percent").notNull().default(0),
-  buyChangePercent: integer("buy_change_percent").notNull().default(0),
+  sellPercent: real("sell_percent").notNull().default(0),
+  buyPercent: real("buy_percent").notNull().default(0),
+  buyChangePercent: real("buy_change_percent").notNull().default(0),
+  location: text("location").notNull().default(""),
+  owner: text("owner").notNull().default(""),
+  isMembers: integer("is_members", { mode: "boolean" }),
+  currency: text("currency").notNull().default(""),
+  specialty: text("specialty").notNull().default(""),
 });
 
 export const shopItem = sqliteTable("shop_item", {
@@ -148,6 +165,10 @@ export const shopItem = sqliteTable("shop_item", {
   itemId: integer("item_id"),
   baseQuantity: integer("base_quantity").notNull().default(0),
   restockTime: integer("restock_time").notNull().default(0),
+  buyPrice: integer("buy_price"),
+  sellPrice: integer("sell_price"),
+  cost: integer("cost"),
+  isOnGrandExchange: integer("is_on_grand_exchange", { mode: "boolean" }),
 });
 
 export const recipe = sqliteTable("recipe", {
@@ -169,7 +190,7 @@ export const recipeSkill = sqliteTable("recipe_skill", {
   name: text("name").notNull().default(""),
   level: integer("level").notNull().default(0),
   boostable: integer("boostable", { mode: "boolean" }).notNull().default(false),
-  xp: integer("xp").notNull().default(0),
+  xp: real("xp").notNull().default(0),
 });
 
 export const recipeMaterial = sqliteTable("recipe_material", {
@@ -179,7 +200,7 @@ export const recipeMaterial = sqliteTable("recipe_material", {
     .references(() => recipe.id, { onDelete: "cascade" }),
   direction: text("direction").notNull().default("input"),
   itemId: integer("item_id"),
-  quantity: integer("quantity").notNull().default(0),
+  quantity: real("quantity").notNull().default(0),
   cost: integer("cost"),
   notes: text("notes").notNull().default(""),
   text: text("text").notNull().default(""),
