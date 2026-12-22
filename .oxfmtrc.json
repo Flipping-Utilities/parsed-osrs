@@ -1,8 +1,10 @@
 {
-  "$schema": "https://oxc.rs/schema.json",
-  "quoteStyle": "single",
-  "indentStyle": "space",
-  "indentWidth": 2,
-  "endOfLine": "lf",
-  "semi": true
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "endOfLine": "lf"
 }

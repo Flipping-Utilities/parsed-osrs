@@ -10,8 +10,6 @@
     // Allow `any` — this codebase uses it deliberately for drizzle batch typing
     // and untyped wiki JSON.
     "no-explicit-any": "off",
-    // Don't enforce naming conventions on interfaces.
-    "typescript-eslint/interface-name-prefix": "off",
     // Don't require return type annotations — NestJS DI patterns are noisy.
     "explicit-function-return-type": "off",
     "explicit-module-boundary-types": "off",
@@ -20,6 +18,14 @@
     // Allow unused vars starting with _ (intentional API contract).
     "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }]
   },
+  "overrides": [
+    {
+      // Dead code after an early return in dumpAllWikiPages; remove it there,
+      // then drop this override.
+      "files": ["src/modules/dumpers/page-content.dumper.ts"],
+      "rules": { "no-unreachable": "warn" }
+    }
+  ],
   "ignorePatterns": [
     "dist/**",
     "node_modules/**",

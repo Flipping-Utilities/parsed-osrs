@@ -11,6 +11,7 @@
     "target": "ESNext",
     "lib": ["ESNext"],
     "sourceMap": true,
+    "rootDir": ".",
     "outDir": "./dist",
     "incremental": true,
     "types": ["vitest/globals"],

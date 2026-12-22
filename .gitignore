@@ -43,3 +43,6 @@ data/database.sqlite
 data/database-rs3.sqlite
 output/
 output-rs3/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
