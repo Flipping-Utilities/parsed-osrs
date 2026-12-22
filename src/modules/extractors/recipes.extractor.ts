@@ -1,9 +1,10 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
-import { ALL_RECIPES } from "../../constants/paths";
+import { ExtractReport, requireItemIndex } from "../../utils/extract-report";
+import { ALL_RECIPES, ALL_ITEMS } from "../../constants/paths";
 import { PageTags } from "../../constants/tags";
-import { Recipe, RecipeMaterial, RecipeSkill, Set } from "../../types";
+import { Recipe, RecipeMaterial, RecipeSkill } from "../../types";
 import { wikiBool, wikiNumber } from "../../utils/wiki-coercion";
 import { parseWikitext } from "../../utils/wikitext-parser";
 import { PageContentDumper, PageListDumper } from "../dumpers";
@@ -27,10 +28,17 @@ const WikiSkillKeyToRecipeSkillKey: Record<WikiSkillKeys, keyof RecipeSkill> = {
   lvl: "lvl",
 };
 
+/**
+ * `matN*` / `outputN*` params -> materials, in N order. Gaps in the numbering
+ * (mat1, mat3) are compacted away: consumers read these as plain lists, and a
+ * hole used to serialise as `null`. A name that resolves to no item keeps
+ * `id: 0` (output shape unchanged) and is passed to `onUnresolved`.
+ */
 export function convertMaterialsToObject(
   rawRecipe: Record<string, string>,
   prefix: string,
   itemLookup: (name: string) => { id: number } | null,
+  onUnresolved?: (name: string) => void,
 ): RecipeMaterial[] {
   const baseMaterial: RecipeMaterial = {
     id: 0,
@@ -52,6 +60,7 @@ export function convertMaterialsToObject(
       case "":
         const id = value === "Coins" ? 995 : itemLookup(value)?.id;
         if (!id) {
+          onUnresolved?.(String(value));
           return;
         }
         value = id;
@@ -74,16 +83,23 @@ export function convertMaterialsToObject(
       default:
         return;
     }
-    // @ts-ignore
-    materials[index][WikiMaterialKeyToRecipeMaterialKey[property]] = value;
+    (materials[index] as unknown as Record<string, unknown>)[
+      WikiMaterialKeyToRecipeMaterialKey[property]
+    ] = value;
   });
 
-  return materials;
+  return compact(materials);
+}
+
+/** Drops array holes (and stray non-index slots never reach JSON anyway). */
+function compact<T>(arr: T[]): T[] {
+  return arr.filter((v) => v !== undefined && v !== null);
 }
 
 export function parseRecipeProperties(
   recipeProperties: Record<string, string | boolean>,
   itemLookup: (name: string) => { id: number } | null,
+  onUnresolved?: (name: string) => void,
 ): Recipe | null {
   const skills: RecipeSkill[] = [];
   const skillKeys = Object.keys(recipeProperties).filter((k) => k.startsWith("skill"));
@@ -116,19 +132,22 @@ export function parseRecipeProperties(
       default:
         break;
     }
-    // @ts-ignore
-    skills[index][WikiSkillKeyToRecipeSkillKey[property]] = value;
+    (skills[index] as unknown as Record<string, unknown>)[WikiSkillKeyToRecipeSkillKey[property]] =
+      value;
   });
+  const compactSkills = compact(skills);
 
   const inputs: RecipeMaterial[] = convertMaterialsToObject(
     recipeProperties as Record<string, string>,
     "mat",
     itemLookup,
+    onUnresolved,
   );
   const outputs: RecipeMaterial[] = convertMaterialsToObject(
     recipeProperties as Record<string, string>,
     "output",
     itemLookup,
+    onUnresolved,
   );
 
   const ticks = wikiNumber(recipeProperties.ticks, 0) || null;
@@ -147,7 +166,7 @@ export function parseRecipeProperties(
     inputs,
     outputs,
     members: wikiBool(recipeProperties.members),
-    skills,
+    skills: compactSkills,
     ticks,
     ticksNote: recipeProperties.ticksnote as string,
     toolIds,
@@ -163,7 +182,7 @@ export function parseRecipeProperties(
 export class RecipesExtractor {
   private logger: Logger = new Logger(RecipesExtractor.name);
 
-  private cachedRecipes: Set[] | null = null;
+  private cachedRecipes: Recipe[] | null = null;
 
   constructor(
     private itemExtractor: ItemsExtractor,
@@ -174,6 +193,7 @@ export class RecipesExtractor {
 
   public async extractAllRecipes() {
     this.logger.log("Starting to extract recipes");
+    requireItemIndex(this.itemExtractor, "recipes", ALL_ITEMS);
 
     // Recipe templates can live on item pages OR dedicated skill pages.
     // Scan both ITEM-tagged pages and RECIPE-tagged pages (which transclude
@@ -190,8 +210,11 @@ export class RecipesExtractor {
     });
 
     const recipes: Recipe[] = [];
+    const report = new ExtractReport("recipes", this.logger);
     for await (const page of pagesToScan) {
-      const pageRecipes = await this.extractRecipesFromPageId(page.id);
+      const pageRecipes = await report.forPage(page, () =>
+        this.extractRecipesFromPageId(page.id, report),
+      );
       if (pageRecipes === null) {
         continue;
       }
@@ -249,11 +272,12 @@ export class RecipesExtractor {
       await safeWriteFileSync(ALL_RECIPES, JSON.stringify(recipes));
     }
 
+    report.write();
     this.logger.log("End of recipes extraction");
     return recipes;
   }
 
-  public getAllRecipes(): Set[] | null {
+  public getAllRecipes(): Recipe[] | null {
     if (!this.cachedRecipes) {
       const candidatePath = ALL_RECIPES;
       if (!existsSync(candidatePath)) {
@@ -271,7 +295,10 @@ export class RecipesExtractor {
     return this.cachedRecipes;
   }
 
-  private async extractRecipesFromPageId(pageId: number): Promise<Recipe[] | null> {
+  private async extractRecipesFromPageId(
+    pageId: number,
+    report?: ExtractReport,
+  ): Promise<Recipe[] | null> {
     const page = await this.pageContentDumper.getDBPageFromId(pageId);
 
     const hasRecipe = page?.text?.includes("{{Recipe");
@@ -286,11 +313,22 @@ export class RecipesExtractor {
       .map((t) => t as Record<string, string | boolean>)
       .filter((t) => Object.hasOwn(t, "template") && t?.template === "recipe");
 
+    const unresolved = new Set<string>();
     const newRecipes: Recipe[] = recipes
       .map((value) =>
-        parseRecipeProperties(value, (name) => this.itemExtractor.getItemByName(name)),
+        parseRecipeProperties(
+          value,
+          (name) => this.itemExtractor.getItemByName(name),
+          (name) => unresolved.add(name),
+        ),
       )
       .filter((v) => v) as Recipe[];
+    if (unresolved.size) {
+      // Still emitted with id 0 (unchanged shape); listed for follow-up.
+      report?.warn(page, "recipe material names matching no item (emitted as id 0)", [
+        ...unresolved,
+      ]);
+    }
 
     return newRecipes;
   }

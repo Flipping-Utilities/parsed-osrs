@@ -1,12 +1,20 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_QUESTS } from "../../constants/paths";
 import { MapPoint, Quest, QuickGuideStep, WalkthroughSection } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
 import { PageTags } from "../../constants/tags";
 import { parseWikitext } from "../../utils/wikitext-parser";
-import { extractTemplate, parseTemplateFields } from "../../utils/brace-utils";
+import {
+  extractTemplate,
+  parseTemplateFields,
+  positionalParams,
+  replaceTemplates,
+  splitTemplateParams,
+  type TemplateMatch,
+} from "../../utils/brace-utils";
 import { wikiBool, wikiNumber, wikiString } from "../../utils/wiki-coercion";
 import { DatabaseService } from "../database/database.service";
 import { WikiPage } from "../database/schema";
@@ -25,45 +33,53 @@ function parseStartCoords(val: unknown): MapPoint | undefined {
  * trailing `(boostable)` marker, and {{Chat option|...}} is dropped entirely
  * since dialogue choices add noise to compact step text.
  */
-function cleanWikiInline(raw: string): string {
+export function cleanWikiInline(raw: string): string {
   let s = raw;
+  // Template names match case-insensitively, as the regexes these replaced did.
+  const replace = (name: string, render: (m: TemplateMatch) => string, needsParams = true) => {
+    s = replaceTemplates(
+      s,
+      name,
+      (m) => (needsParams && !m.hasParams ? s.slice(m.start, m.end) : render(m)),
+      { ignoreCase: true },
+    );
+  };
+  const firstParam = (m: TemplateMatch) => splitTemplateParams(m.body)[0];
 
   // {{SCP|Skill|Level|link=yes}} → "Skill Level"
   // Also handles {{SCP|Skill}} (just the skill name).
-  s = s.replace(/\{\{\s*SCP\s*\|([^}]*?)\}\}/gi, (_m, inner) => {
-    const parts = String(inner)
-      .split("|")
-      .map((p) => p.trim())
+  replace("SCP", (m) =>
+    positionalParams(m.body)
       // Drop named params like `link=yes`
-      .filter((p) => !/=/.test(p));
-    return parts.filter(Boolean).join(" ");
-  });
+      .filter(Boolean)
+      .join(" "),
+  );
 
   // {{Boostable|yes}} / {{Boostable}} → "(boostable)"
-  s = s.replace(/\{\{\s*Boostable\s*\|?[^}]*\}\}/gi, "(boostable)");
+  replace("Boostable", () => "(boostable)", false);
 
   // {{Chat option|...}} → drop entirely (dialogue noise)
-  s = s.replace(/\{\{\s*Chat option\s*\|[^}]*\}\}/gi, "");
+  replace("Chat option", () => "");
 
   // {{Questreqstart|yes}} / {{Questreqstart|no}} — quest-point requirement
   // marker, not useful in flattened output. Drop.
-  s = s.replace(/\{\{\s*Questreqstart\s*\|?[^}]*\}\}/gi, "");
+  replace("Questreqstart", () => "", false);
 
-  // {{Fairycode|blr}} → "blr"
-  s = s.replace(/\{\{\s*Fairycode\s*\|([^}|]+)[^}]*\}\}/gi, "$1");
-
-  // {{LeagueRegion|Asgarnia}} → "Asgarnia"
-  s = s.replace(/\{\{\s*LeagueRegion\s*\|([^}|]+)[^}]*\}\}/gi, "$1");
-
+  // {{Fairycode|blr}} → "blr"; {{LeagueRegion|Asgarnia}} → "Asgarnia";
   // {{RE|Fremennik}} → "Fremennik"
-  s = s.replace(/\{\{\s*RE\s*\|([^}|]+)[^}]*\}\}/gi, "$1");
+  for (const name of ["Fairycode", "LeagueRegion", "RE"]) {
+    replace(name, (m) => firstParam(m) || s.slice(m.start, m.end));
+  }
 
   // {{okay}} / {{colour|...|text}} → strip wrapper, keep text
   s = s.replace(/\{\{\s*okay\s*\}\}/gi, "");
-  s = s.replace(/\{\{\s*[Cc]olour\s*\|[^|}]*\|([^}|]+)[^}]*\}\}/g, "$1");
+  replace("Colour", (m) => splitTemplateParams(m.body)[1] || s.slice(m.start, m.end));
 
   // {{NoCoins|5}} → "5 coins"
-  s = s.replace(/\{\{\s*NoCoins\s*\|(\d+)[^}]*\}\}/gi, "$1 coins");
+  replace("NoCoins", (m) => {
+    const n = firstParam(m).match(/^\d+/);
+    return n ? `${n[0]} coins` : s.slice(m.start, m.end);
+  });
 
   // {{FloorNumber|uk=0}} → "ground floor"
   s = s.replace(/\{\{\s*FloorNumber\s*\|\s*uk\s*=\s*0\s*\}\}/gi, "ground floor");
@@ -74,17 +90,17 @@ function cleanWikiInline(raw: string): string {
 
   // {{UIMnote|...}} — Ultimate Ironman tip; collapse to nothing (the body is
   // preserved as surrounding text).
-  s = s.replace(/\{\{\s*UIMnote\s*\|[^}]*\}\}/gi, "");
+  replace("UIMnote", () => "");
 
   // {{Needed|items|skills=...|recommended=...}} — inline step requirements box.
   // We drop the wrapper but keep the inner item/skill lists as text.
-  s = s.replace(/\{\{\s*Needed\s*\|([^}]*)\}\}/gi, (_m, inner) => {
-    const parts = String(inner)
-      .split("|")
+  replace("Needed", (m) =>
+    splitTemplateParams(m.body)
       .map((p) => p.trim())
-      .filter((p) => !/^(skills|recommended)\s*=/.test(p));
-    return parts.filter(Boolean).join(" ");
-  });
+      .filter((p) => !/^(skills|recommended)\s*=/.test(p))
+      .filter(Boolean)
+      .join(" "),
+  );
 
   return s;
 }
@@ -423,11 +439,12 @@ export class QuestsExtractor {
     const length = pages.length;
     const quests: Quest[] = [];
     let i = 0;
+    const report = new ExtractReport("quests", this.logger);
     for await (const page of pages) {
       if (i++ % 50 === 0) {
         this.logger.debug(`Quests: ${i}/${length}`);
       }
-      const quest = await this.extractQuestFromPageId(page.id);
+      const quest = await report.forPage(page, () => this.extractQuestFromPageId(page.id));
       if (quest) quests.push(quest);
     }
 
@@ -436,6 +453,7 @@ export class QuestsExtractor {
       await safeWriteFileSync(ALL_QUESTS, JSON.stringify(quests, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting quests");
     return quests;
   }

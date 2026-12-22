@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_SPAWNS } from "../../constants/rs3-paths";
 import { ItemSpawn } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -33,13 +34,17 @@ export class Rs3SpawnExtractor {
     const itemsPageList = await this.pageListDumper.getPagesFromTag(PageTags.ITEM_SPAWN);
 
     const spawns: ItemSpawn[] = [];
+    const report = new ExtractReport("rs3-spawn", this.logger);
     for await (const page of itemsPageList) {
-      const spawnsFromPage = await this.extractSpawnsFromPageId(page.id);
+      const spawnsFromPage = await report.forPage(page, () =>
+        this.extractSpawnsFromPageId(page.id),
+      );
       if (spawnsFromPage) {
         spawns.push(...spawnsFromPage.filter((v) => v));
       }
     }
     spawns.sort((a, b) => a.id - b.id);
+    report.write();
     this.logger.log("End: extracting spawns (RS3)");
 
     await safeWriteFileSync(ALL_SPAWNS, JSON.stringify(spawns));

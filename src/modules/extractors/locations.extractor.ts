@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_LOCATIONS } from "../../constants/paths";
 import { GameLocation, RelativeLocation } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
@@ -81,11 +82,12 @@ export class LocationsExtractor {
     const length = locationPages.length;
     const locations: GameLocation[] = [];
     let i = 0;
+    const report = new ExtractReport("locations", this.logger);
     for await (const page of locationPages) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Locations: ${i}/${length}`);
       }
-      const location = await this.extractLocationFromPageId(page.id);
+      const location = await report.forPage(page, () => this.extractLocationFromPageId(page.id));
       if (location) {
         locations.push(location);
       }
@@ -96,6 +98,7 @@ export class LocationsExtractor {
       await safeWriteFileSync(ALL_LOCATIONS, JSON.stringify(locations, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting locations");
     return locations;
   }

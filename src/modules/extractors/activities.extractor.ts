@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_ACTIVITIES } from "../../constants/paths";
 import { Activity } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
@@ -63,11 +64,12 @@ export class ActivitiesExtractor {
     const length = pages.length;
     const activities: Activity[] = [];
     let i = 0;
+    const report = new ExtractReport("activities", this.logger);
     for await (const page of pages) {
       if (i++ % 50 === 0) {
         this.logger.debug(`Activities: ${i}/${length}`);
       }
-      const activity = await this.extractActivityFromPageId(page.id);
+      const activity = await report.forPage(page, () => this.extractActivityFromPageId(page.id));
       if (activity) activities.push(activity);
     }
 
@@ -76,6 +78,7 @@ export class ActivitiesExtractor {
       await safeWriteFileSync(ALL_ACTIVITIES, JSON.stringify(activities, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting activities");
     return activities;
   }

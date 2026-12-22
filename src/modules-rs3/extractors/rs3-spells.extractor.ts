@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_SPELLS } from "../../constants/rs3-paths";
 import { Spell } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -28,11 +29,12 @@ export class Rs3SpellsExtractor {
     const length = spellPages.length;
     const spells: Spell[] = [];
     let i = 0;
+    const report = new ExtractReport("rs3-spells", this.logger);
     for await (const page of spellPages) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Spells: ${i}/${length}`);
       }
-      const spell = await this.extractSpellFromPageId(page.id);
+      const spell = await report.forPage(page, () => this.extractSpellFromPageId(page.id));
       if (spell) {
         spells.push(spell);
       }
@@ -43,6 +45,7 @@ export class Rs3SpellsExtractor {
       await safeWriteFileSync(ALL_SPELLS, JSON.stringify(spells, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting spells (RS3)");
     return spells;
   }

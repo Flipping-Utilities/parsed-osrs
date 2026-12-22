@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_NPCS } from "../../constants/paths";
 import { NPC } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
@@ -108,11 +109,12 @@ export class NpcsExtractor {
     const length = pages.length;
     const npcs: NPC[] = [];
     let i = 0;
+    const report = new ExtractReport("npcs", this.logger);
     for await (const page of pages) {
       if (i++ % 100 === 0) {
         this.logger.debug(`NPCs: ${i}/${length}`);
       }
-      npcs.push(...(await this.extractNpcFromPageId(page.id)));
+      npcs.push(...((await report.forPage(page, () => this.extractNpcFromPageId(page.id))) ?? []));
     }
 
     npcs.sort((a, b) => a.name.localeCompare(b.name));
@@ -120,6 +122,7 @@ export class NpcsExtractor {
       await safeWriteFileSync(ALL_NPCS, JSON.stringify(npcs, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting NPCs");
     return npcs;
   }

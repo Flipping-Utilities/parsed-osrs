@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_NEWS } from "../../constants/rs3-paths";
 import { NewsArticle } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -33,11 +34,12 @@ export class Rs3NewsExtractor {
     const pages = await this.pageListDumper.getPagesFromTag(PageTags.NEWS);
     const news: NewsArticle[] = [];
     let i = 0;
+    const report = new ExtractReport("rs3-news", this.logger);
     for (const page of pages) {
       if (i++ % 50 === 0) {
         // this.logger.debug(`News: ${i}/${length}`);
       }
-      const article = await this.extractNewsFromPageId(page.id);
+      const article = await report.forPage(page, () => this.extractNewsFromPageId(page.id));
       if (article) news.push(article);
     }
 
@@ -46,6 +48,7 @@ export class Rs3NewsExtractor {
       await safeWriteFileSync(ALL_NEWS, JSON.stringify(news, null, 2));
     }
 
+    report.write();
     this.logger.log(`Done: Extracting news (RS3) (${news.length} articles)`);
     return news;
   }

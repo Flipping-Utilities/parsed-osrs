@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_MUSIC } from "../../constants/paths";
 import { MusicTrack } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
@@ -134,11 +135,12 @@ export class MusicExtractor {
     const length = pages.length;
     const tracks: MusicTrack[] = [];
     let i = 0;
+    const report = new ExtractReport("music", this.logger);
     for await (const page of pages) {
       if (i++ % 50 === 0) {
         this.logger.debug(`Music: ${i}/${length}`);
       }
-      const track = await this.extractMusicFromPageId(page.id);
+      const track = await report.forPage(page, () => this.extractMusicFromPageId(page.id));
       if (track) tracks.push(track);
     }
 
@@ -147,6 +149,7 @@ export class MusicExtractor {
       await safeWriteFileSync(ALL_MUSIC, JSON.stringify(tracks, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting music tracks");
     return tracks;
   }

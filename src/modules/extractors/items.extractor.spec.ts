@@ -6,7 +6,10 @@ import {
   parseItemFromWikiData,
   parseAlchable,
   extractImagesFromHtml,
+  compareItems,
+  dedupeExactItems,
 } from "./items.extractor";
+import type { Item } from "../../types";
 
 const parseFixtureInfo = (page: TestPage): Record<string, string> => {
   const parsed = parseWikitext(page.text);
@@ -556,5 +559,39 @@ describe("parseItemFromWikiData historical (hist-prefixed) ids", () => {
     const page = loadTestPage(TestPages.Bucket15ths);
     const items = parseItemFromWikiData(parseFixtureInfo(page), page.title, page.text, [], {});
     expect(items[0]).not.toHaveProperty("historical");
+  });
+});
+
+describe("isInMainGame template checks", () => {
+  const infobox = { name: "Thing", id: "1" };
+  const isInMainGame = (pageText: string) =>
+    parseItemFromWikiData(infobox, "Thing", pageText, [], {})[0].isInMainGame;
+
+  it("matches Gone/Beta/Deadman seasonal case- and param-insensitively", () => {
+    expect(isInMainGame("{{gone|date=2020}}")).toBe(false);
+    expect(isInMainGame("{{Gone}}")).toBe(false);
+    expect(isInMainGame("{{Beta|Nex Rewards Beta}}")).toBe(false);
+    expect(isInMainGame("{{deadman_seasonal}}")).toBe(false);
+  });
+
+  it("ignores other templates and commented-out ones", () => {
+    expect(isInMainGame("{{Beta gear}} {{Gone fishing}} <!-- {{Gone}} -->")).toBe(true);
+  });
+});
+
+describe("dedupeExactItems / compareItems", () => {
+  it("drops identical records from versions sharing one id (Slice of birthday cake)", () => {
+    const page = loadTestPage(TestPages.SliceOfBirthdayCake);
+    const info = parseFixtureInfo(page);
+    const items = parseItemFromWikiData(info, page.title, page.text, page.aliases, {});
+    const unique = dedupeExactItems(items);
+    expect(unique.length).toBeLessThan(items.length);
+    expect(new Set(unique.map((i) => JSON.stringify(i))).size).toBe(unique.length);
+  });
+
+  it("orders by name (missing first), then id", () => {
+    const mk = (id: number, name?: string) => ({ id, name }) as Item;
+    const sorted = [mk(3, "b"), mk(9), mk(2, "b"), mk(1, "a")].sort(compareItems);
+    expect(sorted.map((i) => `${i.name ?? "-"}${i.id}`)).toEqual(["-9", "a1", "b2", "b3"]);
   });
 });

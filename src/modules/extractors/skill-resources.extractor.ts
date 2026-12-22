@@ -1,7 +1,8 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
-import { ALL_SKILL_RESOURCES } from "../../constants/paths";
+import { ExtractReport, requireItemIndex } from "../../utils/extract-report";
+import { ALL_SKILL_RESOURCES, ALL_ITEMS } from "../../constants/paths";
 import { SKILL_DROP_LINE_TEMPLATE_NAMES, SKILL_INFO_TEMPLATE_NAMES } from "../../constants/skills";
 import { PageTags } from "../../constants/tags";
 import { SkillResource, SkillResourceDrop, SkillResourceVariant } from "../../types";
@@ -172,16 +173,21 @@ export class SkillResourcesExtractor {
 
   public async extractAllSkillResources(): Promise<SkillResource[]> {
     this.logger.log("Start: Extracting skill resources");
+    requireItemIndex(this.itemExtractor, "skill-resources", ALL_ITEMS);
 
     const pages = await this.pageListDumper.getPagesFromTag(PageTags.SKILL_RESOURCE);
     const length = pages.length;
     const skillResources: SkillResource[] = [];
     let i = 0;
+    const report = new ExtractReport("skill-resources", this.logger);
     for await (const page of pages) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Skill resources: ${i}/${length}`);
       }
-      skillResources.push(...(await this.extractSkillResourcesFromPageId(page.id)));
+      const pageResources = await report.forPage(page, () =>
+        this.extractSkillResourcesFromPageId(page.id),
+      );
+      skillResources.push(...(pageResources ?? []));
     }
 
     skillResources.sort((a, b) => a.skill.localeCompare(b.skill) || a.name.localeCompare(b.name));
@@ -189,6 +195,7 @@ export class SkillResourcesExtractor {
       await safeWriteFileSync(ALL_SKILL_RESOURCES, JSON.stringify(skillResources, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting skill resources");
     return skillResources;
   }

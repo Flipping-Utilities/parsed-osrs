@@ -1,9 +1,24 @@
 import type { DropTable } from "../types/monster";
 
-function parseRate(rate: string): number {
-  const parts = rate.split("/");
-  if (parts.length === 2) return Number(parts[0]) / Number(parts[1]);
-  return Number(rate) || 0;
+// NOTE: the rare drop table, gem drop table, herb and rare seed table contents
+// below are hard-coded copies of the wiki's tables (Module/Template data on
+// oldschool.runescape.wiki), so they drift when Jagex changes those tables.
+// Re-check them against the wiki when a table update ships.
+
+/**
+ * A wiki drop rate as a probability: `1/128`, `~1/50`, `≈2/7`, `1/1,024`,
+ * `0.5` (leading `~`/`≈` approximation markers and thousands separators are
+ * ignored). Anything unparseable is 0.
+ */
+export function parseRate(rate: string): number {
+  const cleaned = rate.trim().replace(/^[~≈]\s*/, "");
+  const num = (v: string) => Number(v.trim().replace(/,(?=\d{3}\b)/g, ""));
+  const m = cleaned.match(/^([\d.,]+)\s*\/\s*([\d.,]+)/);
+  if (m) {
+    const n = num(m[1]) / num(m[2]);
+    return Number.isFinite(n) ? n : 0;
+  }
+  return num(cleaned) || 0;
 }
 
 function parseRolls(rolls: string | undefined): number {

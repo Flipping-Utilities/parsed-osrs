@@ -2,6 +2,7 @@ import { loadTestPage, type TestPage } from "../../../test/test-utils";
 import { TestPages } from "../../constants/test-pages";
 import {
   buildQuickGuideTitle,
+  cleanWikiInline,
   parseQuestFromContent,
   parseQuickGuideFromContent,
 } from "./quests.extractor";
@@ -193,5 +194,26 @@ describe("buildQuickGuideTitle", () => {
   it("appends the conventional /Quick guide suffix", () => {
     expect(buildQuickGuideTitle("Cook's Assistant")).toBe("Cook's Assistant/Quick guide");
     expect(buildQuickGuideTitle("Legends' Quest")).toBe("Legends' Quest/Quick guide");
+  });
+});
+
+describe("cleanWikiInline", () => {
+  it("replaces templates whole even when they contain nested templates", () => {
+    // The old `[^}]*` regexes stopped at the inner `}}` and left `}}` behind.
+    expect(cleanWikiInline("Pick {{Chat option|{{Colour|red|Yes}}}} done")).toBe("Pick  done");
+    expect(cleanWikiInline("{{Needed|[[Rope]] {{NoCoins|5}}|skills={{SCP|Agility|50}}}}")).toBe(
+      "[[Rope]] 5 coins",
+    );
+    expect(cleanWikiInline("{{UIMnote|Bank {{FloorNumber|uk=1}} first}}x")).toBe("x");
+  });
+
+  it("keeps the simple forms working", () => {
+    expect(cleanWikiInline("{{SCP|Agility|50|link=yes}} {{Boostable|yes}}")).toBe(
+      "Agility 50 (boostable)",
+    );
+    expect(cleanWikiInline("{{scp|Quest}} {{RE|Fremennik}} {{colour|red|hot}}")).toBe(
+      "Quest Fremennik hot",
+    );
+    expect(cleanWikiInline("{{Fairycode|blr}} {{FloorNumber|uk=0}}")).toBe("blr ground floor");
   });
 });

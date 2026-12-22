@@ -23,6 +23,11 @@ export const MUSIC_FOLDER = `${DATA_FOLDER}/music`;
 export const MODULES_FOLDER = `${DATA_FOLDER}/modules`;
 export const TEMPLATE_FOLDER = `${DATA_FOLDER}/templates`;
 
+// Extraction reports (per-page errors, unresolved names). Kept out of DATA_FOLDER on
+// purpose: the cron points DATA_FOLDER_PATH (and WIKI_FOLDER_PATH) at the committed
+// data/ tree. Relative to the process cwd, i.e. the gitignored /app/output in the cron.
+export const EXTRACT_REPORTS_FOLDER = process.env.EXTRACT_REPORTS_PATH || "./output/reports";
+
 fs.mkdirSync(WIKI_PAGES_FOLDER, { recursive: true });
 fs.mkdirSync(WIKI_PAGE_LIST_FOLDER, { recursive: true });
 fs.mkdirSync(ITEMS_FOLDER, { recursive: true });

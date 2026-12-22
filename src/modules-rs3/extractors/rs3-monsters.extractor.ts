@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_MONSTERS } from "../../constants/rs3-paths";
 import { Monster } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -37,18 +38,22 @@ export class Rs3MonstersExtractor {
     const length = monstersPage.length;
     const monsters: Monster[] = [];
     let i = 0;
+    const report = new ExtractReport("rs3-monsters", this.logger);
     for await (const page of monstersPage) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Monsters: ${i}/${length}`);
       }
-      const monstersFromPage = await this.extractMonsterFromPageId(page.id);
-      monsters.push(...monstersFromPage);
+      const monstersFromPage = await report.forPage(page, () =>
+        this.extractMonsterFromPageId(page.id),
+      );
+      monsters.push(...(monstersFromPage ?? []));
     }
 
     if (monsters.length) {
       await safeWriteFileSync(ALL_MONSTERS, JSON.stringify(monsters));
     }
 
+    report.write();
     this.logger.log("Done: Extracting monsters (RS3)");
     return monsters;
   }
