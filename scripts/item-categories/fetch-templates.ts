@@ -27,6 +27,7 @@ import {
   type TemplateCache,
   TEMPLATE_CACHE,
   isNavboxSource,
+  NAVBOX_DETECTOR,
   readTemplateCache,
   staleTemplates,
 } from "./templates";
@@ -200,10 +201,11 @@ async function main() {
     cache,
     [...live.values()].map((p) => ({ pageid: p.pageid!, revid: p.lastrevid! })),
   );
+  const staleIds = new Set(stale);
   const templates: Record<string, CachedTemplate> = {};
   for (const p of live.values()) {
     const prev = cache?.templates[String(p.pageid)];
-    if (prev && prev.revid === p.lastrevid) templates[String(p.pageid)] = prev;
+    if (prev && !staleIds.has(p.pageid!)) templates[String(p.pageid)] = prev;
   }
   for (let i = 0; i < stale.length; i += BATCH) {
     // queryAll: MediaWiki may split a large content batch over `rvcontinue`.
@@ -234,7 +236,12 @@ async function main() {
   const sorted = Object.fromEntries(
     Object.entries(templates).sort((a, b) => a[1].title.localeCompare(b[1].title)),
   );
-  const out: TemplateCache = { wiki: WIKI, fetchedAt: new Date().toISOString(), templates: sorted };
+  const out: TemplateCache = {
+    wiki: WIKI,
+    fetchedAt: new Date().toISOString(),
+    detector: NAVBOX_DETECTOR,
+    templates: sorted,
+  };
   mkdirSync(path.dirname(TEMPLATE_CACHE), { recursive: true });
   writeFileSync(TEMPLATE_CACHE, JSON.stringify(out));
   const navboxes = Object.values(sorted).filter((t) => t.navbox).length;

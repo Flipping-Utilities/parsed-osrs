@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { type Item } from "../../src/types/item";
+import { findTemplates, parseTemplateFields } from "../../src/utils/brace-utils";
 import { isNavboxSource, loadTemplateSources } from "./templates";
 import {
   type Navbox,
@@ -100,15 +101,15 @@ function readJson<T>(file: string): T {
 /** `|id = 1, 2` / `|id1 = 3` … → ids per page from the Infobox Item block(s). */
 export function infoboxItemIds(text: string): number[] {
   const ids = new Set<number>();
-  const start = text.search(/\{\{\s*Infobox Item/i);
-  if (start === -1) return [];
-  const re = /\|\s*id\d*\s*=\s*([^|\n}]*)/gi;
-  re.lastIndex = start;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text)) !== null) {
-    for (const part of m[1].split(",")) {
-      const n = Number(part.trim());
-      if (Number.isInteger(n) && n > 0) ids.add(n);
+  // Only the Infobox Item blocks themselves: an `id` param of a template after
+  // the infobox ({{Other|id=2}}) is not an item id of this page.
+  for (const block of findTemplates(text, "Infobox Item", { ignoreCase: true })) {
+    for (const [key, value] of Object.entries(parseTemplateFields(block.body))) {
+      if (!/^id\d*$/.test(key)) continue;
+      for (const part of value.split(",")) {
+        const n = Number(part.trim());
+        if (Number.isInteger(n) && n > 0) ids.add(n);
+      }
     }
   }
   return [...ids];

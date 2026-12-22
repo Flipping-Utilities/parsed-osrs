@@ -5,8 +5,10 @@ import { describe, expect, it } from "vitest";
 
 import { type EquipmentStats } from "../../src/types/item";
 import { combatStyle } from "./context";
+import { infoboxItemIds } from "./sources";
 import {
   type TemplateCache,
+  NAVBOX_DETECTOR,
   isNavboxSource,
   loadTemplateSources,
   staleTemplates,
@@ -106,6 +108,17 @@ describe("combatStyle", () => {
   });
 });
 
+describe("infoboxItemIds", () => {
+  it("reads id params of the Infobox Item blocks only", () => {
+    expect(infoboxItemIds("{{Infobox Item|id=4151}} {{Other|id=2}}")).toEqual([4151]);
+    expect(
+      infoboxItemIds("{{Infobox Item\n|id1 = 1, 3\n|id2 = 5\n}}\n{{Infobox Item|id = 7}}"),
+    ).toEqual([1, 3, 5, 7]);
+    expect(infoboxItemIds("{{infobox item|id = 9}}")).toEqual([9]);
+    expect(infoboxItemIds("{{Infobox Monster|id=2}}")).toEqual([]);
+  });
+});
+
 describe("template sources", () => {
   const cache: TemplateCache = {
     wiki: "https://oldschool.runescape.wiki",
@@ -119,6 +132,19 @@ describe("template sources", () => {
   it("detects navbox sources", () => {
     expect(isNavboxSource(NAVBOX)).toBe(true);
     expect(isNavboxSource("{{Infobox Item\n|name = x}}")).toBe(false);
+    expect(isNavboxSource("<!-- maintained by x -->\n{{Navbox|group1=[[Shark]]}}")).toBe(true);
+    expect(
+      isNavboxSource("<noinclude>{{Documentation}}</noinclude>{{Navbox|group1=[[Shark]]}}"),
+    ).toBe(true);
+  });
+
+  it("refetches non-navbox entries judged by an older detector", () => {
+    const live = [
+      { pageid: 1, revid: 10 },
+      { pageid: 2, revid: 20 },
+    ];
+    expect(staleTemplates(cache, live)).toEqual([2]);
+    expect(staleTemplates({ ...cache, detector: NAVBOX_DETECTOR }, live)).toEqual([]);
   });
 
   it("only refetches templates whose revision changed or that are new", () => {

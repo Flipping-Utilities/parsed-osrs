@@ -105,9 +105,13 @@ export function buildContexts(src: WikiSources): ItemContext[] {
   const setParts = new Set(src.sets.flatMap((s) => s.componentIds));
 
   const out: ItemContext[] = [];
+  const missing: Item[] = [];
   for (const item of src.geItems) {
     const page = src.pageByItem.get(item.id);
-    if (!page) continue;
+    if (!page) {
+      missing.push(item);
+      continue;
+    }
     const tabs = src.clogTabs.get(item.id) ?? [];
     const sections = new Set(
       tabs.map((t) =>
@@ -131,6 +135,15 @@ export function buildContexts(src: WikiSources): ItemContext[] {
       inSet: setParts.has(item.id),
       isSet: setIds.has(item.id),
     });
+  }
+  // Every GE item must be classified: a GE item without an item page means the
+  // DB is older or more partial than the extractor output in data/.
+  if (missing.length > 0) {
+    const sample = missing.slice(0, 20).map((i) => `${i.name} (${i.id})`);
+    throw new Error(
+      `${missing.length} GE items have no item page in the scraper DB ` +
+        `(stale or partial DB_PATH?): ${sample.join(", ")}`,
+    );
   }
   return out;
 }

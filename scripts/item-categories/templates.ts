@@ -31,13 +31,29 @@ export interface CachedTemplate {
 export interface TemplateCache {
   wiki: string;
   fetchedAt: string;
+  /**
+   * {@link NAVBOX_DETECTOR} version the `navbox` flags were computed with
+   * (absent = 1). Non-navbox entries keep no text, so they are re-downloaded
+   * when the detector changes.
+   */
+  detector?: number;
   /** Keyed by page id. */
   templates: Record<string, CachedTemplate>;
 }
 
-/** Same test the builder applies before parsing a template as a navbox. */
+/** Bump when {@link isNavboxSource} accepts more sources. */
+export const NAVBOX_DETECTOR = 2;
+
+/**
+ * Same test the builder applies before parsing a template as a navbox.
+ * Leading comments and `<noinclude>` blocks (documentation, categories) are
+ * ignored, like {@link parseNavbox} does.
+ */
 export function isNavboxSource(text: string): boolean {
-  return /^\s*\{\{\s*Navbox/i.test(text);
+  const body = text
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, "")
+    .replace(/<noinclude>[\s\S]*?<\/noinclude>/gi, "");
+  return /^\s*\{\{\s*Navbox/i.test(body);
 }
 
 export function readTemplateCache(file = TEMPLATE_CACHE): TemplateCache | null {
@@ -47,14 +63,19 @@ export function readTemplateCache(file = TEMPLATE_CACHE): TemplateCache | null {
 
 /**
  * Pages whose cached revision differs from the live one (or that were never
- * fetched) and so need their content (re)downloaded.
+ * fetched), plus non-navbox entries judged by an older {@link NAVBOX_DETECTOR},
+ * and so need their content (re)downloaded.
  */
 export function staleTemplates(
   cache: TemplateCache | null,
   live: Array<{ pageid: number; revid: number }>,
 ): number[] {
+  const oldDetector = (cache?.detector ?? 1) < NAVBOX_DETECTOR;
   return live
-    .filter((p) => cache?.templates[String(p.pageid)]?.revid !== p.revid)
+    .filter((p) => {
+      const prev = cache?.templates[String(p.pageid)];
+      return prev?.revid !== p.revid || (oldDetector && !prev.navbox);
+    })
     .map((p) => p.pageid);
 }
 

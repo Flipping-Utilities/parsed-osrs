@@ -79,7 +79,7 @@ function overview(){let h='<h1>Primary sectors</h1><p class="mut">Each GE item h
 document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){showCat(k.dataset.k);return}
  const f=e.target.closest('[data-f]');if(f){showFinding(f.dataset.f);return}
  const b=e.target.closest('.tabs button');if(b){view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));nav();view==='cats'?overview():showFinding('nav')}});
-$('#q').addEventListener('input',()=>{nav();const q=$('#q').value.trim().toLowerCase();if(q.length>=2)showItems(q)});
+$('#q').addEventListener('input',()=>{nav();const q=$('#q').value.trim().toLowerCase();if(q.length>=2)showItems(q);else if(sel)showCat(sel);else overview()});
 nav();overview();
 </script></body></html>`;
 }

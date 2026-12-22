@@ -70,10 +70,12 @@ const DROP_PATHS =
 
 /**
  * Navbox groups that list generic stock a reward shop/activity also hands out
- * (runes, raw fish, ores, iron darts…) — those items belong to their own sector.
+ * (runes, raw fish, ores, iron darts…), or ordinary items an activity uses
+ * (Trouble Brewing / Castle Wars "gameplay items": logs, tinderbox, pickaxe;
+ * Perilous Moons talismans) — those items belong to their own sector.
  */
 const GENERIC_PATHS =
-  /runes|raw fish|ores|resources|> weapons$|batta|crunch|cocktail|gnomebowl|supplies|junk/;
+  /runes|raw fish|ores|resources|> weapons$|batta|crunch|cocktail|gnomebowl|supplies|junk|gameplay items|talismans/;
 
 /** One category per collection-log tab, optionally widened with the content's own navbox. */
 function clogCat(tab: string, navboxes: string[] = [], label = tab, id = slug(tab)): CategoryDef {
@@ -442,6 +444,11 @@ const COSMETICS: GroupDef = {
   ],
 };
 
+// Shared by the ammunition sector and the "All ammunition" rollup.
+const DARTS = all(weaponSlot, any(nav("Ranged weapons", /darts/), name(/\bdart\b/i)));
+const THROWN = all(weaponSlot, any(nav("Ranged weapons", /throwing/), name(/knife|thrownaxe/i)));
+const CANNONBALLS = any(nav("Ship combat", /^cannonballs/), name(/cannonball|chainshot/i));
+
 const AMMO: GroupDef = {
   id: "ammunition",
   label: "Ammunition & thrown",
@@ -452,12 +459,8 @@ const AMMO: GroupDef = {
     cat("dragon-gem-bolts", "Dragon gem-tipped bolts", nav("Bolts", /^dragon gem-tipped/)),
     cat("gem-bolts", "Gem-tipped bolts", nav("Bolts", /^gem-tipped/)),
     cat("bolts", "Bolts", all(slot("ammo"), any(nav("Bolts"), name(/bolts?\b/i)))),
-    cat("darts", "Darts", all(weaponSlot, any(nav("Ranged weapons", /darts/), name(/\bdart\b/i)))),
-    cat(
-      "knives-and-throwing-axes",
-      "Throwing knives & axes",
-      all(weaponSlot, any(nav("Ranged weapons", /throwing/), name(/knife|thrownaxe/i))),
-    ),
+    cat("darts", "Darts", DARTS),
+    cat("knives-and-throwing-axes", "Throwing knives & axes", THROWN),
     cat(
       "javelins",
       "Javelins",
@@ -468,11 +471,7 @@ const AMMO: GroupDef = {
       "Chinchompas",
       all(weaponSlot, any(nav("Chinchompas"), name(/chinchompa/i))),
     ),
-    cat(
-      "cannonballs",
-      "Cannonballs",
-      any(nav("Ship combat", /^cannonballs/), name(/cannonball|chainshot/i)),
-    ),
+    cat("cannonballs", "Cannonballs", CANNONBALLS),
     cat(
       "dwarf-multicannon",
       "Dwarf multicannon",
@@ -1163,6 +1162,9 @@ const GEM_FAMILIES: GroupDef = {
   ].map((g) => cat(slug(g), g, nav(g))),
 };
 
+/** Poisoned weapon/ammo variant suffix: `(p)`, `(p+)`, `(p++)`, with or without a space. */
+const POISONED = /\(p\+{0,2}\)/i;
+
 const WEAPON_TRAITS: GroupDef = {
   id: "weapon-traits",
   label: "Weapon traits",
@@ -1170,7 +1172,20 @@ const WEAPON_TRAITS: GroupDef = {
   description: "Special attacks, poison, multi-hit and attribute affinities.",
   categories: [
     cat("special-attack", "Has a special attack", wcat("Weapons with Special attacks")),
-    cat("poison-weapons", "Inflicts poison", wcat("Weapons that inflict poison")),
+    cat(
+      "poison-weapons",
+      "Inflicts poison",
+      // The category sits on pages that also hold the unpoisoned base item
+      // (Dragon dagger next to Dragon dagger(p)): keep only the (p) variants
+      // there; pages without poisoned variants (Emerald bolts (e)) stay whole.
+      except(
+        wcat("Weapons that inflict poison"),
+        all(
+          not(name(POISONED)),
+          flag("page has (p) variants", (c) => POISONED.test(c.page.text)),
+        ),
+      ),
+    ),
     cat("multi-hit", "Multi-hit weapons", nav("Multi-hit weapons")),
     cat("defence-reduction", "Defence reduction", wcat("Defence reduction")),
     cat("demonbane", "Demonbane", nav("Attribute affinities", /^demonbane/)),
@@ -1349,7 +1364,11 @@ const ROLLUPS: GroupDef = {
       "All jewellery",
       any(nav("Rings"), nav("Amulets"), nav("Necklace"), nav("Bracelet"), slot("ring", "neck")),
     ),
-    cat("all-ammo", "All ammunition", any(slot("ammo"), nav("Arrow"), nav("Bolts"))),
+    cat(
+      "all-ammo",
+      "All ammunition",
+      any(slot("ammo"), nav("Arrow"), nav("Bolts"), DARTS, THROWN, CANNONBALLS),
+    ),
     cat("all-runes", "All runes", any(nav("Runes"), name(/ rune$/i))),
     cat(
       "sailing",
