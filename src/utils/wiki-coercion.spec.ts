@@ -151,6 +151,8 @@ describe("wikiString", () => {
     ["[[File:image.png|thumb|caption]] text", "text"],
     ["[[File:Map.png|link=[[Varrock]]]] Varrock", "Varrock"],
     ["[[File:Map.png|A [[Varrock|city]] map]] after", "after"],
+    ["[[File:Map.png|thumb|Press [ to rotate]] after", "after"],
+    ["[[File:Map.png|a ] b]] after", "after"],
     ["''italic''", "italic"],
     ["'''bold'''", "bold"],
     ["'''''bold italic'''''", "bold italic"],

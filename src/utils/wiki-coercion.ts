@@ -174,8 +174,9 @@ export function wikiString(val: unknown): string {
   let str = String(val);
 
   // Remove [[File:...]] references entirely, including captions holding a
-  // nested [[link]] (one level), which used to leave a stray "]]" behind.
-  str = str.replace(/\[\[File:(?:[^[\]]|\[\[[^\]]*\]\])*\]\]/gi, "");
+  // nested [[link]] (one level), which used to leave a stray "]]" behind,
+  // or a lone "[" / "]" ("Press [ to rotate").
+  str = str.replace(/\[\[File:(?:\[\[[^\]]*\]\]|[^[\]]|\[(?!\[)|\](?!\]))*\]\]/gi, "");
 
   // Handle [[target|display text]] → display text
   // Handle [[link]] → link
