@@ -1,38 +1,13 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { and, eq, gt, inArray, isNotNull } from "drizzle-orm";
 import { existsSync, readFileSync } from "fs";
-import {
-  ALL_ITEM_PAGE_LIST,
-  ALL_ITEM_SPAWNS_PAGE_LIST,
-  ALL_MONSTERS_PAGE_LIST,
-  ALL_NEWS_PAGE_LIST,
-  ALL_PRAYERS_PAGE_LIST,
-  ALL_RECIPES_PAGE_LIST,
-  ALL_SETS_PAGE_LIST,
-  ALL_SHOPS_PAGE_LIST,
-  ALL_SPELLS_PAGE_LIST,
-  ALL_LOCATIONS_PAGE_LIST,
-  ALL_NPCS_PAGE_LIST,
-  ALL_SCENERY_PAGE_LIST,
-  ALL_QUESTS_PAGE_LIST,
-  ALL_QUEST_GUIDES_PAGE_LIST,
-  ALL_ACTIVITIES_PAGE_LIST,
-  ALL_MUSIC_PAGE_LIST,
-  GE_ITEM_PAGE_LIST,
-  WIKI_PAGE_LIST,
-} from "../../constants/paths";
+import * as osrsPaths from "../../constants/paths";
 import { PageTags } from "../../constants/tags";
 import { SKILL_INFO_TEMPLATE_PATTERN } from "../../constants/skills";
 import { DatabaseService } from "../database/database.service";
 import { PageTag, WikiPage } from "../database/schema";
 import { safeWriteFileSync } from "../../utils/safe-write";
-import { WikiPageSlim, WikiRequestService } from "../wiki/wikiRequest.service";
-
-type WikiRedirectResponse = {
-  pageid: number;
-  title: string;
-  redirects?: Array<{ pageid: number; ns: number; title: string }>;
-};
+import { RedirectPair, WikiPageSlim, WikiRequestService } from "../wiki/wikiRequest.service";
 
 // Number of UPDATE statements per drizzle `db.batch()` call. SQLite has a
 // hard limit on SQL variables per statement (999 by default, 32766 with
@@ -40,69 +15,107 @@ type WikiRedirectResponse = {
 // short and avoids holding a write lock for seconds at a time.
 const REDIRECT_DB_BATCH_SIZE = 1000;
 
-// MediaWiki caps `titles=A|B|...` at 50 per request for anonymous/bot users.
-const REDIRECT_TITLES_PER_REQUEST = 50;
+// SQLite's default limit is 999 bound variables per statement.
+const ID_CHUNK = 500;
 
 /**
- * Pure helper: given every DB page row and every redirect-list response from
- * the wiki, return the set of pages whose `aliases` actually need writing.
+ * Tags are only pruned when a freshly fetched list has at least this share
+ * of the pages currently tagged, so a truncated listing can't wipe a tag.
+ */
+const MIN_LIST_SHARE_FOR_TAG_PRUNE = 0.8;
+
+/**
+ * Aliases are only rebuilt when the redirect sweep found at least this share
+ * of the aliases currently stored.
+ */
+const MIN_ALIAS_SHARE_FOR_REBUILD = 0.5;
+
+/** The page-list output files a dumper writes (OSRS or RS3 paths module). */
+export type PageListPaths = Pick<
+  typeof osrsPaths,
+  | "WIKI_PAGE_LIST"
+  | "ALL_ITEM_PAGE_LIST"
+  | "ALL_ITEM_SPAWNS_PAGE_LIST"
+  | "ALL_MONSTERS_PAGE_LIST"
+  | "ALL_NEWS_PAGE_LIST"
+  | "ALL_PRAYERS_PAGE_LIST"
+  | "ALL_RECIPES_PAGE_LIST"
+  | "ALL_SETS_PAGE_LIST"
+  | "ALL_SHOPS_PAGE_LIST"
+  | "ALL_SPELLS_PAGE_LIST"
+  | "ALL_LOCATIONS_PAGE_LIST"
+  | "ALL_NPCS_PAGE_LIST"
+  | "ALL_SCENERY_PAGE_LIST"
+  | "ALL_QUESTS_PAGE_LIST"
+  | "ALL_QUEST_GUIDES_PAGE_LIST"
+  | "ALL_ACTIVITIES_PAGE_LIST"
+  | "ALL_MUSIC_PAGE_LIST"
+  | "GE_ITEM_PAGE_LIST"
+>;
+
+/** The few wiki-structure values that differ between OSRS and RS3. */
+export interface PageListGameConfig {
+  /** Category listing every monster page. */
+  monstersCategory: string;
+  /** Namespace of the `Update:` newsposts. */
+  newsNamespace: number;
+  /** Template transcluded by every recipe. */
+  recipeTemplate: string;
+}
+
+export const OSRS_PAGE_LIST_CONFIG: PageListGameConfig = {
+  monstersCategory: "Monsters",
+  newsNamespace: 112,
+  recipeTemplate: "Recipe",
+};
+
+/**
+ * Pure helper: given every DB page row and every `{from, to}` redirect pair
+ * from the wiki, return the pages whose `aliases` need writing.
  *
- * This replaces the old inline loop, which was O(n·m) due to `allPages.find()`
- * inside a `forEach`. It also implements the **delta skip**: a page whose
- * computed alias set is identical to its existing aliases is omitted from the
- * return value, so the caller doesn't waste a DB UPDATE on it.
- *
- * Behaviour preserved from the original:
- * - Aliases only ever grow — entries that are missing from the current
- *   response are NOT pruned. This matches the historical "additive" contract.
- * - A response with no `redirects` property is a no-op for that page.
- * - Responses targeting pageids that aren't in `pages` are dropped silently
- *   (matches the old `if (!page) return;`).
+ * Aliases are rebuilt from scratch: a page's aliases are exactly the
+ * redirects that currently point at it, so deleted or retargeted redirects
+ * disappear. Aliases that are still valid keep their stored order and new
+ * ones are appended, so unchanged pages produce identical arrays and are
+ * skipped (delta skip). Pairs targeting pages not in `pages` are ignored.
  *
  * @returns Array of `{ id, aliases }` for every page whose aliases changed.
- *          Caller should issue a single `UPDATE ... SET aliases = ?` per entry.
  */
-export function mergeRedirects(
+export function rebuildAliases(
   pages: Array<{ id: number; aliases?: string[] | null }>,
-  responses: WikiRedirectResponse[],
+  pairs: Array<Pick<RedirectPair, "from" | "toPageId">>,
 ): Array<{ id: number; aliases: string[] }> {
-  // Local working copy keyed by page id so multiple responses for the same
-  // pageid (pagination) accumulate correctly without mutating the input.
-  const work = new Map<number, { aliases: string[]; aliasSet: Set<string>; changed: boolean }>();
-  for (const page of pages) {
-    const aliases = page.aliases ?? [];
-    work.set(page.id, {
-      aliases: [...aliases],
-      aliasSet: new Set(aliases),
-      changed: false,
-    });
-  }
-
-  for (const resp of responses) {
-    const entry = work.get(resp.pageid);
-    if (!entry) continue;
-    const incoming = resp.redirects?.map((r) => r.title) ?? [];
-    for (const title of incoming) {
-      if (!entry.aliasSet.has(title)) {
-        entry.aliasSet.add(title);
-        entry.aliases.push(title);
-        entry.changed = true;
-      }
-    }
+  const incoming = new Map<number, Set<string>>();
+  for (const pair of pairs) {
+    let set = incoming.get(pair.toPageId);
+    if (!set) incoming.set(pair.toPageId, (set = new Set()));
+    set.add(pair.from);
   }
 
   const result: Array<{ id: number; aliases: string[] }> = [];
-  for (const [id, entry] of work) {
-    if (entry.changed) {
-      result.push({ id, aliases: entry.aliases });
-    }
+  for (const page of pages) {
+    const current = page.aliases ?? [];
+    const wanted = incoming.get(page.id) ?? new Set<string>();
+    const kept = current.filter((a, i) => wanted.has(a) && current.indexOf(a) === i);
+    const keptSet = new Set(kept);
+    const next = [...kept, ...[...wanted].filter((a) => !keptSet.has(a))];
+    const changed = next.length !== current.length || next.some((a, i) => a !== current[i]);
+    if (changed) result.push({ id: page.id, aliases: next });
   }
   return result;
 }
 
+/**
+ * Fetches page lists (categories, template transclusions, namespaces) from
+ * the wiki, registers the pages in `wiki_page` and tags them in `page_tag`.
+ *
+ * The RS3 pipeline uses the {@link Rs3PageListDumper} subclass, which only
+ * swaps the wiki client, the database, the output paths and
+ * {@link PageListGameConfig}.
+ */
 @Injectable()
 export class PageListDumper {
-  private logger = new Logger(PageListDumper.name);
+  protected logger = new Logger(this.constructor.name);
   private db: ReturnType<DatabaseService["getDb"]>;
 
   constructor(
@@ -110,6 +123,14 @@ export class PageListDumper {
     private readonly databaseService: DatabaseService,
   ) {
     this.db = this.databaseService.getDb();
+  }
+
+  protected get paths(): PageListPaths {
+    return osrsPaths;
+  }
+
+  protected get game(): PageListGameConfig {
+    return OSRS_PAGE_LIST_CONFIG;
   }
 
   /**
@@ -126,7 +147,6 @@ export class PageListDumper {
     };
 
     const pages = await this.wikiRequestService.queryAllPagesPromise<WikiPageSlim>(
-      "apcontinue",
       "allpages",
       properties,
     );
@@ -148,7 +168,7 @@ export class PageListDumper {
     //   .insert(WikiPage)
     //   .values({ id: page.pageid, title: page.title })
     //   .onConflictDoUpdate({ target: WikiPage.id, set: { title: page.title } });
-    await this.saveFile(WIKI_PAGE_LIST, pages);
+    await this.saveFile(this.paths.WIKI_PAGE_LIST, pages);
   }
 
   async getWikiPageListDB(): Promise<Array<typeof WikiPage.$inferSelect>> {
@@ -156,73 +176,56 @@ export class PageListDumper {
   }
 
   getWikiPageList(): WikiPageSlim[] {
-    return this.getPageList(WIKI_PAGE_LIST);
+    return this.getPageList(this.paths.WIKI_PAGE_LIST);
   }
 
   /**
-   * Resolves and persists the redirect/alias list for every wiki page in the
-   * DB. Must be run after at least one run of the page-content dumper, so
-   * that `WikiPage` rows exist.
+   * Rebuilds the `aliases` (names of redirects pointing at the page) of every
+   * wiki page in the DB.
    *
-   * Algorithm:
-   * 1. Load all pages from DB (title + current aliases).
-   * 2. Query the wiki in chunks of {@link REDIRECT_TITLES_PER_REQUEST} titles,
-   *    using `prop=redirects&rdlimit=max`. Pagination (`rdcontinue`) is
-   *    handled inside `WikiRequestService.queryAllPagesPromise`.
-   * 3. Merge responses into pages via {@link mergeRedirects}, which is O(n)
-   *    (Map-based) and returns only the rows whose aliases actually changed.
-   * 4. Persist the changed rows in batches of {@link REDIRECT_DB_BATCH_SIZE}.
+   * 1. For each namespace the DB tracks, fetch every redirect targeting it as
+   *    `{from, to}` pairs (`WikiRequestService.queryRedirectPairs`, up to 500
+   *    pairs per request; redirects from any namespace are included).
+   * 2. Rebuild aliases from scratch via {@link rebuildAliases}: deleted or
+   *    retargeted redirects are dropped, still-valid ones keep their order.
+   * 3. Persist changed rows in batches of {@link REDIRECT_DB_BATCH_SIZE}.
    *
-   * Improvements over the original implementation:
-   * - O(n·m) `allPages.find()` replaced with an O(n) Map lookup inside
-   *   {@link mergeRedirects}.
-   * - `db.batch(...)` is now `await`ed (the original dropped the promise on
-   *   the floor, so the function resolved before the DB writes finished).
-   * - The DB batch is chunked at 1000 UPDATEs/transaction to stay under
-   *   SQLite's variable limit and to keep write-lock duration reasonable.
-   * - Delta skip: rows whose aliases haven't changed are never sent to the DB.
-   * - Dead `titles = 'Members|Minigames'` placeholder removed.
+   * Guarded: if the sweep returns nothing, or far fewer aliases than are
+   * stored today ({@link MIN_ALIAS_SHARE_FOR_REBUILD}), nothing is written.
    */
   async dumpRedirectList(): Promise<void> {
     this.logger.log("Start: Dumping redirect list");
     const allPages = await this.getWikiPageListDB();
-
-    const allTitles = allPages.map((p) => p.title);
-    const totalTitleChunks = Math.ceil(allTitles.length / REDIRECT_TITLES_PER_REQUEST);
-
-    const responses: WikiRedirectResponse[] = [];
-    for (
-      let i = 0, chunkIdx = 0;
-      i < allTitles.length;
-      i += REDIRECT_TITLES_PER_REQUEST, chunkIdx++
-    ) {
-      if (chunkIdx % 20 === 0) {
-        this.logger.verbose(`Querying redirect chunk ${chunkIdx + 1} / ${totalTitleChunks}`);
-      }
-      const titles = allTitles.slice(i, i + REDIRECT_TITLES_PER_REQUEST).join("|");
-      const chunkResults = await this.wikiRequestService.queryAllPagesPromise<WikiRedirectResponse>(
-        "rdcontinue",
-        "pages",
-        {
-          action: "query",
-          format: "json",
-          prop: "redirects",
-          rdlimit: "max",
-          titles,
-        },
-      );
-      responses.push(...chunkResults);
+    if (allPages.length === 0) {
+      this.logger.log("End: Dumping redirect list (no pages)");
+      return;
     }
 
-    const toUpdate = mergeRedirects(allPages, responses);
-    this.logger.verbose(
-      `${toUpdate.length} / ${allPages.length} pages have new aliases to persist`,
-    );
+    const namespaces = [...new Set(allPages.map((p) => p.namespace ?? 0))].sort((a, b) => a - b);
+    const pairs: RedirectPair[] = [];
+    for (const ns of namespaces) {
+      const nsPairs = await this.wikiRequestService.queryRedirectPairs(ns);
+      this.logger.log(`Redirects to namespace ${ns}: ${nsPairs.length}`);
+      pairs.push(...nsPairs);
+    }
+
+    const storedAliases = allPages.reduce((n, p) => n + (p.aliases?.length ?? 0), 0);
+    const knownIds = new Set(allPages.map((p) => p.id));
+    const foundAliases = pairs.filter((p) => knownIds.has(p.toPageId)).length;
+    if (foundAliases === 0 || foundAliases < storedAliases * MIN_ALIAS_SHARE_FOR_REBUILD) {
+      this.logger.warn(
+        `Redirect sweep found ${foundAliases} aliases for tracked pages but ${storedAliases} ` +
+          "are stored; not rebuilding aliases",
+      );
+      return;
+    }
+
+    const toUpdate = rebuildAliases(allPages, pairs);
+    this.logger.log(`${toUpdate.length} / ${allPages.length} pages have changed aliases`);
 
     const totalDbChunks = Math.ceil(toUpdate.length / REDIRECT_DB_BATCH_SIZE);
     for (let i = 0; i < toUpdate.length; i += REDIRECT_DB_BATCH_SIZE) {
       const chunk = toUpdate.slice(i, i + REDIRECT_DB_BATCH_SIZE);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       await this.db.batch(
         // @ts-expect-error - drizzle batch typing is overly strict across versions
         chunk.map(({ id, aliases }) =>
@@ -254,7 +257,6 @@ export class PageListDumper {
     };
 
     const pages = await this.wikiRequestService.queryAllPagesPromise<WikiPageSlim>(
-      "cmcontinue",
       "categorymembers",
       properties,
     );
@@ -289,7 +291,7 @@ export class PageListDumper {
   }
 
   getAllItems(): WikiPageSlim[] {
-    return this.getPageList(ALL_ITEM_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_ITEM_PAGE_LIST);
   }
 
   /**
@@ -301,11 +303,11 @@ export class PageListDumper {
     this.logger.log("Dump GE item page list - Done");
 
     await this.registerAndTagPages(pages, PageTags.GE_ITEM);
-    await this.saveFile(GE_ITEM_PAGE_LIST, pages);
+    await this.saveFile(this.paths.GE_ITEM_PAGE_LIST, pages);
   }
 
   getGEItems(): WikiPageSlim[] {
-    return this.getPageList(GE_ITEM_PAGE_LIST);
+    return this.getPageList(this.paths.GE_ITEM_PAGE_LIST);
   }
 
   async fetchItemSetsPageList() {
@@ -314,7 +316,6 @@ export class PageListDumper {
   async dumpItemSetsPageList() {
     this.logger.log("Dump item set page list");
     const pages = await this.fetchItemSetsPageList();
-    console.log(pages.length, pages.slice(60));
     this.logger.log("Dump item set page list - Completed");
 
     await this.registerAndTagPages(pages, PageTags.SET);
@@ -322,7 +323,7 @@ export class PageListDumper {
   }
 
   getItemSets(): WikiPageSlim[] {
-    return this.getPageList(ALL_SETS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_SETS_PAGE_LIST);
   }
 
   async fetchShopPageList() {
@@ -338,11 +339,11 @@ export class PageListDumper {
   }
 
   getShops(): WikiPageSlim[] {
-    return this.getPageList(ALL_SHOPS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_SHOPS_PAGE_LIST);
   }
 
   async fetchMonstersPageList() {
-    return this.fetchAllItemPageList("Monsters");
+    return this.fetchAllItemPageList(this.game.monstersCategory);
   }
 
   async dumpMonstersPageList() {
@@ -354,7 +355,7 @@ export class PageListDumper {
   }
 
   getMonsters(): WikiPageSlim[] {
-    return this.getPageList(ALL_MONSTERS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_MONSTERS_PAGE_LIST);
   }
 
   async fetchPrayersPageList() {
@@ -370,7 +371,7 @@ export class PageListDumper {
   }
 
   getPrayers(): WikiPageSlim[] {
-    return this.getPageList(ALL_PRAYERS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_PRAYERS_PAGE_LIST);
   }
 
   async fetchSpellsPageList() {
@@ -386,7 +387,7 @@ export class PageListDumper {
   }
 
   getSpells(): WikiPageSlim[] {
-    return this.getPageList(ALL_SPELLS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_SPELLS_PAGE_LIST);
   }
 
   /**
@@ -403,11 +404,11 @@ export class PageListDumper {
     this.logger.log("Dump location page list - Completed");
 
     await this.registerAndTagPages(pages, PageTags.LOCATION);
-    await this.saveFile(ALL_LOCATIONS_PAGE_LIST, pages);
+    await this.saveFile(this.paths.ALL_LOCATIONS_PAGE_LIST, pages);
   }
 
   getLocations(): WikiPageSlim[] {
-    return this.getPageList(ALL_LOCATIONS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_LOCATIONS_PAGE_LIST);
   }
 
   async fetchInfoboxPageList(template: string) {
@@ -422,7 +423,7 @@ export class PageListDumper {
   }
 
   getNpcs(): WikiPageSlim[] {
-    return this.getPageList(ALL_NPCS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_NPCS_PAGE_LIST);
   }
 
   async dumpSceneryPageList() {
@@ -433,7 +434,7 @@ export class PageListDumper {
   }
 
   getScenery(): WikiPageSlim[] {
-    return this.getPageList(ALL_SCENERY_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_SCENERY_PAGE_LIST);
   }
 
   async dumpQuestPageList() {
@@ -444,7 +445,7 @@ export class PageListDumper {
   }
 
   getQuests(): WikiPageSlim[] {
-    return this.getPageList(ALL_QUESTS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_QUESTS_PAGE_LIST);
   }
 
   /**
@@ -463,12 +464,12 @@ export class PageListDumper {
     this.logger.log(`Dump quest guide page list - ${pages.length} guides found`);
 
     await this.registerAndTagPages(pages, PageTags.QUEST_GUIDE);
-    await this.saveFile(ALL_QUEST_GUIDES_PAGE_LIST, pages);
+    await this.saveFile(this.paths.ALL_QUEST_GUIDES_PAGE_LIST, pages);
     this.logger.log("Dump quest guide page list - Completed");
   }
 
   getQuestGuides(): WikiPageSlim[] {
-    return this.getPageList(ALL_QUEST_GUIDES_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_QUEST_GUIDES_PAGE_LIST);
   }
 
   async dumpActivityPageList() {
@@ -479,19 +480,19 @@ export class PageListDumper {
   }
 
   getActivities(): WikiPageSlim[] {
-    return this.getPageList(ALL_ACTIVITIES_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_ACTIVITIES_PAGE_LIST);
   }
 
   async dumpMusicPageList() {
     this.logger.log("Dump music page list");
     const pages = await this.fetchInfoboxPageList("Infobox Music");
     await this.registerAndTagPages(pages, PageTags.MUSIC);
-    await this.saveFile(ALL_MUSIC_PAGE_LIST, pages);
+    await this.saveFile(this.paths.ALL_MUSIC_PAGE_LIST, pages);
     this.logger.log("Dump music page list - Completed");
   }
 
   getMusic(): WikiPageSlim[] {
-    return this.getPageList(ALL_MUSIC_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_MUSIC_PAGE_LIST);
   }
 
   /**
@@ -504,14 +505,14 @@ export class PageListDumper {
     const properties = {
       action: "query",
       list: "allpages",
-      apnamespace: "112",
+      apnamespace: String(this.game.newsNamespace),
       aplimit: "max",
       format: "json",
       apfilterredir: "nonredirects",
     };
 
     return this.wikiRequestService
-      .queryAllPagesPromise<WikiPageSlim>("apcontinue", "allpages", properties)
+      .queryAllPagesPromise<WikiPageSlim>("allpages", properties)
       .then((pages) => pages.map((p) => ({ pageid: p.pageid, title: p.title, redirects: [] })));
   }
 
@@ -523,13 +524,13 @@ export class PageListDumper {
     // The Update namespace is not part of the main dump, so seed the WikiPage
     // rows here. Once they exist with null text, `dumpPagesWithMissingContent`
     // will fetch their bodies on the next pass.
-    await this.registerAndTagPages(pages, PageTags.NEWS, 112);
-    await this.saveFile(ALL_NEWS_PAGE_LIST, pages);
+    await this.registerAndTagPages(pages, PageTags.NEWS, this.game.newsNamespace);
+    await this.saveFile(this.paths.ALL_NEWS_PAGE_LIST, pages);
     this.logger.log("Dump news page list - Completed");
   }
 
   getNews(): WikiPageSlim[] {
-    return this.getPageList(ALL_NEWS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_NEWS_PAGE_LIST);
   }
 
   async fetchTemplatePageList(template: string): Promise<WikiPageSlim[]> {
@@ -542,7 +543,6 @@ export class PageListDumper {
     };
 
     const pages = await this.wikiRequestService.queryAllPagesPromise<WikiPageSlim>(
-      "eicontinue",
       "embeddedin",
       properties,
     );
@@ -571,7 +571,7 @@ export class PageListDumper {
   }
 
   getItemSpawns(): WikiPageSlim[] {
-    return this.getPageList(ALL_ITEM_SPAWNS_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_ITEM_SPAWNS_PAGE_LIST);
   }
 
   /**
@@ -579,7 +579,7 @@ export class PageListDumper {
    * on skill pages and other non-item pages, expanding coverage beyond items.
    */
   fetchRecipePageList(): Promise<WikiPageSlim[]> {
-    return this.fetchTemplatePageList("Recipe");
+    return this.fetchTemplatePageList(this.game.recipeTemplate);
   }
 
   async dumpRecipePageList() {
@@ -588,11 +588,11 @@ export class PageListDumper {
     this.logger.log("Dump recipe page list - Completed");
 
     await this.registerAndTagPages(pages, PageTags.RECIPE);
-    await this.saveFile(ALL_RECIPES_PAGE_LIST, pages);
+    await this.saveFile(this.paths.ALL_RECIPES_PAGE_LIST, pages);
   }
 
   getRecipes(): WikiPageSlim[] {
-    return this.getPageList(ALL_RECIPES_PAGE_LIST);
+    return this.getPageList(this.paths.ALL_RECIPES_PAGE_LIST);
   }
 
   /**
@@ -630,7 +630,7 @@ export class PageListDumper {
     }
 
     this.logger.log(`Scan DB for skill resource pages - ${pageIds.length} pages tagged`);
-    await this.addTag(pageIds, PageTags.SKILL_RESOURCE);
+    await this.replaceTag(pageIds, PageTags.SKILL_RESOURCE);
     this.logger.log("Scan DB for skill resource pages - Completed");
   }
 
@@ -661,79 +661,115 @@ export class PageListDumper {
    * extractor sees zero pages — which is how a run against a fresh local DB
    * produced an empty all-items.json.
    *
-   * Mirrors the RS3 dumpers' `registerAndTagPages` preconditions.
+   * DB errors propagate: a swallowed failure would leave pages unregistered.
    */
   private async upsertWikiPages(
     pages: { id: number; title: string; namespace: number }[],
   ): Promise<void> {
     if (pages.length === 0) return;
     // Chunk to stay under SQLite's bound-variable limit (each upsert uses 3
-    // vars; 250 per batch matches the RS3 dumpers).
+    // vars).
     const BATCH = 250;
-    try {
-      for (let i = 0; i < pages.length; i += BATCH) {
-        const chunk = pages.slice(i, i + BATCH);
-        await this.db.batch(
-          // @ts-ignore - drizzle batch typing is overly strict across versions
-          chunk.map((page) =>
-            this.db
-              .insert(WikiPage)
-              .values({
-                id: page.id,
-                title: page.title,
-                namespace: page.namespace,
-              })
-              .onConflictDoUpdate({
-                target: WikiPage.id,
-                set: { title: page.title, namespace: page.namespace },
-              }),
-          ),
-        );
-      }
-    } catch (e) {
-      // A failed batch shouldn't abort the whole dump; rows may already exist.
-      this.logger.error(e);
+    for (let i = 0; i < pages.length; i += BATCH) {
+      const chunk = pages.slice(i, i + BATCH);
+      await this.db.batch(
+        // @ts-ignore - drizzle batch typing is overly strict across versions
+        chunk.map((page) =>
+          this.db
+            .insert(WikiPage)
+            .values({
+              id: page.id,
+              title: page.title,
+              namespace: page.namespace,
+            })
+            .onConflictDoUpdate({
+              target: WikiPage.id,
+              set: { title: page.title, namespace: page.namespace },
+            }),
+        ),
+      );
     }
   }
 
   /**
-   * Upserts slim `wiki_page` rows for every page in the list AND tags them —
-   * the OSRS equivalent of the RS3 dumpers' `registerAndTagPages`. The rows
-   * are what `dumpPagesWithMissingContent` iterates; tagging alone leaves
-   * page IDs with no row to fetch content for.
+   * Upserts slim `wiki_page` rows for every page in the list and makes the
+   * list the complete set of pages carrying `tag` (see {@link replaceTag}).
+   * The rows are what `dumpPagesWithMissingContent` iterates; tagging alone
+   * leaves page IDs with no row to fetch content for.
    */
   private async registerAndTagPages(
     pages: WikiPageSlim[],
     tag: string,
     namespace: number = 0,
   ): Promise<void> {
-    if (pages.length === 0) return;
+    if (pages.length === 0) {
+      this.logger.warn(`Page list for tag "${tag}" is empty; keeping the existing tags`);
+      return;
+    }
     await this.upsertWikiPages(pages.map((p) => ({ id: p.pageid, title: p.title, namespace })));
-    await this.addTag(
+    await this.replaceTag(
       pages.map((p) => p.pageid),
       tag,
     );
   }
 
+  /**
+   * Tags `pageIds` with `tag` and removes the tag from pages no longer in the
+   * list (deleted, moved out of the category, template removed...).
+   *
+   * Pruning is guarded: it only happens when the new list is non-empty and
+   * has at least {@link MIN_LIST_SHARE_FOR_TAG_PRUNE} of the currently tagged
+   * pages; otherwise a warning is logged and the old tags stay. Pruned pages
+   * are marked dirty (`full_revision_id = NULL`) so the next content pass
+   * re-fetches them, which deletes the row if the page itself was deleted.
+   */
+  private async replaceTag(pageIds: number[], tag: string): Promise<void> {
+    await this.addTag(pageIds, tag);
+
+    const tagged = await this.db
+      .select({ id: PageTag.wikiPageId })
+      .from(PageTag)
+      .where(eq(PageTag.tag, tag));
+    const current = new Set(pageIds);
+    const stale = tagged.map((r) => r.id).filter((id) => !current.has(id));
+    if (stale.length === 0) return;
+
+    if (current.size === 0 || current.size < tagged.length * MIN_LIST_SHARE_FOR_TAG_PRUNE) {
+      this.logger.warn(
+        `Tag "${tag}": new list has ${current.size} pages but ${tagged.length} are tagged; ` +
+          `not pruning ${stale.length} stale tag(s)`,
+      );
+      return;
+    }
+
+    this.logger.log(
+      `Tag "${tag}": removing ${stale.length} stale tag(s): ${stale.slice(0, 20).join(", ")}`,
+    );
+    for (let i = 0; i < stale.length; i += ID_CHUNK) {
+      const chunk = stale.slice(i, i + ID_CHUNK);
+      await this.db
+        .delete(PageTag)
+        .where(and(eq(PageTag.tag, tag), inArray(PageTag.wikiPageId, chunk)));
+      await this.db
+        .update(WikiPage)
+        .set({ fullfetchRevisionId: null })
+        .where(and(inArray(WikiPage.id, chunk), isNotNull(WikiPage.text)));
+    }
+  }
+
+  /** DB errors propagate (one failed batch used to silently drop 500 tags). */
   private async addTag(pagesId: number[], tag: string) {
     if (pagesId.length === 0) return;
-    try {
-      // Each tag insert binds 2 vars; chunk at 500 to stay under SQLite's
-      // 999-variable default limit.
-      const BATCH = 500;
-      for (let i = 0; i < pagesId.length; i += BATCH) {
-        const chunk = pagesId.slice(i, i + BATCH);
-        await this.db.batch(
-          // @ts-ignore
-          chunk.map((pageId) =>
-            this.db.insert(PageTag).values({ wikiPageId: pageId, tag }).onConflictDoNothing(),
-          ),
-        );
-      }
-    } catch (e) {
-      // This can happen if the page doesn't exist
-      // Not optimal as it'll fail the batch, should fix
-      console.error(e);
+    // Each tag insert binds 2 vars; chunk at 500 to stay under SQLite's
+    // 999-variable default limit.
+    for (let i = 0; i < pagesId.length; i += ID_CHUNK) {
+      const chunk = pagesId.slice(i, i + ID_CHUNK);
+      await this.db.batch(
+        // @ts-ignore
+        chunk.map((pageId) =>
+          this.db.insert(PageTag).values({ wikiPageId: pageId, tag }).onConflictDoNothing(),
+        ),
+      );
     }
   }
 

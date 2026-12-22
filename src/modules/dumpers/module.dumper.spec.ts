@@ -25,10 +25,14 @@ vi.mock("../../constants/paths", () => ({
   MODULES_FOLDER: TEST_MODULES_FOLDER,
 }));
 
-import { ModuleDumper, sanitizeModuleFilename } from "./module.dumper";
-import type { WikiRequestService, WikiPageWithContent } from "../wiki/wikiRequest.service";
+import { isExcludedModule, ModuleDumper, sanitizeModuleFilename } from "./module.dumper";
+import type {
+  ModulePageInfo,
+  PagesByIdsResult,
+  WikiPageWithContent,
+  WikiRequestService,
+} from "../wiki/wikiRequest.service";
 
-// Shape returned by WikiRequestService.queryPagesByIds.
 function makePage(opts: {
   pageid: number;
   title: string;
@@ -44,368 +48,332 @@ function makePage(opts: {
     revid: opts.revid ?? 1,
     rawContent: opts.content ?? "",
     content: "",
-    properties: [],
-    redirects: [],
   };
 }
 
-// Build a mock WikiRequestService that records every call. Tests assert on
-// call counts to prove the batched path is taken and the per-module path
-// (`getRawText`) is not.
-function makeMockWikiService() {
-  return {
-    queryAllPagesPromise: vi.fn(),
-    queryPagesByIds: vi.fn(),
+interface FakeModule {
+  pageid: number;
+  title: string;
+  revid: number;
+  content: string;
+}
+
+/**
+ * A fake wiki: `queryModulePages` lists `modules` (with their revid, no
+ * content) and `queryPagesByIds` serves content for the requested ids.
+ * Ids not in `modules` come back as missing.
+ */
+function makeFakeWiki(initial: FakeModule[] = []) {
+  let modules = initial;
+  const wiki = {
+    queryModulePages: vi.fn(
+      async (): Promise<ModulePageInfo[]> =>
+        modules.map((m) => ({ pageid: m.pageid, title: m.title, lastrevid: m.revid })),
+    ),
+    queryPagesByIds: vi.fn(async (ids: number[]): Promise<PagesByIdsResult> => {
+      const byId = new Map(modules.map((m) => [m.pageid, m]));
+      return {
+        pages: ids
+          .filter((id) => byId.has(id))
+          .map((id) => {
+            const m = byId.get(id)!;
+            return makePage({
+              pageid: m.pageid,
+              title: m.title,
+              revid: m.revid,
+              content: m.content,
+            });
+          }),
+        missing: ids.filter((id) => !byId.has(id)),
+        failed: [],
+      };
+    }),
     getRawText: vi.fn(),
   };
+  return {
+    wiki,
+    setModules: (next: FakeModule[]) => {
+      modules = next;
+    },
+    dumper: () => new ModuleDumper(wiki as unknown as WikiRequestService),
+  };
 }
 
-describe("ModuleDumper", () => {
-  let wiki: ReturnType<typeof makeMockWikiService>;
+const read = (name: string) => readFileSync(path.join(TEST_MODULES_FOLDER, name), "utf8");
+const visibleFiles = () =>
+  readdirSync(TEST_MODULES_FOLDER)
+    .filter((f) => !f.startsWith("."))
+    .sort();
 
+describe("ModuleDumper", () => {
   beforeEach(() => {
     rmSync(TEST_DIR, { recursive: true, force: true });
     mkdirSync(TEST_MODULES_FOLDER, { recursive: true });
-    wiki = makeMockWikiService();
   });
 
   afterEach(() => {
     rmSync(TEST_DIR, { recursive: true, force: true });
   });
 
-  describe("dumpAllModules — equivalence with old per-module approach", () => {
-    it("writes the same on-disk files the old getRawText loop would have written", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([
-        { pageid: 1, title: "Module:Foo", ns: 828 },
-        { pageid: 2, title: "Module:Bar/sub", ns: 828 },
-        { pageid: 3, title: "Module:GELimits/data.json", ns: 828 },
-        { pageid: 4, title: "Module:Has Space", ns: 828 },
-      ]);
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({ pageid: 1, title: "Module:Foo", content: "foo-source" }),
-        makePage({
-          pageid: 2,
-          title: "Module:Bar/sub",
-          content: "bar-sub-source",
-        }),
-        makePage({
-          pageid: 3,
-          title: "Module:GELimits/data.json",
-          content: "return { ... }",
-        }),
-        makePage({
-          pageid: 4,
-          title: "Module:Has Space",
-          content: "with-space",
-        }),
+  describe("dumpAllModules — output files", () => {
+    it("writes each module as a flat .lua file", async () => {
+      const fake = makeFakeWiki([
+        { pageid: 1, title: "Module:Foo", revid: 1, content: "foo-source" },
+        { pageid: 2, title: "Module:Bar/sub", revid: 1, content: "bar-sub-source" },
+        { pageid: 3, title: "Module:GELimits/data.json", revid: 1, content: "return { ... }" },
+        { pageid: 4, title: "Module:Has Space", revid: 1, content: "with-space" },
       ]);
 
-      await dumper.dumpAllModules();
+      await fake.dumper().dumpAllModules();
 
-      // The OLD toFilePath() strips "Module:", replaces "/" with "__".
-      // Module namespace pages are always Lua → all files get `.lua`.
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Foo.lua"), "utf8")).toBe("foo-source");
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Bar__sub.lua"), "utf8")).toBe(
-        "bar-sub-source",
-      );
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "GELimits__data.json.lua"), "utf8")).toBe(
-        "return { ... }",
-      );
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Has Space.lua"), "utf8")).toBe(
-        "with-space",
-      );
+      expect(read("Foo.lua")).toBe("foo-source");
+      expect(read("Bar__sub.lua")).toBe("bar-sub-source");
+      expect(read("GELimits__data.json.lua")).toBe("return { ... }");
+      expect(read("Has Space.lua")).toBe("with-space");
+    });
+
+    it("skips modules whose fetched source is empty", async () => {
+      const fake = makeFakeWiki([
+        { pageid: 1, title: "Module:HasContent", revid: 1, content: "real source" },
+        { pageid: 2, title: "Module:Empty", revid: 1, content: "" },
+      ]);
+
+      await fake.dumper().dumpAllModules();
+
+      expect(visibleFiles()).toEqual(["HasContent.lua"]);
+    });
+
+    it("preserves the subpage naming convention (slashes → __)", async () => {
+      const fake = makeFakeWiki([
+        { pageid: 1, title: "Module:Deep/nested/page", revid: 1, content: "deep" },
+      ]);
+
+      await fake.dumper().dumpAllModules();
+
+      expect(read("Deep__nested__page.lua")).toBe("deep");
     });
   });
 
-  describe("dumpAllModules — batching (50x fewer requests)", () => {
-    it("never calls getRawText; only batched queryPagesByIds", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      const moduleList = Array.from({ length: 110 }, (_, i) => ({
-        pageid: 1000 + i,
-        title: `Module:Test${i}`,
-        ns: 828,
-      }));
-      wiki.queryAllPagesPromise.mockResolvedValue(moduleList);
-      wiki.queryPagesByIds.mockImplementation(async (ids: number[]) =>
-        ids.map((id) =>
-          makePage({
-            pageid: id,
-            title: `Module:Test${id - 1000}`,
-            content: `src-${id}`,
-          }),
-        ),
+  describe("dumpAllModules — batching", () => {
+    it("lists once and fetches content in batches of at most 50, never via getRawText", async () => {
+      const fake = makeFakeWiki(
+        Array.from({ length: 110 }, (_, i) => ({
+          pageid: 1000 + i,
+          title: `Module:Test${i}`,
+          revid: 1,
+          // Empty sources: nothing is written, which keeps this test fast.
+          content: "",
+        })),
       );
 
-      await dumper.dumpAllModules();
+      await fake.dumper().dumpAllModules();
 
-      expect(wiki.getRawText).not.toHaveBeenCalled();
-      // 110 modules / 50-per-batch = 3 calls
-      expect(wiki.queryPagesByIds).toHaveBeenCalledTimes(3);
-    });
-
-    it("chunks at the MediaWiki hard cap of 50 pageids per request", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      const moduleList = Array.from({ length: 250 }, (_, i) => ({
-        pageid: i,
-        title: `Module:M${i}`,
-        ns: 828,
-      }));
-      wiki.queryAllPagesPromise.mockResolvedValue(moduleList);
-      wiki.queryPagesByIds.mockImplementation(async (ids: number[]) =>
-        ids.map((id) => makePage({ pageid: id, title: `Module:M${id}`, content: `s-${id}` })),
-      );
-
-      await dumper.dumpAllModules();
-
-      // 250 / 50 = exactly 5 batches
-      expect(wiki.queryPagesByIds).toHaveBeenCalledTimes(5);
-      for (const call of wiki.queryPagesByIds.mock.calls) {
+      expect(fake.wiki.queryModulePages).toHaveBeenCalledTimes(1);
+      expect(fake.wiki.getRawText).not.toHaveBeenCalled();
+      expect(fake.wiki.queryPagesByIds).toHaveBeenCalledTimes(3);
+      for (const call of fake.wiki.queryPagesByIds.mock.calls) {
         expect(call[0].length).toBeLessThanOrEqual(50);
       }
     });
 
-    it("handles an empty module list without issuing any requests", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([]);
+    it("leaves the folder untouched when the listing is empty", async () => {
+      writeFileSync(path.join(TEST_MODULES_FOLDER, "Existing.lua"), "keep me");
+      const fake = makeFakeWiki([]);
 
-      await dumper.dumpAllModules();
+      const stats = await fake.dumper().dumpAllModules();
 
-      expect(wiki.queryPagesByIds).not.toHaveBeenCalled();
-      expect(wiki.getRawText).not.toHaveBeenCalled();
+      expect(fake.wiki.queryPagesByIds).not.toHaveBeenCalled();
+      expect(stats.pruned).toBe(0);
+      expect(read("Existing.lua")).toBe("keep me");
     });
   });
 
-  describe("dumpAllModules — delta skip (only write changed modules)", () => {
-    it("does not rewrite files when the revid is unchanged since the previous run", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([
-        { pageid: 1, title: "Module:Stable", ns: 828 },
-        { pageid: 2, title: "Module:Changed", ns: 828 },
+  describe("dumpAllModules — revid gating", () => {
+    it("fetches only modules whose listed revid differs from the index", async () => {
+      const fake = makeFakeWiki([
+        { pageid: 1, title: "Module:Stable", revid: 100, content: "stable-v1" },
+        { pageid: 2, title: "Module:Changed", revid: 200, content: "changed-v1" },
       ]);
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Stable",
-          revid: 100,
-          content: "stable-v1",
-        }),
-        makePage({
-          pageid: 2,
-          title: "Module:Changed",
-          revid: 200,
-          content: "changed-v1",
-        }),
+      await fake.dumper().dumpAllModules();
+
+      fake.setModules([
+        { pageid: 1, title: "Module:Stable", revid: 100, content: "stable-v1" },
+        { pageid: 2, title: "Module:Changed", revid: 201, content: "changed-v2" },
       ]);
+      fake.wiki.queryPagesByIds.mockClear();
+      await fake.dumper().dumpAllModules();
 
-      await dumper.dumpAllModules();
-
-      // Tamper with the on-disk "Stable" file. If the second run re-writes
-      // unchanged modules, this tampering would be overwritten.
-      writeFileSync(path.join(TEST_MODULES_FOLDER, "Stable.lua"), "TAMPERED-SHOULD-PERSIST");
-
-      // Second run: Stable unchanged, Changed bumped
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Stable",
-          revid: 100,
-          content: "stable-v1",
-        }),
-        makePage({
-          pageid: 2,
-          title: "Module:Changed",
-          revid: 201,
-          content: "changed-v2",
-        }),
-      ]);
-
-      await dumper.dumpAllModules();
-
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Stable.lua"), "utf8")).toBe(
-        "TAMPERED-SHOULD-PERSIST",
-      );
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Changed.lua"), "utf8")).toBe(
-        "changed-v2",
-      );
+      expect(fake.wiki.queryPagesByIds).toHaveBeenCalledTimes(1);
+      expect(fake.wiki.queryPagesByIds.mock.calls[0][0]).toEqual([2]);
+      expect(read("Changed.lua")).toBe("changed-v2");
     });
 
-    it("still re-writes a module when its revid changes back to a previously-seen value", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([{ pageid: 1, title: "Module:Revert", ns: 828 }]);
-
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Revert",
-          revid: 50,
-          content: "rev-50",
-        }),
-      ]);
-      await dumper.dumpAllModules();
-
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Revert",
-          revid: 51,
-          content: "rev-51",
-        }),
-      ]);
-      await dumper.dumpAllModules();
-
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Revert",
-          revid: 50,
-          content: "rev-50-restored",
-        }),
-      ]);
-      await dumper.dumpAllModules();
-
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Revert.lua"), "utf8")).toBe(
-        "rev-50-restored",
-      );
-    });
-  });
-
-  describe("dumpAllModules — edge cases preserved from old behavior", () => {
-    it("skips modules whose fetched source is empty (matches old null/empty skip)", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([
-        { pageid: 1, title: "Module:HasContent", ns: 828 },
-        { pageid: 2, title: "Module:Empty", ns: 828 },
-      ]);
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:HasContent",
-          content: "real source",
-        }),
-        makePage({ pageid: 2, title: "Module:Empty", content: "" }),
-      ]);
-
-      await dumper.dumpAllModules();
-
-      const files = readdirSync(TEST_MODULES_FOLDER).filter((f) => !f.startsWith("."));
-      expect(files).toEqual(["HasContent.lua"]);
-    });
-
-    it("silently ignores pageids that no longer exist (missing in API response)", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([
-        { pageid: 1, title: "Module:Alive", ns: 828 },
-        { pageid: 2, title: "Module:Deleted", ns: 828 },
-      ]);
-      // Real queryPagesByIds drops missing/invalid pages from its result.
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Alive",
-          content: "alive-source",
-        }),
-      ]);
-
-      await dumper.dumpAllModules();
-
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Alive.lua"), "utf8")).toBe(
-        "alive-source",
-      );
-      expect(existsSync(path.join(TEST_MODULES_FOLDER, "Deleted.lua"))).toBe(false);
-    });
-
-    it("preserves the subpage naming convention (slashes → __)", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([
-        { pageid: 1, title: "Module:Deep/nested/page", ns: 828 },
-      ]);
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Deep/nested/page",
-          content: "deep",
-        }),
-      ]);
-
-      await dumper.dumpAllModules();
-
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Deep__nested__page.lua"), "utf8")).toBe(
-        "deep",
-      );
-    });
-  });
-
-  describe("dumpAllModules — index persistence across processes", () => {
-    it("persists a revision index that a fresh dumper instance reads on the next run", async () => {
-      // First "process": dump the module, expect the index to be written.
-      const firstDumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([
-        { pageid: 1, title: "Module:Persist", ns: 828 },
-      ]);
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Persist",
-          revid: 42,
-          content: "persisted",
-        }),
-      ]);
-      await firstDumper.dumpAllModules();
-
-      // Plant a sentinel value on disk; a correctly-skipped second run will
-      // NOT overwrite it.
+    it("does not fetch anything when nothing changed (index persists across instances)", async () => {
+      const fake = makeFakeWiki([{ pageid: 1, title: "Module:Persist", revid: 42, content: "v" }]);
+      await fake.dumper().dumpAllModules();
       writeFileSync(path.join(TEST_MODULES_FOLDER, "Persist.lua"), "PRE-RUN-VALUE");
 
-      // Second "process": brand-new instance, same mocks, same revid → skip.
-      const secondDumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({
-          pageid: 1,
-          title: "Module:Persist",
-          revid: 42,
-          content: "SHOULD-NOT-WRITE",
-        }),
-      ]);
-      await secondDumper.dumpAllModules();
+      fake.wiki.queryPagesByIds.mockClear();
+      await fake.dumper().dumpAllModules();
 
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Persist.lua"), "utf8")).toBe(
-        "PRE-RUN-VALUE",
-      );
+      expect(fake.wiki.queryPagesByIds).not.toHaveBeenCalled();
+      expect(read("Persist.lua")).toBe("PRE-RUN-VALUE");
+    });
+
+    it("re-fetches a module whose revid is unchanged but whose file is missing", async () => {
+      const fake = makeFakeWiki([{ pageid: 1, title: "Module:Gone", revid: 7, content: "src" }]);
+      await fake.dumper().dumpAllModules();
+      rmSync(path.join(TEST_MODULES_FOLDER, "Gone.lua"));
+
+      fake.wiki.queryPagesByIds.mockClear();
+      await fake.dumper().dumpAllModules();
+
+      expect(fake.wiki.queryPagesByIds).toHaveBeenCalledWith([1]);
+      expect(read("Gone.lua")).toBe("src");
+    });
+
+    it("re-writes a module whose revid changes back to a previously-seen value", async () => {
+      const fake = makeFakeWiki([{ pageid: 1, title: "Module:Revert", revid: 50, content: "a" }]);
+      await fake.dumper().dumpAllModules();
+      fake.setModules([{ pageid: 1, title: "Module:Revert", revid: 51, content: "b" }]);
+      await fake.dumper().dumpAllModules();
+      fake.setModules([{ pageid: 1, title: "Module:Revert", revid: 50, content: "restored" }]);
+      await fake.dumper().dumpAllModules();
+
+      expect(read("Revert.lua")).toBe("restored");
+    });
+  });
+
+  describe("dumpAllModules — exclusions", () => {
+    it("never fetches sandbox, user and price-data modules and prunes their old files", async () => {
+      writeFileSync(path.join(TEST_MODULES_FOLDER, "GEPrices__data.json.lua"), "old prices");
+      writeFileSync(path.join(TEST_MODULES_FOLDER, "Sandbox__User_Foo.lua"), "old sandbox");
+      const fake = makeFakeWiki([
+        { pageid: 1, title: "Module:GELimits/data.json", revid: 1, content: "limits" },
+        { pageid: 2, title: "Module:GEPrices/data.json", revid: 1, content: "prices" },
+        { pageid: 3, title: "Module:GEVolumesHCW/data.json", revid: 1, content: "volumes" },
+        { pageid: 4, title: "Module:LastPricesFSW/data", revid: 1, content: "last" },
+        { pageid: 5, title: "Module:GEPricesByIDs/data.json", revid: 1, content: "byids" },
+        { pageid: 6, title: "Module:Sandbox/User:Foo", revid: 1, content: "sandbox" },
+        { pageid: 7, title: "Module:Calc/User:Bar", revid: 1, content: "user calc" },
+        { pageid: 8, title: "Module:Infobox/sandbox", revid: 1, content: "infobox sandbox" },
+      ]);
+
+      const stats = await fake.dumper().dumpAllModules();
+
+      const fetchedIds = fake.wiki.queryPagesByIds.mock.calls.flatMap((c) => c[0]);
+      expect(fetchedIds.sort()).toEqual([1, 8]);
+      expect(visibleFiles()).toEqual(["GELimits__data.json.lua", "Infobox__sandbox.lua"]);
+      expect(stats.excluded).toBe(6);
+      const index = JSON.parse(read(".module-index.json"));
+      expect(Object.keys(index).sort()).toEqual([
+        "Module:GELimits/data.json",
+        "Module:Infobox/sandbox",
+      ]);
+    });
+  });
+
+  describe("dumpAllModules — stale-file pruning", () => {
+    it("deletes files no current module produces (old naming, deleted modules)", async () => {
+      writeFileSync(path.join(TEST_MODULES_FOLDER, "Foo"), "old naming without .lua");
+      writeFileSync(path.join(TEST_MODULES_FOLDER, "Deleted.lua"), "deleted module");
+      mkdirSync(path.join(TEST_MODULES_FOLDER, "some-dir"));
+      const fake = makeFakeWiki([{ pageid: 1, title: "Module:Foo", revid: 1, content: "foo" }]);
+
+      const stats = await fake.dumper().dumpAllModules();
+
+      expect(stats.pruned).toBe(2);
+      expect(visibleFiles()).toEqual(["Foo.lua", "some-dir"]);
+      expect(existsSync(path.join(TEST_MODULES_FOLDER, ".module-index.json"))).toBe(true);
+    });
+
+    it("drops a module deleted on the wiki from the folder and the index", async () => {
+      const alive = Array.from({ length: 5 }, (_, i) => ({
+        pageid: i + 1,
+        title: `Module:Alive${i}`,
+        revid: 1,
+        content: "alive",
+      }));
+      const fake = makeFakeWiki([
+        ...alive,
+        { pageid: 99, title: "Module:Doomed", revid: 1, content: "doomed" },
+      ]);
+      await fake.dumper().dumpAllModules();
+      fake.setModules(alive);
+      await fake.dumper().dumpAllModules();
+
+      expect(visibleFiles()).not.toContain("Doomed.lua");
+      expect(visibleFiles()).toHaveLength(5);
+      expect(Object.keys(JSON.parse(read(".module-index.json")))).not.toContain("Module:Doomed");
+    });
+
+    it("does not prune when the listing is much smaller than the previous index", async () => {
+      const many = Array.from({ length: 10 }, (_, i) => ({
+        pageid: i + 1,
+        title: `Module:M${i}`,
+        revid: 1,
+        content: `m${i}`,
+      }));
+      const fake = makeFakeWiki(many);
+      await fake.dumper().dumpAllModules();
+
+      // A truncated listing (3 of 10) must not wipe the other 7 files.
+      fake.setModules(many.slice(0, 3));
+      const stats = await fake.dumper().dumpAllModules();
+
+      expect(stats.pruned).toBe(0);
+      expect(visibleFiles()).toHaveLength(10);
+      expect(Object.keys(JSON.parse(read(".module-index.json")))).toHaveLength(10);
     });
   });
 
   describe("dumpAllModules — crash resistance", () => {
     it("continues dumping after a write failure instead of aborting the batch", async () => {
-      const dumper = new ModuleDumper(wiki as unknown as WikiRequestService);
-      wiki.queryAllPagesPromise.mockResolvedValue([
-        { pageid: 1, title: "Module:Good", ns: 828 },
-        { pageid: 2, title: "Module:Bad", ns: 828 },
-        { pageid: 3, title: "Module:AlsoGood", ns: 828 },
-      ]);
-      wiki.queryPagesByIds.mockResolvedValue([
-        makePage({ pageid: 1, title: "Module:Good", content: "good-1" }),
-        makePage({ pageid: 2, title: "Module:Bad", content: "bad" }),
-        makePage({
-          pageid: 3,
-          title: "Module:AlsoGood",
-          content: "good-3",
-        }),
+      const fake = makeFakeWiki([
+        { pageid: 1, title: "Module:Good", revid: 1, content: "good-1" },
+        { pageid: 2, title: "Module:Bad", revid: 1, content: "bad" },
+        { pageid: 3, title: "Module:AlsoGood", revid: 1, content: "good-3" },
       ]);
 
       // Pre-create `Bad.lua` as a directory so writeFileSync('...Bad.lua', source)
-      // fails with EISDIR — a natural write failure on every OS, no fs
-      // mocking required. The production trigger was an ENOENT from a
-      // Windows-reserved `:` in the filename, but any write error exercises
-      // the same try/catch.
+      // fails with EISDIR — a natural write failure on every OS.
       mkdirSync(path.join(TEST_MODULES_FOLDER, "Bad.lua"));
 
       // Must NOT throw — the failure is caught and the dump continues.
-      await dumper.dumpAllModules();
+      const stats = await fake.dumper().dumpAllModules();
 
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "Good.lua"), "utf8")).toBe("good-1");
-      expect(readFileSync(path.join(TEST_MODULES_FOLDER, "AlsoGood.lua"), "utf8")).toBe("good-3");
+      expect(stats.failed).toBe(1);
+      expect(read("Good.lua")).toBe("good-1");
+      expect(read("AlsoGood.lua")).toBe("good-3");
     });
+  });
+});
+
+describe("isExcludedModule", () => {
+  it.each([
+    "Module:Sandbox",
+    "Module:Sandbox/Map",
+    "Module:Sandbox/User:Admblack/Test",
+    "Module:Module:Sandbox/User:Spoiledduc/Skill calc/AgilityBarb",
+    "Module:User:Crocs/Collection log/Data",
+    "Module:Recipe/User:FastFink",
+    "Module:GEPrices/data.json",
+    "Module:GEPrices/data.json/doc",
+    "Module:GEPricesByIDs/data.json",
+    "Module:GEVolumesFSW/data",
+    "Module:LastPricesHCW/data.json",
+  ])("excludes %s", (title) => {
+    expect(isExcludedModule(title)).toBe(true);
+  });
+
+  it.each([
+    "Module:GELimits/data.json",
+    "Module:Exchange/Citizen trousers",
+    "Module:Infobox Item/sandbox",
+    "Module:User hiscores",
+    "Module:Addcommas",
+  ])("keeps %s", (title) => {
+    expect(isExcludedModule(title)).toBe(false);
   });
 });
 

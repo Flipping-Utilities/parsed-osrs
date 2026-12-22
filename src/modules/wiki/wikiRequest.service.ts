@@ -3,45 +3,14 @@ import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 import http from "http";
 import https from "https";
 
+/** MediaWiki `continue` object: merge it whole into the next request. */
+export type ApiContinue = Record<string, string>;
+
 export interface ApiQueryBase {
-  batchcomplete: string;
-  continue: {
-    continue: string;
-  };
-  limits: unknown;
-  query: unknown;
-}
-
-export interface CategorySearch extends ApiQueryBase {
-  continue: {
-    cmcontinue: string;
-    continue: string;
-    eicontinue: string;
-  };
-  limits: {
-    categorymembers: number;
-  };
-  query: {
-    categorymembers: WikiPageSlim[];
-  };
-}
-
-export interface PageSearch extends ApiQueryBase {
-  continue: {
-    apcontinue: string;
-    continue: string;
-    eicontinue: string;
-  };
-  limits: {
-    allpages: number;
-  };
-  query: {
-    allpages: WikiPageSlim[];
-  };
-}
-
-export interface ParsePage {
-  parse: WikiPageWithContent;
+  batchcomplete?: boolean | string;
+  continue?: ApiContinue;
+  limits?: unknown;
+  query?: unknown;
 }
 
 export interface WikiPageWithContent {
@@ -49,16 +18,40 @@ export interface WikiPageWithContent {
   title: string;
   pageid: number;
   revid: number;
-  // Html
+  // Html (never fetched by the batched query; kept for the stored JSON shape)
   content: string;
   // Mediawiki text
   rawContent: string;
   displaytitle: string;
   redirects?: string[];
-  properties: { name: string; value: string }[];
+  properties?: { name: string; value: string }[];
 }
 
 export type WikiPageSlim = Pick<WikiPageWithContent, "pageid" | "title" | "redirects">;
+
+/** Result of {@link WikiRequestService.queryPagesByIds}. */
+export interface PagesByIdsResult {
+  /** Pages whose latest revision was fetched. */
+  pages: WikiPageWithContent[];
+  /** Requested ids the wiki reports as `missing` (deleted / never existed). */
+  missing: number[];
+  /** Requested ids that never came back, even after re-queueing. */
+  failed: number[];
+}
+
+/** A `{from, to}` redirect pair resolved to the target's page id. */
+export interface RedirectPair {
+  from: string;
+  to: string;
+  toPageId: number;
+}
+
+/** Module page metadata from the `allpages` generator with `prop=info`. */
+export interface ModulePageInfo {
+  pageid: number;
+  title: string;
+  lastrevid: number;
+}
 
 interface WikiPageQueryRevision {
   revid?: number;
@@ -71,22 +64,35 @@ interface WikiPageQueryRevision {
 }
 
 interface WikiPageQueryPage {
-  pageid: number;
+  pageid?: number;
   ns: number;
   title: string;
-  pagename?: string;
-  displaytitle?: string;
   missing?: boolean;
   invalid?: boolean;
+  lastrevid?: number;
   revisions?: WikiPageQueryRevision[];
-  properties?: { name: string; "*": string }[];
-  redirects?: { pageid: number; ns: number; title: string }[];
 }
 
-interface WikiPageQueryResponse {
-  batchcomplete?: string;
-  continue?: Record<string, string>;
-  query?: { pages: WikiPageQueryPage[] };
+interface WikiPageQueryResponse extends ApiQueryBase {
+  query?: {
+    pages?: WikiPageQueryPage[];
+    redirects?: Array<{ from: string; to: string; tofragment?: string }>;
+  };
+}
+
+/**
+ * MediaWiki reported an `error` object (often with HTTP 200). `maxlag` and
+ * `ratelimited` are retried by {@link WikiRequestService}; anything else is
+ * thrown to the caller.
+ */
+export class WikiApiError extends Error {
+  constructor(
+    public readonly code: string,
+    public readonly info?: string,
+  ) {
+    super(`Wiki API error: ${info ?? code} (${code})`);
+    this.name = "WikiApiError";
+  }
 }
 
 const DEFAULT_WIKI_ORIGIN = "https://oldschool.runescape.wiki";
@@ -110,10 +116,92 @@ export function resolveRequestIntervalMs(raw: string | undefined): number {
  */
 const REQUEST_INTERVAL_MS = resolveRequestIntervalMs(process.env.WIKI_REQUEST_INTERVAL_MS);
 const REQUEST_TIMEOUT_MS = 30_000;
-const MAX_RETRIES = 4;
+const MAX_ATTEMPTS = 8;
 // MediaWiki allows up to 50 pageids per request for anonymous/bot users
 // without the `max` limit; this is a safe hard cap.
 const MAX_PAGEIDS_PER_REQUEST = 50;
+/** Upper bound for any single retry wait, Retry-After included. */
+const MAX_RETRY_DELAY_MS = 5 * 60_000;
+const BASE_BACKOFF_MS = 1000;
+/**
+ * Sent as `maxlag` on every api.php request: when replica lag exceeds this
+ * many seconds the wiki answers `error.code=maxlag` and we back off.
+ */
+const MAXLAG_SECONDS = "5";
+/** API error codes (returned with HTTP 200) that are worth retrying. */
+const RETRYABLE_API_ERRORS = new Set(["maxlag", "ratelimited"]);
+/** Network error codes that are worth retrying. */
+const RETRYABLE_NETWORK_CODES = new Set([
+  "ECONNABORTED",
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ETIMEDOUT",
+  "EAI_AGAIN",
+  "EPIPE",
+  "ERR_NETWORK",
+]);
+/** How many times an id absent from a batch response is re-queued. */
+const MAX_PAGE_REQUEUES = 2;
+
+/**
+ * Parse a `Retry-After` header (delta-seconds or an HTTP-date) into
+ * milliseconds. Returns `undefined` when absent or unparseable.
+ */
+export function parseRetryAfter(header: unknown, now: number = Date.now()): number | undefined {
+  if (header === undefined || header === null) return undefined;
+  const value = String(header).trim();
+  if (value === "") return undefined;
+  if (/^\d+(\.\d+)?$/.test(value)) return Number(value) * 1000;
+  const date = Date.parse(value);
+  if (Number.isNaN(date)) return undefined;
+  return Math.max(0, date - now);
+}
+
+/**
+ * Delay before retry number `attempt` (0-based). A server-provided
+ * `Retry-After` wins (plus up to 1s jitter); otherwise exponential backoff
+ * from {@link BASE_BACKOFF_MS} with "equal jitter" (50-100% of the step).
+ * Always capped at {@link MAX_RETRY_DELAY_MS}.
+ */
+export function computeRetryDelayMs(
+  attempt: number,
+  retryAfterMs: number | undefined,
+  random: () => number = Math.random,
+): number {
+  if (retryAfterMs !== undefined) {
+    return Math.min(MAX_RETRY_DELAY_MS, retryAfterMs + Math.floor(random() * 1000));
+  }
+  const step = Math.min(MAX_RETRY_DELAY_MS, BASE_BACKOFF_MS * 2 ** attempt);
+  return Math.min(MAX_RETRY_DELAY_MS, Math.floor(step / 2 + (random() * step) / 2));
+}
+
+/** True for transport-level failures worth retrying (429, 5xx, resets...). */
+export function isRetryableHttpError(error: unknown): boolean {
+  const err = error as { response?: { status?: number }; code?: string; message?: string };
+  const status = err?.response?.status;
+  if (status === 429 || (typeof status === "number" && status >= 500 && status <= 599)) {
+    return true;
+  }
+  if (err?.code && RETRYABLE_NETWORK_CODES.has(err.code)) return true;
+  return /socket hang up/i.test(err?.message ?? "");
+}
+
+/** The `error` object of a MediaWiki JSON response, if any. */
+function getApiError(data: unknown): { code: string; info?: string } | undefined {
+  if (!data || typeof data !== "object") return undefined;
+  const error = (data as { error?: { code?: unknown; info?: unknown } }).error;
+  if (!error || typeof error !== "object") return undefined;
+  return {
+    code: typeof error.code === "string" ? error.code : "unknown",
+    info: typeof error.info === "string" ? error.info : undefined,
+  };
+}
+
+function cleanDisplayTitle(title: string): string {
+  return title
+    .replaceAll(/<.*?>/g, "")
+    .replace(/&#(\d+);/g, (_match, dec) => String.fromCharCode(Number(dec)));
+}
 
 /**
  * All wiki-bound HTTP traffic goes through this service.
@@ -197,7 +285,7 @@ export class WikiRequestService {
       const elapsed = Date.now() - WikiRequestService.lastRequestAt;
       const wait = Math.max(0, REQUEST_INTERVAL_MS - elapsed);
       if (wait > 0) {
-        await new Promise((r) => setTimeout(r, wait));
+        await this.sleep(wait);
       }
       // Stamp dispatch time BEFORE sending so that a failed request
       // (which throws below) still counts toward the throttle gap.
@@ -213,64 +301,87 @@ export class WikiRequestService {
     return run;
   }
 
-  /**
-   * Send a request through the throttled axios instance with retry/backoff
-   * for transient failures (429, 5xx, ECONNABORTED). Retries re-enter
-   * `schedule`, so they also respect the 1s global throttle.
-   */
-  private async send<T>(config: AxiosRequestConfig): Promise<T> {
-    let attempt = 0;
-    // eslint-disable-next-line no-constant-condition
-    while (true) {
-      try {
-        const response = await this.schedule(() => this.client.request<T>(config));
-        return response.data;
-      } catch (error) {
-        const status = (error as any)?.response?.status as number | undefined;
-        const code = (error as any)?.code as string | undefined;
-        const retryable =
-          status === 429 ||
-          (typeof status === "number" && status >= 500 && status <= 599) ||
-          code === "ECONNABORTED" ||
-          code === "ETIMEDOUT";
-
-        if (!retryable || attempt >= MAX_RETRIES) {
-          throw error;
-        }
-
-        const retryAfterHeader = (error as any)?.response?.headers?.["retry-after"];
-        const backoffMs = retryAfterHeader
-          ? Number(retryAfterHeader) * 1000
-          : Math.min(30_000, 500 * 2 ** attempt);
-        this.logger.warn(
-          `Wiki request failed (status=${status ?? code}, url=${
-            config.url ?? API_PATH
-          }); retrying in ${backoffMs}ms (attempt ${attempt + 1}/${MAX_RETRIES})`,
-        );
-        await new Promise((r) => setTimeout(r, backoffMs));
-        attempt += 1;
-      }
-    }
+  /** Timer seam so tests can run the throttle and backoff instantly. */
+  protected sleep(ms: number): Promise<void> {
+    return new Promise((r) => setTimeout(r, ms));
   }
 
   /**
-   * Generic MediaWiki `action=query` / `action=parse` caller.
-   * Returns `undefined` if the request fails after all retries (preserves the
-   * historical lenient contract used by callers).
+   * Send a request through the throttled axios instance with retry/backoff.
+   *
+   * Retried (up to {@link MAX_ATTEMPTS} attempts in total): HTTP 429 and 5xx,
+   * network resets/timeouts/DNS failures, and MediaWiki `maxlag` /
+   * `ratelimited` errors (which arrive as HTTP 200). `Retry-After` (seconds or
+   * HTTP-date) is honoured, otherwise exponential backoff with jitter; every
+   * wait is capped at 5 minutes. Retries re-enter `schedule`, so they also
+   * respect the global throttle.
+   *
+   * Any other `error` object in a JSON body is thrown as {@link WikiApiError}.
+   * Every api.php request carries `maxlag=5`.
    */
-  public async query<T>(
-    params: { action: string } & Record<string, string>,
-  ): Promise<T | undefined> {
-    try {
-      return await this.send<T>({
-        url: API_PATH,
-        method: "GET",
-        params,
-      });
-    } catch (e) {
-      this.logger.error(e);
-      return undefined;
+  private async send<T>(config: AxiosRequestConfig): Promise<T> {
+    const finalConfig: AxiosRequestConfig =
+      config.url === API_PATH
+        ? { ...config, params: { maxlag: MAXLAG_SECONDS, ...config.params } }
+        : config;
+    const url = config.url ?? API_PATH;
+    for (let attempt = 1; ; attempt++) {
+      let response: { data: T; headers?: Record<string, unknown> };
+      try {
+        response = await this.schedule(() => this.client.request<T>(finalConfig));
+      } catch (error) {
+        if (!isRetryableHttpError(error) || attempt >= MAX_ATTEMPTS) throw error;
+        const err = error as {
+          response?: { status?: number; headers?: Record<string, unknown> };
+          code?: string;
+        };
+        await this.backoff(
+          attempt,
+          `status=${err.response?.status ?? err.code ?? "network error"}`,
+          url,
+          parseRetryAfter(err.response?.headers?.["retry-after"]),
+        );
+        continue;
+      }
+
+      const apiError = getApiError(response.data);
+      if (!apiError) return response.data;
+      if (!RETRYABLE_API_ERRORS.has(apiError.code) || attempt >= MAX_ATTEMPTS) {
+        throw new WikiApiError(apiError.code, apiError.info);
+      }
+      await this.backoff(
+        attempt,
+        `api error ${apiError.code}`,
+        url,
+        parseRetryAfter(response.headers?.["retry-after"]),
+      );
     }
+  }
+
+  private async backoff(
+    attempt: number,
+    reason: string,
+    url: string,
+    retryAfterMs: number | undefined,
+  ): Promise<void> {
+    const delayMs = computeRetryDelayMs(attempt - 1, retryAfterMs);
+    this.logger.warn(
+      `Wiki request failed (${reason}, url=${url}); retrying in ${delayMs}ms ` +
+        `(attempt ${attempt}/${MAX_ATTEMPTS})`,
+    );
+    await this.sleep(delayMs);
+  }
+
+  /**
+   * Generic MediaWiki api.php caller. Throws on HTTP failure (after retries)
+   * and on API `error` responses.
+   */
+  public async query<T>(params: { action: string } & Record<string, string>): Promise<T> {
+    return this.send<T>({
+      url: API_PATH,
+      method: "GET",
+      params,
+    });
   }
 
   /**
@@ -301,232 +412,236 @@ export class WikiRequestService {
   }
 
   /**
-   * POST arbitrary data (e.g. multipart form data for Special:Export) to a
-   * wiki path. Same throttle / retry / User-Agent pipeline as everything else.
-   * Returns the raw response body (string/Buffer depending on endpoint).
+   * Run an api.php request and follow `continue` until it is absent, merging
+   * the whole `continue` object into the next request (the only form
+   * MediaWiki guarantees to work, e.g. for generators combined with props).
    */
-  public async post<T = unknown>(
-    path: string,
-    data: unknown,
-    headers: Record<string, string> = {},
-  ): Promise<T | undefined> {
-    try {
-      return await this.send<T>({
-        url: path.startsWith("/") ? path : `/${path}`,
-        method: "POST",
-        data,
-        headers,
-        transformResponse: (d) => d as T,
+  public async *queryWithContinue<R extends ApiQueryBase>(
+    params: Record<string, string>,
+  ): AsyncGenerator<R> {
+    let cont: ApiContinue | undefined;
+    do {
+      const response: R = await this.send<R>({
+        url: API_PATH,
+        method: "GET",
+        params: { ...params, ...cont },
       });
-    } catch (e) {
-      this.logger.error(`POST ${path} failed`, e);
-      return undefined;
-    }
+      yield response;
+      cont = response.continue;
+    } while (cont);
   }
 
   public async queryAllPagesPromise<T>(
-    paginationKey: "cmcontinue" | "apcontinue" | "eicontinue" | "rdcontinue",
-    resultKey: "categorymembers" | "allpages" | "embeddedin" | "pages",
+    resultKey: "categorymembers" | "allpages" | "embeddedin",
     params: { action: string } & Record<string, string>,
-  ) {
+  ): Promise<T[]> {
     const result: T[] = [];
-    const query = this.queryAllPages<T>(paginationKey, resultKey, params);
-    for await (const value of query) {
-      if (!value) continue;
-      if (Array.isArray(value)) {
-        result.push(...value);
-      } else if (resultKey === "pages") {
-        // paginated query.pages is an object map in v1 format
-        result.push(...(Object.values(value as object) as T[]));
-      } else {
-        result.push(value as T);
-      }
+    for await (const values of this.queryAllPages<T>(resultKey, params)) {
+      result.push(...values);
     }
     return result;
   }
 
-  public queryAllPages = async function* <T>(
-    this: WikiRequestService,
-    paginationKey: "cmcontinue" | "apcontinue" | "eicontinue" | "rdcontinue",
-    resultKey: "categorymembers" | "allpages" | "embeddedin" | "pages",
+  /** Yields each page of a `list=` query, following `continue`. */
+  public async *queryAllPages<T>(
+    resultKey: "categorymembers" | "allpages" | "embeddedin",
     params: { action: string } & Record<string, string>,
   ): AsyncGenerator<T[]> {
-    let next: string | undefined = undefined;
-    let hasNext = true;
     let i = 0;
-    do {
+    for await (const response of this.queryWithContinue<ApiQueryBase>(params)) {
       if (i++ % 10 === 0) {
         this.logger.log(`Querying pages: ${i - 1}`);
       }
-      // Only include the pagination key when we actually have a token.
-      // MediaWiki's `embeddedin` (eicontinue) rejects an empty-string
-      // continue with `badcontinue`, returning an empty result — which is
-      // why template-transclusion page lists (locations, recipes, NPCs,
-      // scenery, quests, activities, music, item spawns) came back empty.
-      // `categorymembers` and `allpages` happen to tolerate the empty
-      // value, which is why item/shop/monster/prayer/spell dumps worked.
-      const requestParams: { action: string } & Record<string, string> = {
-        ...params,
-      };
-      if (next !== undefined) {
-        requestParams[paginationKey] = next;
-      }
-      const response = await this.send<PageSearch & CategorySearch>({
-        url: API_PATH,
-        method: "GET",
-        params: requestParams,
-      });
-
-      const err = (
-        response as unknown as {
-          error?: { code?: string; info?: string };
-        }
-      ).error;
-      if (err) {
-        throw new Error(`Wiki API error: ${err.info ?? err.code}`);
-      }
-
-      next = response.continue?.[paginationKey] as string | undefined;
-      hasNext = Boolean(next);
-      const values = response.query?.[resultKey] as T[] | undefined;
-      yield values ?? [];
-    } while (hasNext);
-    this.logger.log("Done!");
-  };
-
-  /**
-   * Batched page fetch.
-   *
-   * Replaces the old pattern of calling `action=parse&pageid=X` once per page.
-   * Uses `action=query&pageids=A|B|...` (up to {@link MAX_PAGEIDS_PER_REQUEST}
-   * ids per request) to pull wikitext, revid, properties, display title and
-   * redirects in one shot. Reduces request count by up to 50x and folds the
-   * per-page redirect lookup into the same call.
-   *
-   * Note: rendered HTML (`WikiPageWithContent.content`) is intentionally NOT
-   * fetched here — `action=parse` is the only MediaWiki endpoint that returns
-   * rendered HTML and it does not support batching. Use {@link dumpWikiPageById}
-   * for the rare pages that need HTML.
-   */
-  public async queryPagesByIds(pageIds: number[]): Promise<WikiPageWithContent[]> {
-    const results: WikiPageWithContent[] = [];
-    for (let i = 0; i < pageIds.length; i += MAX_PAGEIDS_PER_REQUEST) {
-      const chunk = pageIds.slice(i, i + MAX_PAGEIDS_PER_REQUEST);
-      const data = await this.send<WikiPageQueryResponse>({
-        url: API_PATH,
-        method: "GET",
-        params: {
-          action: "query",
-          format: "json",
-          formatversion: "2",
-          pageids: chunk.join("|"),
-          prop: "revisions|properties|info|redirects",
-          rvprop: "content|ids|timestamp",
-          rvslots: "main",
-          inprop: "displaytitle|url",
-          rdlimit: "max",
-        },
-      });
-
-      const pages = data.query?.pages ?? [];
-      for (const page of pages) {
-        if (page.missing || page.invalid || !page.revisions?.length) {
-          continue;
-        }
-        const rev = page.revisions[0];
-        const rawContent = rev?.slots?.main?.content ?? rev?.content ?? "";
-
-        const cleanTitle = (page.displaytitle || page.title || "")
-          .replaceAll(/<.*?>/g, "")
-          .replace(/&#(\d+);/g, (_match, dec) => String.fromCharCode(dec));
-
-        results.push({
-          pageid: page.pageid,
-          pagename: page.title,
-          title: cleanTitle,
-          displaytitle: cleanTitle,
-          revid: rev?.revid ?? 0,
-          redirects: (page.redirects ?? []).map((r) => r.title),
-          properties: (page.properties ?? []).map((p) => ({
-            name: p.name,
-            value: p["*"],
-          })),
-          content: "",
-          rawContent,
-        });
-      }
+      const query = response.query as Record<string, T[] | undefined> | undefined;
+      yield query?.[resultKey] ?? [];
     }
-    return results;
+    this.logger.log("Done!");
   }
 
   /**
-   * Page IDs edited or created on the wiki since `since`, mapped to their
-   * newest revision ID, via `list=recentchanges`. MediaWiki keeps ~30 days of
-   * recent changes, so callers must fall back to a full refresh beyond that.
+   * Batched page fetch: latest revision wikitext + revid for each id.
+   *
+   * Uses `action=query&pageids=A|B|...` (up to {@link MAX_PAGEIDS_PER_REQUEST}
+   * ids per request, `prop=revisions|info`). When a batch exceeds the API's
+   * result-size limit MediaWiki returns some pages without `revisions` plus a
+   * `continue`; it is followed until every page has its revision. Ids that are
+   * absent from the response are re-queued ({@link MAX_PAGE_REQUEUES} times)
+   * and then reported in `failed`. Ids the wiki reports as missing are
+   * reported in `missing` so callers can drop deleted pages.
+   *
+   * Rendered HTML (`content`) is not fetched.
    */
-  public async queryChangedPagesSince(since: Date): Promise<Map<number, number>> {
-    const changed = new Map<number, number>();
-    let next: string | undefined;
-    do {
-      const params: Record<string, string> = {
-        action: "query",
-        format: "json",
-        formatversion: "2",
-        list: "recentchanges",
-        rcprop: "ids",
-        rctype: "edit|new",
-        rcdir: "newer",
-        rcstart: since.toISOString(),
-        rclimit: "max",
-      };
-      if (next) params.rccontinue = next;
-      const data = await this.send<{
-        error?: { code?: string; info?: string };
-        continue?: { rccontinue?: string };
-        query?: { recentchanges?: Array<{ pageid: number; revid: number }> };
-      }>({ url: API_PATH, method: "GET", params });
-      if (data.error) {
-        throw new Error(`Wiki API error: ${data.error.info ?? data.error.code}`);
+  public async queryPagesByIds(pageIds: number[]): Promise<PagesByIdsResult> {
+    const result: PagesByIdsResult = { pages: [], missing: [], failed: [] };
+    const queue = [...new Set(pageIds)];
+    const requeues = new Map<number, number>();
+    while (queue.length > 0) {
+      const chunk = queue.splice(0, MAX_PAGEIDS_PER_REQUEST);
+      const { pages, missing } = await this.fetchPageChunk(chunk);
+      result.pages.push(...pages);
+      result.missing.push(...missing);
+      const seen = new Set([...pages.map((p) => p.pageid), ...missing]);
+      for (const id of chunk) {
+        if (seen.has(id)) continue;
+        const n = (requeues.get(id) ?? 0) + 1;
+        requeues.set(id, n);
+        if (n > MAX_PAGE_REQUEUES) {
+          result.failed.push(id);
+        } else {
+          queue.push(id);
+        }
       }
+    }
+    if (result.failed.length > 0) {
+      this.logger.error(
+        `queryPagesByIds: ${result.failed.length} page(s) never came back after ` +
+          `${MAX_PAGE_REQUEUES} re-queues: ${result.failed.slice(0, 20).join(", ")}`,
+      );
+    }
+    return result;
+  }
+
+  /** One `pageids` batch, following `continue` and merging revisions per page. */
+  private async fetchPageChunk(
+    chunk: number[],
+  ): Promise<{ pages: WikiPageWithContent[]; missing: number[] }> {
+    const byId = new Map<number, { title: string; rev?: WikiPageQueryRevision }>();
+    const missing = new Set<number>();
+    let requests = 0;
+    for await (const data of this.queryWithContinue<WikiPageQueryResponse>({
+      action: "query",
+      format: "json",
+      formatversion: "2",
+      pageids: chunk.join("|"),
+      prop: "revisions|info",
+      rvprop: "content|ids|timestamp",
+      rvslots: "main",
+    })) {
+      for (const page of data.query?.pages ?? []) {
+        if (page.pageid === undefined) continue;
+        if (page.missing || page.invalid) {
+          missing.add(page.pageid);
+          continue;
+        }
+        const entry = byId.get(page.pageid) ?? { title: page.title };
+        if (page.revisions?.length) entry.rev = page.revisions[0];
+        byId.set(page.pageid, entry);
+      }
+      // Each continuation adds at least one page's revision, so a batch of
+      // N ids can never legitimately need more than N + 1 requests.
+      if (++requests > chunk.length + 1) {
+        throw new Error(`queryPagesByIds: continue did not terminate for ${chunk.length} ids`);
+      }
+    }
+
+    const pages: WikiPageWithContent[] = [];
+    for (const [pageid, { title, rev }] of byId) {
+      if (!rev) continue; // absent: re-queued by the caller
+      const cleanTitle = cleanDisplayTitle(title);
+      pages.push({
+        pageid,
+        pagename: title,
+        title: cleanTitle,
+        displaytitle: cleanTitle,
+        revid: rev.revid ?? 0,
+        content: "",
+        rawContent: rev.slots?.main?.content ?? rev.content ?? "",
+      });
+    }
+    return { pages, missing: [...missing] };
+  }
+
+  /**
+   * Latest revision id of each page edited or created on the wiki since
+   * `since`, via `list=recentchanges&rctoponly=1` (only the newest revision of
+   * each page is listed, which is all we need). `namespaces` restricts the
+   * query to the namespaces the DB tracks. MediaWiki keeps ~30 days of recent
+   * changes, so callers must fall back to a full refresh beyond that.
+   */
+  public async queryChangedPagesSince(
+    since: Date,
+    namespaces?: number[],
+  ): Promise<Map<number, number>> {
+    const changed = new Map<number, number>();
+    const params: Record<string, string> = {
+      action: "query",
+      format: "json",
+      formatversion: "2",
+      list: "recentchanges",
+      rcprop: "ids",
+      rctype: "edit|new",
+      rctoponly: "1",
+      rcdir: "newer",
+      rcstart: since.toISOString(),
+      rclimit: "max",
+    };
+    if (namespaces?.length) params.rcnamespace = namespaces.join("|");
+    for await (const data of this.queryWithContinue<
+      ApiQueryBase & { query?: { recentchanges?: Array<{ pageid: number; revid: number }> } }
+    >(params)) {
       for (const rc of data.query?.recentchanges ?? []) {
         if (!rc.pageid || !rc.revid) continue;
         if ((changed.get(rc.pageid) ?? 0) < rc.revid) changed.set(rc.pageid, rc.revid);
       }
-      next = data.continue?.rccontinue;
-    } while (next);
+    }
     return changed;
   }
 
   /**
-   * @deprecated Redirects are now returned inline by {@link queryPagesByIds}
-  and by the batched pass in `PageListDumper.dumpRedirectList`. Kept for
-  compatibility only.
+   * Every redirect (from any namespace) whose target is in `namespace`, as
+   * `{from, to, toPageId}` pairs. `generator=allredirects` yields the redirect
+   * pages themselves and `redirects=1` resolves them, so one request returns
+   * up to 500 pairs instead of one request per 50 target pages. Redirects to
+   * pages that don't exist are dropped.
    */
-  public async getRedirectsToPage(pageId: number): Promise<string[]> {
-    const params = {
+  public async queryRedirectPairs(namespace: number): Promise<RedirectPair[]> {
+    const pairs = new Map<string, RedirectPair>();
+    let i = 0;
+    for await (const data of this.queryWithContinue<WikiPageQueryResponse>({
       action: "query",
       format: "json",
-      prop: "redirects",
-      pageids: pageId,
-      rdlimit: "500",
-    };
+      formatversion: "2",
+      generator: "allredirects",
+      garnamespace: String(namespace),
+      garprop: "ids",
+      garlimit: "max",
+      redirects: "1",
+    })) {
+      if (i++ % 20 === 0) this.logger.log(`Querying redirects (ns ${namespace}): ${i - 1}`);
+      const idByTitle = new Map<string, number>();
+      for (const page of data.query?.pages ?? []) {
+        if (page.pageid !== undefined && !page.missing) idByTitle.set(page.title, page.pageid);
+      }
+      for (const r of data.query?.redirects ?? []) {
+        const toPageId = idByTitle.get(r.to);
+        if (toPageId === undefined) continue;
+        pairs.set(`${r.from}\u0000${toPageId}`, { from: r.from, to: r.to, toPageId });
+      }
+    }
+    return [...pairs.values()];
+  }
 
-    const data = await this.send<{
-      continue?: unknown;
-      query?: {
-        pages?: {
-          [pageId: string]: {
-            pageid: number;
-            redirects?: { pageid: number; title: string }[];
-          };
-        };
-      };
-    }>({
-      url: API_PATH,
-      method: "GET",
-      params,
-    });
-
-    return data?.query?.pages?.[String(pageId)]?.redirects?.map((r) => r.title) ?? [];
+  /**
+   * Every non-redirect page in the Module: namespace with its latest revision
+   * id (`generator=allpages&prop=info`, 500 per request, no content).
+   */
+  public async queryModulePages(namespace = 828): Promise<ModulePageInfo[]> {
+    const modules: ModulePageInfo[] = [];
+    for await (const data of this.queryWithContinue<WikiPageQueryResponse>({
+      action: "query",
+      format: "json",
+      formatversion: "2",
+      generator: "allpages",
+      gapnamespace: String(namespace),
+      gapfilterredir: "nonredirects",
+      gaplimit: "max",
+      prop: "info",
+    })) {
+      for (const page of data.query?.pages ?? []) {
+        if (page.pageid === undefined || page.missing || !page.lastrevid) continue;
+        modules.push({ pageid: page.pageid, title: page.title, lastrevid: page.lastrevid });
+      }
+    }
+    return modules;
   }
 }
