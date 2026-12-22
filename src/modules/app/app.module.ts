@@ -39,15 +39,21 @@ const pipelineProviders = isRs3 ? [] : [DevService];
         LIBSQL_AUTH_TOKEN: Joi.string().allow("").optional(),
         LIBSQL_URL_RS3: Joi.string().allow("").optional(),
         LIBSQL_AUTH_TOKEN_RS3: Joi.string().allow("").optional(),
-        GAME: Joi.string().valid("osrs", "rs3").default("osrs"),
+        // Lowercased before use (see `game` above), so accept any case here.
+        GAME: Joi.string().lowercase().valid("osrs", "rs3").default("osrs"),
         // When "true", both dev services skip dumpRedirectList. Used by the
         // daily cron to skip the ~30 min alias sweep; the weekly run leaves
         // it unset so aliases refresh.
         SKIP_REDIRECT_REFRESH: Joi.string().valid("true", "false").default("false"),
         // Minimum hours between wiki dumps. When the previous dump started
         // within this window, the dev service skips the dump phase and only
-        // re-extracts from the existing DB contents.
-        MIN_REFRESH_HOURS: Joi.number().min(0).default(24),
+        // re-extracts from the existing DB contents. 0 (default) always dumps.
+        MIN_REFRESH_HOURS: Joi.number().min(0).default(0),
+        // Minimum gap between two wiki requests. The wiki asks for at most
+        // 1 request/second, so lower values are rejected.
+        WIKI_REQUEST_INTERVAL_MS: Joi.number().min(1000).default(1000),
+        // Contact sent in the wiki User-Agent (defaults to the maintainer).
+        DISCORD_USERNAME: Joi.string().allow("").optional(),
         NODE_ENV: Joi.string()
           .valid("development", "production", "test", "provision")
           .default("development"),

@@ -91,11 +91,24 @@ interface WikiPageQueryResponse {
 
 const DEFAULT_WIKI_ORIGIN = "https://oldschool.runescape.wiki";
 const API_PATH = "/api.php";
+/** Contact used in the User-Agent when `DISCORD_USERNAME` is unset. */
+export const DEFAULT_UA_CONTACT = "Anyny0 - antony@osrs.cloud";
+const REPO_URL = "https://github.com/Flipping-Utilities/parsed-osrs";
+/** The wiki asks for at most one request per second. */
+const MIN_REQUEST_INTERVAL_MS = 1000;
+/**
+ * Clamp a configured interval to at least {@link MIN_REQUEST_INTERVAL_MS};
+ * `0`, `NaN` or garbage must never disable the throttle.
+ */
+export function resolveRequestIntervalMs(raw: string | undefined): number {
+  return Math.max(MIN_REQUEST_INTERVAL_MS, Number(raw) || MIN_REQUEST_INTERVAL_MS);
+}
 /**
  * Minimum delay between two outgoing wiki requests, in milliseconds.
- * Override at runtime with the `WIKI_REQUEST_INTERVAL_MS` environment variable.
+ * Override at runtime with the `WIKI_REQUEST_INTERVAL_MS` environment variable
+ * (values below 1000 are clamped to 1000).
  */
-const REQUEST_INTERVAL_MS = Number(process.env.WIKI_REQUEST_INTERVAL_MS ?? 1000);
+const REQUEST_INTERVAL_MS = resolveRequestIntervalMs(process.env.WIKI_REQUEST_INTERVAL_MS);
 const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_RETRIES = 4;
 // MediaWiki allows up to 50 pageids per request for anonymous/bot users
@@ -165,9 +178,14 @@ export class WikiRequestService {
     return "osrs";
   }
 
+  /**
+   * e.g. `parsed-osrs/1.0 (+https://github.com/Flipping-Utilities/parsed-osrs; Anyny0 - antony@osrs.cloud)`.
+   * The label is the game (`osrs` / `rs3`); the contact is `DISCORD_USERNAME`
+   * when set.
+   */
   protected buildUserAgent(userAgentLabel: string): string {
-    const id = process.env.DISCORD_USERNAME || "anonymous";
-    return `parsed-${userAgentLabel} wiki-scraper - ${id}`;
+    const contact = process.env.DISCORD_USERNAME?.trim() || DEFAULT_UA_CONTACT;
+    return `parsed-${userAgentLabel}/1.0 (+${REPO_URL}; ${contact})`;
   }
 
   /**

@@ -20,6 +20,7 @@ import { SkillResourcesExtractor } from "../extractors/skill-resources.extractor
 import { SpellsExtractor } from "../extractors/spells.extractor";
 import { SpawnExtractor } from "../extractors/spawn.extractor";
 import { TemplateExtractor } from "../extractors/template.extractor";
+import { runSteps } from "../../utils/pipeline-status";
 
 /** KV key recording the ISO timestamp when the last wiki dump *started*. */
 const LAST_DUMP_KEY = "last_wiki_dump_at";
@@ -148,7 +149,8 @@ export class DevService implements OnModuleInit {
   async extractWikiContent() {
     // Each extractor is isolated: a failure in one (e.g. a transient
     // Windows file lock on its output) logs an error but lets the rest
-    // of the pipeline finish instead of crashing the whole run.
+    // of the pipeline finish instead of crashing the whole run. Failures are
+    // recorded so main.ts exits non-zero and the cron does not publish them.
     const steps: Array<[string, () => Promise<unknown>]> = [
       ["items", () => this.itemsExtractor.extractAllItems()],
       ["sets", () => this.setsExtractor.extractAllSets()],
@@ -168,12 +170,8 @@ export class DevService implements OnModuleInit {
       ["music", () => this.musicExtractor.extractAllMusic()],
       ["templates", () => this.templateExtractor.extractAllTemplates()],
     ];
-    for (const [name, step] of steps) {
-      try {
-        await step();
-      } catch (e) {
-        this.logger.error(`Extractor failed: ${name} — continuing with the rest`, e);
-      }
-    }
+    await runSteps(steps, (name, e) =>
+      this.logger.error(`Extractor failed: ${name} — continuing with the rest`, e),
+    );
   }
 }
