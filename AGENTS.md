@@ -82,7 +82,7 @@ files or fields, or change value types (adding optional fields is fine). See `DA
 - **Multi-variant pages**: some pages define several versions (potion doses, charged items) with numbered keys (`id1`, `name2`, `version3`, ...). `extractVariants()` (`variant-utils.ts`) splits them into separate records cross-linked through `relatedItems`.
 - **Type coercion from wiki**: infobox values are strings like `"+82"`, `"Yes"`, `"1,000"`. Use the helpers in `wiki-coercion.ts` (`wikiNumber`, `wikiBool`, `wikiString`, `wikiId`) instead of `Number()` / string comparisons.
 - **Page tags**: pages are categorized by the `PageTags` enum in the `page_tag` table; extractors call `pageListDumper.getPagesFromTag(PageTags.X)`.
-- **HTML**: `cheerio` is only used for the item image fallback (`extractImagesFromHtml` in `items.extractor.ts`) and the legacy XML-export parser in `page-content.dumper.ts`. Everything else parses wikitext.
+- **No HTML parsing**: every extractor parses wikitext. The `wiki_page.html` column is kept for existing DBs but is never populated by the batched dump and no extractor reads it.
 
 ### Data Formats
 
@@ -92,7 +92,7 @@ files or fields, or change value types (adding optional fields is fine). See `DA
   id: number;          // wiki page id
   title: string;
   text: string;        // raw wikitext
-  html: string | null; // rendered HTML (often empty)
+  html: string | null; // legacy rendered HTML, unused (always empty)
   aliases: string[];   // redirect titles
   revisionId: number;
 }
@@ -150,7 +150,6 @@ CI (`.github/workflows/ci.yml`) runs lint, type check, tests and build on every 
 - **Drizzle ORM + libsql** — SQLite page store (local file or remote libSQL)
 - **wtf_wikipedia** — wikitext parsing, wrapped by `src/utils/wikitext-parser.ts`
 - **axios** — HTTP client for the MediaWiki API
-- **cheerio** — HTML parsing (item image fallback only, see above)
 - **joi** — env validation in `app.module.ts`
 - **vitest**, **oxlint**, **oxfmt**, **tsx** — dev tooling (`npm run format` uses `.oxfmtrc.json`; don't reformat files you don't otherwise change)
 

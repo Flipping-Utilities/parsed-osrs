@@ -3,7 +3,6 @@ import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
 import { ExtractReport } from "../../utils/extract-report";
 import { hasTemplate } from "../../utils/brace-utils";
-import { load } from "cheerio";
 import { ALL_ITEMS, MODULES_FOLDER } from "../../constants/paths";
 import { EquipmentStats, Item } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
@@ -335,43 +334,6 @@ export function dedupeExactItems(items: Item[]): Item[] {
   });
 }
 
-export function extractImagesFromHtml(html: string): Map<number, string> {
-  const images = new Map<number, string>();
-  if (!html) return images;
-
-  const dom = load(html);
-  const infoboxRows = dom(".infobox-item tr, table.infobox tr");
-  let pendingImage: string | null = null;
-
-  infoboxRows.each((_, row) => {
-    const el = dom(row);
-    const th = el.find("th");
-    const td = el.find("td");
-
-    // Check for an image row — it appears BEFORE the ID row in the HTML
-    const img = el.find("img").first();
-    if (img.length) {
-      const src = img.attr("src") || "";
-      const match = src.match(/\/([^/]+?\.(?:png|jpg|gif))/i);
-      if (match) {
-        pendingImage = "File:" + decodeURIComponent(match[1]);
-      }
-    }
-
-    // When we hit an ID row, associate the pending image with this ID
-    if (th.text().trim() === "ID" && td.length && pendingImage) {
-      const idText = td.text().trim();
-      const firstId = Number(idText.split(",")[0].trim());
-      if (!isNaN(firstId)) {
-        images.set(firstId, pendingImage);
-      }
-      pendingImage = null;
-    }
-  });
-
-  return images;
-}
-
 /**
  * Parses `Module:GELimits/data.json` into an item name -> GE limit record.
  * Keeps numeric entries only (drops the `%LAST_UPDATE%` metadata keys).
@@ -426,6 +388,7 @@ export async function loadGELimits(
     } catch (e) {
       throw new Error(
         `GE limits unavailable: live fetch failed and ${fallbackFile} is invalid (${String(e)})`,
+        { cause: e },
       );
     }
   }
@@ -592,17 +555,6 @@ export class ItemsExtractor {
       page.aliases || [],
       this.GELimitsRecord,
     );
-
-    if (items.length > 0 && !items[0].image && page.html) {
-      const htmlImages = extractImagesFromHtml(page.html);
-      if (htmlImages.size > 0) {
-        for (const item of items) {
-          if (!item.image && htmlImages.has(item.id)) {
-            item.image = htmlImages.get(item.id);
-          }
-        }
-      }
-    }
 
     return items;
   }

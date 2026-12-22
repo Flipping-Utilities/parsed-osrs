@@ -1,9 +1,7 @@
 import { PageTags } from "../../constants/tags";
 import { Injectable, Logger } from "@nestjs/common";
-import { load } from "cheerio";
 import { and, eq, inArray, isNotNull, isNull, ne, or } from "drizzle-orm";
 import { existsSync, readFileSync } from "fs";
-import path from "path";
 import { WIKI_PAGES_FOLDER } from "../../constants/paths";
 import { DatabaseService } from "../database/database.service";
 import { PageTag, WikiPage } from "../database/schema";
@@ -51,22 +49,9 @@ export class PageContentDumper {
     this.db = this.DatabaseService.getDb();
   }
 
-  /** Where the legacy Special:Export XML (`wiki-export.xml`) is read from. */
-  protected get outputDir(): string {
-    return "./output";
-  }
-
   /** Folder of the legacy per-page JSON dumps read by {@link getPageFromId}. */
   protected get wikiPagesFolder(): string {
     return WIKI_PAGES_FOLDER;
-  }
-
-  /**
-   * Imports a Special:Export XML dump (`<outputDir>/wiki-export.xml`) into
-   * the DB. Not part of the daily pipeline; kept for manual cold loads.
-   */
-  async dumpAllWikiPages(): Promise<void> {
-    await this.parseWikiDump();
   }
 
   /**
@@ -238,73 +223,6 @@ export class PageContentDumper {
     );
     await this.db.delete(PageTag).where(inArray(PageTag.wikiPageId, ids));
     await this.db.delete(WikiPage).where(inArray(WikiPage.id, ids));
-  }
-
-  async parseWikiDump() {
-    await new Promise((r) => setTimeout(r, 1000));
-    const outputPath = path.join(this.outputDir, `wiki-export.xml`);
-    // Todo: Get the dump from the latest file / query
-    const content = readFileSync(outputPath, "utf-8");
-    const dom = load(content);
-    const total = dom("page").length;
-
-    // Map all pages to entities
-    const pageEntities = Array.from(dom("page")).map((pageThing, i) => {
-      if (i === 0 || i % 1000 === 0) {
-        this.logger.log(`Processed ${i} / ${total} pages`);
-      }
-
-      const page = load(pageThing);
-      const title = page("title").text();
-      const pageId = page("id").first().text();
-      const revision = page("revision>id").text();
-      const parentId = page("revision>parentid").first().text();
-      const timestamp = new Date(page("revision>timestamp").first().text());
-      const content = page("text").text();
-
-      return {
-        id: Number(pageId),
-        title: title,
-        revisionId: Number(revision),
-        parentId: parentId ? Number(parentId) : null,
-        timestamp,
-        text: content,
-      } as Partial<typeof WikiPage.$inferSelect> & typeof WikiPage.$inferInsert;
-    });
-
-    // Bulk insert/update
-    try {
-      // Split into chunks of 1000 to avoid hitting SQLite limits
-      const chunkSize = 1000;
-      for (let i = 0; i < pageEntities.length; i += chunkSize) {
-        const chunk = pageEntities.slice(i, i + chunkSize);
-        await this.db.batch(
-          // @ts-ignore
-          chunk.map((page) =>
-            this.db
-              .insert(WikiPage)
-              .values(page)
-              .onConflictDoUpdate({
-                target: WikiPage.id,
-                set: {
-                  id: page.id,
-                  title: page.title,
-                  revisionId: page.revisionId,
-                  parentId: page.parentId,
-                  text: page.text,
-                  timestamp: page.timestamp,
-                },
-              }),
-          ),
-        );
-        console.log(
-          `Processed chunk ${i / chunkSize + 1} of ${Math.ceil(pageEntities.length / chunkSize)}`,
-        );
-      }
-      console.log("Done!");
-    } catch (e) {
-      console.error("Bulk insert/update failed:", e);
-    }
   }
 
   public async getDBPageFromId(pageId: number): Promise<typeof WikiPage.$inferSelect | undefined> {

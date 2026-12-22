@@ -7,7 +7,6 @@ import {
   GELimitsModuleFile,
   buildItemIdMap,
   buildItemNameMap,
-  extractImagesFromHtml,
   loadGELimits,
   parseItemFromWikiData,
 } from "../../modules/extractors/items.extractor";
@@ -20,10 +19,10 @@ import { Rs3WikiRequestService } from "../wiki/rs3-wiki-request.service";
  * RS3 counterpart of {@link ItemsExtractor}.
  *
  * Reuses the OSRS pure functions (`parseItemFromWikiData`,
- * `extractImagesFromHtml`, `loadGELimits`, `buildItemIdMap`,
- * `buildItemNameMap`) since the `{{Infobox Item}}` shape is broadly
- * compatible. The orchestration (DB read, JSON write) is RS3-specific: pages
- * come from the RS3 DB and the result lands in `data/rs3/items/all-items.json`.
+ * `loadGELimits`, `buildItemIdMap`, `buildItemNameMap`) since the
+ * `{{Infobox Item}}` shape is broadly compatible. The orchestration (DB read,
+ * JSON write) is RS3-specific: pages come from the RS3 DB and the result lands
+ * in `data/rs3/items/all-items.json`.
  *
  * GE limits come from the RS3 wiki's own `Module:GELimits/data.json` (same
  * shape as OSRS), fetched through {@link Rs3WikiRequestService}, with the
@@ -151,17 +150,6 @@ export class Rs3ItemsExtractor {
       page.aliases || [],
       GELimitsRecord,
     );
-
-    if (items.length > 0 && !items[0].image && page.html) {
-      const htmlImages = extractImagesFromHtml(page.html);
-      if (htmlImages.size > 0) {
-        for (const item of items) {
-          if (!item.image && htmlImages.has(item.id)) {
-            item.image = htmlImages.get(item.id);
-          }
-        }
-      }
-    }
 
     return items;
   }

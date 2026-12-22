@@ -14,10 +14,6 @@ export class Rs3PageContentDumper extends PageContentDumper {
     super(wikiRequestService, databaseService);
   }
 
-  protected get outputDir(): string {
-    return "./output-rs3";
-  }
-
   protected get wikiPagesFolder(): string {
     return WIKI_PAGES_FOLDER;
   }
