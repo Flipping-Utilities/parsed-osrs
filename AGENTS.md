@@ -314,7 +314,8 @@ PaaS scheduled task, ...) runs `scripts/daily-publish.sh` inside it, e.g. once a
    (osrs = `data/` minus `data/rs3`, rs3 = `data/rs3`), so only healthy output is published,
 4. runs `scripts/check-data.mjs`, the publish gate: every changed `.json` under `data/` must
    parse, no `*.tmp-*` leftovers, and each key `all-*.json` array must exist and must not
-   lose more than 5% of its records versus `HEAD`. On failure all output is discarded and
+   lose more than 5% of its distinct records versus `HEAD` (exact duplicates count once, so a
+   dedupe never trips it). On failure all output is discarded and
    nothing is committed. On success it writes `data/manifest.json` (`schemaVersion`,
    `generatedAt`, `scraper.gitSha` from `SCRAPER_GIT_SHA`, `games`, `failed`, and
    `{count, bytes, sha256}` per key file),
