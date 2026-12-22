@@ -576,6 +576,14 @@ describe("parseMonsterLocations", () => {
       },
     ]);
   });
+
+  it("reads RS3-style coordinates that start with other key:value pairs", () => {
+    const text = "{{LocLine\n|mapID=23\n|npcid:6046,x:3285,y:5512|npcid:141, x:3288,y:5529\n}}";
+    expect(parseMonsterLocations(text)[0].coordinates).toEqual([
+      { x: 3285, y: 5512 },
+      { x: 3288, y: 5529 },
+    ]);
+  });
 });
 
 describe("parseMonsterLocations location text", () => {

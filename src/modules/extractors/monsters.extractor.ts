@@ -159,8 +159,11 @@ function parseImmunity(val: unknown): boolean {
   return wikiBool(val);
 }
 
-/** `x:2657,y:3341` (spaces tolerated, `y:` optional as in `x:1364,3186`). */
-const LOC_COORD_RE = /^x\s*:\s*(\d+)\s*,\s*(?:y\s*:\s*)?(\d+)/i;
+/**
+ * `x:2657,y:3341` (spaces tolerated, `y:` optional as in `x:1364,3186`),
+ * possibly after other `key:value,` pairs (RS3 writes `npcid:6046,x:2841,y:3495`).
+ */
+const LOC_COORD_RE = /(?:^|,)\s*x\s*:\s*(\d+)\s*,\s*(?:y\s*:\s*)?(\d+)/i;
 
 /**
  * A LocLine text value with footnotes dropped and inline templates flattened
