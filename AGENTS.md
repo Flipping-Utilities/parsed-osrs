@@ -314,3 +314,46 @@ Setup:
 Each dump re-fetches pages edited on the wiki since the previous dump (`list=recentchanges`,
 see `refresh-changed-pages.ts`); if the previous dump is older than 25 days every page is
 re-fetched instead.
+
+## GE item categories (market treemap indexes)
+
+`scripts/item-categories/` classifies every Grand Exchange item into category indexes. It is a
+manual job, not part of the daily cron:
+
+```bash
+# 1. navbox Template: sources -> output/item-categories/templates.json (git-ignored).
+#    Category:Navbox templates (+ subcategories), templates transcluded on GE item pages in the DB,
+#    and every nav() name in taxonomy.ts. Revid-cached: re-runs only download changed templates.
+#    ~50 requests on a cold cache, ~20 after (1 req/s, contact User-Agent).
+npm run fetch:templates
+
+# 2. classify (no network)
+npm run build:item-categories
+
+# 3. ship to prices.osrs.cloud (vendored copy, then open a PR there)
+cp data/item-categories/item-categories.app.json <prices.osrs.cloud checkout>/src/lib/data/item-categories.json
+```
+
+Inputs: the scraper DB (`DB_PATH`, default `data/database.sqlite`; the production one lives in
+the cron's `$STATE_DIR/db/`) for item page wikitext, `[[Category:]]` tags and transcluded
+templates; the template cache above (the DB holds ns 0 only); `Module:Collection log/data.json`
+from `data/modules/`; and the extractor output in `data/` (items, recipes, sets, monsters,
+skill resources, quests). A missing DB, template cache or collection-log module is a hard
+error. `WIKI_EXPORT_XML=<Special:Export dump>` replaces the template cache if needed.
+
+- `taxonomy.ts` holds the rules. **Sector** groups partition the market: each item's `primary`
+  is the first matching sector category in declaration order (treemap sector > category).
+  **Facet** groups are overlapping indexes (slot, equipment family, per-skill products/inputs,
+  economy flags, rollups).
+- Every membership carries its evidence (`navbox Potions > combat`, `clog Zulrah`,
+  `category Food`, `slot head + style magic`...).
+- Navbox membership is page-level: a link to a page covers every item variant on it (doses,
+  poison variants, degraded states). Restrict by navbox group path (`nav(name, /path/)`) when a
+  navbox links whole pages too broadly.
+- Committed outputs in `data/item-categories/`: `item-categories.json` (groups > categories >
+  itemIds + `primary`) and `item-categories.app.json`, the compact copy prices.osrs.cloud
+  vendors as `src/lib/data/item-categories.json` (read by `src/lib/items/categories.ts`).
+- Reports in git-ignored `output/item-categories/`: `item-evidence.json`, `AUDIT.md` and
+  `audit.html` (searchable). The audit lists uncategorized items, fallback buckets, sector
+  priority conflicts, clog tabs no sector routes, and navboxes on >=3 GE items that no rule
+  reads (candidate new categories).
