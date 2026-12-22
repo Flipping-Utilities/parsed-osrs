@@ -169,6 +169,7 @@ Copy `sample.env` to `.env` (loaded by `dotenv`). `app.module.ts` validates the 
 | `LIBSQL_URL_RS3` / `LIBSQL_AUTH_TOKEN_RS3` | unset | Same for RS3 |
 | `MIN_REFRESH_HOURS` | `0` (always dump) | Skip the dump phase if the last dump started less than this many hours ago (extract still runs) |
 | `SKIP_REDIRECT_REFRESH` | `false` | `true` skips the slow alias/redirect sweep |
+| `DUMP_ALL_MAINSPACE` | `false` | `true` also registers every ns 0 article (untagged) for the first-link toolkit, see below |
 | `DISCORD_USERNAME` | see `buildUserAgent` | Contact put in the wiki `User-Agent` |
 | `WIKI_REQUEST_INTERVAL_MS` | `1000` | Minimum ms between wiki requests; never go below 1000 |
 | `NODE_ENV` | `development` | `development`, `production`, `test` or `provision` |
@@ -258,6 +259,42 @@ GAME=osrs npm run start
 # RS3
 GAME=rs3 DB_PATH_RS3=data/database-rs3.sqlite npm run start
 ```
+
+## First-link analysis toolkit
+
+Scripts for "Getting to Philosophy"-style network analysis over the dumped wikitext (both
+games). Analysis tooling only: nothing here runs in the daily job or writes to `data/`.
+
+```bash
+# 0. (once per wiki) complete the mainspace corpus + aliases in the dump DB
+#    (live requests: contact User-Agent, 1 req/s, backoff on 429/5xx)
+npx tsx scripts/backfill-all-pages.ts
+DB_PATH=data/database-rs3.sqlite WIKI_ORIGIN=https://runescape.wiki UA_LABEL=rs3 \
+  npx tsx scripts/backfill-all-pages.ts          # RS3 (PHASES=3 for alias repair only)
+
+# 1. extract ordered prose links (+paren/italic flags, redirects resolved)
+npx tsx scripts/extract-link-data.ts --wiki=osrs   # -> output/link-analysis/osrs.sqlite
+npx tsx scripts/extract-link-data.ts --wiki=rs3
+
+# 2. compute stats per link rank (strict1, 1, 2, 3, 5, last, random)
+npx tsx scripts/link-analysis.ts --wiki=osrs --ranks=strict1,1,2,3,5,last,random
+#    -> output/link-analysis/<wiki>/{stats-*.json,summary.json,*.csv,graph-rstrict1.json}
+
+# 3. interactive dashboard (wiki/rank switcher, chain walker, CSV exports)
+npx tsx scripts/link-lab-server.ts                 # -> http://localhost:8787
+```
+
+The link dataset stores every page's prose links in order with `paren` / `italic` flags, so
+the canonical first-link game (which skips parenthesised and italicised links) and raw Nth-link
+walks are both recomputable from one extraction. All outputs land under git-ignored
+`output/link-analysis/`.
+
+The regular dump only registers pages from the tracked categories/templates, so concept articles
+("Scimitar", "Boss"...) have no wikitext in the DB. Step 0 fills that gap once; to keep it
+filled by the pipeline itself, run the dump with `DUMP_ALL_MAINSPACE=true`
+(`PageListDumper.dumpAllPagesPageList`: every ns 0 non-redirect article as an untagged
+`wiki_page` row, so extractors ignore it). It is off by default: the first such run fetches
+content for every mainspace article (about 1,600 extra batched requests on OSRS).
 
 ## Scheduled refresh (`Dockerfile.cron`)
 

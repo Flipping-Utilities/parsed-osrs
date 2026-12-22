@@ -105,6 +105,10 @@ export class DevService implements OnModuleInit {
     await this.pageListDumper.dumpItemSpawnPageList();
     await this.pageListDumper.dumpNewsPageList();
     await this.pageListDumper.dumpMusicPageList();
+    // Opt-in: every mainspace article, for corpus-wide tooling (first-link toolkit).
+    if (process.env.DUMP_ALL_MAINSPACE === "true") {
+      await this.pageListDumper.dumpAllPagesPageList();
+    }
     await this.moduleDumper.dumpAllModules();
     await this.pageContentDumper.dumpPagesWithMissingContent();
     await this.pageContentDumper.refreshChangedPages(previousDumpAt);
