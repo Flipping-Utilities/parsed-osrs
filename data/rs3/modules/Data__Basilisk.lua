@@ -1,0 +1,17 @@
+return {
+	{ total = 114332, gold = 8076, green = 22202, crimson = 5782, blue = 1426, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 4068, gold = 265, green = 816, crimson = 198, blue = 34, evidence = '', username = 'null', timestamp = '2021-02-09 02:55:19' },
+	{ total = 177, gold = 8, green = 30, crimson = 6, blue = 3, evidence = '', username = 'null', timestamp = '2021-02-16 05:23:45' },
+	{ total = 2157, gold = 146, green = 398, crimson = 98, blue = 15, evidence = '', username = 'null', timestamp = '2021-03-14 20:32:49' },
+	{ total = 167, gold = 10, green = 28, crimson = 3, blue = 1, evidence = 'This was even more boring than the bloodveld.', username = 'Decidens', timestamp = '2021-04-03 19:45:31' },
+	{ total = 132, gold = 11, green = 28, crimson = 7, blue = 1, evidence = 'Why am I still being assigned these? I\'m level 86!', username = 'Decidens', timestamp = '2021-04-19 22:20:54' },
+	{ total = 166, gold = 13, green = 31, crimson = 9, blue = 2, evidence = 'Still getting these assigned... Sadge', username = 'Decidens', timestamp = '2021-04-20 00:09:18' },
+	{ total = 131, gold = 8, green = 27, crimson = 6, blue = 2, evidence = 'Why am I killing these and not kurasks or even turoths? Because slayer masters. Great.', username = 'Decidens', timestamp = '2021-04-25 18:45:34' },
+	{ total = 168, gold = 10, green = 34, crimson = 11, blue = 0, evidence = '', username = 'null', timestamp = '2021-08-18 00:12:25' },
+	{ total = 162, gold = 10, green = 29, crimson = 7, blue = 2, evidence = '', username = 'null', timestamp = '2021-12-14 14:48:55' },
+	{ total = 132, gold = 11, green = 27, crimson = 9, blue = 1, evidence = '', username = 'null', timestamp = '2023-02-20 13:23:40' },
+	{ total = 146, gold = 6, green = 39, crimson = 11, blue = 1, evidence = 'slay task', username = 'Septyni.23', timestamp = '2023-04-03 10:23:56' },
+	{ total = 109, gold = 8, green = 22, crimson = 6, blue = 2, evidence = '', username = 'Skitlex', timestamp = '2023-10-23 11:43:47' },
+	{ total = 82, gold = 5, green = 19, crimson = 6, blue = 0, evidence = 'Slayer Task', username = 'null', timestamp = '2024-08-21 04:27:22' },
+	{ total = 92, gold = 7, green = 9, crimson = 3, blue = 0, evidence = '', username = 'Maurits', timestamp = '2025-03-19 16:32:50' },
+}

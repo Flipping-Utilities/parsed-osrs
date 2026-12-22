@@ -1,0 +1,172 @@
+return {
+	["title"] = "Sack of wild rewards",
+	["sample"] = "opened",
+	["dropsLine"] = "DropsLineRW",
+	["fields"] = {
+		{
+			["name"] = "total",
+			["type"] = "number",
+			["icon"] = nil,
+			["label"] = "Total opened",
+			["info"] = "The number of sacks of wild rewards opened",
+			["required"] = true
+		},
+	
+		-- Generic rewards --
+		
+		{
+			["name"] = "blackSalamander",
+			["type"] = "number",
+			["icon"] = "Black salamander.png",
+			["label"] = "Black salamander",
+			["info"] = "The total number of black salamanders obtained",
+			["quantity"] = "10-20",
+			["noted"] = true,
+			["page"] = "Black salamander",
+			["estimatedRarity"] = "Common",
+		},
+		{
+			["name"] = "redChinchompa",
+			["type"] = "number",
+			["icon"] = "Red chinchompa.png",
+			["label"] = "Red chinchompa",
+			["info"] = "The total number of red chinchompas obtained",
+			["quantity"] = "40-60",
+			["page"] = "Red chinchompa",
+			["estimatedRarity"] = "Common",
+		},
+	    {
+			["name"] = "bloodweedSeed",
+			["type"] = "number",
+			["icon"] = "Bloodweed seed 5.png",
+			["label"] = "Bloodweed seed",
+			["info"] = "The total number of bloodweed seeds obtained",
+			["quantity"] = "1-3",
+			["page"] = "Bloodweed seed",
+			["estimatedRarity"] = "Common",
+		},
+		{
+			["name"] = "infernalAshes",
+			["type"] = "number",
+			["icon"] = "Infernal ashes.png",
+			["label"] = "Infernal ashes",
+			["info"] = "The total number of infernal ashes obtained",
+			["quantity"] = "30-50",
+			["noted"] = true,
+			["page"] = "Infernal ashes",
+			["estimatedRarity"] = "Common",
+		},
+		{
+			["name"] = "wyvernBones",
+			["type"] = "number",
+			["icon"] = "Wyvern bones.png",
+			["label"] = "Wyvern bones",
+			["info"] = "The total number of wyvern bones obtained",
+			["quantity"] = "5-10",
+			["noted"] = true,
+			["page"] = "Wyvern bones",
+			["estimatedRarity"] = "Common",
+		},
+		{
+			["name"] = "muddyKey",
+			["type"] = "number",
+			["icon"] = "Muddy key.png",
+			["label"] = "Muddy key",
+			["info"] = "The total number of muddy keys obtained",
+			["quantity"] = "3-4",
+			["noted"] = true,
+			["page"] = "Muddy key",
+			["estimatedRarity"] = "Common",
+		},
+	
+		-- Divine energy --
+	
+		{
+			["name"] = "brilliantEnergy",
+			["type"] = "number",
+			["icon"] = "Brilliant energy 1000.png",
+			["label"] = "Brilliant energy",
+			["info"] = "The total number of brilliant energy obtained",
+			["quantity"] = "300-500",
+			["page"] = "Brilliant energy",
+			["estimatedRarity"] = "Common",
+		},
+		{
+			["name"] = "radiantEnergy",
+			["type"] = "number",
+			["icon"] = "Radiant energy 1000.png",
+			["label"] = "Radiant energy",
+			["info"] = "The total number of radiant energy obtained",
+			["quantity"] = "300-500",
+			["page"] = "Radiant energy",
+			["estimatedRarity"] = "Common",
+		},
+	
+		-- Salvage, value lowest to highest --
+		{
+			["name"] = "tinyBladedNecroniumSalvage",
+			["type"] = "number",
+			["icon"] = "Tiny bladed necronium salvage.png",
+			["label"] = "Tiny bladed necronium salvage",
+			["info"] = "The total number of tiny bladed necronium salvage obtained",
+			["quantity"] = "1-2",
+			["noted"] = true,
+			["page"] = "Tiny bladed necronium salvage",
+			["estimatedRarity"] = "Uncommon",
+		},
+		{
+			["name"] = "smallPlatedNecroniumSalvage",
+			["type"] = "number",
+			["icon"] = "Small plated necronium salvage.png",
+			["label"] = "Small plated necronium salvage",
+			["info"] = "The total number of small plated necronium salvage obtained",
+			["quantity"] = "1-2",
+			["noted"] = true,
+			["page"] = "Small plated necronium salvage",
+			["estimatedRarity"] = "Uncommon",
+		},
+	    {
+			["name"] = "mediumPlatedNecroniumSalvage",
+			["type"] = "number",
+			["icon"] = "Medium plated necronium salvage.png",
+			["label"] = "Medium plated necronium salvage",
+			["info"] = "The total number of medium plated necronium salvage obtained",
+			["quantity"] = "1",
+			["noted"] = true,
+			["page"] = "Medium plated necronium salvage",
+			["estimatedRarity"] = "Common",
+		},
+	
+		-- Wilderness rewards --
+		
+		{
+			["name"] = "obeliskShard",
+			["type"] = "number",
+			["icon"] = "Obelisk shard.png",
+			["label"] = "Obelisk shard",
+			["info"] = "The total number of obelisk shards obtained",
+			["quantity"] = "3-5",
+			["page"] = "Obelisk shard",
+			["estimatedRarity"] = "Common",
+		},
+		{
+			["name"] = "portableObelisk",
+			["type"] = "number",
+			["icon"] = "Portable obelisk.png",
+			["label"] = "Portable obelisk ",
+			["info"] = "The total number of portable obelisk obtained",
+			["quantity"] = 1,
+			["page"] = "Portable obelisk",
+			["estimatedRarity"] = "Uncommon",
+		},
+		{
+			["name"] = "evidence",
+			["type"] = "text",
+			["icon"] = nil,
+			["label"] = "Evidence",
+			["placeholder"] = "Optional",
+			["info"] = "Any notes or a link to an image",
+			["required"] = false
+	    }
+	}
+}

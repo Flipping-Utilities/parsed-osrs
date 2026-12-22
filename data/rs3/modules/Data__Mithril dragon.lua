@@ -1,0 +1,15 @@
+return {
+	{ total = 11391, gold = 8760, green = 22232, crimson = 8812, blue = 1640, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 10:35:00' },
+	{ total = 33, gold = 32, green = 56, crimson = 24, blue = 4, evidence = 'Drops: 1 prayer mix (2), 4 large bladed rune salvage, 11 sharks, 3.2k coins, 3 small spiky rune salvage, 1 super attack mix (2), 2 inert adrenaline crystals, 4 runite stone spirits, 5 mithril stone spirits, 8 rune javelins, 1 uncut sapphire, 3 chewed bones, 1 super defence mix (2), 1 loop half of a key, 11 rune bolts... + all the guaranteed drops.', username = 'Decidens', timestamp = '2021-12-23 02:13:21' },
+	{ total = 192, gold = 140, green = 388, crimson = 164, blue = 28, evidence = '', username = 'Loriangeliss', timestamp = '2021-12-24 18:20:30' },
+	{ total = 106, gold = 88, green = 232, crimson = 60, blue = 16, evidence = '', username = 'Loriangeliss', timestamp = '2022-01-01 20:43:13' },
+	{ total = 146, gold = 96, green = 264, crimson = 116, blue = 60, evidence = '', username = 'Loriangeliss', timestamp = '2022-01-08 19:40:56' },
+	{ total = 34, gold = 20, green = 68, crimson = 32, blue = 8, evidence = 'Slain with patience as a  lowish-level mage in the Ancient Cavern.', username = 'Decidens', timestamp = '2022-01-31 00:48:59' },
+	{ total = 40, gold = 32, green = 76, crimson = 36, blue = 4, evidence = '', username = 'null', timestamp = '2022-02-16 22:42:29' },
+	{ total = 145, gold = 104, green = 272, crimson = 136, blue = 28, evidence = '', username = 'Loriangeliss', timestamp = '2022-05-05 14:04:03' },
+	{ total = 50, gold = 48, green = 108, crimson = 28, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2022-07-03 18:34:32' },
+	{ total = 49, gold = 52, green = 88, crimson = 36, blue = 12, evidence = '', username = 'Loriangeliss', timestamp = '2022-08-24 16:40:56' },
+	{ total = 47, gold = 28, green = 100, crimson = 44, blue = 8, evidence = '', username = 'Loriangeliss', timestamp = '2022-08-29 12:30:24' },
+	{ total = 154, gold = 104, green = 328, crimson = 128, blue = 16, evidence = '', username = 'Loriangeliss', timestamp = '2022-09-03 19:44:51' },
+	{ total = 242, gold = 212, green = 456, crimson = 188, blue = 36, evidence = '', username = 'Loriangeliss', timestamp = '2022-09-14 17:24:57' },
+}

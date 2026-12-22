@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T07:05:44.007Z",
+  "scraper": {
+    "gitSha": "f3910dc9e6e0756ab5324310308ff60507104368",
+    "imageTag": null
+  },
+  "games": [
+    "osrs",
+    "rs3"
+  ],
+  "failed": [],
+  "files": {
+    "data/activities/all-activities.json": {
+      "count": 103,
+      "bytes": 164067,
+      "sha256": "a6b931b8b7e2b03497afbc1ddb4f6c9f99128cf87cb517bcd1c92637647519e4"
+    },
+    "data/items/all-items.json": {
+      "count": 16022,
+      "bytes": 13084531,
+      "sha256": "09537ae4a9ba2492bb9e86013bc984f38bbc6eee03cf71ea54df694ef2771131"
+    },
+    "data/items/all-recipes.json": {
+      "count": 6358,
+      "bytes": 1461627,
+      "sha256": "f1b1bf8a75ecc04b92e615f6be06759420155fba8c85419ff20a456f299afd1e"
+    },
+    "data/items/all-sets.json": {
+      "count": 132,
+      "bytes": 11286,
+      "sha256": "3982f5e74a2f3fd0164c8f2927a28abf4d27ce88f88b9c8f65e4aef717daed25"
+    },
+    "data/items/all-shops.json": {
+      "count": 470,
+      "bytes": 456377,
+      "sha256": "67b4a9d78817644443ecb80fa20bc2d8c870ccd477195c969ce0008103f4fd65"
+    },
+    "data/items/all-spawns.json": {
+      "count": 2885,
+      "bytes": 364325,
+      "sha256": "64553044f00fab15bae01f2b11f03f4408138a89583f765d68737a64b737104a"
+    },
+    "data/locations/all-locations.json": {
+      "count": 1153,
+      "bytes": 655355,
+      "sha256": "e323b330c9312178b96658f1b92b8dedfd97451d980e3db168a23ab66036e09b"
+    },
+    "data/monsters/all-monsters.json": {
+      "count": 3095,
+      "bytes": 10124715,
+      "sha256": "fb199b6e5145b114adfb0cccd3b36279d6a4c886f7954a460072913d68a37e29"
+    },
+    "data/music/all-music.json": {
+      "count": 1233,
+      "bytes": 2321290,
+      "sha256": "f3141b2c9b5eb9212ec61d73bde575ce37a8244752f72c32efbb266203276c42"
+    },
+    "data/news/all-news.json": {
+      "count": 2633,
+      "bytes": 18926459,
+      "sha256": "f1a6dd0aa472e73089390de7b177fa814acd3d13c946142abb395642d4230e5d"
+    },
+    "data/npcs/all-npcs.json": {
+      "count": 7170,
+      "bytes": 3167041,
+      "sha256": "44054e48864c92dec064065d72e1c55ca404e1ea18fb8f1c73f403cc31215220"
+    },
+    "data/prayers/all-prayers.json": {
+      "count": 57,
+      "bytes": 19262,
+      "sha256": "7657f82bf06c4807faafbcd2b8aca1ff04882c9965acbd67ceabccde436340b8"
+    },
+    "data/quests/all-quests.json": {
+      "count": 206,
+      "bytes": 3441242,
+      "sha256": "ad13eabfc712e68a83f6467baef076450edae3cb527de6f156d91d928c9810ea"
+    },
+    "data/rs3/activities/all-activities.json": {
+      "count": 32,
+      "bytes": 39602,
+      "sha256": "b3f6a28d9ca2fb4fe29f9673f07ae198d2c63505bb78f49035fd227f3e261420"
+    },
+    "data/rs3/items/all-items.json": {
+      "count": 33964,
+      "bytes": 29367228,
+      "sha256": "3f175deefb2eb779518ddd165a4773bd381ecc894e571b39c3e22856d0139e03"
+    },
+    "data/rs3/items/all-recipes.json": {
+      "count": 13793,
+      "bytes": 3603917,
+      "sha256": "ce74a7e6f017d81a9222e94734190baf391a43a1db1faddaa6f46305c3d03431"
+    },
+    "data/rs3/items/all-shops.json": {
+      "count": 526,
+      "bytes": 783398,
+      "sha256": "adc35625484933f8f89b5834903b6f4f54362d3ace290d6a105725c64266f315"
+    },
+    "data/rs3/items/all-spawns.json": {
+      "count": 1252,
+      "bytes": 145144,
+      "sha256": "2589ecc080fffe02d735cc4fb8c91c6402f848a1f2b29456cfd048faf6c6124b"
+    },
+    "data/rs3/locations/all-locations.json": {
+      "count": 1146,
+      "bytes": 506284,
+      "sha256": "e3030e70b8b414b6a50f02b3907cf0cbe44ba823605bc89356c98aeb90ecab8b"
+    },
+    "data/rs3/monsters/all-monsters.json": {
+      "count": 5604,
+      "bytes": 11757951,
+      "sha256": "0a59f659df83d89382545d4f00536135a985e5e192f7c6596e883fb51dc4ff1b"
+    },
+    "data/rs3/music/all-music.json": {
+      "count": 1425,
+      "bytes": 831559,
+      "sha256": "031fed580e1297d91c3ebc31fc528d73218510d325b1e177a4077334aff51ef4"
+    },
+    "data/rs3/news/all-news.json": {
+      "count": 4463,
+      "bytes": 15167943,
+      "sha256": "b65dd8844d9f5f2792d0842026054030498765f6ce1f1751307dc7f38946c500"
+    },
+    "data/rs3/npcs/all-npcs.json": {
+      "count": 10150,
+      "bytes": 4433984,
+      "sha256": "995b086a0bc73ddf1da73c5127508140ae2128f19b690dff8846b50647036a79"
+    },
+    "data/rs3/prayers/all-prayers.json": {
+      "count": 91,
+      "bytes": 33053,
+      "sha256": "d0d16be66aaaa2bea02f03222648b2b1496e42adeffde7e0d7484a339dc3228c"
+    },
+    "data/rs3/quests/all-quests.json": {
+      "count": 315,
+      "bytes": 5660752,
+      "sha256": "2c0f34a9cde8e7a4666599a96c83abc003b4f18025f82a82e7cff58f35c85d41"
+    },
+    "data/rs3/scenery/all-scenery.json": {
+      "count": 19829,
+      "bytes": 6811285,
+      "sha256": "1741d6efcba7e38310ec3846f8fe6ccf9adc353c0029c8137e5bfe15b08d6478"
+    },
+    "data/rs3/skill-resources/all-skill-resources.json": {
+      "count": 1468,
+      "bytes": 1393244,
+      "sha256": "ab89a2985b0744ba10603d0993b739528e2b56491489200f1305945d7790d219"
+    },
+    "data/rs3/spells/all-spells.json": {
+      "count": 245,
+      "bytes": 137572,
+      "sha256": "2a6e26d475cbec43b31a3d1f32b2a028b400c42d0ff2d528e581fb44f6e9d40c"
+    },
+    "data/scenery/all-scenery.json": {
+      "count": 12656,
+      "bytes": 4242791,
+      "sha256": "c35d9a8a04601d240f768267e5802bc4033d17720b035a0e097b786c71f2ac43"
+    },
+    "data/skill-resources/all-skill-resources.json": {
+      "count": 1622,
+      "bytes": 1106665,
+      "sha256": "c535bb990bc3c0c8ccc270bd3d546fef8b56852509552b02f4d80fc8b3e47767"
+    },
+    "data/spells/all-spells.json": {
+      "count": 226,
+      "bytes": 181168,
+      "sha256": "4ad001894ef81923fd6b81715463df6e0b067a619f8c90bfdbce298b45c4ad85"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+return {
+	{ total = 207144, gold = 14356, green = 7860, crimson = 54248, blue = 1914, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 202, gold = 13, green = 4, crimson = 50, blue = 1, evidence = '', username = 'null', timestamp = '2021-03-28 07:19:30' },
+	{ total = 141, gold = 9, green = 2, crimson = 43, blue = 4, evidence = 'Magic notepaper is handy for the ashes, but it\'s in high(er) demand right now due to the combat week experience boost.', username = 'Decidens', timestamp = '2021-04-22 22:07:44' },
+	{ total = 179, gold = 17, green = 5, crimson = 45, blue = 4, evidence = 'I love this task. The aggressiveness of these things while doing inventory management isn\'t giving me an aneurysm at all.', username = 'Decidens', timestamp = '2021-04-25 15:26:13' },
+	{ total = 10, gold = 1, green = 0, crimson = 1, blue = 0, evidence = '', username = 'null', timestamp = '2021-06-26 11:21:54' },
+	{ total = 210, gold = 8, green = 5, crimson = 55, blue = 3, evidence = '', username = 'Bushy911', timestamp = '2021-06-26 13:31:57' },
+	{ total = 167, gold = 9, green = 7, crimson = 51, blue = 2, evidence = '', username = 'null', timestamp = '2021-08-25 15:27:02' },
+	{ total = 167, gold = 17, green = 5, crimson = 43, blue = 1, evidence = 'Includes two omegademon (elite) spawns.', username = 'Decidens', timestamp = '2021-12-28 21:20:29' },
+	{ total = 176, gold = 10, green = 5, crimson = 38, blue = 0, evidence = 'What is this charm output? (Includes two omegademons (elites)).', username = 'Decidens', timestamp = '2022-02-14 19:59:00' },
+	{ total = 39, gold = 3, green = 1, crimson = 12, blue = 0, evidence = '', username = 'null', timestamp = '2022-05-26 03:57:36' },
+	{ total = 214, gold = 17, green = 9, crimson = 53, blue = 3, evidence = '', username = 'null', timestamp = '2022-12-30 19:10:34' },
+	{ total = 289, gold = 17, green = 10, crimson = 84, blue = 2, evidence = '', username = 'null', timestamp = '2023-01-02 20:03:22' },
+	{ total = 168, gold = 7, green = 5, crimson = 48, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-15 12:25:38' },
+	{ total = 145, gold = 10, green = 5, crimson = 41, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-17 16:32:51' },
+	{ total = 188, gold = 18, green = 5, crimson = 48, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-18 15:27:48' },
+	{ total = 175, gold = 18, green = 5, crimson = 41, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-24 10:59:57' },
+}

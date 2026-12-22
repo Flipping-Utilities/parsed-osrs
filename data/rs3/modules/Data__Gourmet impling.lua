@@ -1,0 +1,5 @@
+return {
+	{ total = 841, bass = 86, tuna = 180, curry = 90, meatPie = 66, chocolateCake = 80, frogSpawn = 81, spice = 73, curryLeaf = 102, lobster = 36, ugthankiKebab = 11, shark = 30, chefsDelight = 5, fishPie = 9, rainbowFish = 40, gardenPie = 42, swordfish = 9, strawberries5 = 12, cookedKarambwan = 18, evidence = 'https://runescape.wiki/w/File:Gourmet_impling_loots_20220713.png', username = 'Joe Hill', timestamp = '2022-07-13 20:59:42' },
+	{ total = 11, bass = 3, tuna = 1, curry = 2, meatPie = 0, chocolateCake = 0, frogSpawn = 0, spice = 1, curryLeaf = 1, lobster = 0, ugthankiKebab = 0, shark = 0, chefsDelight = 0, fishPie = 1, rainbowFish = 0, gardenPie = 12, swordfish = 0, strawberries5 = 0, cookedKarambwan = 0, evidence = '', username = 'Samba37', timestamp = '2023-01-21 18:37:14' },
+	{ total = 66, bass = 6, tuna = 9, curry = 10, meatPie = 2, chocolateCake = 8, frogSpawn = 5, spice = 7, curryLeaf = 13, lobster = 8, ugthankiKebab = 0, shark = 3, chefsDelight = 2, fishPie = 0, rainbowFish = 0, gardenPie = 0, swordfish = 0, strawberries5 = 1, cookedKarambwan = 0, evidence = '', username = 'Samba37', timestamp = '2023-01-21 23:22:05' },
+}

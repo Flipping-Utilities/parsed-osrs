@@ -1,0 +1,15 @@
+return {
+	{ total = 37000, gold = 8732, green = 607, crimson = 816, blue = 148, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 15, gold = 2, green = 0, crimson = 0, blue = 0, evidence = '', username = 'null', timestamp = '2020-11-28 12:19:25' },
+	{ total = 97, gold = 25, green = 0, crimson = 2, blue = 0, evidence = 'Two elites were also killed (included in the count).', username = 'Decidens', timestamp = '2021-03-20 21:42:39' },
+	{ total = 85, gold = 24, green = 1, crimson = 2, blue = 0, evidence = '', username = 'null', timestamp = '2022-06-06 09:16:39' },
+	{ total = 73, gold = 20, green = 0, crimson = 1, blue = 0, evidence = '', username = 'null', timestamp = '2023-02-19 09:48:59' },
+	{ total = 90, gold = 18, green = 1, crimson = 1, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-18 11:39:54' },
+	{ total = 106, gold = 23, green = 0, crimson = 3, blue = 0, evidence = '', username = 'Pichu0102', timestamp = '2023-06-16 23:49:15' },
+	{ total = 45, gold = 13, green = 0, crimson = 2, blue = 0, evidence = 'Slayer task for 90 kills (50% completed)', username = 'null', timestamp = '2024-07-22 22:36:57' },
+	{ total = 45, gold = 12, green = 0, crimson = 0, blue = 0, evidence = 'Slayer task (45 kills)', username = 'null', timestamp = '2024-07-23 19:52:59' },
+	{ total = 84, gold = 18, green = 0, crimson = 3, blue = 1, evidence = 'Data in Wiki Log', username = 'Evil Deadite', timestamp = '2025-01-20 10:30:56' },
+	{ total = 64, gold = 10, green = 0, crimson = 3, blue = 0, evidence = '', username = 'Evil Deadite', timestamp = '2025-01-22 11:28:12' },
+	{ total = 81, gold = 25, green = 0, crimson = 2, blue = 0, evidence = 'My Wiki Log', username = 'Evil Deadite', timestamp = '2025-01-24 03:08:10' },
+	{ total = 68, gold = 11, green = 1, crimson = 1, blue = 0, evidence = 'Data Log', username = 'Evil Deadite', timestamp = '2025-01-28 07:52:51' },
+}

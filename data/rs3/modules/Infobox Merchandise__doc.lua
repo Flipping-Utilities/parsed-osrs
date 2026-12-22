@@ -1,0 +1,2 @@
+{{documentation}}
+Generates Infobox Merchandise.

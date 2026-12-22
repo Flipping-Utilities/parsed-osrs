@@ -1,0 +1,2 @@
+{{documentation}}
+Contains the coordinate mapping used for rs3 maps. The outer objects are keyed by [[RuneScape:Map/mapIDs|mapIDs]], regions are 64x64 square areas, while chunks are 8x8. dp, dx, dy are the transforms.

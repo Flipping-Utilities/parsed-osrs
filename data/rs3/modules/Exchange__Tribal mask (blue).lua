@@ -1,0 +1,14 @@
+return {
+    itemId     = 6339,
+    item       = 'Tribal mask (blue)',
+    value      = 500,
+    limit      = 100,
+    members    = true,
+    category   = 'Melee armour - low level',
+    examine    = 'A ceremonial wooden mask.',
+    usage      = {
+        'Grand Exchange Market Watch/Clothes',
+       'Grand Exchange Market Watch/Crafting',
+       'Grand Exchange Market Watch/Minigames'
+    }
+}

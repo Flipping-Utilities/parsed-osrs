@@ -1,0 +1,66 @@
+return {
+	["title"] = "Box of clue scrolls",
+	["sample"] = "opened",
+	["dropsLine"] = "DropsLineRW",
+	["fields"] = {
+		{
+			["name"] = "total",
+			["type"] = "number",
+			["icon"] = nil,
+			["label"] = "Total opened",
+			["placeholder"] = "# opened",
+			["info"] = "The amount of boxes you have opened",
+			["required"] = true
+		},
+		{
+			["name"] = "easy",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (easy).png",
+			["label"] = "Sealed clue scroll (easy)",
+			["info"] = "The amount of sealed clue scrolls (easy) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (easy)",
+		},
+		{
+			["name"] = "medium",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (medium).png",
+			["label"] = "Sealed clue scroll (medium)",
+			["info"] = "The amount of sealed clue scrolls (medium) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (medium)",
+		},
+		{
+			["name"] = "hard",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (hard).png",
+			["label"] = "Sealed clue scroll (hard)",
+			["info"] = "The amount of sealed clue scrolls (hard) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (hard)",
+		},
+		{
+			["name"] = "elite",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (elite).png",
+			["label"] = "Sealed clue scroll (elite)",
+			["info"] = "The amount of sealed clue scrolls (elite) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (elite)",
+		},
+		{
+			["name"] = "master",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (master).png",
+			["label"] = "Sealed clue scroll (master)",
+			["info"] = "The amount of sealed clue scrolls (master) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (master)",
+		}
+	}
+}

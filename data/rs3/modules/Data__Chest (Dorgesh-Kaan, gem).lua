@@ -1,0 +1,3 @@
+return {
+	{ total = 1000, coins = 72528, uncutSapphire = 55, uncutEmerald = 70, uncutRuby = 64, uncutDiamond = 55, uncutOpal = 73, uncutJade = 61, uncutRedTopaz = 75, bullseyeLantern = 50, miningHelmet = 75, frogLeatherChaps = 63, frogLeatherBody = 66, ironStoneSpirit = 54, lightOrb = 69, emptyLightOrb = 56, caveGoblinWire = 60, evidence = '', username = 'Neb', timestamp = '2020-09-06 16:58:38' },
+}

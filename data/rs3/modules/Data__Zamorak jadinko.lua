@@ -1,0 +1,3 @@
+return {
+	{ total = 1010, redBlossom = 8, greenBlossom = 9, blueBlossom = 6, erzille = 6, argway = 6, ugune = 3, shengo = 7, samaden = 9, lergberry = 11, kalferberry = 11, appleTree = 0, orangeTree = 0, bananaTree = 1, barberry = 15, butterflyFlower = 14, flyTrap = 18, grapevine = 4, potatoCactus = 11, pricklyPear = 13, reed = 17, snapeGrass = 8, sunchoke = 28, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-15 14:00:00' },
+}

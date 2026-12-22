@@ -1,0 +1,15 @@
+return {
+	{ total = 1701, gold = 159, green = 79, crimson = 515, blue = 4, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 121, gold = 9, green = 3, crimson = 39, blue = 0, evidence = '', username = 'null', timestamp = '2021-02-05 05:53:41' },
+	{ total = 157, gold = 14, green = 9, crimson = 45, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2021-10-09 11:48:03' },
+	{ total = 184, gold = 14, green = 7, crimson = 58, blue = 1, evidence = '', username = 'null', timestamp = '2021-12-17 06:32:31' },
+	{ total = 109, gold = 10, green = 4, crimson = 32, blue = 1, evidence = '', username = 'null', timestamp = '2021-12-18 17:17:08' },
+	{ total = 175, gold = 15, green = 7, crimson = 59, blue = 4, evidence = '', username = 'Loriangeliss', timestamp = '2022-01-02 19:15:38' },
+	{ total = 5, gold = 2, green = 0, crimson = 0, blue = 0, evidence = '', username = 'Bartim', timestamp = '2022-01-07 17:57:28' },
+	{ total = 20, gold = 0, green = 3, crimson = 8, blue = 0, evidence = '', username = 'Bartim', timestamp = '2022-01-17 09:26:46' },
+	{ total = 20, gold = 3, green = 1, crimson = 5, blue = 0, evidence = '', username = 'Bartim', timestamp = '2022-01-23 13:43:03' },
+	{ total = 182, gold = 19, green = 7, crimson = 56, blue = 0, evidence = '', username = 'null', timestamp = '2022-05-26 06:54:02' },
+	{ total = 172, gold = 20, green = 3, crimson = 58, blue = 2, evidence = '', username = 'Bigfootlord1', timestamp = '2022-11-02 00:50:37' },
+	{ total = 301, gold = 32, green = 11, crimson = 92, blue = 2, evidence = 'https://i.imgur.com/DgAg8HR.png', username = 'PaiSho', timestamp = '2023-07-28 22:41:21' },
+	{ total = 10000, gold = 952, green = 416, crimson = 3166, blue = 69, evidence = '', username = 'HexedHero', timestamp = '2023-08-01 15:14:50' },
+}

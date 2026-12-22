@@ -1,0 +1,3 @@
+-- <nowiki>
+-- See [[Module:Recipes/Data]]
+-- Some code might appear here in the future, but for now only [[Module:RecursiveExchange]] uses it.

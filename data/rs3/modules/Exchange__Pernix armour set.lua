@@ -1,0 +1,13 @@
+return {
+    itemId     = 30905,
+    item       = 'Pernix armour set',
+    alchable   = false,
+    value      = 20,
+    limit      = 10,
+    members    = true,
+    category   = 'Melee armour - mid level',
+    examine    = 'Grand Exchange set containing a cowl, body, chaps, gloves and boots.',
+    usage      = {
+        'Grand Exchange Market Watch/Ranged'
+    }
+}

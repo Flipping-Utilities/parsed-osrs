@@ -1,0 +1,2 @@
+{{documentation}}
+Generates a table with profit/cost details when creating a given potion with clean/grimy herb and unfinished potion. Accepts an array of args in this order: <code>xpherb, xpmake, nameherb, namesec, namevial, nameproduct</code>. See [[Template:Potion_costs/doc]] for more info.

@@ -1,0 +1,11 @@
+return {
+    itemId     = 37077,
+    icon       = 'Shadow glaive shard.png',
+    item       = 'Shadow glaive shard',
+    value      = 1,
+    limit      = 240,
+    members    = true,
+    category   = 'Miscellaneous',
+    examine    = 'Combine 120 shards of this type to receive a Shadow glaive.',
+    usage      = {}
+}

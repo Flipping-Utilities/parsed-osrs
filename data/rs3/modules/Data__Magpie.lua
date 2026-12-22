@@ -1,0 +1,4 @@
+return {	{ total = 835, uncutSapphire = 64, sapphireRing = 76, ringOfRecoil = 74, uncutEmerald = 61, emeraldRing = 67, ringOfDuelling = 65, uncutRuby = 61, rubyRing = 80, ringOfForging = 71, uncutDiamond = 75, diamondRing = 62, ringOfLife = 79, username = 'Adora', timestamp = '2025-01-27 11:25:47' },
+	{ total = 14, uncutSapphire = 2, sapphireRing = 1, ringOfRecoil = 0, uncutEmerald = 1, emeraldRing = 2, ringOfDuelling = 2, uncutRuby = 0, rubyRing = 2, ringOfForging = 1, uncutDiamond = 0, diamondRing = 0, ringOfLife = 3, username = 'Gaalactus', timestamp = '2025-05-13 13:24:14' },
+	{ total = 5, uncutSapphire = 0, sapphireRing = 1, ringOfRecoil = 0, uncutEmerald = 1, emeraldRing = 0, ringOfDuelling = 1, uncutRuby = 0, rubyRing = 2, ringOfForging = 0, uncutDiamond = 0, diamondRing = 0, ringOfLife = 0, username = 'null', timestamp = '2026-03-02 10:26:37' },
+}

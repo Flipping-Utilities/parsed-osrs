@@ -1,0 +1,2 @@
+{{Documentation}}
+Holds the item information and aggregation method per material for the [[Module:Component costs]] module. The item data for any items here '''must''' be added to the {{T|Infobox Item}} and {{T|Disassembly}} on each item page. See [[RuneScape:Material prices]] for more information.

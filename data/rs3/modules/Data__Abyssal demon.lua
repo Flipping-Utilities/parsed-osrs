@@ -1,0 +1,15 @@
+return {
+	{ total = 241035, gold = 20888, green = 10650, crimson = 79482, blue = 2540, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 43863, gold = 3882, green = 1998, crimson = 13737, blue = 356, evidence = '', username = 'AJB', timestamp = '2022-02-18 22:35:45' },
+	{ total = 186, gold = 15, green = 6, crimson = 53, blue = 4, evidence = '', username = 'Aussie Lisk', timestamp = '2021-08-21 06:29:52' },
+	{ total = 281, gold = 26, green = 9, crimson = 84, blue = 1, evidence = '', username = 'Aussie Lisk', timestamp = '2021-08-22 10:54:25' },
+	{ total = 230, gold = 17, green = 15, crimson = 89, blue = 2, evidence = '', username = 'null', timestamp = '2023-01-29 18:43:03' },
+	{ total = 230, gold = 28, green = 10, crimson = 63, blue = 2, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-16 12:55:31' },
+	{ total = 205, gold = 17, green = 8, crimson = 66, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-24 11:21:15' },
+	{ total = 92, gold = 6, green = 5, crimson = 28, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-24 11:30:58' },
+	{ total = 1068360, gold = 95154, green = 48226, crimson = 334824, blue = 9613, evidence = 'Data from Joelthefrog on Discord. https://discord.com/channels/177206626514632704/424846377621651456/1105191450897043667', username = 'Coulson72', timestamp = '2023-05-08 18:08:00' },
+	{ total = 259, gold = 24, green = 9, crimson = 76, blue = 4, evidence = '', username = 'null', timestamp = '2023-09-03 22:33:09' },
+	{ total = 171, gold = 20, green = 4, crimson = 54, blue = 0, evidence = '', username = 'Arancello', timestamp = '2023-09-14 17:56:09' },
+	{ total = 254, gold = 26, green = 15, crimson = 78, blue = 3, evidence = '', username = 'Arancello', timestamp = '2023-11-07 18:02:19' },
+	{ total = 157, gold = 12, green = 8, crimson = 35, blue = 1, evidence = '', username = 'null', timestamp = '2023-12-22 18:26:06' },
+}

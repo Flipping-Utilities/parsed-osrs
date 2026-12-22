@@ -1,0 +1,7 @@
+return {
+	{ total = 1015, lergberry = 17, kalferberry = 31, barberry = 17, butterflyFlower = 15, flyTrap = 14, grapevine = 5, potatoCactus = 15, pricklyPear = 14, reed = 8, snapeGrass = 9, sunchoke = 12, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-15 14:00:00' },
+	{ total = 297, lergberry = 13, kalferberry = 3, barberry = 0, butterflyFlower = 0, flyTrap = 0, grapevine = 0, potatoCactus = 0, pricklyPear = 0, reed = 0, snapeGrass = 0, sunchoke = 0, evidence = 'Needed 3 kalferberry and lergberry seeds. Took 297 catches. Hopefully my imgur link works: https://imgur.com/a/rM8jfu7', username = 'null', timestamp = '2021-03-04 11:59:06' },
+	{ total = 53, lergberry = 1, kalferberry = 0, barberry = 0, butterflyFlower = 0, flyTrap = 1, grapevine = 1, potatoCactus = 0, pricklyPear = 1, reed = 0, snapeGrass = 3, sunchoke = 1, evidence = '', username = 'Vyyorin', timestamp = '2025-04-14 04:24:58' },
+	{ total = 114, lergberry = 4, kalferberry = 0, barberry = 0, butterflyFlower = 3, flyTrap = 1, grapevine = 0, potatoCactus = 0, pricklyPear = 1, reed = 1, snapeGrass = 1, sunchoke = 0, evidence = '', username = 'null', timestamp = '2025-05-23 05:32:52' },
+	{ total = 230, lergberry = 8, kalferberry = 2, barberry = 3, butterflyFlower = 2, flyTrap = 5, grapevine = 0, potatoCactus = 2, pricklyPear = 2, reed = 7, snapeGrass = 0, sunchoke = 3, evidence = 'https://imgur.com/a/sY5YMqD', username = 'null', timestamp = '2026-06-19 03:03:49' },
+}

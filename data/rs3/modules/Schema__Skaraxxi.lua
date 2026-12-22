@@ -1,0 +1,58 @@
+return {
+	["title"] = "Skaraxxi",
+	["sample"] = "received",
+	["dropsLine"] = "DropsLine",
+	["fields"] = {
+		{
+			["name"] = "total",
+			["type"] = "number",
+			["icon"] = nil,
+			["label"] = "Total received",
+			["placeholder"] = "# received",
+			["info"] = "The number of Skaraxxi loot you have received",
+			["required"] = true
+		},
+		{
+			["name"] = "basicSkaraxxiSpoils",
+			["type"] = "number",
+			["icon"] = "Basic Skaraxxi spoils.png",
+			["label"] = "Basic Skaraxxi spoils",
+			["info"] = "The number of basic Skaraxxi spoils you received",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Basic Skaraxxi spoils",
+			["overrideRarity"] = "9498/10000",
+		},
+		{
+			["name"] = "impressiveSkaraxxiSpoils",
+			["type"] = "number",
+			["icon"] = "Impressive Skaraxxi spoils.png",
+			["label"] = "Impressive Skaraxxi spoils",
+			["info"] = "The number of impressive Skaraxxi spoils you received",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Impressive Skaraxxi spoils",
+			["overrideRarity"] = "500/10000",
+		},
+		{
+			["name"] = "prestigiousSkaraxxiSpoils",
+			["type"] = "number",
+			["icon"] = "Prestigious Skaraxxi spoils.png",
+			["label"] = "Prestigious Skaraxxi spoils",
+			["info"] = "The number of prestigious Skaraxxi spoils you received",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Prestigious Skaraxxi spoils",
+			["overrideRarity"] = "2/10000",
+		},
+		{
+			["name"] = "evidence",
+			["type"] = "text",
+			["icon"] = nil,
+			["label"] = "Evidence",
+			["placeholder"] = "Optional",
+			["info"] = "Any notes or a link to an image",
+			["required"] = false,
+		},
+	}
+}

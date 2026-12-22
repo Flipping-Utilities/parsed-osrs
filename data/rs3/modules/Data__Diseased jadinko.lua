@@ -1,0 +1,4 @@
+return {
+	{ total = 15461, redBlossom = 119, greenBlossom = 104, blueBlossom = 18, erzille = 113, argway = 92, ugune = 117, shengo = 82, samaden = 115, lergberry = 249, kalferberry = 207, appleTree = 24, orangeTree = 12, bananaTree = 34, barberry = 5, butterflyFlower = 3, flyTrap = 8, grapevine = 0, potatoCactus = 5, pricklyPear = 2, reed = 3, snapeGrass = 5, sunchoke = 7, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-15 14:00:00' },
+	{ total = 300, redBlossom = 0, greenBlossom = 0, blueBlossom = 0, erzille = 5, argway = 7, ugune = 12, shengo = 6, samaden = 2, lergberry = 0, kalferberry = 0, appleTree = 0, orangeTree = 0, bananaTree = 0, barberry = 6, butterflyFlower = 3, flyTrap = 2, grapevine = 3, potatoCactus = 3, pricklyPear = 2, reed = 2, snapeGrass = 2, sunchoke = 4, evidence = '', username = 'NordicRest', timestamp = '2022-06-14 23:28:27' },
+}

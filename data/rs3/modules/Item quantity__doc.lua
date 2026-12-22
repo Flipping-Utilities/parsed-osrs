@@ -1,0 +1,2 @@
+{{Documentation}}
+Provides the shared item-and-quantity formatting used by {{T|Item quantity}}, {{T|Plinkp amount}}, {{T|Plinkt amount}}, and {{T|Plinkpt amount}}. It supports sequential item and quantity entries with shared or indexed display options; see each template's documentation for usage and examples.

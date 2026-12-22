@@ -1,0 +1,2 @@
+{{No documentation}}
+Laniakea's official weighting for Nodon Dragonkin is currently unknown. A midpoint value weighting of 8 is used, which is a midpoint between her minimum weight of 4 and maximum of 12.

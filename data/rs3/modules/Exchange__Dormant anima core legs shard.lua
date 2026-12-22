@@ -1,0 +1,11 @@
+return {
+    itemId     = 37017,
+    icon       = 'Dormant anima core legs shard.png',
+    item       = 'Dormant anima core legs shard',
+    value      = 1,
+    limit      = 1200,
+    members    = true,
+    category   = 'Miscellaneous',
+    examine    = 'Combine 120 shards of this type to receive a Dormant anima core legs.',
+    usage      = {}
+}

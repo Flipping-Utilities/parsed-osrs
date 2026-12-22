@@ -1,0 +1,11 @@
+return {
+    itemId     = 45342,
+    icon       = 'Abyssal bane square shield.png',
+    item       = 'Abyssal bane square shield',
+    value      = 213334,
+    limit      = 1000,
+    members    = true,
+    category   = 'Melee armour - high level',
+    examine    = 'Banite tuned against abyssals, so a abyssalite square shield?',
+    usage      = {}
+}

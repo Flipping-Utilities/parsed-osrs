@@ -1,0 +1,4 @@
+return {
+	{ total = 1207, redBlossom = 27, greenBlossom = 18, blueBlossom = 11, barberry = 14, butterflyFlower = 20, flyTrap = 15, grapevine = 3, potatoCactus = 16, pricklyPear = 12, reed = 17, snapeGrass = 9, sunchoke = 17, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-15 14:00:00' },
+	{ total = 1014, redBlossom = 22, greenBlossom = 12, blueBlossom = 16, barberry = 14, butterflyFlower = 12, flyTrap = 18, grapevine = 2, potatoCactus = 12, pricklyPear = 9, reed = 8, snapeGrass = 9, sunchoke = 10, evidence = 'https://i.imgur.com/HGGJPbL.png', username = 'null', timestamp = '2020-12-10 06:42:33' },
+}

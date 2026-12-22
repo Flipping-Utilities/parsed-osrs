@@ -1,0 +1,18 @@
+return {
+	{ total = 1004, gold = 113, green = 41, crimson = 343, blue = 9, evidence = '', username = 'null', timestamp = '2022-03-01 18:20:53' },
+	{ total = 106, gold = 10, green = 6, crimson = 44, blue = 0, evidence = '', username = 'null', timestamp = '2022-03-01 23:01:37' },
+	{ total = 1267, gold = 131, green = 70, crimson = 402, blue = 13, evidence = 'https://i.imgur.com/qF8elHz.png', username = 'null', timestamp = '2022-03-01 23:31:31' },
+	{ total = 601, gold = 53, green = 28, crimson = 180, blue = 5, evidence = 'Runemetrics', username = 'Bo2onRS', timestamp = '2022-03-02 19:59:45' },
+	{ total = 4000, gold = 366, green = 195, crimson = 1325, blue = 36, evidence = '', username = 'Blue42hike', timestamp = '2022-03-03 19:53:14' },
+	{ total = 1899, gold = 159, green = 103, crimson = 584, blue = 19, evidence = 'https://i.imgur.com/M91sscD.png', username = 'San', timestamp = '2022-03-06 21:12:48' },
+	{ total = 63, gold = 7, green = 4, crimson = 14, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2022-03-08 10:30:35' },
+	{ total = 64, gold = 4, green = 3, crimson = 20, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2022-03-08 14:50:20' },
+	{ total = 5143, gold = 436, green = 226, crimson = 1654, blue = 42, evidence = 'Subtracted 10% charms from my drop log because I was using abyssal mask for all kills https://i.imgur.com/pDLQaFz.png', username = 'null', timestamp = '2022-03-08 21:39:05' },
+	{ total = 62, gold = 3, green = 2, crimson = 20, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2022-03-09 11:04:55' },
+	{ total = 68, gold = 4, green = 4, crimson = 18, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2022-03-10 16:15:29' },
+	{ total = 67, gold = 8, green = 4, crimson = 24, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2022-03-12 19:57:22' },
+	{ total = 67, gold = 7, green = 1, crimson = 24, blue = 0, evidence = '', username = 'Loriangeliss', timestamp = '2022-03-13 15:31:30' },
+	{ total = 31, gold = 2, green = 4, crimson = 6, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2022-03-13 19:02:47' },
+	{ total = 968, gold = 99, green = 39, crimson = 317, blue = 8, evidence = 'from my runemetrics kills&drops', username = 'null', timestamp = '2023-05-29 11:13:47' },
+	{ total = 15650, gold = 1390, green = 689, crimson = 4958, blue = 131, evidence = '', username = 'Golden Globe', timestamp = '2024-01-10 18:20:25' },
+}

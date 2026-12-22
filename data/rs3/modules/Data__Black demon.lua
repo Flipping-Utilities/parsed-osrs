@@ -1,0 +1,18 @@
+return {
+	{ total = 209187, gold = 43580, green = 22503, crimson = 92470, blue = 3397, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 292, gold = 77, green = 31, crimson = 123, blue = 2, evidence = 'Slayer & Charming  Imp', username = 'null', timestamp = '2021-03-29 15:26:43' },
+	{ total = 147, gold = 30, green = 21, crimson = 72, blue = 5, evidence = 'This task gives me an aneurysm every time.', username = 'Decidens', timestamp = '2021-05-08 20:16:31' },
+	{ total = 20, gold = 4, green = 4, crimson = 6, blue = 0, evidence = 'https://ibb.co/Lr9CyQT', username = 'null', timestamp = '2021-06-12 12:45:02' },
+	{ total = 98, gold = 29, green = 12, crimson = 29, blue = 2, evidence = 'https://ibb.co/TYNqWVk', username = 'Bushy911', timestamp = '2021-07-04 13:07:39' },
+	{ total = 162, gold = 38, green = 19, crimson = 69, blue = 2, evidence = 'https://ibb.co/Y0xYKD1', username = 'Bushy911', timestamp = '2021-07-06 14:12:33' },
+	{ total = 155, gold = 26, green = 12, crimson = 80, blue = 1, evidence = 'Slayer task in Taverly dungeon.', username = 'Decidens', timestamp = '2021-12-20 22:56:02' },
+	{ total = 256, gold = 54, green = 29, crimson = 91, blue = 8, evidence = '', username = 'null', timestamp = '2022-01-16 19:00:29' },
+	{ total = 204, gold = 45, green = 14, crimson = 96, blue = 3, evidence = 'Killed in Taverly Dungeon.', username = 'Decidens', timestamp = '2023-03-04 20:59:07' },
+	{ total = 159, gold = 40, green = 18, crimson = 59, blue = 4, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-16 13:27:14' },
+	{ total = 151, gold = 40, green = 18, crimson = 59, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-17 12:08:46' },
+	{ total = 142, gold = 26, green = 16, crimson = 68, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-24 07:09:41' },
+	{ total = 128, gold = 30, green = 7, crimson = 60, blue = 0, evidence = '', username = 'null', timestamp = '2023-06-13 22:04:54' },
+	{ total = 128, gold = 34, green = 8, crimson = 62, blue = 1, evidence = '', username = 'Loriangeliss', timestamp = '2023-09-05 06:55:00' },
+	{ total = 219, gold = 54, green = 23, crimson = 95, blue = 2, evidence = '', username = 'Arancello', timestamp = '2023-09-15 20:04:13' },
+	{ total = 78, gold = 20, green = 11, crimson = 24, blue = 6, evidence = '', username = 'null', timestamp = '2023-12-25 12:42:41' },
+}

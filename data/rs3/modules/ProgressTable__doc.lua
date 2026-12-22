@@ -1,0 +1,2 @@
+{{Documentation}}
+The purpose of this module is to add an easy way for users to create an auto incrementing table for used for progression guides IE https://runescape.wiki/w/Ironman_Mode/Strategies/Efficient_Ironman_Pathway_Guide

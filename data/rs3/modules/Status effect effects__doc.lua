@@ -1,0 +1,1 @@
+Gets the effects for a given status effect from its page. The status effect must be given as a pageName parameter, and must match the page name of the status effect in question.

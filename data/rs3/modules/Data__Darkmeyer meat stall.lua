@@ -1,0 +1,14 @@
+return {
+	{ total = 200, bear = 10, beef = 20, chicken = 17, rat = 13, mush = 523, blood = 106, beefPack = 15, birdPack = 9, rabbitPack = 10, evidence = '', username = 'MrDew', timestamp = '2026-05-22 07:15:17' },
+	{ total = 500, bear = 41, beef = 42, chicken = 36, rat = 38, mush = 1419, blood = 216, beefPack = 29, birdPack = 30, rabbitPack = 25, evidence = '', username = 'Iridescentoracle', timestamp = '2026-05-26 02:46:08' },
+	{ total = 300, bear = 23, beef = 21, chicken = 22, rat = 20, mush = 914, blood = 123, beefPack = 11, birdPack = 24, rabbitPack = 17, evidence = '', username = 'Iridescentoracle', timestamp = '2026-05-26 04:06:57' },
+	{ total = 250, bear = 12, beef = 26, chicken = 19, rat = 21, mush = 744, blood = 87, beefPack = 10, birdPack = 17, rabbitPack = 14, evidence = '', username = 'null', timestamp = '2026-07-18 19:50:57' },
+	{ total = 300, bear = 30, beef = 25, chicken = 23, rat = 39, mush = 853, blood = 134, beefPack = 8, birdPack = 10, rabbitPack = 17, evidence = '', username = '~2026-WeaponryQuillSummoner12761', timestamp = '2026-07-18 21:21:56' },
+	{ total = 300, bear = 18, beef = 28, chicken = 26, rat = 18, mush = 782, blood = 135, beefPack = 14, birdPack = 14, rabbitPack = 27, evidence = '', username = '~2026-WeaponryQuillSummoner12761', timestamp = '2026-07-18 22:43:19' },
+	{ total = 200, bear = 8, beef = 17, chicken = 21, rat = 6, mush = 686, blood = 77, beefPack = 8, birdPack = 10, rabbitPack = 16, evidence = '', username = '~2026-WeaponryQuillSummoner12761', timestamp = '2026-07-18 23:07:28' },
+	{ total = 68, bear = 4, beef = 2, chicken = 4, rat = 4, mush = 204, blood = 57, beefPack = 6, birdPack = 2, rabbitPack = 4, evidence = '', username = '~2026-WeaponryQuillSummoner12761', timestamp = '2026-07-19 04:29:49' },
+	{ total = 201, bear = 20, beef = 17, chicken = 18, rat = 11, mush = 536, blood = 125, beefPack = 11, birdPack = 10, rabbitPack = 8, evidence = '', username = '~2026-WeaponryQuillSummoner12761', timestamp = '2026-07-20 20:34:52' },
+	{ total = 101, bear = 11, beef = 10, chicken = 9, rat = 8, mush = 291, blood = 34, beefPack = 3, birdPack = 4, rabbitPack = 4, evidence = '', username = '~2026-WeaponryQuillSummoner12761', timestamp = '2026-07-20 21:21:53' },
+	{ total = 108, bear = 8, beef = 5, chicken = 7, rat = 5, mush = 394, blood = 65, beefPack = 6, birdPack = 2, rabbitPack = 8, evidence = '', username = '~2026-WeaponryQuillSummoner12761', timestamp = '2026-07-20 21:59:36' },
+	{ total = 192, bear = 15, beef = 14, chicken = 15, rat = 21, mush = 554, blood = 61, beefPack = 10, birdPack = 13, rabbitPack = 10, evidence = '', username = 'The Mommy Wizard', timestamp = '2026-07-21 18:42:54' },
+}

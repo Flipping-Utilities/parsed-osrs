@@ -1,0 +1,15 @@
+return {
+	{ total = 275878, gold = 25809, green = 85381, crimson = 12963, blue = 2998, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 119, gold = 7, green = 41, crimson = 1, blue = 2, evidence = '', username = 'null', timestamp = '2020-08-23 15:17:03' },
+	{ total = 237, gold = 20, green = 76, crimson = 11, blue = 2, evidence = '', username = 'Habblet', timestamp = '2020-09-24 18:20:34' },
+	{ total = 112, gold = 14, green = 33, crimson = 5, blue = 1, evidence = 'Well, that was boring... Maybe some more difficult enemies next?', username = 'Decidens', timestamp = '2021-04-03 18:30:13' },
+	{ total = 157, gold = 15, green = 56, crimson = 1, blue = 0, evidence = 'Well, I now know where to get my green charms if I ever need them...', username = 'Decidens', timestamp = '2021-04-21 09:10:05' },
+	{ total = 124, gold = 6, green = 44, crimson = 3, blue = 1, evidence = 'Either, I get assigned an impossible task, or I get these ridiculously easy ones. Game?', username = 'Decidens', timestamp = '2021-04-23 15:05:54' },
+	{ total = 123, gold = 13, green = 39, crimson = 7, blue = 0, evidence = 'Sometimes, it feels like there are but three slayer tasks in this game.', username = 'Decidens', timestamp = '2021-04-23 23:59:25' },
+	{ total = 174, gold = 24, green = 54, crimson = 3, blue = 2, evidence = 'Slayer Tower task.', username = 'Decidens', timestamp = '2021-12-23 01:06:07' },
+	{ total = 213, gold = 15, green = 73, crimson = 9, blue = 3, evidence = 'Slayer task + Slayer Tower contract.', username = 'Decidens', timestamp = '2022-01-21 18:11:37' },
+	{ total = 166, gold = 17, green = 56, crimson = 7, blue = 0, evidence = '', username = 'Quiver', timestamp = '2023-06-20 19:18:35' },
+	{ total = 147, gold = 13, green = 58, crimson = 7, blue = 3, evidence = 'https://imgur.com/a/lQKxJ8i', username = 'null', timestamp = '2024-02-27 18:18:22' },
+	{ total = 99, gold = 5, green = 31, crimson = 3, blue = 1, evidence = 'Slayer task for 99 kills', username = 'null', timestamp = '2024-07-26 05:51:32' },
+	{ total = 143, gold = 14, green = 49, crimson = 4, blue = 0, evidence = '', username = 'null', timestamp = '2024-11-09 11:04:28' },
+}

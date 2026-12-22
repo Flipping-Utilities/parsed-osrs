@@ -1,0 +1,6 @@
+return {
+	{ total = 3092, redBlossom = 28, greenBlossom = 32, blueBlossom = 37, erzille = 25, argway = 17, ugune = 23, shengo = 16, samaden = 17, lergberry = 40, kalferberry = 43, appleTree = 8, orangeTree = 8, bananaTree = 9, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-15 14:00:00' },
+	{ total = 103, redBlossom = 3, greenBlossom = 0, blueBlossom = 3, erzille = 0, argway = 0, ugune = 0, shengo = 0, samaden = 0, lergberry = 0, kalferberry = 0, appleTree = 0, orangeTree = 0, bananaTree = 0, evidence = 'Snape Grass Seeds 2, Fly Trap Seeds 1, Prickly Pear Seeds 4, Grapevine Seeds 1, Sunchoke Seeds 2', username = 'null', timestamp = '2021-03-01 06:38:55' },
+	{ total = 10, redBlossom = 0, greenBlossom = 1, blueBlossom = 0, erzille = 0, argway = 0, ugune = 0, shengo = 0, samaden = 0, lergberry = 0, kalferberry = 0, appleTree = 0, orangeTree = 0, bananaTree = 0, evidence = '', username = 'null', timestamp = '2022-07-03 01:00:59' },
+	{ total = 50, redBlossom = 1, greenBlossom = 1, blueBlossom = 0, erzille = 0, argway = 0, ugune = 1, shengo = 0, samaden = 0, lergberry = 0, kalferberry = 1, appleTree = 0, orangeTree = 1, bananaTree = 0, evidence = '', username = 'null', timestamp = '2023-05-20 07:50:30' },
+}

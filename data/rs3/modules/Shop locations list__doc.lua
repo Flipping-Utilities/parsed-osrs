@@ -1,0 +1,2 @@
+{{Documentation}}
+''frame'' should contain a single string with the name of the item to search for. If nothing if passed to the ''frame'' the item name to search for will default to the page name where this module is called from.

@@ -1,0 +1,13 @@
+return {
+    itemId     = 4718,
+    item       = 'Dharok\'s greataxe',
+    value      = 208000,
+    limit      = 10,
+    members    = true,
+    category   = 'Melee weapons - high level',
+    examine    = 'Dharok the Wretched\'s greataxe.',
+    usage      = {
+        'Grand Exchange Market Watch/Combat minigames',
+       'Grand Exchange Market Watch/Melee weapons'
+    }
+}

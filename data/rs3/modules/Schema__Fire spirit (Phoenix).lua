@@ -1,0 +1,290 @@
+return {
+	["title"] = "Forge phoenix",
+	["sample"] = "opened",
+	["dropsLine"] = "DropsLineRW",
+	["fields"] = {
+		{
+			["name"] = "total",
+			["type"] = "number",
+			["icon"] = nil,
+			["label"] = "Total opened",
+			["placeholder"] = "# opened",
+			["info"] = "The amount of fire spirits you have opened",
+			["required"] = true
+		},
+		{
+			["name"] = "orichalciteStoneSpirit",
+			["type"] = "number",
+			["icon"] = "Orichalcite stone spirit.png",
+			["label"] = "Orichalcite stone spirit",
+			["info"] = "The amount of orichalcite stone spirits you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Orichalcite stone spirit",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "drakolithStoneSpirit",
+			["type"] = "number",
+			["icon"] = "Drakolith stone spirit.png",
+			["label"] = "Drakolith stone spirit",
+			["info"] = "The amount of drakolith stone spirits you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Drakolith stone spirit",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "necriteStoneSpirit",
+			["type"] = "number",
+			["icon"] = "Necrite stone spirit.png",
+			["label"] = "Necrite stone spirit",
+			["info"] = "The amount of necrite stone spirits you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Necrite stone spirit",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "phasmatiteStoneSpirit",
+			["type"] = "number",
+			["icon"] = "Phasmatite stone spirit.png",
+			["label"] = "Phasmatite stone spirit",
+			["info"] = "The amount of phasmatite stone spirits you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Phasmatite stone spirit",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "baniteStoneSpirit",
+			["type"] = "number",
+			["icon"] = "Banite stone spirit.png",
+			["label"] = "Banite stone spirit",
+			["info"] = "The amount of banite stone spirits you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Banite stone spirit",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "airRune",
+			["type"] = "number",
+			["icon"] = "Air rune.png",
+			["label"] = "Air rune",
+			["info"] = "The amount of air runes you earned",
+			["required"] = true,
+			["quantity"] = 220,
+			["page"] = "Air rune",
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "fireRune",
+			["type"] = "number",
+			["icon"] = "Fire rune.png",
+			["label"] = "Fire rune",
+			["info"] = "The amount of fire runes you earned",
+			["required"] = true,
+			["quantity"] = 120,
+			["page"] = "Fire rune",
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "cosmicRune",
+			["type"] = "number",
+			["icon"] = "Cosmic rune.png",
+			["label"] = "Cosmic rune",
+			["info"] = "The amount of cosmic runes you earned",
+			["required"] = true,
+			["quantity"] = 14,
+			["page"] = "Cosmic rune",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "lawRune",
+			["type"] = "number",
+			["icon"] = "Law rune.png",
+			["label"] = "Law rune",
+			["info"] = "The amount of law runes you earned",
+			["required"] = true,
+			["quantity"] = 9,
+			["page"] = "Law rune",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "uncutRuby",
+			["type"] = "number",
+			["icon"] = "Uncut ruby.png",
+			["label"] = "Uncut ruby",
+			["info"] = "The amount of uncut rubies you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Uncut ruby",
+			["estimatedRarity"] = "Rare"
+		},
+		{
+			["name"] = "uncutDiamond",
+			["type"] = "number",
+			["icon"] = "Uncut diamond.png",
+			["label"] = "Uncut diamond",
+			["info"] = "The amount of uncut diamonds you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Uncut diamond",
+			["estimatedRarity"] = "Rare"
+		},
+		{
+			["name"] = "uncutDragonstone",
+			["type"] = "number",
+			["icon"] = "Uncut dragonstone.png",
+			["label"] = "Uncut dragonstone",
+			["info"] = "The amount of uncut dragonstones you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Uncut dragonstone",
+			["estimatedRarity"] = "Very rare"
+		},
+		{
+			["name"] = "coins",
+			["type"] = "number",
+			["icon"] = "Coins 1000.png",
+			["label"] = "Coins",
+			["info"] = "The amount of coins you earned",
+			["required"] = true,
+			["quantity"] = 3500,
+			["page"] = "Coins",
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "goldCharm",
+			["type"] = "number",
+			["icon"] = "Gold charm.png",
+			["label"] = "Gold charm",
+			["info"] = "The amount of gold charms you earned",
+			["required"] = true,
+			["quantity"] = "1-2",
+			["page"] = "Gold charm",
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "greenCharm",
+			["type"] = "number",
+			["icon"] = "Green charm.png",
+			["label"] = "Green charm",
+			["info"] = "The amount of green charms you earned",
+			["required"] = true,
+			["quantity"] = "3-4",
+			["page"] = "Green charm",
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "crimsonCharm",
+			["type"] = "number",
+			["icon"] = "Crimson charm.png",
+			["label"] = "Crimson charm",
+			["info"] = "The amount of crimson charms you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Crimson charm",
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "blueCharm",
+			["type"] = "number",
+			["icon"] = "Blue charm.png",
+			["label"] = "Blue charm",
+			["info"] = "The amount of blue charms you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Blue charm",
+			["estimatedRarity"] = "Uncommon"
+		},
+		{
+			["name"] = "ashes",
+			["type"] = "number",
+			["icon"] = "Ashes.png",
+			["label"] = "Ashes",
+			["info"] = "The amount of ashes you earned",
+			["required"] = true,
+			["quantity"] = 8,
+			["page"] = "Ashes",
+			["noted"] = true,
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "phoenixFeather",
+			["type"] = "number",
+			["icon"] = "Phoenix feather.png",
+			["label"] = "Phoenix feather",
+			["info"] = "The amount of phoenix feathers you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Phoenix feather",
+			["estimatedRarity"] = "Common"
+		},
+		{
+			["name"] = "onyxDust",
+			["type"] = "number",
+			["icon"] = "Onyx dust.png",
+			["label"] = "Onyx dust (2)",
+			["info"] = "The amount of onyx dust you earned",
+			["required"] = true,
+			["quantity"] = 2,
+			["page"] = "Onyx dust",
+			["estimatedRarity"] = "Very rare"
+		},
+		{
+			["name"] = "onyxDust",
+			["type"] = "number",
+			["icon"] = "Onyx dust.png",
+			["label"] = "Onyx dust (10)",
+			["info"] = "The amount of onyx dust you earned",
+			["required"] = true,
+			["quantity"] = 10,
+			["page"] = "Onyx dust",
+			["estimatedRarity"] = "Very rare"
+		},
+		{
+			["name"] = "sealedClueScrollMedium",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (medium).png",
+			["label"] = "Sealed clue scroll (medium)",
+			["info"] = "The amount of sealed clue scroll (medium) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (medium)",
+			["estimatedRarity"] = "Very rare"
+		},
+		{
+			["name"] = "sealedClueScrollHard",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (hard).png",
+			["label"] = "Sealed clue scroll (hard)",
+			["info"] = "The amount of sealed clue scroll (hard) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (hard)",
+			["estimatedRarity"] = "Very rare"
+		},
+		{
+			["name"] = "sealedClueScrollElite",
+			["type"] = "number",
+			["icon"] = "Sealed clue scroll (elite).png",
+			["label"] = "Sealed clue scroll (elite)",
+			["info"] = "The amount of sealed clue scroll (elite) you earned",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Sealed clue scroll (elite)",
+			["estimatedRarity"] = "Very rare"
+		},
+		{
+			["name"] = "evidence",
+			["type"] = "text",
+			["icon"] = nil,
+			["label"] = "Evidence",
+			["placeholder"] = "Optional",
+			["info"] = "Any notes or a link to an image",
+			["required"] = false
+		}
+	}
+}

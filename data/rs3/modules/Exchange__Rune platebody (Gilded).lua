@@ -1,0 +1,13 @@
+return {
+    itemId     = 3481,
+    item       = 'Rune platebody (Gilded)',
+    value      = 65000,
+    limit      = 2,
+    members    = true,
+    category   = 'Melee armour - mid level',
+    examine    = 'A rune platebody with gold plate.',
+    usage      = {
+        'Grand Exchange Market Watch/Melee armour',
+       'Grand Exchange Market Watch/Treasure Trails'
+    }
+}

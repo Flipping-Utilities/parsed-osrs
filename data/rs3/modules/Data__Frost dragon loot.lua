@@ -1,0 +1,3 @@
+return {
+	{ total = 1562, coins = 246308, coins500 = 0, coins1337 = 0, adamantiteStoneSpirit = 51, hugePlatedAdamantSalvage = 18, mediumPlatedAdamantSalvage = 13, mediumBladedRuneSalvage = 16, runeArrow = 1236, waterOrb = 54, waterTalisman = 66, airTalisman = 20, deathRune = 480, lawRune = 600, bloodRune = 410, pureEssence = 450, grimyGuam = 109, grimyMarrentill = 83, grimyTarromin = 71, grimyHarralander = 42, grimyRanarr = 40, grimyIrit = 25, grimyAvantoe = 23, grimyKwuarm = 15, grimyCadantine = 14, grimyLantadyme = 11, grimyDwarfWeed = 13, limpwurtRoot = 48, shark = 98, mahoganyLogs = 78, evidence = '', username = 'Hephaestus', timestamp = '2024-01-27 20:47:43' },
+}

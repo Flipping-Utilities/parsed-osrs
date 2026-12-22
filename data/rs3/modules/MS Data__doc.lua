@@ -1,0 +1,2 @@
+{{Documentation}}
+Contains data on rocks, picks, urns etc for [[Module:Mining Rate Calculator Module]], and data on bars, items etc for [[Module:Smithing rate calculator]]. This and other mining and smithing information are also used by modules such as [[Module:MS Tables]].

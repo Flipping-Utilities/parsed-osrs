@@ -1,0 +1,14 @@
+return {
+    itemId     = 821,
+    item       = 'Steel dart tip',
+    value      = 6,
+    limit      = 100000,
+    members    = false,
+    category   = 'Fletching materials',
+    examine    = 'A deadly-looking dart tip made of steel - needs feathers for flight.',
+    usage      = {
+        'Grand Exchange Market Watch/Fletching',
+       'Grand Exchange Market Watch/Most traded',
+       'Grand Exchange Market Watch/Smithing'
+    }
+}

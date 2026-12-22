@@ -1,0 +1,58 @@
+return {
+	["title"] = "Solak-o'-lantern",
+	["sample"] = "received",
+	["dropsLine"] = "DropsLineReward",
+	["fields"] = {
+		{
+			["name"] = "total",
+			["type"] = "number",
+			["icon"] = nil,
+			["label"] = "Total received",
+			["placeholder"] = "# received",
+			["info"] = "The number of Solak-o'-lantern loot you have received",
+			["required"] = true
+		},
+		{
+			["name"] = "basicSolakOLanternSpoils",
+			["type"] = "number",
+			["icon"] = "Basic Solak-o'-lantern spoils.png",
+			["label"] = "Basic Solak-o'-lantern spoils",
+			["info"] = "The number of basic Solak-o'-lantern spoils you received",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Basic Solak-o'-lantern spoils",
+			["overrideRarity"] = "9498/10000",
+		},
+		{
+			["name"] = "impressiveSolakOLanternSpoils",
+			["type"] = "number",
+			["icon"] = "Impressive Solak-o'-lantern spoils.png",
+			["label"] = "Impressive Solak-o'-lantern spoils",
+			["info"] = "The number of impressive Solak-o'-lantern spoils you received",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Impressive Solak-o'-lantern spoils",
+			["overrideRarity"] = "500/10000",
+		},
+		{
+			["name"] = "prestigiousSolakOLanternSpoils",
+			["type"] = "number",
+			["icon"] = "Prestigious Solak-o'-lantern spoils.png",
+			["label"] = "Prestigious Solak-o'-lantern spoils",
+			["info"] = "The number of prestigious Solak-o'-lantern spoils you received",
+			["required"] = true,
+			["quantity"] = 1,
+			["page"] = "Prestigious Solak-o'-lantern spoils",
+			["overrideRarity"] = "2/10000",
+		},
+		{
+			["name"] = "evidence",
+			["type"] = "text",
+			["icon"] = nil,
+			["label"] = "Evidence",
+			["placeholder"] = "Optional",
+			["info"] = "Any notes or a link to an image",
+			["required"] = false,
+		},
+	}
+}

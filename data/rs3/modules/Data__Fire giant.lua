@@ -1,0 +1,15 @@
+return {
+	{ total = 310421, gold = 172692, green = 22392, crimson = 15544, blue = 4717, evidence = 'Moving existing data', username = 'BlackHawk', timestamp = '2020-08-10 09:45:00' },
+	{ total = 169, gold = 98, green = 12, crimson = 10, blue = 2, evidence = '', username = 'null', timestamp = '2021-02-16 18:52:58' },
+	{ total = 190, gold = 102, green = 17, crimson = 12, blue = 1, evidence = '', username = 'null', timestamp = '2021-04-03 11:05:46' },
+	{ total = 155, gold = 92, green = 12, crimson = 7, blue = 2, evidence = 'I still don\'t understand what would constitute "proof". I\'m not uploading an image to Imgur every time, if that\'s what you mean.', username = 'Decidens', timestamp = '2021-04-22 00:32:53' },
+	{ total = 147, gold = 78, green = 13, crimson = 12, blue = 1, evidence = 'As per usual, the pyrefiends attempted to pollute my charm count.', username = 'Decidens', timestamp = '2021-04-25 21:59:02' },
+	{ total = 193, gold = 104, green = 16, crimson = 8, blue = 4, evidence = '', username = 'Cire04', timestamp = '2021-05-29 23:15:12' },
+	{ total = 215, gold = 107, green = 14, crimson = 12, blue = 3, evidence = '', username = 'null', timestamp = '2021-06-26 14:51:59' },
+	{ total = 87, gold = 54, green = 6, crimson = 4, blue = 0, evidence = 'wildy slay task', username = 'Septyni.23', timestamp = '2021-10-14 01:49:11' },
+	{ total = 114, gold = 64, green = 5, crimson = 5, blue = 2, evidence = '', username = 'Cyberpotato', timestamp = '2023-03-31 22:52:13' },
+	{ total = 125, gold = 69, green = 14, crimson = 3, blue = 2, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-17 12:29:23' },
+	{ total = 140, gold = 82, green = 8, crimson = 8, blue = 3, evidence = '', username = 'Loriangeliss', timestamp = '2023-04-17 14:39:14' },
+	{ total = 76, gold = 41, green = 9, crimson = 2, blue = 0, evidence = '', username = 'null', timestamp = '2023-05-07 10:09:54' },
+	{ total = 123, gold = 72, green = 6, crimson = 4, blue = 3, evidence = '', username = 'null', timestamp = '2024-10-01 16:00:59' },
+}

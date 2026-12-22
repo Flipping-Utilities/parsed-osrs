@@ -1,0 +1,3 @@
+return {
+	{ total = 38, fireTalisman = 6, earthTalisman = 8, earthTiara = 0, earthRune = 128, mithrilStoneSpirit = 5, bucketOfSand = 8, unicornHorn = 5, compost = 24, goldStoneSpirit = 3, coalStoneSpirit = 0, smallSpikyMithrilSalvage = 0, wildbloodSeed = 0, jangerberrySeed = 0, supercompost = 2, mithrilStoneSpirit3 = 0, harralanderSeed = 0, coalStoneSpirit6 = 0, emerald = 0, ruby = 0, evidence = '', username = 'Samba37', timestamp = '~~~' },
+}
