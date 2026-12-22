@@ -5,6 +5,7 @@ import {
   buildManifest,
   checkData,
   checkShrink,
+  distinctCount,
   fileEntry,
   isTmpFile,
   keyFilesFor,
@@ -127,6 +128,21 @@ describe("checkData", () => {
     expect(checkData(repo).errors).toEqual([
       expect.stringMatching(/data\/rs3\/items\/all-items\.json: record count dropped 1000 -> 900/),
     ]);
+  });
+
+  it("counts exact duplicate records once, so a dedupe passes", () => {
+    const dupes = JSON.stringify([
+      ...Array.from({ length: 900 }, (_, id) => ({ id })),
+      ...Array.from({ length: 100 }, () => ({ id: 1 })),
+    ]);
+    const repo = fakeRepo(
+      { "data/rs3/monsters/all-monsters.json": dupes },
+      { "data/rs3/monsters/all-monsters.json": items(900) },
+    );
+    const { errors, files } = checkData(repo);
+    expect(errors).toEqual([]);
+    expect(files["data/rs3/monsters/all-monsters.json"]).toMatchObject({ count: 900 });
+    expect(distinctCount([{ a: 1 }, { a: 1 }, { a: 2 }])).toBe(2);
   });
 
   it("rejects a key file that was deleted or is no longer an array", () => {

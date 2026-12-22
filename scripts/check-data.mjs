@@ -5,7 +5,9 @@
 // `git add`. It compares the working tree with HEAD and fails (exit 1) when:
 //   - a changed or added `.json` file under data/ does not parse,
 //   - a key `all-*.json` file is missing, is not an array, or lost more than
-//     MAX_DROP_RATIO of its records compared with HEAD,
+//     MAX_DROP_RATIO of its distinct records compared with HEAD (exact
+//     duplicate records are counted once, so removing duplicates never trips
+//     the gate),
 //   - a `*.tmp-<pid>-<n>` file from an interrupted atomic write is present.
 // On success it writes data/manifest.json (provenance + per-file counts and
 // hashes for the key files).
@@ -91,6 +93,11 @@ export function checkShrink(rel, oldCount, newCount) {
   return `${rel}: record count dropped ${oldCount} -> ${newCount} (-${pct}%, limit ${MAX_DROP_RATIO * 100}%)`;
 }
 
+/** Number of distinct records in an array (exact duplicates counted once). */
+export function distinctCount(records) {
+  return new Set(records.map((r) => JSON.stringify(r))).size;
+}
+
 /** Parses JSON text; returns `{ value }` or `{ error }`. */
 export function tryParse(text) {
   try {
@@ -163,8 +170,8 @@ export function checkData({ games, git, readFile, exists }) {
     const count = res.value.length;
     if (changedSet.has(rel) && git.headHas(rel)) {
       const old = tryParse(git.headContent(rel));
-      const oldCount = Array.isArray(old.value) ? old.value.length : null;
-      const shrink = checkShrink(rel, oldCount, count);
+      const oldCount = Array.isArray(old.value) ? distinctCount(old.value) : null;
+      const shrink = checkShrink(rel, oldCount, distinctCount(res.value));
       if (shrink) errors.push(shrink);
     }
     files[rel] = fileEntry(buf, count);
