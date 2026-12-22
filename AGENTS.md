@@ -258,21 +258,52 @@ GAME=rs3 DB_PATH_RS3=data/database-rs3.sqlite npm run start
 container idles (`sleep infinity`); any external scheduler (cron, a Kubernetes CronJob, a
 PaaS scheduled task, ...) runs `scripts/daily-publish.sh` inside it, e.g. once a day. Each run:
 
-1. syncs a shallow checkout of `GIT_BRANCH` (default `main`) of `GIT_REMOTE` under `$STATE_DIR/repo`,
+1. takes the lock in `STATE_DIR`, syncs a shallow checkout of `GIT_BRANCH` (default `main`)
+   of `GIT_REMOTE` under `$STATE_DIR/repo` (aborting any rebase a killed run left behind;
+   on Mondays it also expires the reflog and runs `git gc`),
 2. runs the pipeline for each game in `GAMES` (default `osrs rs3`) against the SQLite DBs in
-   `$STATE_DIR/db/` (the redirect/alias sweep only runs on Mondays),
-3. commits `data/` as `update - YYYY/MM/DD` and pushes it.
+   `$STATE_DIR/db/`, each under `timeout $GAME_TIMEOUT` (default `4h`; the redirect/alias
+   sweep only runs on Mondays),
+3. restores the output of every game whose pipeline exited non-zero to `HEAD`
+   (osrs = `data/` minus `data/rs3`, rs3 = `data/rs3`), so only healthy output is published,
+4. runs `scripts/check-data.mjs`, the publish gate: every changed `.json` under `data/` must
+   parse, no `*.tmp-*` leftovers, and each key `all-*.json` array must exist and must not
+   lose more than 5% of its records versus `HEAD`. On failure all output is discarded and
+   nothing is committed. On success it writes `data/manifest.json` (`schemaVersion`,
+   `generatedAt`, `scraper.gitSha` from `SCRAPER_GIT_SHA`, `games`, `failed`, and
+   `{count, bytes, sha256}` per key file),
+5. commits `data/` as `update - YYYY/MM/DD` (suffix `(failed: <games>)` when a game was
+   skipped), replays that single commit onto the freshly fetched remote tip
+   (`git rebase --onto FETCH_HEAD HEAD~1`), pushes, and checks the remote tip is our commit.
+
+Exit codes:
+
+- `node dist/src/main.js`: `0` every step succeeded, `2` the pipeline finished but an
+  extractor failed or a promise rejected unhandled (the final log line lists them), `1` crash.
+- `daily-publish.sh`: `0` published, nothing to publish, or another healthy run holds the lock;
+  `1` a game failed (its old output stays published), the gate or the rebase/push failed, or the
+  lock has been held for more than `LOCK_STALE_HOURS` (default 6) by a stuck run.
 
 Setup:
 
 - Mount a persistent volume at `STATE_DIR` (default `/state`, owned by uid 1000). Copying
   existing `database.sqlite` / `database-rs3.sqlite` into `$STATE_DIR/db/` skips the multi-hour
-  cold dump.
+  cold dump. A cold dump needs a larger `GAME_TIMEOUT` (pages already fetched are kept, so a
+  killed dump resumes on the next run).
 - Provide an SSH key with push access to `GIT_REMOTE`, either as a file at
-  `$STATE_DIR/ssh/deploy_key` or base64-encoded in `GIT_DEPLOY_KEY_B64`.
-- Set `DISCORD_USERNAME` (or another contact) so the wiki User-Agent identifies you.
-- Allow a generous timeout: a daily run takes roughly 10 min to 1 h per game, longer after a gap.
+  `$STATE_DIR/ssh/deploy_key` or base64-encoded in `GIT_DEPLOY_KEY_B64`. GitHub's host keys
+  are pinned in the image (`/etc/ssh/github_known_hosts`, `StrictHostKeyChecking=yes`);
+  refresh them from `https://api.github.com/meta` if GitHub rotates them.
+- The wiki User-Agent is `parsed-<game>/1.0 (+https://github.com/Flipping-Utilities/parsed-osrs; <contact>)`;
+  the contact defaults to the maintainer and can be overridden with `DISCORD_USERNAME`.
+  `WIKI_REQUEST_INTERVAL_MS` cannot go below 1000.
+- `MIN_REFRESH_HOURS` defaults to `0` (always dump). Setting it to 24 with a daily schedule
+  skips every other dump, since the stamp is taken when a dump starts.
+- Build with the `SOURCE_COMMIT` build arg (Coolify passes it) so `data/manifest.json`
+  records the scraper commit; `NODE_OPTIONS=--max-old-space-size=8192` is set in the image.
+- Allow a scheduler timeout above `GAME_TIMEOUT` x number of games: a daily run takes roughly
+  10 min to 1 h per game, longer after a gap.
 
 Each dump re-fetches pages edited on the wiki since the previous dump (`list=recentchanges`,
 see `refresh-changed-pages.ts`); if the previous dump is older than 25 days every page is
-re-fetched instead. A lock file in `STATE_DIR` stops overlapping runs.
+re-fetched instead.

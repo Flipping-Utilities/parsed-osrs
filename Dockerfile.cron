@@ -7,8 +7,8 @@
 # OSRS + RS3 into SQLite DBs on the /state volume and pushes the extracted
 # JSON (data/) back to this repo.
 #
-# Required: a push key (GIT_DEPLOY_KEY_B64 or /state/ssh/deploy_key) and
-# DISCORD_USERNAME. See AGENTS.md "Scheduled refresh".
+# Required: a push key (GIT_DEPLOY_KEY_B64 or /state/ssh/deploy_key). See
+# AGENTS.md "Scheduled refresh".
 # Required volume: /state (DBs + git checkout; seed the DBs to skip the
 # ~20h cold dump).
 # ────────────────────────────────────────────────────────────────────────────
@@ -33,15 +33,31 @@ COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --omit=dev
 
+# GitHub's published SSH host keys (https://api.github.com/meta "ssh_keys",
+# fetched 2026-12-21). daily-publish.sh uses StrictHostKeyChecking=yes with
+# this file, so a changed host key fails the push instead of being trusted.
+RUN printf '%s\n' \
+    'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' \
+    'github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=' \
+    'github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=' \
+    > /etc/ssh/github_known_hosts
+
 COPY --from=builder /app/dist ./dist
-COPY scripts/daily-publish.sh ./scripts/daily-publish.sh
+COPY scripts/daily-publish.sh scripts/check-data.mjs ./scripts/
 RUN chmod +x ./scripts/daily-publish.sh && \
     mkdir -p /state /app/output /app/output-rs3 && \
     chown -R node:node /state /app/output /app/output-rs3
 
+# Coolify passes the deployed commit as the SOURCE_COMMIT build arg; it is
+# recorded in data/manifest.json so the output says which code produced it.
+ARG SOURCE_COMMIT
+# The cron calls `node` directly, so the heap flag in .npmrc does not apply.
 ENV NODE_ENV=production \
     STATE_DIR=/state \
-    SKIP_REDIRECT_REFRESH=true
+    SKIP_REDIRECT_REFRESH=true \
+    NODE_OPTIONS=--max-old-space-size=8192 \
+    GIT_KNOWN_HOSTS=/etc/ssh/github_known_hosts \
+    SCRAPER_GIT_SHA=${SOURCE_COMMIT:-unknown}
 
 USER node
 VOLUME /state
