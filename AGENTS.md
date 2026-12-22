@@ -167,7 +167,7 @@ Copy `sample.env` to `.env` (loaded by `dotenv`). `app.module.ts` validates the 
 | `DATA_FOLDER_PATH_RS3` / `WIKI_FOLDER_PATH_RS3` / `DB_PATH_RS3` | `./data/rs3` / `./wiki-data-rs3` / `data/database-rs3.sqlite` | RS3 equivalents |
 | `LIBSQL_URL` / `LIBSQL_AUTH_TOKEN` | unset | Remote libSQL (e.g. Turso) instead of the local file |
 | `LIBSQL_URL_RS3` / `LIBSQL_AUTH_TOKEN_RS3` | unset | Same for RS3 |
-| `MIN_REFRESH_HOURS` | see `app.module.ts` (currently 24) | Skip the dump phase if the last dump started less than this many hours ago (extract still runs) |
+| `MIN_REFRESH_HOURS` | `0` (always dump) | Skip the dump phase if the last dump started less than this many hours ago (extract still runs) |
 | `SKIP_REDIRECT_REFRESH` | `false` | `true` skips the slow alias/redirect sweep |
 | `DISCORD_USERNAME` | see `buildUserAgent` | Contact put in the wiki `User-Agent` |
 | `WIKI_REQUEST_INTERVAL_MS` | `1000` | Minimum ms between wiki requests; never go below 1000 |

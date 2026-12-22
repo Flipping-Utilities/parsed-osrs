@@ -13,8 +13,8 @@ import * as schema from "./schema";
  *
  * - **Remote (Turso / any hosted libSQL)** — set `LIBSQL_URL`
  *   (`libsql://<db>.turso.io` or similar) and optionally `LIBSQL_AUTH_TOKEN`.
- *   Used by GitHub Actions cron jobs so state persists across runs without
- *   any file sync.
+ *   Optional; the scheduled refresh (`Dockerfile.cron`) keeps local SQLite
+ *   files on its `/state` volume instead.
  * - **Local file** — fallback when `LIBSQL_URL` is unset. The file path
  *   comes from `DB_PATH` (OSRS) or `DB_PATH_RS3` (RS3, via subclass override).
  *
