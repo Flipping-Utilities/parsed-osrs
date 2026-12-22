@@ -5,7 +5,6 @@ import { DatabaseModule } from "../database/database.module";
 import { DumpersModule } from "../dumpers/dumpers.module";
 import { ExtractorsModule } from "../extractors/extractors.module";
 import { Rs3AppModule } from "../../modules-rs3/app/rs3-app.module";
-import { AppController } from "./app.controller";
 import { DevService } from "./dev.service";
 
 /**
@@ -52,14 +51,12 @@ const pipelineProviders = isRs3 ? [] : [DevService];
         NODE_ENV: Joi.string()
           .valid("development", "production", "test", "provision")
           .default("development"),
-        PORT: Joi.number().default(3000),
       }),
       validationOptions: {
         abortEarly: true,
       },
     }),
   ],
-  controllers: [AppController],
   providers: pipelineProviders,
 })
 export class AppModule {}
