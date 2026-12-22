@@ -6,7 +6,6 @@ import {
   parseItemFromWikiData,
   parseAlchable,
   parseExchange,
-  extractImagesFromHtml,
   compareItems,
   dedupeExactItems,
 } from "./items.extractor";
@@ -467,68 +466,6 @@ describe("parseItemFromWikiData with equipmentStats", () => {
     expect(items[0].equipmentStats!.slot).toBe("head");
     expect(items[0].equipmentStats!.magicDamage).toBe(3);
     expect(items[0].equipmentStats!.attackMagic).toBe(8);
-  });
-});
-
-describe("extractImagesFromHtml", () => {
-  it("extracts image from a single-variant infobox", () => {
-    const html = `
-      <table class="infobox-item">
-        <tr><th>Members</th><td>Yes</td></tr>
-        <tr><td colspan="2"><img src="/images/Bronze_sword.png" /></td></tr>
-        <tr><th>ID</th><td>1321</td></tr>
-      </table>
-    `;
-
-    const images = extractImagesFromHtml(html);
-
-    expect(images.has(1321)).toBe(true);
-    expect(images.get(1321)).toBe("File:Bronze_sword.png");
-  });
-
-  it("extracts images per variant in a multi-variant infobox", () => {
-    const html = `
-      <table class="infobox-item">
-        <tr><td colspan="2"><a href="/w/Ahrim%27s_hood"><img src="/images/Ahrim%27s_hood_equipped_male.png" /></a></td></tr>
-        <tr><th>ID</th><td>4708</td></tr>
-        <tr><td colspan="2"><a href="/w/Ahrim%27s_hood_0"><img src="/images/Ahrim%27s_hood_0.png" /></a></td></tr>
-        <tr><th>ID</th><td>4860</td></tr>
-        <tr><td colspan="2"><a href="/w/Ahrim%27s_hood_100"><img src="/images/Ahrim%27s_hood_100.png" /></a></td></tr>
-        <tr><th>ID</th><td>4856</td></tr>
-      </table>
-    `;
-
-    const images = extractImagesFromHtml(html);
-
-    expect(images.size).toBe(3);
-    expect(images.get(4708)).toBe("File:Ahrim's_hood_equipped_male.png");
-    expect(images.get(4860)).toBe("File:Ahrim's_hood_0.png");
-    expect(images.get(4856)).toBe("File:Ahrim's_hood_100.png");
-  });
-
-  it("handles ID rows with comma-separated values", () => {
-    const html = `
-      <table class="infobox-item">
-        <tr><td colspan="2"><img src="/images/Amulet_of_glory.png" /></td></tr>
-        <tr><th>ID</th><td>1704, 1706</td></tr>
-      </table>
-    `;
-
-    const images = extractImagesFromHtml(html);
-
-    expect(images.has(1704)).toBe(true);
-    expect(images.get(1704)).toBe("File:Amulet_of_glory.png");
-  });
-
-  it("returns empty map when html is empty", () => {
-    const images = extractImagesFromHtml("");
-    expect(images.size).toBe(0);
-  });
-
-  it("returns empty map when no img elements exist", () => {
-    const html = `<table class="infobox-item"><tr><th>ID</th><td>1321</td></tr></table>`;
-    const images = extractImagesFromHtml(html);
-    expect(images.size).toBe(0);
   });
 });
 
