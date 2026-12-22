@@ -44,4 +44,7 @@ export const TestPages = {
   Traxi: 74040,
   LionHelm: 354826,
   ScavengerRunt: 82919,
+  GiantGoblin: 393711,
+  Boar: 316679,
+  SliceOfBirthdayCake: 30164,
 } as const;

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_PRAYERS } from "../../constants/paths";
 import { Prayer } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
@@ -50,11 +51,12 @@ export class PrayersExtractor {
     const length = prayerPages.length;
     const prayers: Prayer[] = [];
     let i = 0;
+    const report = new ExtractReport("prayers", this.logger);
     for await (const page of prayerPages) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Prayers: ${i}/${length}`);
       }
-      const prayer = await this.extractPrayerFromPageId(page.id);
+      const prayer = await report.forPage(page, () => this.extractPrayerFromPageId(page.id));
       if (prayer) {
         prayers.push(prayer);
       }
@@ -65,6 +67,7 @@ export class PrayersExtractor {
       await safeWriteFileSync(ALL_PRAYERS, JSON.stringify(prayers, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting prayers");
     return prayers;
   }

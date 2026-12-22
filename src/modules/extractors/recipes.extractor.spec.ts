@@ -136,3 +136,27 @@ describe("convertMaterialsToObject", () => {
     expect(outputs[0].cost).toBeUndefined();
   });
 });
+
+describe("material gaps and unresolved names (P2-10)", () => {
+  it("compacts a gap in the matN numbering instead of leaving a null hole", () => {
+    const raw = { mat1: "Copper ore", mat3: "Tin ore", mat3quantity: "2" };
+    const inputs = convertMaterialsToObject(raw, "mat", itemLookup);
+    expect(inputs).toEqual([
+      { id: 436, quantity: 1 },
+      { id: 438, quantity: 2 },
+    ]);
+    expect(JSON.stringify(inputs)).not.toContain("null");
+  });
+
+  it("keeps unresolved materials as id 0 and reports their names", () => {
+    const unresolved: string[] = [];
+    const recipe = parseRecipeProperties(
+      { mat1: "Mystery ore", mat2: "Tin ore", output1: "Bronze bar", skill1: "Smithing" },
+      itemLookup,
+      (name) => unresolved.push(name),
+    )!;
+    expect(recipe.inputs.map((m) => m.id)).toEqual([0, 438]);
+    expect(unresolved).toEqual(["Mystery ore"]);
+    expect(recipe.skills).toEqual([{ name: "Smithing", lvl: 1, boostable: true, xp: 0 }]);
+  });
+});

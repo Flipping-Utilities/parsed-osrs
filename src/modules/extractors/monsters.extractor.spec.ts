@@ -1,6 +1,12 @@
 import { loadTestPage, type TestPage } from "../../../test/test-utils";
 import { TestPages } from "../../constants/test-pages";
-import { parseMonsterFromContent } from "./monsters.extractor";
+import {
+  compareMonsters,
+  MONSTER_VERSION_COERCERS,
+  parseMonsterFromContent,
+  parseMonsterLocations,
+} from "./monsters.extractor";
+import type { Monster } from "../../types";
 
 describe("parseMonsterFromContent", () => {
   const itemLookup = (name: string) => {
@@ -464,5 +470,118 @@ describe("parseMonsterFromContent", () => {
       const monsters = parseMonsterFromContent(page.text, page.title, page.aliases, itemLookup);
       expect(monsters[0]).not.toHaveProperty("historical");
     });
+  });
+});
+
+describe("multi-version monsters (P2-9)", () => {
+  const noItems = () => null;
+
+  it("keeps every version of a page with a single shared id (Giant goblin)", () => {
+    const page = loadTestPage(TestPages.GiantGoblin);
+    const monsters = parseMonsterFromContent(page.text, page.title, page.aliases, noItems);
+
+    // 4 versions, one `id = 12452`, no id1..id4: they used to all vanish.
+    expect(monsters.map((m) => [m.id, m.combatLevel, m.hitpoints])).toEqual([
+      [12452, 347, 750],
+      [12452, 397, 1000],
+      [12452, 1022, 3500],
+      [12452, 397, 1000],
+    ]);
+    // `attack speed1..4` are versioned on this page.
+    expect(monsters.map((m) => m.attackSpeed)).toEqual([4, 4, 5, 5]);
+  });
+
+  it("applies versioned size (Boar size1/size2)", () => {
+    const page = loadTestPage(TestPages.Boar);
+    const monsters = parseMonsterFromContent(page.text, page.title, page.aliases, noItems);
+    expect(monsters.map((m) => [m.id, m.size, m.combatLevel])).toEqual([
+      [11066, 1, 5],
+      [11067, 2, 7],
+    ]);
+  });
+
+  it("falls back to the base id for a version without its own idN", () => {
+    const text = [
+      "{{Infobox Monster",
+      "|version1 = A",
+      "|version2 = B",
+      "|name = Test",
+      "|combat1 = 1",
+      "|combat2 = 2",
+      "|id = 99",
+      "|id1 = 11",
+      "}}",
+    ].join("\n");
+    const monsters = parseMonsterFromContent(text, "Test", [], noItems);
+    expect(monsters.map((m) => [m.id, m.combatLevel])).toEqual([
+      [11, 1],
+      [99, 2],
+    ]);
+  });
+
+  it("collapses versions that end up identical", () => {
+    const text = ["{{Infobox Monster", "|version1 = A", "|version2 = B", "|id = 5", "}}"].join(
+      "\n",
+    );
+    expect(parseMonsterFromContent(text, "Test", [], noItems)).toHaveLength(1);
+  });
+
+  it("has a version coercer for every mapped infobox field but id", () => {
+    const mapped = [
+      "name", "combat", "hitpoints", "att", "str", "def", "mage", "range", "attack speed",
+      "attack style", "max hit", "size", "aggressive", "poisonous", "attributes",
+      "elementalweaknesstype", "elementalweaknesspercent", "attbns", "strbns", "amagic", "mbns",
+      "arange", "rngbns", "dstab", "dslash", "dcrush", "dmagic", "dlight", "dstandard", "dheavy",
+      "flatarmour", "xpbonus", "members", "slaylvl", "slayxp", "cat", "assignedby",
+      "immunepoison", "immunevenom", "immunecannon", "immunethrall", "immuneburn",
+      "freezeresistance", "examine",
+    ];
+    expect(Object.keys(MONSTER_VERSION_COERCERS).sort()).toEqual([...mapped].sort());
+  });
+});
+
+describe("parseMonsterLocations", () => {
+  it("reads a LocLine whose location holds a nested template (Aberrant spectre)", () => {
+    const page = loadTestPage(TestPages.AberrantSpectre);
+    const locations = parseMonsterLocations(page.text);
+    const slayerTower = locations.find((l) => l.location.startsWith("Slayer Tower"))!;
+    // Used to stop at the `}}` of {{FloorNumber}}: no coordinates, no levels.
+    expect(slayerTower).toMatchObject({
+      location: "Slayer Tower",
+      levels: "96",
+      members: true,
+      plane: 1,
+      mtype: "pin",
+    });
+    expect(slayerTower.coordinates).toHaveLength(14);
+    expect(slayerTower.coordinates[0]).toEqual({ x: 3413, y: 3550 });
+  });
+
+  it("tolerates spaces and a missing y: in coordinates, and skips commented ones", () => {
+    const text =
+      "{{LocLine|name=A|location=B|x: 1, y: 2|x:3,4<!--|x:5,y:6-->|mapID=0|plane = 2|mtype=pin}}";
+    expect(parseMonsterLocations(text)).toEqual([
+      {
+        name: "A",
+        location: "B",
+        levels: "",
+        members: false,
+        mapId: 0,
+        plane: 2,
+        mtype: "pin",
+        coordinates: [
+          { x: 1, y: 2 },
+          { x: 3, y: 4 },
+        ],
+      },
+    ]);
+  });
+});
+
+describe("compareMonsters", () => {
+  it("orders by id, then name", () => {
+    const m = (id: number, name: string) => ({ id, name }) as Monster;
+    const sorted = [m(5, "b"), m(2, "z"), m(5, "a")].sort(compareMonsters);
+    expect(sorted.map((x) => `${x.id}${x.name}`)).toEqual(["2z", "5a", "5b"]);
   });
 });

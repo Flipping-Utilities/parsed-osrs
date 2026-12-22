@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_RECIPES } from "../../constants/rs3-paths";
 import { PageTags } from "../../constants/tags";
 import { Recipe } from "../../types";
@@ -89,8 +90,9 @@ export class Rs3RecipesExtractor {
     });
 
     const recipes: Recipe[] = [];
+    const report = new ExtractReport("rs3-recipes", this.logger);
     for await (const page of pagesToScan) {
-      const pageRecipes = await this.extractRecipesFromPageId(page.id);
+      const pageRecipes = await report.forPage(page, () => this.extractRecipesFromPageId(page.id));
       if (pageRecipes === null) {
         continue;
       }
@@ -133,6 +135,7 @@ export class Rs3RecipesExtractor {
       await safeWriteFileSync(ALL_RECIPES, JSON.stringify(recipes));
     }
 
+    report.write();
     this.logger.log(`End of recipes extraction (RS3) — ${recipes.length} recipes`);
     return recipes;
   }

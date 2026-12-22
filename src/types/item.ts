@@ -30,14 +30,15 @@ export interface Item {
    * `id` still holds the numeric value.
    */
   historical?: boolean;
-  // Item name
+  // Item name. Can be missing at runtime (infoboxes without name/gemwname);
+  // still typed required until getItemByName / the RS3 items extractor handle it.
   name: string;
   // Image url
   image?: string | string[];
   // List of alternative names for this item, from the redirected pages
   aliases?: string[];
-  // Examine text
-  examine: string;
+  // Examine text (absent when the infobox has none)
+  examine?: string;
   // Can this item be traded between players
   isTradeable: boolean;
   // Is this item listed on the GE
@@ -79,7 +80,7 @@ export interface Item {
   // GE name override, if different from the wiki page name
   geName: string;
   // Can this item be dropped, or does it have a special action like "Destroy"
-  drop: string;
+  drop?: string;
   // Weight when carried
   weight: number | null;
   // GE Buy limit

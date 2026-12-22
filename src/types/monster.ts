@@ -35,6 +35,8 @@ export interface MonsterLocation {
   levels: string;
   members: boolean;
   mapId: number;
+  /** The LocLine's `plane` param, when the wiki gives one. */
+  plane?: number;
   mtype?: string;
   coordinates: Array<{ x: number; y: number }>;
 }

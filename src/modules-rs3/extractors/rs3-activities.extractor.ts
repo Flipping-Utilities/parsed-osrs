@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_ACTIVITIES } from "../../constants/rs3-paths";
 import { Activity } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -26,11 +27,12 @@ export class Rs3ActivitiesExtractor {
     const length = pages.length;
     const activities: Activity[] = [];
     let i = 0;
+    const report = new ExtractReport("rs3-activities", this.logger);
     for await (const page of pages) {
       if (i++ % 50 === 0) {
         this.logger.debug(`Activities: ${i}/${length}`);
       }
-      const activity = await this.extractActivityFromPageId(page.id);
+      const activity = await report.forPage(page, () => this.extractActivityFromPageId(page.id));
       if (activity) activities.push(activity);
     }
 
@@ -39,6 +41,7 @@ export class Rs3ActivitiesExtractor {
       await safeWriteFileSync(ALL_ACTIVITIES, JSON.stringify(activities, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting activities (RS3)");
     return activities;
   }

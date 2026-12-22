@@ -1,7 +1,8 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
-import { ALL_SHOPS } from "../../constants/paths";
+import { ExtractReport, requireItemIndex } from "../../utils/extract-report";
+import { ALL_SHOPS, ALL_ITEMS } from "../../constants/paths";
 import { Shop, ShopItem, ShopVariant } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
 import { ItemsExtractor } from "./items.extractor";
@@ -170,11 +171,13 @@ export class ShopsExtractor {
 
   public async extractAllShops() {
     this.logger.log("Starting to extract shops");
+    requireItemIndex(this.itemExtractor, "shops", ALL_ITEMS);
 
     const shopPages = await this.pageListDumper.getPagesFromTag(PageTags.SHOP);
     const shops: Shop[] = [];
+    const report = new ExtractReport("shops", this.logger);
     for await (const page of shopPages) {
-      const shop = await this.extractShopFromPageId(page.id);
+      const shop = await report.forPage(page, () => this.extractShopFromPageId(page.id));
       if (shop) {
         shops.push(shop);
       }
@@ -185,6 +188,7 @@ export class ShopsExtractor {
       await safeWriteFileSync(ALL_SHOPS, JSON.stringify(shops));
     }
 
+    report.write();
     this.logger.log("Finished extracting shops");
 
     return shops;

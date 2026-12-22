@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_SETS } from "../../constants/rs3-paths";
 import { Set } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -28,8 +29,9 @@ export class Rs3SetsExtractor {
     this.logger.log("Starting to extract sets (RS3)");
     const setPages = await this.pageListDumper.getPagesFromTag(PageTags.SET);
     const sets: Set[] = [];
+    const report = new ExtractReport("rs3-sets", this.logger);
     for await (const page of setPages) {
-      const set = await this.extractSetFromPageId(page.id);
+      const set = await report.forPage(page, () => this.extractSetFromPageId(page.id));
       if (set) {
         sets.push(set);
       }
@@ -38,6 +40,7 @@ export class Rs3SetsExtractor {
     if (sets.length) {
       await safeWriteFileSync(ALL_SETS, JSON.stringify(sets));
     }
+    report.write();
     this.logger.log("Done extracting sets (RS3)");
     return sets;
   }

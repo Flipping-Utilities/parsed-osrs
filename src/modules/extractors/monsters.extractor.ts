@@ -1,12 +1,19 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
-import { ALL_MONSTERS } from "../../constants/paths";
+import { ExtractReport, requireItemIndex } from "../../utils/extract-report";
+import { ALL_MONSTERS, ALL_ITEMS } from "../../constants/paths";
 import { DropTable, Monster, MonsterDrop, MonsterLocation } from "../../types";
 import { PageContentDumper, PageListDumper } from "../dumpers";
 import { ItemsExtractor } from "./items.extractor";
 import { PageTags } from "../../constants/tags";
 import { parseWikitext } from "../../utils/wikitext-parser";
+import {
+  findTemplates,
+  flattenTemplates,
+  parseTemplateFields,
+  positionalParams,
+} from "../../utils/brace-utils";
 import {
   parseListValue,
   parseWikiIds,
@@ -152,37 +159,44 @@ function parseImmunity(val: unknown): boolean {
   return wikiBool(val);
 }
 
+/** `x:2657,y:3341` (spaces tolerated, `y:` optional as in `x:1364,3186`). */
+const LOC_COORD_RE = /^x\s*:\s*(\d+)\s*,\s*(?:y\s*:\s*)?(\d+)/i;
+
+/** A LocLine text value with inline templates flattened (`({{FloorNumber|uk=1}})` -> ``). */
+function locLineText(raw: string): string {
+  return wikiString(flattenTemplates(raw))
+    .replace(/\(\s*\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /**
  * Parses {{LocLine}} location blocks from raw monster page wikitext.
- * Uses regex directly (rather than the wtf parser) because coordinate params
- * use colon-prefixed keys (e.g. `|x:2657,y:3341`) that don't map cleanly to
- * named template parameters. Each non-coordinate field lives on its own line.
+ * Uses brace-utils (rather than the wtf parser) because coordinate params
+ * are positional `|x:2657,y:3341` chunks that don't map cleanly to named
+ * template parameters. Brace-aware, so nested templates in a value
+ * (`location = [[Slayer Tower]] ({{FloorNumber|uk=1}})`) no longer cut the
+ * block short.
  */
-function parseMonsterLocations(pageText: string): MonsterLocation[] {
+export function parseMonsterLocations(pageText: string): MonsterLocation[] {
   const locations: MonsterLocation[] = [];
-  const blockRe = /\{\{LocLine\b([\s\S]*?)\}\}/gi;
-  let blockMatch: RegExpExecArray | null;
-  while ((blockMatch = blockRe.exec(pageText)) !== null) {
-    const block = blockMatch[1];
-    const getField = (name: string): string => {
-      const m = block.match(new RegExp(`^\\s*\\|\\s*${name}\\s*=\\s*(.*?)\\s*$`, "mi"));
-      return m ? m[1].trim() : "";
-    };
-
+  for (const { body } of findTemplates(pageText, "LocLine")) {
+    const fields = parseTemplateFields(body);
     const coordinates: Array<{ x: number; y: number }> = [];
-    const coordRe = /x:(\d+),y:(\d+)/g;
-    let coordMatch: RegExpExecArray | null;
-    while ((coordMatch = coordRe.exec(block)) !== null) {
-      coordinates.push({ x: Number(coordMatch[1]), y: Number(coordMatch[2]) });
+    for (const param of positionalParams(body)) {
+      const m = param.match(LOC_COORD_RE);
+      if (m) coordinates.push({ x: Number(m[1]), y: Number(m[2]) });
     }
 
-    const mtype = getField("mtype");
+    const mtype = fields.mtype ?? "";
+    const plane = /^\d+$/.test(fields.plane ?? "") ? Number(fields.plane) : undefined;
     locations.push({
-      name: wikiString(getField("name")),
-      location: wikiString(getField("location")),
-      levels: getField("levels"),
-      members: wikiBool(getField("members")),
-      mapId: wikiNumber(getField("mapID")),
+      name: wikiString(fields.name ?? ""),
+      location: locLineText(fields.location ?? ""),
+      levels: fields.levels ?? "",
+      members: wikiBool(fields.members ?? ""),
+      mapId: wikiNumber(fields.mapid ?? ""),
+      ...(plane !== undefined && { plane }),
       ...(mtype && { mtype }),
       coordinates,
     });
@@ -240,6 +254,82 @@ const wikiToMonsterKeyMap: Record<string, keyof Monster> = {
 
 function wikiToMonsterKey(baseKey: string): keyof Monster | null {
   return wikiToMonsterKeyMap[baseKey] ?? null;
+}
+
+const asNumber = (v: unknown) => wikiNumber(v);
+const asString = (v: unknown) => wikiString(v);
+const asBool = (v: unknown) => wikiBool(v);
+
+/**
+ * How a versioned infobox value (`size2`, `attack speed3`, ...) is coerced,
+ * for every field of {@link wikiToMonsterKeyMap} except `id` (handled
+ * separately). Mirrors the base-version coercion in parseMonsterFromContent.
+ */
+export const MONSTER_VERSION_COERCERS: Record<string, (v: unknown) => unknown> = {
+  name: (v) => String(v ?? ""),
+  combat: asNumber,
+  hitpoints: asNumber,
+  att: asNumber,
+  str: asNumber,
+  def: asNumber,
+  mage: asNumber,
+  range: asNumber,
+  "attack speed": asNumber,
+  "attack style": asString,
+  "max hit": asString,
+  size: asNumber,
+  aggressive: asBool,
+  poisonous: parsePoisonous,
+  attributes: asString,
+  elementalweaknesstype: asString,
+  elementalweaknesspercent: asNumber,
+  attbns: asNumber,
+  strbns: asNumber,
+  amagic: asNumber,
+  mbns: asNumber,
+  arange: asNumber,
+  rngbns: asNumber,
+  dstab: asNumber,
+  dslash: asNumber,
+  dcrush: asNumber,
+  dmagic: asNumber,
+  dlight: asNumber,
+  dstandard: asNumber,
+  dheavy: asNumber,
+  flatarmour: asNumber,
+  xpbonus: asNumber,
+  members: asBool,
+  slaylvl: asNumber,
+  slayxp: asNumber,
+  cat: asString,
+  assignedby: parseListValue,
+  immunepoison: parseImmunity,
+  immunevenom: parseImmunity,
+  immunecannon: asBool,
+  immunethrall: asBool,
+  immuneburn: asString,
+  freezeresistance: asNumber,
+  examine: asString,
+};
+
+/** all-monsters.json order: id, then name, then the remaining fields. */
+export function compareMonsters(a: Monster, b: Monster): number {
+  return (
+    a.id - b.id ||
+    (a.name ?? "").localeCompare(b.name ?? "") ||
+    JSON.stringify(a).localeCompare(JSON.stringify(b))
+  );
+}
+
+/** Drops records identical in every field, keeping the first. */
+function dedupeExact<T>(records: T[]): T[] {
+  const seen = new Set<string>();
+  return records.filter((r) => {
+    const key = JSON.stringify(r);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export function parseMonsterFromContent(
@@ -364,74 +454,8 @@ export function parseMonsterFromContent(
         return;
       }
 
-      let value: unknown;
-      switch (baseKey) {
-        // Numeric fields
-        case "combat":
-        case "hitpoints":
-        case "att":
-        case "str":
-        case "def":
-        case "mage":
-        case "range":
-        case "attbns":
-        case "strbns":
-        case "amagic":
-        case "mbns":
-        case "arange":
-        case "rngbns":
-        case "dstab":
-        case "dslash":
-        case "dcrush":
-        case "dmagic":
-        case "dlight":
-        case "dstandard":
-        case "dheavy":
-        case "flatarmour":
-        case "xpbonus":
-        case "slaylvl":
-        case "slayxp":
-        case "freezeresistance":
-        case "elementalweaknesspercent":
-          value = wikiNumber(monsterData[key]);
-          break;
-        // String fields (wikiString)
-        case "examine":
-        case "attack style":
-        case "max hit":
-        case "attributes":
-        case "elementalweaknesstype":
-        case "immuneburn":
-        case "cat":
-          value = wikiString(monsterData[key]);
-          break;
-        // Boolean fields (wikiBool)
-        case "aggressive":
-        case "members":
-        case "immunecannon":
-        case "immunethrall":
-          value = wikiBool(monsterData[key]);
-          break;
-        // Immunity fields (parseImmunity)
-        case "immunepoison":
-        case "immunevenom":
-          value = parseImmunity(monsterData[key]);
-          break;
-        // Poisonous field (parsePoisonous)
-        case "poisonous":
-          value = parsePoisonous(monsterData[key]);
-          break;
-        // List fields (parseListValue)
-        case "assignedby":
-          value = parseListValue(monsterData[key]);
-          break;
-        // Name — keep raw string
-        case "name":
-          value = String(monsterData[key] ?? "");
-          break;
-        default:
-          break;
-      }
+      const coerce = MONSTER_VERSION_COERCERS[baseKey];
+      const value: unknown = coerce ? coerce(monsterData[key]) : undefined;
 
       const fieldName = wikiToMonsterKey(baseKey);
       if (value !== undefined && value !== "" && fieldName) {
@@ -439,24 +463,27 @@ export function parseMonsterFromContent(
       }
     });
 
-    // Some multi-version pages (e.g. Great Olm) list every id in the base
-    // `id` param as a comma-separated list instead of id2/id3 keys. Spread
-    // those across the variants so they aren't all dropped for lacking ids.
-    if (!Object.keys(monsterData).some((k) => /^id\d+$/.test(k))) {
-      const baseIds = parseWikiIds(monsterData.id);
-      if (baseIds.length > 1) {
-        for (let i = 1; i < allVariants.length; i++) {
-          const variant = allVariants[i];
-          if (variant && !variant.id && baseIds[i - 1]) {
-            variant.id = baseIds[i - 1].id;
-            if (baseIds[i - 1].historical) variant.historical = true;
-          }
-        }
+    // Versions without their own idN fall back to the base `id`, like the
+    // infobox switch does. Some multi-version pages (e.g. Great Olm) list every
+    // id in the base `id` as a comma-separated list instead of id2/id3 keys:
+    // spread those across the versions. A single base id is shared by every
+    // version without its own (e.g. Deadman variants of one NPC id), instead of
+    // dropping them all for lacking an id.
+    const baseIds = parseWikiIds(monsterData.id);
+    const hasVersionIds = Object.keys(monsterData).some((k) => /^id\d+$/.test(k));
+    for (let i = 1; i < allVariants.length; i++) {
+      const variant = allVariants[i];
+      if (!variant || variant.id) continue;
+      const fallback =
+        baseIds.length === 1 ? baseIds[0] : !hasVersionIds ? baseIds[i - 1] : undefined;
+      if (fallback) {
+        variant.id = fallback.id;
+        if (fallback.historical) variant.historical = true;
       }
     }
 
     allVariants = allVariants.filter((v) => v.id);
-    candidateMonsters.push(...allVariants);
+    candidateMonsters.push(...dedupeExact(allVariants));
   } else {
     const { id: monsterId, historical } = wikiId(monsterData.id);
     if (monsterId) {
@@ -483,23 +510,30 @@ export class MonstersExtractor {
 
   public async extractAllMonsters() {
     this.logger.log("Start: Extracting monsters");
+    requireItemIndex(this.itemExtractor, "monsters", ALL_ITEMS);
 
     const monstersPage = await this.pageListDumper.getPagesFromTag(PageTags.MONSTER);
     const length = monstersPage.length;
     const monsters: Monster[] = [];
     let i = 0;
+    const report = new ExtractReport("monsters", this.logger);
     for await (const page of monstersPage) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Monsters: ${i}/${length}`);
       }
-      const monstersFromPage = await this.extractMonsterFromPageId(page.id);
-      monsters.push(...monstersFromPage);
+      const monstersFromPage = await report.forPage(page, () =>
+        this.extractMonsterFromPageId(page.id),
+      );
+      monsters.push(...(monstersFromPage ?? []));
     }
 
+    // Deterministic order (page order from the DB is not).
+    monsters.sort(compareMonsters);
     if (monsters.length) {
       await safeWriteFileSync(ALL_MONSTERS, JSON.stringify(monsters));
     }
 
+    report.write();
     this.logger.log("Done: Extracting monsters");
     return monsters;
   }

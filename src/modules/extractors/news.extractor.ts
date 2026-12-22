@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_NEWS } from "../../constants/paths";
 import { PageTags } from "../../constants/tags";
 import { NewsArticle } from "../../types";
@@ -105,11 +106,12 @@ export class NewsExtractor {
     const length = pages.length;
     const news: NewsArticle[] = [];
     let i = 0;
+    const report = new ExtractReport("news", this.logger);
     for (const page of pages) {
       if (i++ % 50 === 0) {
         // this.logger.debug(`News: ${i}/${length}`);
       }
-      const article = await this.extractNewsFromPageId(page.id);
+      const article = await report.forPage(page, () => this.extractNewsFromPageId(page.id));
       if (article) news.push(article);
     }
 
@@ -118,6 +120,7 @@ export class NewsExtractor {
       await safeWriteFileSync(ALL_NEWS, JSON.stringify(news, null, 2));
     }
 
+    report.write();
     this.logger.log(`Done: Extracting news (${news.length} articles)`);
     return news;
   }

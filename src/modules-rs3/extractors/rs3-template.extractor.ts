@@ -5,6 +5,7 @@ import path from "path";
 import { TEMPLATE_FOLDER } from "../../constants/rs3-paths";
 import { safeWriteFileSync } from "../../utils/safe-write";
 import { Rs3PageListDumper } from "../dumpers/rs3-page-list.dumper";
+import { templateFileNames } from "../../modules/extractors/template.extractor";
 
 interface Template {
   template: string;
@@ -41,9 +42,9 @@ export class Rs3TemplateExtractor {
         });
     }
 
+    const fileNames = templateFileNames(templateRecord);
     for (const template of Object.keys(templateRecord)) {
-      const location =
-        TEMPLATE_FOLDER + `/${template.replace(/[^a-z0-9]/gi, "_").toLowerCase()}.json`;
+      const location = TEMPLATE_FOLDER + `/${fileNames.get(template)}.json`;
       try {
         const dir = path.dirname(location);
         if (!existsSync(dir)) {

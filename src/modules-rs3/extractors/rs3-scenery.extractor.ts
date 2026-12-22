@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_SCENERY } from "../../constants/rs3-paths";
 import { Scenery } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -26,11 +27,13 @@ export class Rs3SceneryExtractor {
     const length = pages.length;
     const scenery: Scenery[] = [];
     let i = 0;
+    const report = new ExtractReport("rs3-scenery", this.logger);
     for await (const page of pages) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Scenery: ${i}/${length}`);
       }
-      scenery.push(...(await this.extractSceneryFromPageId(page.id)));
+      const pageScenery = await report.forPage(page, () => this.extractSceneryFromPageId(page.id));
+      scenery.push(...(pageScenery ?? []));
     }
 
     scenery.sort((a, b) => a.name.localeCompare(b.name));
@@ -38,6 +41,7 @@ export class Rs3SceneryExtractor {
       await safeWriteFileSync(ALL_SCENERY, JSON.stringify(scenery, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting scenery (RS3)");
     return scenery;
   }

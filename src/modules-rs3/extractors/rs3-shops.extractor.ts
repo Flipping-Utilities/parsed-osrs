@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_SHOPS } from "../../constants/rs3-paths";
 import { Shop } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -30,8 +31,9 @@ export class Rs3ShopsExtractor {
 
     const shopPages = await this.pageListDumper.getPagesFromTag(PageTags.SHOP);
     const shops: Shop[] = [];
+    const report = new ExtractReport("rs3-shops", this.logger);
     for await (const page of shopPages) {
-      const shop = await this.extractShopFromPageId(page.id);
+      const shop = await report.forPage(page, () => this.extractShopFromPageId(page.id));
       if (shop) {
         shops.push(shop);
       }
@@ -42,6 +44,7 @@ export class Rs3ShopsExtractor {
       await safeWriteFileSync(ALL_SHOPS, JSON.stringify(shops));
     }
 
+    report.write();
     this.logger.log("Finished extracting shops (RS3)");
     return shops;
   }

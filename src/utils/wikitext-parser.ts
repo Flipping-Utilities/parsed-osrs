@@ -1,4 +1,5 @@
 import wtf from "wtf_wikipedia";
+import { findTemplates, flattenTemplates, listTemplates, parseTemplateFields } from "./brace-utils";
 
 /**
  * Result of parsing wikitext with OSRS-specific template support.
@@ -337,7 +338,79 @@ function initOsrTemplates(): void {
       list.push(obj);
       return "";
     }) as TemplateParseFunction;
+
+    // Spaced / underscored spellings (`{{Drops_Line}}`, `{{Drops line}}`) of the
+    // drop-row templates resolve to the same wiki template; wtf normalises them
+    // to "drops line", so register the same positional-param parsers there.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const t = templates as any;
+    for (const name of Object.keys(DROP_ROW_ALIASES)) {
+      t[name] = t[DROP_ROW_ALIASES[name]];
+    }
   });
+}
+
+/** Spaced spellings of the drop-row templates -> the registered (unspaced) name. */
+const DROP_ROW_ALIASES: Record<string, string> = {
+  "drops line": "dropsline",
+  "drops line clue": "dropslineclue",
+  "drops line skill": "dropslineskill",
+  "drops line reward": "dropslinereward",
+  "drops line ecumenical": "dropslineecumenical",
+};
+
+/**
+ * Comparable template name: lower-cased, `_` == space, collapsed spaces, and
+ * the drop-row aliases mapped to their registered name.
+ */
+function canonicalTemplateName(name: string): string {
+  const n = name.replace(/[_\s]+/g, " ").trim().toLowerCase();
+  return DROP_ROW_ALIASES[n] ?? n;
+}
+
+/**
+ * Templates whose value wtf renders on purpose (registered above): an infobox
+ * param made of them is left as wtf returned it.
+ */
+const WTF_HANDLED_TEMPLATES = new Set([
+  "sic",
+  "runereq",
+  "spell cost table",
+  "map",
+  "update",
+  "clear",
+  "collapsed section",
+  "collapsed section end",
+]);
+
+/**
+ * wtf_wikipedia drops an infobox param whose value is (or contains only) an
+ * unregistered template, e.g. `destroy = {{Mes|You destroy it.}}` or
+ * `requirement = {{SCP|Ranged|40}}`. Fill such params back from the raw
+ * wikitext with {@link flattenTemplates}. Only params wtf left missing or
+ * empty are touched, and only when the raw infobox is identified unambiguously
+ * (it contains every key wtf returned).
+ */
+export function fillDroppedInfoboxParams(
+  kv: Record<string, string>,
+  rawCandidates: Array<Record<string, string>>,
+): Record<string, string> {
+  const keys = Object.keys(kv);
+  const raw = rawCandidates.find((c) => keys.every((k) => k in c));
+  if (!raw) return kv;
+  let out = kv;
+  for (const [key, value] of Object.entries(raw)) {
+    if (/^\d+$/.test(key) || !value.includes("{{")) continue;
+    if (kv[key] !== undefined && kv[key] !== "") continue;
+    const used = listTemplates(value);
+    const handled = used.some((t) => WTF_HANDLED_TEMPLATES.has(canonicalTemplateName(t.name)));
+    if (!used.length || handled) continue;
+    const flat = flattenTemplates(value);
+    if (!flat) continue;
+    if (out === kv) out = { ...kv };
+    out[key] = flat;
+  }
+  return out;
 }
 
 /**
@@ -351,37 +424,49 @@ export function parseWikitext(text: string): WikitextParserResult {
 
   const doc = wtf(text);
 
+  const rawInfoboxes = new Map<string, Array<Record<string, string>>>();
+  const rawInfoboxParams = (type: string) => {
+    let found = rawInfoboxes.get(type);
+    if (!found) {
+      found = findTemplates(text, `Infobox ${type}`, { ignoreCase: true })
+        .filter((t) => t.hasParams)
+        .map((t) => parseTemplateFields(t.body));
+      rawInfoboxes.set(type, found);
+    }
+    return found;
+  };
+  const infoboxData = (ib: { type(): string; keyValue(): object }) =>
+    fillDroppedInfoboxParams(ib.keyValue() as Record<string, string>, rawInfoboxParams(ib.type()));
+
+  const templateMatches = (t: Record<string, unknown>, wanted: string) =>
+    typeof t.template === "string" && canonicalTemplateName(t.template) === wanted;
+
   return {
     getInfobox(type: string): Record<string, string> | null {
       const infoboxes = doc.infoboxes();
       const infobox = infoboxes.find((ib) => ib.type() === type);
-      return infobox ? (infobox.keyValue() as Record<string, string>) : null;
+      return infobox ? infoboxData(infobox) : null;
     },
 
     getTemplates(name: string): Array<Record<string, unknown>> {
-      const normalizedName = name.toLowerCase();
+      const wanted = canonicalTemplateName(name);
       return doc
         .templates()
         .map((t) => t.json() as Record<string, unknown>)
-        .filter((t) => {
-          const templateName = (t.template as string | undefined)?.toLowerCase();
-          return templateName === normalizedName;
-        });
+        .filter((t) => templateMatches(t, wanted));
     },
 
     hasTemplate(name: string): boolean {
-      const normalizedName = name.toLowerCase();
-      return doc.templates().some((t) => {
-        const json = t.json() as Record<string, unknown>;
-        const templateName = (json.template as string | undefined)?.toLowerCase();
-        return templateName === normalizedName;
-      });
+      const wanted = canonicalTemplateName(name);
+      return doc
+        .templates()
+        .some((t) => templateMatches(t.json() as Record<string, unknown>, wanted));
     },
 
     getAllInfoboxes(): Array<{ type: string; data: Record<string, string> }> {
       return doc.infoboxes().map((ib) => ({
         type: ib.type(),
-        data: ib.keyValue() as Record<string, string>,
+        data: infoboxData(ib),
       }));
     },
 

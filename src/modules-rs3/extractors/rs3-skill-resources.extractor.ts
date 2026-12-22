@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { ALL_SKILL_RESOURCES } from "../../constants/rs3-paths";
 import { SkillResource } from "../../types";
 import { PageTags } from "../../constants/tags";
@@ -28,11 +29,15 @@ export class Rs3SkillResourcesExtractor {
     const length = pages.length;
     const skillResources: SkillResource[] = [];
     let i = 0;
+    const report = new ExtractReport("rs3-skill-resources", this.logger);
     for await (const page of pages) {
       if (i++ % 100 === 0) {
         this.logger.debug(`Skill resources: ${i}/${length}`);
       }
-      skillResources.push(...(await this.extractSkillResourcesFromPageId(page.id)));
+      const pageResources = await report.forPage(page, () =>
+        this.extractSkillResourcesFromPageId(page.id),
+      );
+      skillResources.push(...(pageResources ?? []));
     }
 
     skillResources.sort((a, b) => a.skill.localeCompare(b.skill) || a.name.localeCompare(b.name));
@@ -40,6 +45,7 @@ export class Rs3SkillResourcesExtractor {
       await safeWriteFileSync(ALL_SKILL_RESOURCES, JSON.stringify(skillResources, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting skill resources (RS3)");
     return skillResources;
   }

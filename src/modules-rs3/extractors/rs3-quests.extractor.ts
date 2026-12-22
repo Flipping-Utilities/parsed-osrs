@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
 import { eq } from "drizzle-orm";
 import { ALL_QUESTS } from "../../constants/rs3-paths";
 import { Quest } from "../../types";
@@ -34,11 +35,12 @@ export class Rs3QuestsExtractor {
     const length = pages.length;
     const quests: Quest[] = [];
     let i = 0;
+    const report = new ExtractReport("rs3-quests", this.logger);
     for await (const page of pages) {
       if (i++ % 50 === 0) {
         this.logger.debug(`Quests: ${i}/${length}`);
       }
-      const quest = await this.extractQuestFromPageId(page.id);
+      const quest = await report.forPage(page, () => this.extractQuestFromPageId(page.id));
       if (quest) quests.push(quest);
     }
 
@@ -47,6 +49,7 @@ export class Rs3QuestsExtractor {
       await safeWriteFileSync(ALL_QUESTS, JSON.stringify(quests, null, 2));
     }
 
+    report.write();
     this.logger.log("Done: Extracting quests (RS3)");
     return quests;
   }

@@ -1,6 +1,8 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { existsSync, readFileSync } from "fs";
 import { safeWriteFileSync } from "../../utils/safe-write";
+import { ExtractReport } from "../../utils/extract-report";
+import { hasTemplate } from "../../utils/brace-utils";
 import { load } from "cheerio";
 import { ALL_ITEMS, MODULES_FOLDER } from "../../constants/paths";
 import { EquipmentStats, Item } from "../../types";
@@ -145,9 +147,9 @@ export function parseItemFromWikiData(
     "removal" in parsed ||
     pageTitle.includes("Redundant") ||
     pageTitle.startsWith("Sigil") ||
-    pageText.includes("{{Deadman seasonal}}") ||
-    pageText.includes("{{Beta}}") ||
-    pageText.includes("{{Gone")
+    hasTemplate(pageText, "Deadman seasonal") ||
+    hasTemplate(pageText, "Beta") ||
+    hasTemplate(pageText, "Gone")
   ) {
     isInMainGame = false;
   }
@@ -292,6 +294,35 @@ export function parseItemFromWikiData(
   }
 
   return candidateItems;
+}
+
+/**
+ * Total order for all-items.json: name (missing names first), then id, then
+ * the remaining fields, so the output no longer depends on page order.
+ */
+export function compareItems(a: Item, b: Item): number {
+  return (
+    (a.name ?? "").localeCompare(b.name ?? "") ||
+    a.id - b.id ||
+    Number(!!a.historical) - Number(!!b.historical) ||
+    (a.geName ?? "").localeCompare(b.geName ?? "") ||
+    JSON.stringify(a).localeCompare(JSON.stringify(b))
+  );
+}
+
+/**
+ * Drops records identical in every field (e.g. versions of one page that
+ * share an id and differ only in fields we don't extract, or two clue-step
+ * pages with the same item). Keeps the first occurrence.
+ */
+export function dedupeExactItems(items: Item[]): Item[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = JSON.stringify(item);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export function extractImagesFromHtml(html: string): Map<number, string> {
@@ -449,20 +480,20 @@ export class ItemsExtractor {
       this.logger,
     );
 
-    const itemsFromPage = await Promise.all(
-      itemsPageList.map((item) => this.extractItemFromPageId(item.id)),
-    );
-    const items = itemsFromPage
-      .filter((v) => v !== null)
-      .reduce((acc: Item[], items) => {
-        acc.push(...items!);
-        return acc;
-      }, [])
-      .filter((v) => v);
+    // Sequential: one page at a time, each isolated (a bad page is reported and
+    // skipped instead of rejecting the whole Promise.all).
+    const report = new ExtractReport("items", this.logger);
+    const extracted: Item[] = [];
+    for (const page of itemsPageList) {
+      const pageItems = await report.forPage(page, () => this.extractItemFromPageId(page.id));
+      if (pageItems) extracted.push(...pageItems.filter((v) => v));
+    }
+    const items = dedupeExactItems(extracted);
 
     this.logger.log("Completed extracting all items");
 
-    items.sort((a, b) => a?.name?.localeCompare(b.name) || 0);
+    items.sort(compareItems);
+    report.write();
     if (items.length) {
       await safeWriteFileSync(ALL_ITEMS, JSON.stringify(items));
     } else {
