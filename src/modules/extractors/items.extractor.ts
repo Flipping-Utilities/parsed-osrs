@@ -131,6 +131,16 @@ export function parseAlchable(val: unknown): boolean {
 const isDmmExchange = (val: unknown) =>
   typeof val === "string" && val.trim().toLowerCase() === "dmm";
 
+/**
+ * Whether an `exchange` value means "on the Grand Exchange": OSRS writes
+ * `yes`, the RS3 wiki writes `gemw` (it has a GE price page). `no`, `dmm`
+ * and anything else are false.
+ */
+export function parseExchange(val: unknown): boolean {
+  if (typeof val === "string" && val.trim().toLowerCase() === "gemw") return true;
+  return wikiBool(val);
+}
+
 export function parseItemFromWikiData(
   parsed: Record<string, string>,
   pageTitle: string,
@@ -175,7 +185,7 @@ export function parseItemFromWikiData(
     stacksInBank: wikiBool(parsed.stacksinbank, true),
     isPlaceholder: wikiBool(parsed.placeholder),
     wornOptions: parseListValue(parsed.wornoptions),
-    isOnGrandExchange: wikiBool(parsed.exchange),
+    isOnGrandExchange: parseExchange(parsed.exchange),
     ...(isDmmExchange(parsed.exchange) && { isOnDmmGrandExchange: true as const }),
     isTradeable: wikiBool(parsed.tradeable),
     isMembers: wikiBool(parsed.members),
@@ -244,7 +254,7 @@ export function parseItemFromWikiData(
           value = parseListValue(parsed[key]);
           break;
         case "exchange":
-          value = wikiBool(parsed[key]);
+          value = parseExchange(parsed[key]);
           // A version's own exchange value replaces the base version's.
           if (isDmmExchange(parsed[key])) allVariants[endIndex].isOnDmmGrandExchange = true;
           else if (parsed[key]) delete allVariants[endIndex].isOnDmmGrandExchange;
