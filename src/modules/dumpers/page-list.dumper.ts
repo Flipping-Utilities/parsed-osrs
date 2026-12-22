@@ -171,6 +171,46 @@ export class PageListDumper {
     await this.saveFile(this.paths.WIKI_PAGE_LIST, pages);
   }
 
+  /**
+   * Fetches every mainspace article (ns=0, non-redirects) via `list=allpages`
+   * — the complete article corpus rather than only the pages reachable from
+   * the category/template lists below.
+   */
+  async fetchAllMainPagesList(): Promise<WikiPageSlim[]> {
+    const pages = await this.wikiRequestService.queryAllPagesPromise<WikiPageSlim>("allpages", {
+      action: "query",
+      list: "allpages",
+      aplimit: "max",
+      format: "json",
+      apnamespace: "0",
+      apfilterredir: "nonredirects",
+      apminsize: "5",
+    });
+    return pages.map((p) => ({ pageid: p.pageid, title: p.title, redirects: [] }));
+  }
+
+  /**
+   * Registers every mainspace article as a `wiki_page` row so that
+   * `PageContentDumper.dumpPagesWithMissingContent` fetches its wikitext.
+   *
+   * Opt-in (`DUMP_ALL_MAINSPACE=true`, see DevService): the category-driven
+   * lists miss concept articles (e.g. "Scimitar", "Currencies", "Boss") that
+   * corpus-wide tooling such as the first-link toolkit needs. The first run
+   * fetches ~1,600 extra batched requests of content.
+   *
+   * Rows are upserted WITHOUT a page tag: tags drive the extractors and these
+   * pages are deliberately not extractor input. They still get aliases from
+   * the redirect sweep and edits through recentchanges / the dirty-row pass,
+   * which cover every stored `wiki_page` row.
+   */
+  async dumpAllPagesPageList(): Promise<void> {
+    this.logger.log("Dump all mainspace pages list");
+    const pages = await this.fetchAllMainPagesList();
+    this.logger.log(`Dump all mainspace pages list - ${pages.length} pages found`);
+    await this.upsertWikiPages(pages.map((p) => ({ id: p.pageid, title: p.title, namespace: 0 })));
+    this.logger.log("Dump all mainspace pages list - Completed");
+  }
+
   async getWikiPageListDB(): Promise<Array<typeof WikiPage.$inferSelect>> {
     return this.db.select().from(WikiPage);
   }

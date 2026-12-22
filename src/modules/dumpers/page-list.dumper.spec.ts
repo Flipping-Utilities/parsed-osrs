@@ -216,3 +216,39 @@ describe("PageListDumper with a real DB", () => {
     });
   });
 });
+
+describe("PageListDumper.dumpAllPagesPageList", () => {
+  let tmp: TempDb;
+  let wiki: ReturnType<typeof makeWiki>;
+
+  beforeEach(async () => {
+    tmp = await createTempDb();
+    wiki = makeWiki();
+  });
+
+  afterEach(() => tmp.cleanup());
+
+  it("lists mainspace non-redirect articles and registers them untagged", async () => {
+    await tmp.insertPages([{ id: 1, title: "Page 1", namespace: 0 }]);
+    await tmp.tag([1], PageTags.ITEM);
+    wiki.queryAllPagesPromise.mockResolvedValue(
+      Array.from({ length: 300 }, (_, i) => slim(i + 1)),
+    );
+
+    await makeDumper(tmp, wiki).dumpAllPagesPageList();
+
+    expect(wiki.queryAllPagesPromise).toHaveBeenCalledWith(
+      "allpages",
+      expect.objectContaining({
+        list: "allpages",
+        apnamespace: "0",
+        apfilterredir: "nonredirects",
+      }),
+    );
+    const pages = await tmp.pages();
+    expect(pages).toHaveLength(300);
+    expect(pages.every((p) => p.namespace === 0)).toBe(true);
+    // Existing tags are untouched; the new rows carry none.
+    expect(await tmp.taggedIds(PageTags.ITEM)).toEqual([1]);
+  });
+});
