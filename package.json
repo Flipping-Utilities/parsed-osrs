@@ -17,6 +17,8 @@
     "db:push:output": "drizzle-kit push --config=drizzle-output.config.ts",
     "build:db": "tsx scripts/build-database.ts",
     "fixtures:dump": "tsx scripts/dump-test-pages.ts",
+    "build:item-categories": "tsx scripts/item-categories/build.ts",
+    "fetch:templates": "tsx scripts/item-categories/fetch-templates.ts",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
