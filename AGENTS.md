@@ -1,143 +1,179 @@
 # OSRS Cloud Wiki Scraper
 
-Scrapes the [OSRS Wiki](https://oldschool.runescape.wiki/) via MediaWiki API, parses wikitext markup into structured JSON, and stores extracted data locally.
+Scrapes the [OSRS Wiki](https://oldschool.runescape.wiki/) via the MediaWiki API, parses wikitext markup into structured JSON, and commits the results under `data/`.
 
 Also supports the [RS3 Wiki](https://runescape.wiki/) — see [RS3 pipeline](#rs3-pipeline) below.
+
+The repository root is the scraper (all paths below are relative to it). `data/` is
+written by the daily cron (see [Scheduled refresh](#scheduled-refresh-dockerfilecron)); never
+commit changes under `data/` by hand. Consumers read `data/items/all-items.json`,
+`all-recipes.json`, `all-sets.json`, `data/news/all-news.json` and
+`data/rs3/items/all-items.json` from `raw.githubusercontent.com`: don't rename or remove
+files or fields, or change value types (adding optional fields is fine). See `DATA.md`.
 
 ## Repository Layout
 
 ```
 ├── src/
-│   ├── main.ts            # Bootstrap — creates NestJS application context
+│   ├── main.ts            # Bootstrap: NestJS application context (no HTTP server); exits when the pipeline is done
 │   ├── constants/
-│   │   ├── paths.ts       # All file output paths (DATA_FOLDER, ITEMS_FOLDER, etc.)
-│   │   ├── tags.ts        # PageTags enum — used to categorize wiki pages by type
-│   │   └── test-pages.ts  # TestPage IDs mapped to wiki page IDs for test fixtures
-│   ├── types/
-│   │   ├── index.ts       # Re-exports all type modules
-│   │   ├── item.ts        # Item, EquipmentStats, ItemSpawn interfaces
-│   │   ├── monster.ts     # Monster interface
-│   │   ├── recipe.ts      # Recipe interfaces
-│   │   ├── sets.ts        # Item set interfaces
-│   │   └── shops.ts       # Shop interfaces
-│   └── modules/
-│       ├── app/
-│       │   ├── app.module.ts       # Root NestJS module — wires all sub-modules
-│       │   ├── app.controller.ts   # Health check endpoint (GET / → "Online")
-│       │   └── dev.service.ts      # Entry point — orchestrates dump → extract pipeline
-│       ├── database/
-│       │   ├── database.module.ts  # Database module
-│       │   ├── database.service.ts # Drizzle ORM + libsql (SQLite) connection
-│       │   └── schema.ts           # Drizzle schema: WikiPage, PageTag tables
-│       ├── dumpers/
-│       │   ├── dumpers.module.ts
-│       │   ├── page-list.dumper.ts    # Fetches page lists from wiki API + tags pages
-│       │   └── page-content.dumper.ts # Fetches full page content (wikitext + HTML)
-│       ├── extractors/
-│       │   ├── extractors.module.ts
-│       │   ├── items.extractor.ts     # Item + EquipmentStats extraction
-│       │   ├── monsters.extractor.ts  # Monster + drop table extraction
-│       │   ├── recipes.extractor.ts   # Recipe/skill-based creation extraction
-│       │   ├── sets.extractor.ts      # Item set decomposition extraction
-│       │   ├── shops.extractor.ts     # Shop inventory extraction
-│       │   ├── spawn.extractor.ts     # Item spawn location extraction
-│       │   ├── template.extractor.ts  # Generic template extraction
-│       │   └── *.spec.ts              # Unit tests alongside each extractor
-│       └── wiki/
-│           ├── wiki.module.ts
-│           └── wikiRequest.service.ts  # MediaWiki API client with pagination
+│   │   ├── paths.ts       # OSRS output paths (DATA_FOLDER, ITEMS_FOLDER, ...); mkdirs them at import
+│   │   ├── rs3-paths.ts   # Same for RS3 (data/rs3/)
+│   │   ├── tags.ts        # PageTags enum: categorizes wiki pages by type
+│   │   └── test-pages.ts  # TestPages: fixture name -> wiki page id
+│   ├── data/drop-tables.ts  # Shared drop-table data and rate helpers for the monsters extractor
+│   ├── types/             # Output interfaces (Item, Monster, Recipe, Shop, Set, ...), re-exported by index.ts
+│   ├── utils/
+│   │   ├── wikitext-parser.ts  # parseWikitext(): wtf_wikipedia + OSRS template support (getInfobox, getTemplates, ...)
+│   │   ├── brace-utils.ts      # Brace-depth template scanning (extractTemplate, parseTemplateFields)
+│   │   ├── variant-utils.ts    # Splits multi-version infoboxes (id1/id2, version1/version2, ...)
+│   │   ├── wiki-coercion.ts    # wikiNumber / wikiBool / wikiString / wikiId: infobox string -> typed value
+│   │   ├── map-parser.ts       # {{Map}} template parsing
+│   │   ├── safe-write.ts       # safeWriteFileSync(): write with retry on transient (Windows) locks
+│   │   └── validate.ts         # Missing-field / id validation warnings
+│   ├── modules/
+│   │   ├── app/
+│   │   │   ├── app.module.ts   # Root module: env validation (Joi), picks the OSRS or RS3 pipeline from GAME
+│   │   │   └── dev.service.ts  # Entry point (onModuleInit): dump -> extract
+│   │   ├── database/
+│   │   │   ├── database.service.ts  # Drizzle ORM + libsql; creates tables on boot
+│   │   │   ├── schema.ts            # Scraper page store: wiki_page, page_tag, kv
+│   │   │   └── output-schema.ts     # Relational schema of the optional `npm run build:db` snapshot
+│   │   ├── dumpers/
+│   │   │   ├── page-list.dumper.ts      # Page lists per category -> page_tag rows (+ JSON lists)
+│   │   │   ├── page-content.dumper.ts   # Page wikitext/HTML -> wiki_page (batched, revid-gated)
+│   │   │   ├── module.dumper.ts         # Module:* Lua sources -> data/modules/
+│   │   │   └── refresh-changed-pages.ts # Re-fetches pages edited since the last dump (recentchanges)
+│   │   ├── extractors/   # One <name>.extractor.ts per dataset, with <name>.extractor.spec.ts beside it
+│   │   └── wiki/wikiRequest.service.ts  # MediaWiki client: global 1 req/s throttle, retries, batching
+│   └── modules-rs3/      # RS3 pipeline (see below)
+├── scripts/
+│   ├── daily-publish.sh     # Cron entry point (Dockerfile.cron)
+│   ├── build-database.ts    # npm run build:db: JSON -> dist/wiki.sqlite
+│   └── dump-test-pages.ts   # npm run fixtures:dump: local DB -> test/pages/*.json
 ├── test/
-│   ├── test-utils.ts       # loadTestPage() — reads JSON fixtures by page ID
-│   └── pages/              # Wiki page fixtures (JSON) for unit tests
-│       ├── 13809.json      # e.g. "1/5ths full bucket" (non-equipable item)
-│       ├── 386331.json     # e.g. "3rd age felling axe" (equipable, combat stats)
-│       └── ...
-└── vitest.config.ts        # Vitest config
+│   ├── test-utils.ts     # loadTestPage(id): reads a JSON fixture
+│   └── pages/            # Wiki page fixtures (JSON) for unit tests
+├── data/                 # Published output (cron-owned), see DATA.md
+├── Dockerfile            # One-shot scraper image
+└── Dockerfile.cron       # Scheduled refresh image
 ```
 
 ## Architecture
 
 ### Two-Phase Pipeline
 
-1. **Dump phase** — Fetch raw data from OSRS Wiki API and store in SQLite + JSON files
-   - `PageListDumper`: Fetches page lists by category (Items, Monsters, Shops, etc.) and tags them in DB
-   - `PageContentDumper`: Fetches full page content (wikitext + rendered HTML) per page, stores in DB
-   - Redirects/aliases are resolved and stored alongside pages
+1. **Dump phase**: fetch raw data from the wiki API into SQLite (`wiki_page`, `page_tag`)
+   - `PageListDumper`: page lists by category (items, monsters, shops, ...), stored as tags in `page_tag`
+   - `PageContentDumper`: wikitext (+ HTML) for every tagged page missing content, then pages edited since the previous dump
+   - `ModuleDumper`: `Module:` Lua sources
+   - Redirects/aliases are stored on each page (skipped when `SKIP_REDIRECT_REFRESH=true`)
+   - Skipped entirely when the previous dump started less than `MIN_REFRESH_HOURS` ago
 
-2. **Extract phase** — Parse stored wiki markup into structured JSON
-   - Each extractor reads page wikitext from DB, parses `{{Infobox ...}}` templates via `infobox-parser`, and outputs typed JSON
-   - Extractors write results to `data/items/`, `data/monsters/`, etc.
-   - The pipeline runs automatically via `DevService` on app startup
+2. **Extract phase**: parse stored wikitext into typed JSON
+   - Each extractor reads its tagged pages from the DB, parses them with `parseWikitext()` (`src/utils/wikitext-parser.ts`) and writes `data/<dataset>/all-<dataset>.json`
+   - Extractors run one after the other in `DevService.extractWikiContent()`; one failing logs an error and the rest still run
+   - The whole pipeline runs on boot (`DevService.onModuleInit`), then the process exits
 
 ### Key Patterns
 
-- **Wikitext parsing**: Uses `infobox-parser` to parse MediaWiki infobox templates. The `{|` table syntax is replaced with `{a|` before parsing to avoid parser conflicts. `{{sic}}` tags are stripped.
-- **Extractors follow a consistent pattern**: Export a pure function (e.g. `parseItemFromWikiData`) that takes parsed wiki data + page metadata and returns typed objects. The `@Injectable` class wraps this for NestJS DI and handles DB reads/writes.
-- **Multi-variant items**: Some wiki pages define multiple item variants (e.g. potion doses) using numbered keys (`id2`, `name2`, etc.). The `hasMultiple` check detects this and splits into separate items with `relatedItems` cross-links.
-- **Type coercion from wiki**: Wiki infobox values are strings like `"+82"`, `"Yes"`, `"-15"`. Numeric fields use `Number(value) || 0`, boolean fields use `=== 'Yes' || === true`.
-- **Page tags**: Pages are categorized by `PageTags` enum (item, monster, shop, etc.) in a `page_tag` join table. This replaces older file-based page lists.
+- **Wikitext parsing**: `parseWikitext(text)` wraps [`wtf_wikipedia`](https://github.com/spencermountain/wtf_wikipedia) and registers OSRS-specific templates (e.g. `{{sic}}` is stripped). Use `getInfobox("item")`, `getTemplates("map")`, `hasTemplate(...)`. Where wtf_wikipedia mangles nested templates, `src/utils/brace-utils.ts` extracts the raw template text by brace depth (`extractTemplate`, `parseTemplateFields`).
+- **Extractors follow a consistent pattern**: export a pure function (e.g. `parseItemFromWikiData`, `parsePrayerFromContent`) that takes wikitext or parsed infobox data + page metadata and returns typed objects. The `@Injectable` class wraps it: reads pages by tag, calls the pure function, writes JSON with `safeWriteFileSync`. Specs test the pure function.
+- **Multi-variant pages**: some pages define several versions (potion doses, charged items) with numbered keys (`id1`, `name2`, `version3`, ...). `extractVariants()` (`variant-utils.ts`) splits them into separate records cross-linked through `relatedItems`.
+- **Type coercion from wiki**: infobox values are strings like `"+82"`, `"Yes"`, `"1,000"`. Use the helpers in `wiki-coercion.ts` (`wikiNumber`, `wikiBool`, `wikiString`, `wikiId`) instead of `Number()` / string comparisons.
+- **Page tags**: pages are categorized by the `PageTags` enum in the `page_tag` table; extractors call `pageListDumper.getPagesFromTag(PageTags.X)`.
+- **HTML**: `cheerio` is only used for the item image fallback (`extractImagesFromHtml` in `items.extractor.ts`) and the legacy XML-export parser in `page-content.dumper.ts`. Everything else parses wikitext.
 
 ### Data Formats
 
-**Wiki page in DB/JSON** (input to extractors):
+**Wiki page in the DB** (`wiki_page`, input to extractors):
 ```ts
 {
-  pageid: number;
+  id: number;          // wiki page id
   title: string;
-  text: string;       // Raw wikitext markup
-  html: string;       // Rendered HTML
-  aliases: string[];  // Redirect page names
+  text: string;        // raw wikitext
+  html: string | null; // rendered HTML (often empty)
+  aliases: string[];   // redirect titles
   revisionId: number;
 }
 ```
 
-**Test page fixtures** (`wiki-scraper/test/pages/{pageId}.json`):
+**Test page fixtures** (`test/pages/{pageId}.json`):
 ```ts
 { id: number; title: string; text: string; html: string; aliases: string[]; }
 ```
 
-Test fixtures are created by converting wiki page dumps from `data/wiki-pages/` — `rawContent` → `text`, `content` → `html`, `redirects` → `aliases`.
-
 ## Testing
 
 ```bash
-# From wiki-scraper/ directory
-npx vitest run                  # Run all tests
-npx vitest run src/modules/extractors/items.extractor.spec.ts  # Single file
+npm test                     # vitest run: all specs (src/**/*.spec.ts, scripts/**/*.spec.ts)
+npx vitest run src/modules/extractors/items.extractor.spec.ts  # one file
+npm run test:cov             # with v8 coverage
+npm run lint:check           # oxlint (.oxlintrc.json)
+npx tsc --noEmit             # type check (includes scripts/ and specs)
+npm run build                # nest build -> dist/src/main.js
 ```
 
-- **Framework**: Vitest with `globals: true`
-- **Fixtures**: Real wiki pages stored as JSON in `wiki-scraper/test/pages/`. Referenced by page ID via `TestPages` constant in `src/constants/test-pages.ts`.
-- **Pattern**: Each extractor has a `.spec.ts` file alongside it. Tests use `loadTestPage()` + `parseInfo()` to reproduce the real parsing pipeline, then assert on the output.
+CI (`.github/workflows/ci.yml`) runs lint, type check, tests and build on every PR.
 
-### Adding a new test fixture
+- **Framework**: Vitest with `globals: true`. Tests are offline: no wiki requests.
+- **Fixtures**: real wiki pages stored as JSON in `test/pages/`, referenced by page id via `TestPages` in `src/constants/test-pages.ts`.
+- **Pattern**: each extractor has a `.spec.ts` beside it. Specs call `loadTestPage(TestPages.X)`, run `parseWikitext(page.text)` and the extractor's pure function, then assert on the output.
 
-1. Find the wiki page ID: search `data/wiki-pages/` or query `data/items/all-items.json`
-2. Convert the wiki dump to test format:
-   ```ts
-   { id: wikiPage.pageid, title: wikiPage.pagename,
-     text: wikiPage.rawContent, html: wikiPage.content,
-     aliases: wikiPage.redirects || [] }
-   ```
-3. Save as `wiki-scraper/test/pages/{pageId}.json`
-4. Add the page ID to `TestPages` in `src/constants/test-pages.ts`
+## Recipes for agents
+
+### Add a test fixture
+
+1. You need a local scraper DB that contains the page (`DB_PATH`, default `data/database.sqlite`, filled by a dump).
+2. Find the page id (wiki "Page information", or `SELECT id, title FROM wiki_page WHERE title = '...'`).
+3. Add it to `TestPages` in `src/constants/test-pages.ts`.
+4. `npm run fixtures:dump -- <pageId>` writes `test/pages/<pageId>.json` (no args = every `TestPages` id). It exits non-zero and lists the ids missing from the DB.
+
+### Add a field to an existing dataset
+
+1. Add it to the interface in `src/types/` as **optional** (existing consumers must keep working).
+2. Read it in the extractor's pure function with the `wiki-coercion.ts` helpers.
+3. Add a spec assertion on a fixture that has the field (add a fixture if needed).
+4. If it belongs in the SQLite snapshot, add a column to `output-schema.ts` and map it in `scripts/build-database.ts`.
+
+### Add an extractor
+
+1. Add a `PageTags` value and a page-list method in `page-list.dumper.ts` (category or template based); call it from `DevService.dumpWikiContent()`.
+2. Add the output paths to `src/constants/paths.ts` (and `rs3-paths.ts` if RS3 gets it too) and the type in `src/types/`.
+3. Create `src/modules/extractors/<name>.extractor.ts`: an exported pure parse function plus an `@Injectable` class that reads `getPagesFromTag(...)` and writes with `safeWriteFileSync`.
+4. Register it in `extractors.module.ts` and add a step in `DevService.extractWikiContent()`.
+5. Write `<name>.extractor.spec.ts` against fixtures. Document the new file in `DATA.md`.
 
 ## Dependencies
 
-- **NestJS** — Application framework, DI, module system
-- **Drizzle ORM + libsql** — SQLite database for page storage
-- **infobox-parser** — Parses MediaWiki `{{Infobox}}` templates into JS objects
-- **axios** — HTTP client for MediaWiki API
-- **cheerio** — HTML parsing (used for monster drop tables)
-- **vitest** — Test runner
+- **NestJS** — DI / module system (application context only, no HTTP server)
+- **Drizzle ORM + libsql** — SQLite page store (local file or remote libSQL)
+- **wtf_wikipedia** — wikitext parsing, wrapped by `src/utils/wikitext-parser.ts`
+- **axios** — HTTP client for the MediaWiki API
+- **cheerio** — HTML parsing (item image fallback only, see above)
+- **joi** — env validation in `app.module.ts`
+- **vitest**, **oxlint**, **oxfmt**, **tsx** — dev tooling (`npm run format` uses `.oxfmtrc.json`; don't reformat files you don't otherwise change)
 
 ## Environment Variables
 
-Required (validated by NestJS ConfigModule):
-- `DATA_FOLDER_PATH` — Path for extracted JSON output
-- `WIKI_FOLDER_PATH` — Path for raw wiki page dumps
-- `DB_PATH` — SQLite database file path (relative to cwd)
-- `NODE_ENV` — development | production | test | provision
+Copy `sample.env` to `.env` (loaded by `dotenv`). `app.module.ts` validates the vars it knows with Joi.
+
+| Var | Default | Purpose |
+|---|---|---|
+| `DATA_FOLDER_PATH` | required (`sample.env`: `data`) | OSRS extracted JSON root |
+| `WIKI_FOLDER_PATH` | required (`sample.env`: `data`) | OSRS raw page lists (`page-lists/`, `wiki-pages/`) |
+| `DB_PATH` | `data/database.sqlite` | OSRS SQLite page store (ignored when `LIBSQL_URL` is set) |
+| `GAME` | `osrs` | `osrs` or `rs3`: which pipeline runs |
+| `DATA_FOLDER_PATH_RS3` / `WIKI_FOLDER_PATH_RS3` / `DB_PATH_RS3` | `./data/rs3` / `./wiki-data-rs3` / `data/database-rs3.sqlite` | RS3 equivalents |
+| `LIBSQL_URL` / `LIBSQL_AUTH_TOKEN` | unset | Remote libSQL (e.g. Turso) instead of the local file |
+| `LIBSQL_URL_RS3` / `LIBSQL_AUTH_TOKEN_RS3` | unset | Same for RS3 |
+| `MIN_REFRESH_HOURS` | see `app.module.ts` (currently 24) | Skip the dump phase if the last dump started less than this many hours ago (extract still runs) |
+| `SKIP_REDIRECT_REFRESH` | `false` | `true` skips the slow alias/redirect sweep |
+| `DISCORD_USERNAME` | see `buildUserAgent` | Contact put in the wiki `User-Agent` |
+| `WIKI_REQUEST_INTERVAL_MS` | `1000` | Minimum ms between wiki requests; never go below 1000 |
+| `NODE_ENV` | `development` | `development`, `production`, `test` or `provision` |
+
+`scripts/daily-publish.sh` has its own variables (`STATE_DIR`, `GIT_REMOTE`, `GAMES`, ...), see its header.
 
 ## RS3 pipeline
 

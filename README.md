@@ -1,27 +1,46 @@
-# Wiki Scraper
+# parsed-osrs
 
-Project to download all of the wiki page, and extract a lot of metadata from it.
+Scrapes the [Old School RuneScape Wiki](https://oldschool.runescape.wiki/) and the
+[RuneScape Wiki](https://runescape.wiki/) through the MediaWiki API and turns their pages into
+structured JSON: items, recipes, sets, shops, spawns, monsters and drops, NPCs, prayers, spells,
+locations, scenery, quests, skill resources, activities, news, music, plus raw templates and Lua
+modules.
 
-## THIS IS A WORK IN PROGRESS!
-It's something I've used to extract some information from the wiki, but is very much not ready for production use. As I've been lacking the time to clean everything up, I'm still releasing it so it can be used by others.
+The output is refreshed daily and committed under [`data/`](./data) (RS3 under `data/rs3/`).
+See [DATA.md](./DATA.md) for the file list and how to download it.
 
-If you'd like to contribute to the project, please message me on discord `Anyny0#4452` in `discord.gg/flipping` so we can chat!  
-I'll be slowly working on this project so it can gather all of the information required: My end goal is to have everything be available as a json, then in a database, and expose a GraphQL endpoint where we can query anything related to OSRS from it.
+## Quick start
 
-CREDIT to the OSRS wiki!
-All of the content extracted from the wiki belongs to Jagex and the OSRS wiki team, this is only an interface to parse the data.
+Requires Node 24 (see `.nvmrc`).
 
-## Usage
+```bash
+npm ci
+cp sample.env .env    # DATA_FOLDER_PATH, WIKI_FOLDER_PATH, DB_PATH, GAME, ...
+npm run start         # build + run: dump the wiki into SQLite, then extract JSON into data/
+```
 
-There are 2 environment variables you can set:  
-`DATA_FOLDER_PATH`, which will contain the resulting parsed data, and `WIKI_FOLDER_PATH`, which will contain the raw wiki dumped data.  
-They default to `./data` and `./wiki-data`, you will have to create the `wiki-data` directory to get started.
+The run exits when the pipeline is done. Pages are cached in the SQLite page store (`DB_PATH`,
+default `data/database.sqlite`), and later runs only re-fetch pages edited since the previous
+dump. A first run against an empty database fetches every page, which takes many hours at the
+wiki's 1 request/second limit. Set `GAME=rs3` for the RS3 pipeline.
 
-At this time, everything works through the `DevService` within `./src/modules/app/dev.service.ts`: It defaults to `dumpEverything`, which will download every single wiki page, then extract all of the information from them.
+Set `DISCORD_USERNAME` (or another contact) so the wiki's operators can reach you through the
+`User-Agent`. All environment variables are listed in [AGENTS.md](./AGENTS.md#environment-variables).
 
-Downloading all of the wiki pages take a while, so I would recommend only doing it every major update or whenevery you need the most up-to-date data. If you want to use the local files, replace `this.dumpEverything()`  with `this.extractWikiContent()` within the dev service method, or adjust as you need to only dump the relevant data you need.
+Other scripts:
 
-To run:
-1. Make sure the environment variables are set, or that the `wiki-data` folder exists.
-2. Adjust the dev service content to dump or extract the relevant data only
-3. Run using `npm run start`
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests (offline, against page fixtures in `test/pages/`) |
+| `npm run lint:check` / `npx tsc --noEmit` | Lint / type check |
+| `npm run build` | Compile to `dist/` (`npm run start:prod` runs `dist/src/main.js`) |
+| `npm run build:db` | Build a relational SQLite snapshot of the OSRS JSON at `dist/wiki.sqlite` |
+| `npm run fixtures:dump -- <pageId>` | Write a test fixture from the local page store |
+
+[AGENTS.md](./AGENTS.md) describes the architecture, conventions and how to add an extractor,
+field or fixture.
+
+## Credit
+
+All of the content extracted from the wikis belongs to Jagex and the OSRS / RuneScape wiki
+teams; this project is only an interface to parse the data.
