@@ -94,7 +94,8 @@ function decodeXml(s: string): string {
 
 /**
  * Loads template sources: `WIKI_EXPORT_XML` when set, otherwise the
- * fetch-templates cache. Throws when neither yields any navbox.
+ * fetch-templates cache. Throws when the chosen source yields no navbox.
+ * Pass `xmlFile = ""` to ignore the environment variable.
  */
 export function loadTemplateSources(
   cacheFile = TEMPLATE_CACHE,
@@ -102,7 +103,11 @@ export function loadTemplateSources(
 ): { templates: Map<string, string>; origin: string } {
   if (xmlFile) {
     if (!existsSync(xmlFile)) throw new Error(`WIKI_EXPORT_XML=${xmlFile} does not exist`);
-    return { templates: templatesFromExportXml(readFileSync(xmlFile, "utf8")), origin: xmlFile };
+    const templates = templatesFromExportXml(readFileSync(xmlFile, "utf8"));
+    if (![...templates.values()].some(isNavboxSource)) {
+      throw new Error(`WIKI_EXPORT_XML=${xmlFile} holds no navbox Template: pages`);
+    }
+    return { templates, origin: xmlFile };
   }
   const cache = readTemplateCache(cacheFile);
   if (!cache) {

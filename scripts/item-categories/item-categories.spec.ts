@@ -147,13 +147,19 @@ describe("template sources", () => {
   it("fails loudly when no template source exists", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "item-categories-"));
     const file = path.join(dir, "templates.json");
-    expect(() => loadTemplateSources(file, undefined)).toThrow(/npm run fetch:templates/);
+    expect(() => loadTemplateSources(file, "")).toThrow(/npm run fetch:templates/);
     writeFileSync(file, JSON.stringify({ ...cache, templates: { "2": cache.templates["2"] } }));
-    expect(() => loadTemplateSources(file, undefined)).toThrow(/no navbox sources/);
+    expect(() => loadTemplateSources(file, "")).toThrow(/no navbox sources/);
     writeFileSync(file, JSON.stringify(cache));
-    expect(loadTemplateSources(file, undefined).templates.has("Zulrah")).toBe(true);
+    expect(loadTemplateSources(file, "").templates.has("Zulrah")).toBe(true);
     expect(() => loadTemplateSources(file, path.join(dir, "missing.xml"))).toThrow(
       /does not exist/,
     );
+    const xml = path.join(dir, "export.xml");
+    writeFileSync(
+      xml,
+      "<mediawiki><page><title>Shark</title><ns>0</ns><text>x</text></page></mediawiki>",
+    );
+    expect(() => loadTemplateSources(file, xml)).toThrow(/no navbox/);
   });
 });
