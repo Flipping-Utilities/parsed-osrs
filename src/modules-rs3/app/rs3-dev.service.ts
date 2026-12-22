@@ -1,4 +1,5 @@
 import { Injectable, Logger, type OnModuleInit } from "@nestjs/common";
+import { runIncrementalDump, shouldSkipDump } from "../../modules/dumpers/dump-cursor";
 import { Rs3ModuleDumper } from "../dumpers/rs3-module.dumper";
 import { Rs3PageContentDumper } from "../dumpers/rs3-page-content.dumper";
 import { Rs3PageListDumper } from "../dumpers/rs3-page-list.dumper";
@@ -21,9 +22,6 @@ import { Rs3SpellsExtractor } from "../extractors/rs3-spells.extractor";
 import { Rs3SpawnExtractor } from "../extractors/rs3-spawn.extractor";
 import { Rs3TemplateExtractor } from "../extractors/rs3-template.extractor";
 import { runSteps } from "../../utils/pipeline-status";
-
-/** KV key recording the ISO timestamp when the last RS3 wiki dump started. */
-const LAST_DUMP_KEY = "last_wiki_dump_at";
 
 /**
  * RS3 counterpart of {@link DevService}.
@@ -75,34 +73,21 @@ export class Rs3DevService implements OnModuleInit {
   }
 
   async dumpEverything() {
-    if (await this.shouldSkipDump()) {
+    if (await shouldSkipDump(this.databaseService, process.env.MIN_REFRESH_HOURS)) {
       this.logger.log(
         "Skipping RS3 wiki dump — last run is more recent than MIN_REFRESH_HOURS. " +
           "Re-extracting only.",
       );
     } else {
-      const previous = await this.databaseService.getKv(LAST_DUMP_KEY);
-      await this.databaseService.setKv(LAST_DUMP_KEY, new Date().toISOString());
-      await this.dumpWikiContent(previous ? new Date(previous) : null);
+      // Same cursor handling as the OSRS DevService (see dump-cursor.ts).
+      await runIncrementalDump(this.databaseService, (since) => this.dumpWikiContent(since));
     }
     await this.extractWikiContent();
   }
 
-  private async shouldSkipDump(): Promise<boolean> {
-    const minHours = Number(process.env.MIN_REFRESH_HOURS ?? 0);
-    if (!minHours || minHours <= 0) return false;
-
-    const last = await this.databaseService.getKv(LAST_DUMP_KEY);
-    if (!last) return false;
-
-    const ageMs = Date.now() - new Date(last).getTime();
-    const minMs = minHours * 60 * 60 * 1000;
-    return ageMs < minMs;
-  }
-
   /**
-   * @param previousDumpAt start of the previous dump; pages edited on the
-   *   wiki since then are re-fetched. `null` re-fetches every page.
+   * @param previousDumpAt start of the last completed dump; pages edited on
+   *   the wiki since then are re-fetched. `null` re-fetches every page.
    */
   async dumpWikiContent(previousDumpAt: Date | null = null) {
     await this.pageListDumper.dumpAllItemPageList();
@@ -125,12 +110,14 @@ export class Rs3DevService implements OnModuleInit {
     await this.moduleDumper.dumpAllModules();
     await this.pageContentDumper.dumpPagesWithMissingContent();
     await this.pageContentDumper.refreshChangedPages(previousDumpAt);
+    // Rows left dirty by a failed fetch, a crashed run or a pruned tag.
+    await this.pageContentDumper.dumpDirtyPages();
     // Skill-resource identification scans the dumped wikitext in the RS3 DB,
     // so it must run after the content dumper has filled the page text.
     await this.pageListDumper.dumpSkillResourcePageList();
-    // Aliases change slowly — fetching them is ~30–45 min for RS3. Gate on
-    // SKIP_REDIRECT_REFRESH so daily cron can opt out and only the weekly
-    // run pays the cost. Mirrors the OSRS DevService.
+    // Aliases change slowly — the sweep is ~1 request per 500 redirects.
+    // Gate on SKIP_REDIRECT_REFRESH so daily cron can opt out and only the
+    // weekly run pays the cost. Mirrors the OSRS DevService.
     if (process.env.SKIP_REDIRECT_REFRESH !== "true") {
       await this.pageListDumper.dumpRedirectList();
     } else {

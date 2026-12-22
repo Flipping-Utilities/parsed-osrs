@@ -1,135 +1,101 @@
 import { PageTags } from "../../constants/tags";
 import { Injectable, Logger } from "@nestjs/common";
 import { load } from "cheerio";
-import { and, eq, inArray, isNull, ne } from "drizzle-orm";
-import FormData from "form-data";
-import * as fs from "fs";
-import { existsSync, readFileSync, writeFileSync } from "fs";
+import { and, eq, inArray, isNotNull, isNull, ne, or } from "drizzle-orm";
+import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { WIKI_PAGES_FOLDER } from "../../constants/paths";
 import { DatabaseService } from "../database/database.service";
 import { PageTag, WikiPage } from "../database/schema";
 import { WikiPageWithContent, WikiRequestService } from "../wiki/wikiRequest.service";
-import { PageListDumper } from "./page-list.dumper";
 import { refreshChangedPages } from "./refresh-changed-pages";
 
 // Chunk size for batched page fetches; must match MAX_PAGEIDS_PER_REQUEST
 // in WikiRequestService. Kept here as a local constant for clarity.
 const PAGE_FETCH_CHUNK = 50;
 
-interface WikiPageResponse {
-  title: string;
-  revid: number;
-  displaytitle: string;
-  text: {
-    "*": string;
-  };
-  wikitext: {
-    "*": string;
-  };
-  properties: { name: string; "*": string }[];
+// SQLite's default limit is 999 bound variables per statement.
+const ID_CHUNK = 500;
+
+/**
+ * Refuse to delete when this share of one fetch batch comes back `missing`:
+ * that smells like a wrong wiki or an API hiccup, not a wave of deletions.
+ */
+const MAX_MISSING_SHARE = 0.5;
+const MIN_MISSING_FOR_GUARD = 10;
+
+/** Outcome of {@link PageContentDumper.dumpPagesByIds}. */
+export interface DumpPagesResult {
+  fetched: WikiPageWithContent[];
+  /** Pages the wiki reports as deleted; their rows and tags were removed. */
+  removed: number[];
+  /** Pages that never came back; they stay dirty and are retried next run. */
+  failed: number[];
 }
 
+/**
+ * Fetches page wikitext into the `wiki_page` table.
+ *
+ * The RS3 pipeline uses the {@link Rs3PageContentDumper} subclass, which only
+ * swaps the wiki client, the database and the legacy output paths.
+ */
 @Injectable()
 export class PageContentDumper {
-  private logger = new Logger(PageContentDumper.name);
-  private readonly outputDir: string = "./output";
+  protected logger = new Logger(this.constructor.name);
   private db: ReturnType<DatabaseService["getDb"]>;
 
   constructor(
-    private PageListDumper: PageListDumper,
     private WikiRequestService: WikiRequestService,
     private DatabaseService: DatabaseService,
   ) {
     this.db = this.DatabaseService.getDb();
   }
 
+  /** Where the legacy Special:Export XML (`wiki-export.xml`) is read from. */
+  protected get outputDir(): string {
+    return "./output";
+  }
+
+  /** Folder of the legacy per-page JSON dumps read by {@link getPageFromId}. */
+  protected get wikiPagesFolder(): string {
+    return WIKI_PAGES_FOLDER;
+  }
+
   /**
-   * Will dump all wiki pages
+   * Imports a Special:Export XML dump (`<outputDir>/wiki-export.xml`) into
+   * the DB. Not part of the daily pipeline; kept for manual cold loads.
    */
   async dumpAllWikiPages(): Promise<void> {
-    // this.dumpAllWikiPagesFast();
     await this.parseWikiDump();
-    return;
-    this.logger.log("Dump All Wiki Pages");
-    const allPages = this.PageListDumper.getWikiPageList();
-    // Todo: Use recentchanges + find the latest date to only update the ones that were changed
-    const now = Date.now() / 1000;
-    for (let i = 0; i < allPages.length; i++) {
-      // Sleep for 1 second
-      await new Promise((r) => setTimeout(r, 1000));
-      if (i % 10 === 0) {
-        this.logger.log(
-          `Request ${i} / ${allPages.length} - ${Math.round(
-            Math.round(Date.now() / 1000 - now),
-          )} s elapsed`,
-        );
-      }
-
-      const currentPage = allPages[i];
-      try {
-        await this.dumpWikiPageById(currentPage.pageid);
-      } catch (e) {
-        this.logger.error(e);
-      }
-    }
-    this.logger.log("Dump All Wiki Pages: Completed");
   }
 
   /**
-   * This uses the special:export to dump all the pages via one request.
-   * You might have to update the wpEditToken from the browser / root page.
-   * This downloads a fairly large file with content of all pages, but only the raw wiki source, not the html output / aliases, so it's not fully complete.
+   * Re-fetch every page that has text but whose stored revision is not the
+   * one last fully fetched: `full_revision_id IS NULL` (invalidated by a full
+   * refresh or never stamped) or `revision_id <> full_revision_id` (bumped by
+   * recentchanges). A run that died mid-fetch leaves exactly these rows, so
+   * running this every time makes the dump self-healing.
    */
-  async dumpAllWikiPagesFast(): Promise<void> {
-    const pageList = this.PageListDumper.getWikiPageList();
-    const pageTitles = pageList.map((p) => p.title).join("\n");
-    const formData = new FormData();
-    formData.append("pages", pageTitles);
-    formData.append("curonly", "1"); // Only get current revision
-    formData.append("templates", "1"); // Include templates
-    formData.append("wpDownload", "1"); // Request download
-    formData.append(
-      "wpEditToken",
-      // Todo: Find out where to get this programatically
-      "",
-    );
-
-    const response = await this.WikiRequestService.post<string>(
-      "/w/Special:Export",
-      formData,
-      formData.getHeaders(),
-    );
-    if (!response) {
-      this.logger.error("Failed to export wiki pages: no response");
-      return;
-    }
-
-    this.logger.log(`Export successful. Response size: ${response.length} bytes`);
-
-    // Create output directory if it doesn't exist
-    fs.mkdirSync(this.outputDir, { recursive: true });
-
-    // Save the raw XML response
-    const outputPath = path.join(this.outputDir, `wiki-export.xml`);
-    writeFileSync(outputPath, Buffer.from(response));
-    this.logger.log(`Saved XML export to: ${outputPath}`);
-  }
-
-  async dumpAllPages() {
-    this.logger.log(`Start: Dumping All pages`);
+  async dumpDirtyPages(): Promise<DumpPagesResult> {
     const toUpdate = await this.db
       .select({ id: WikiPage.id })
       .from(WikiPage)
-      .where(ne(WikiPage.revisionId, WikiPage.fullfetchRevisionId));
+      .where(
+        and(
+          isNotNull(WikiPage.text),
+          or(
+            isNull(WikiPage.fullfetchRevisionId),
+            isNull(WikiPage.revisionId),
+            ne(WikiPage.revisionId, WikiPage.fullfetchRevisionId),
+          ),
+        ),
+      );
 
-    this.logger.debug(`Dumping All pages: ${toUpdate.length} pages to update!`);
-    await this.dumpPagesByIds(
+    this.logger.log(`Dirty pages: ${toUpdate.length} to re-fetch`);
+    return this.dumpPagesByIds(
       toUpdate.map((p) => p.id),
-      "Dumping All pages",
+      "Dumping dirty pages",
     );
-
-    this.logger.log(`Done: Dumping All pages`);
   }
 
   async dumpMonstersPages() {
@@ -178,18 +144,19 @@ export class PageContentDumper {
    * Fetch content for the given page IDs in batches of
    * {@link PAGE_FETCH_CHUNK} (≤50 per API request) and persist each batch
    * before moving on. Pages whose stored revision already matches their last
-   * full-fetch revision are skipped. Throttling is handled centrally in
-   * {@link WikiRequestService}.
+   * full-fetch revision are skipped. Pages the wiki reports as missing are
+   * deleted (row + tags) so they stop being extracted. Throttling is handled
+   * centrally in {@link WikiRequestService}.
    */
-  async dumpPagesByIds(pageIds: number[], label = "Dumping pages"): Promise<WikiPageWithContent[]> {
-    if (pageIds.length === 0) return [];
+  async dumpPagesByIds(pageIds: number[], label = "Dumping pages"): Promise<DumpPagesResult> {
+    const result: DumpPagesResult = { fetched: [], removed: [], failed: [] };
+    if (pageIds.length === 0) return result;
 
     // Chunk the "already up to date?" check to stay under SQLite's 999-variable
     // limit. Each inArray value is one bound variable, so 500 per chunk is safe.
     const upToDateSet = new Set<number>();
-    const CHECK_CHUNK = 500;
-    for (let i = 0; i < pageIds.length; i += CHECK_CHUNK) {
-      const chunk = pageIds.slice(i, i + CHECK_CHUNK);
+    for (let i = 0; i < pageIds.length; i += ID_CHUNK) {
+      const chunk = pageIds.slice(i, i + ID_CHUNK);
       const rows = await this.db
         .select({ id: WikiPage.id })
         .from(WikiPage)
@@ -202,50 +169,75 @@ export class PageContentDumper {
 
     if (toFetch.length === 0) {
       this.logger.debug(`${label}: nothing to do (${pageIds.length} already up to date)`);
-      return [];
+      return result;
     }
 
-    const allFetched: WikiPageWithContent[] = [];
     for (let i = 0; i < toFetch.length; i += PAGE_FETCH_CHUNK) {
       const chunk = toFetch.slice(i, i + PAGE_FETCH_CHUNK);
-      const fetched = await this.WikiRequestService.queryPagesByIds(chunk);
-      await this.persistPages(fetched);
-      allFetched.push(...fetched);
+      const { pages, missing, failed } = await this.WikiRequestService.queryPagesByIds(chunk);
+      await this.persistPages(pages);
+      await this.removeMissingPages(missing, chunk.length);
+      result.fetched.push(...pages);
+      result.removed.push(...missing);
+      result.failed.push(...failed);
       this.logger.debug(
-        `${label}: ${i + chunk.length} / ${toFetch.length} (fetched ${fetched.length})`,
+        `${label}: ${i + chunk.length} / ${toFetch.length} (fetched ${pages.length}, ` +
+          `missing ${missing.length}, failed ${failed.length})`,
       );
     }
-    return allFetched;
+    if (result.failed.length > 0) {
+      this.logger.error(
+        `${label}: ${result.failed.length} page(s) could not be fetched and stay dirty: ` +
+          result.failed.slice(0, 20).join(", "),
+      );
+    }
+    return result;
   }
 
+  /** DB errors propagate: a silently dropped batch would look "fetched". */
   private async persistPages(pages: WikiPageWithContent[]): Promise<void> {
     if (pages.length === 0) return;
-    try {
-      await this.db.batch(
-        // @ts-expect-error - drizzle batch typing is overly strict across versions
-        pages
-          .filter((p) => p.rawContent || p.content)
-          .map((page) => {
-            const updates: Record<string, unknown> = {
-              text: page.rawContent,
-              revisionId: page.revid,
-              fullfetchRevisionId: page.revid,
-            };
-            // Only overwrite html when we actually fetched it (batched
-            // queryPagesByIds intentionally returns empty content).
-            if (page.content) {
-              updates.html = page.content;
-            }
-            return this.db
-              .update(WikiPage)
-              .set(updates as never)
-              .where(eq(WikiPage.id, page.pageid));
-          }),
+    await this.db.batch(
+      // @ts-expect-error - drizzle batch typing is overly strict across versions
+      pages.map((page) => {
+        const updates: Record<string, unknown> = {
+          text: page.rawContent,
+          revisionId: page.revid,
+          fullfetchRevisionId: page.revid,
+        };
+        // Only overwrite html when we actually fetched it (batched
+        // queryPagesByIds intentionally returns empty content).
+        if (page.content) {
+          updates.html = page.content;
+        }
+        return this.db
+          .update(WikiPage)
+          .set(updates as never)
+          .where(eq(WikiPage.id, page.pageid));
+      }),
+    );
+    this.logger.debug(`Persisted ${pages.length} pages`);
+  }
+
+  /**
+   * Drop pages the wiki reports as missing (deleted, or merged away): their
+   * tags and their row, so no extractor (including the all-pages template
+   * extractor) sees them again. If the page comes back, the page-list dumps
+   * re-register it.
+   */
+  private async removeMissingPages(ids: number[], requested: number): Promise<void> {
+    if (ids.length === 0) return;
+    if (ids.length >= MIN_MISSING_FOR_GUARD && ids.length > requested * MAX_MISSING_SHARE) {
+      throw new Error(
+        `${ids.length} of ${requested} requested pages came back missing; refusing to ` +
+          "delete them (wrong wiki or API problem?)",
       );
-      this.logger.debug(`Persisted ${pages.length} pages`);
-    } catch (e) {
-      this.logger.error("Error saving fetched pages to db!", e);
     }
+    this.logger.warn(
+      `Removing ${ids.length} page(s) deleted on the wiki: ${ids.slice(0, 20).join(", ")}`,
+    );
+    await this.db.delete(PageTag).where(inArray(PageTag.wikiPageId, ids));
+    await this.db.delete(WikiPage).where(inArray(WikiPage.id, ids));
   }
 
   async parseWikiDump() {
@@ -315,51 +307,6 @@ export class PageContentDumper {
     }
   }
 
-  async dumpWikiPageById(pageId: number) {
-    const [currentPage] = await this.db.select().from(WikiPage).where(eq(WikiPage.id, pageId));
-    if (!currentPage || currentPage.revisionId === currentPage.fullfetchRevisionId) {
-      this.logger.verbose(
-        `Not refreshing page: ${currentPage?.title} (${pageId}) Already have latest version!`,
-      );
-      return;
-    }
-    // Redirects/aliases are resolved in bulk by PageListDumper.dumpRedirectList;
-    // no per-page redirect lookup is needed here.
-    const response = await this.WikiRequestService.query<{
-      parse: WikiPageResponse;
-    }>({
-      action: "parse",
-      pageid: pageId.toString(),
-      format: "json",
-      prop: "properties|wikitext|displaytitle|subtitle|revid|text",
-    }).catch((e) => this.logger.error(e));
-    if (!response) return;
-    const result = response.parse as WikiPageResponse;
-
-    // The page title contains some HTML title tag for some reason: Removing for clarity
-    result.displaytitle = result.displaytitle
-      .replaceAll(/<.*?>/g, "")
-      .replace(/&#(\d+);/g, function (match, dec) {
-        return String.fromCharCode(dec);
-      });
-    const newPage: WikiPageWithContent = {
-      pageid: pageId,
-      pagename: result.title,
-      title: result.displaytitle,
-      displaytitle: result.displaytitle,
-      revid: result.revid,
-      properties: result.properties.map((p) => ({
-        name: p.name,
-        value: p["*"],
-      })),
-      content: result.text["*"],
-      rawContent: result.wikitext["*"],
-    };
-
-    // writeFileSync(this.getPathFromPageId(pageId), JSON.stringify(newPage));
-    return newPage;
-  }
-
   public async getDBPageFromId(pageId: number): Promise<typeof WikiPage.$inferSelect | undefined> {
     const pages = await this.db.select().from(WikiPage).where(eq(WikiPage.id, pageId)).limit(1);
     return pages?.[0];
@@ -382,6 +329,6 @@ export class PageContentDumper {
   }
 
   private getPathFromPageId(pageId: number): string {
-    return `${WIKI_PAGES_FOLDER}/${pageId}.json`;
+    return `${this.wikiPagesFolder}/${pageId}.json`;
   }
 }

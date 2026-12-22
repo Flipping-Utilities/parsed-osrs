@@ -1,397 +1,218 @@
-import { describe, expect, it, vi } from "vitest";
-import { mergeRedirects, PageListDumper } from "./page-list.dumper";
-import type { WikiPage } from "../database/schema";
-import type { WikiRequestService } from "../wiki/wikiRequest.service";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createTempDb, type TempDb } from "../../../test/temp-db";
+import { PageTags } from "../../constants/tags";
+import { rebuildAliases, PageListDumper } from "./page-list.dumper";
 import type { DatabaseService } from "../database/database.service";
+import type { RedirectPair, WikiRequestService } from "../wiki/wikiRequest.service";
 
-type WikiPageRow = typeof WikiPage.$inferSelect;
+const pair = (from: string, toPageId: number) => ({ from, toPageId });
 
-// Factory for a DB row. Only the fields mergeRedirects cares about are set;
-// the rest are omitted via Partial and defaulted in the helper below.
-function makePage(opts: {
-  id: number;
-  aliases?: string[] | null;
-}): Pick<WikiPageRow, "id" | "aliases"> {
-  return {
-    id: opts.id,
-    aliases: (opts.aliases ?? null) as WikiPageRow["aliases"],
-  };
-}
-
-function makeResponse(opts: {
-  pageid: number;
-  redirects?: Array<{ title: string; ns: number; pageid: number }>;
-}) {
-  return {
-    pageid: opts.pageid,
-    title: `Page:${opts.pageid}`,
-    redirects: opts.redirects,
-  };
-}
-
-describe("mergeRedirects", () => {
-  describe("correctness", () => {
-    it("attaches each redirect list to the right page", () => {
-      const pages = [makePage({ id: 1, aliases: [] }), makePage({ id: 2, aliases: [] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "Alias A", ns: 0, pageid: 100 }],
-        }),
-        makeResponse({
-          pageid: 2,
-          redirects: [{ title: "Alias B", ns: 0, pageid: 200 }],
-        }),
-      ];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([
-        { id: 1, aliases: ["Alias A"] },
-        { id: 2, aliases: ["Alias B"] },
-      ]);
-    });
-
-    it("merges new redirects into existing aliases without duplicates", () => {
-      const pages = [makePage({ id: 1, aliases: ["Existing"] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [
-            { title: "Existing", ns: 0, pageid: 100 },
-            { title: "New", ns: 0, pageid: 101 },
-          ],
-        }),
-      ];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([{ id: 1, aliases: ["Existing", "New"] }]);
-    });
-
-    it("accumulates redirects across multiple responses for the same pageid (pagination)", () => {
-      // A page with >500 redirects spans multiple `rdcontinue` pages in the
-      // API response; each page returns the same pageid with a partial list.
-      const pages = [makePage({ id: 1, aliases: [] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "Alias A", ns: 0, pageid: 100 }],
-        }),
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "Alias B", ns: 0, pageid: 101 }],
-        }),
-      ];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([{ id: 1, aliases: ["Alias A", "Alias B"] }]);
-    });
-
-    it("preserves existing aliases even when absent from the response (no pruning)", () => {
-      // Old behaviour only ever added aliases; mergeRedirects must match that.
-      const pages = [makePage({ id: 1, aliases: ["Old Alias"] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "New Alias", ns: 0, pageid: 101 }],
-        }),
-      ];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([{ id: 1, aliases: ["Old Alias", "New Alias"] }]);
-    });
+describe("rebuildAliases", () => {
+  it("attaches each redirect to the page it targets", () => {
+    const result = rebuildAliases(
+      [
+        { id: 1, aliases: [] },
+        { id: 2, aliases: [] },
+      ],
+      [pair("Alias A", 1), pair("Alias B", 2), pair("Alias C", 2)],
+    );
+    expect(result).toEqual([
+      { id: 1, aliases: ["Alias A"] },
+      { id: 2, aliases: ["Alias B", "Alias C"] },
+    ]);
   });
 
-  describe("delta skip — only return rows whose aliases actually changed", () => {
-    it("omits a page when every incoming redirect is already in aliases", () => {
-      const pages = [makePage({ id: 1, aliases: ["Alias A", "Alias B"] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [
-            { title: "Alias A", ns: 0, pageid: 100 },
-            { title: "Alias B", ns: 0, pageid: 101 },
-          ],
-        }),
-      ];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([]);
-    });
-
-    it("includes a page when at least one incoming redirect is new", () => {
-      const pages = [makePage({ id: 1, aliases: ["Alias A"] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [
-            { title: "Alias A", ns: 0, pageid: 100 },
-            { title: "Alias B", ns: 0, pageid: 101 },
-          ],
-        }),
-      ];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toHaveLength(1);
-      expect(result[0].aliases).toEqual(["Alias A", "Alias B"]);
-    });
-
-    it("omits a page whose existing aliases are a strict superset of the response", () => {
-      const pages = [makePage({ id: 1, aliases: ["A", "B", "C"] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "A", ns: 0, pageid: 100 }],
-        }),
-      ];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([]);
-    });
+  it("drops aliases whose redirect no longer exists (rebuilt from scratch)", () => {
+    const result = rebuildAliases(
+      [{ id: 1, aliases: ["Kept", "Deleted redirect"] }],
+      [pair("Kept", 1)],
+    );
+    expect(result).toEqual([{ id: 1, aliases: ["Kept"] }]);
   });
 
-  describe("edge cases", () => {
-    it("treats null aliases as an empty list", () => {
-      const pages = [makePage({ id: 1, aliases: null })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "Alias A", ns: 0, pageid: 100 }],
-        }),
-      ];
+  it("clears the aliases of a page no redirect points at anymore", () => {
+    expect(rebuildAliases([{ id: 1, aliases: ["Old"] }], [])).toEqual([{ id: 1, aliases: [] }]);
+  });
 
-      const result = mergeRedirects(pages, responses);
+  it("keeps the stored order of still-valid aliases and appends new ones", () => {
+    const result = rebuildAliases(
+      [{ id: 1, aliases: ["B", "A"] }],
+      [pair("A", 1), pair("New", 1), pair("B", 1)],
+    );
+    expect(result).toEqual([{ id: 1, aliases: ["B", "A", "New"] }]);
+  });
 
-      expect(result).toEqual([{ id: 1, aliases: ["Alias A"] }]);
-    });
+  it("omits pages whose aliases are unchanged (delta skip)", () => {
+    expect(rebuildAliases([{ id: 1, aliases: ["A", "B"] }], [pair("B", 1), pair("A", 1)])).toEqual(
+      [],
+    );
+  });
 
-    it("skips redirect responses for unknown pageids", () => {
-      const pages = [makePage({ id: 1, aliases: [] })];
-      const responses = [
-        makeResponse({
-          pageid: 999,
-          redirects: [{ title: "Ghost", ns: 0, pageid: 100 }],
-        }),
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "Real", ns: 0, pageid: 101 }],
-        }),
-      ];
+  it("treats null aliases as empty and ignores pairs for unknown pages", () => {
+    expect(rebuildAliases([{ id: 1, aliases: null }], [pair("X", 999)])).toEqual([]);
+    expect(rebuildAliases([{ id: 1, aliases: null }], [pair("X", 1)])).toEqual([
+      { id: 1, aliases: ["X"] },
+    ]);
+  });
 
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([{ id: 1, aliases: ["Real"] }]);
-    });
-
-    it("handles a response with no redirects property", () => {
-      const pages = [makePage({ id: 1, aliases: [] })];
-      const responses = [{ pageid: 1, title: "Page:1" }];
-
-      const result = mergeRedirects(pages, responses);
-
-      expect(result).toEqual([]);
-    });
-
-    it("handles empty inputs", () => {
-      expect(mergeRedirects([], [])).toEqual([]);
-      expect(mergeRedirects([makePage({ id: 1, aliases: [] })], [])).toEqual([]);
-    });
-
-    it("does not mutate the input pages array", () => {
-      const pages = [makePage({ id: 1, aliases: ["Original"] })];
-      const responses = [
-        makeResponse({
-          pageid: 1,
-          redirects: [{ title: "Added", ns: 0, pageid: 100 }],
-        }),
-      ];
-
-      mergeRedirects(pages, responses);
-
-      expect(pages[0].aliases).toEqual(["Original"]);
-    });
+  it("dedupes repeated pairs and does not mutate its input", () => {
+    const pages = [{ id: 1, aliases: ["Original"] }];
+    const result = rebuildAliases(pages, [pair("Original", 1), pair("Added", 1), pair("Added", 1)]);
+    expect(result).toEqual([{ id: 1, aliases: ["Original", "Added"] }]);
+    expect(pages[0].aliases).toEqual(["Original"]);
   });
 });
 
-// ---------------------------------------------------------------------------
-// Orchestration tests: verify the dumpRedirectList method itself drives the
-// wiki client and DB correctly (chunking, await, delta plumbing).
-// ---------------------------------------------------------------------------
-
-// Build a mock drizzle db that records every batch invocation. Each recorded
-// entry carries the parsed `{ id, aliases }` payload so tests can assert on
-// semantics without depending on drizzle's internal statement shape.
-function makeMockDb(pagesInDb: WikiPageRow[]) {
-  const batchedUpdates: Array<Array<{ id: number; aliases: string[] }>> = [];
-  const batchSpy = vi.fn(async (stmts: Array<{ _payload: unknown }>) => {
-    const parsed = stmts.map((s) => s._payload as { id: number; aliases: string[] });
-    batchedUpdates.push(parsed);
-  });
-  const db = {
-    select: vi.fn(() => ({ from: () => Promise.resolve(pagesInDb) })),
-    update: vi.fn(() => ({
-      set: (data: { aliases: string[] }) => ({
-        where: (cond: unknown) => ({ _payload: data, _cond: cond }),
-      }),
-    })),
-    batch: batchSpy,
-  };
-  return { db, batchedUpdates, batchSpy };
-}
-
-function makeRow(opts: { id: number; aliases?: string[] | null }): WikiPageRow {
+function makeWiki() {
   return {
-    id: opts.id,
-    title: `Page:${opts.id}`,
-    aliases: (opts.aliases ?? null) as WikiPageRow["aliases"],
-    html: null,
-    model: null,
-    namespace: 0,
-    parentId: null,
-    revisionId: null,
-    fullfetchRevisionId: null,
-    text: null,
-    timestamp: null,
-  } as WikiPageRow;
+    queryAllPagesPromise: vi.fn(),
+    queryRedirectPairs: vi.fn(async (_ns: number): Promise<RedirectPair[]> => []),
+  };
 }
 
-describe("PageListDumper.dumpRedirectList orchestration", () => {
-  function makeDumper(pagesInDb: WikiPageRow[]) {
-    const { db, batchedUpdates, batchSpy } = makeMockDb(pagesInDb);
-    const wiki = {
-      queryAllPagesPromise: vi.fn(),
-    };
-    const databaseService = { getDb: () => db };
-    const dumper = new PageListDumper(
-      wiki as unknown as WikiRequestService,
-      databaseService as unknown as DatabaseService,
-    );
-    return { dumper, wiki, batchedUpdates, batchSpy };
-  }
+function makeDumper(tmp: TempDb, wiki: ReturnType<typeof makeWiki>) {
+  return new PageListDumper(
+    wiki as unknown as WikiRequestService,
+    tmp.service as unknown as DatabaseService,
+  );
+}
 
-  it("chunks DB updates into batches of at most 1000", async () => {
-    // 2500 pages, each with a brand-new alias → all need updating.
-    const pages = Array.from({ length: 2500 }, (_, i) => makeRow({ id: i + 1, aliases: [] }));
-    const { dumper, wiki, batchedUpdates } = makeDumper(pages);
+const slim = (id: number) => ({ pageid: id, title: `Page ${id}`, ns: 0 });
 
-    wiki.queryAllPagesPromise.mockImplementation(
-      async (_cont: string, _key: string, params: { titles: string }) => {
-        const requested = params.titles.split("|");
-        return requested.map((title) => {
-          const id = Number(title.split(":")[1]);
-          return {
-            pageid: id,
-            title,
-            redirects: [{ title: `Alias:${id}`, ns: 0, pageid: 100000 + id }],
-          };
-        });
-      },
-    );
+describe("PageListDumper with a real DB", () => {
+  let tmp: TempDb;
+  let wiki: ReturnType<typeof makeWiki>;
 
-    await dumper.dumpRedirectList();
-
-    // 2500 / 1000 = 3 chunks
-    expect(batchedUpdates).toHaveLength(3);
-    expect(batchedUpdates[0]).toHaveLength(1000);
-    expect(batchedUpdates[1]).toHaveLength(1000);
-    expect(batchedUpdates[2]).toHaveLength(500);
+  beforeEach(async () => {
+    tmp = await createTempDb();
+    wiki = makeWiki();
   });
 
-  it("awaits each DB batch before returning (regression test for the old dropped promise)", async () => {
-    const pages = [makeRow({ id: 1, aliases: [] })];
-    const { dumper, wiki, batchSpy } = makeDumper(pages);
+  afterEach(() => tmp.cleanup());
 
-    let batchResolved = false;
-    batchSpy.mockImplementation(async () => {
-      await new Promise((r) => setTimeout(r, 10));
-      batchResolved = true;
+  describe("dumpRedirectList", () => {
+    it("sweeps every tracked namespace and rebuilds aliases", async () => {
+      await tmp.insertPages([
+        { id: 1, title: "Abyssal whip", namespace: 0, aliases: ["Whip", "Stale"] },
+        { id: 2, title: "Update:Foo", namespace: 112, aliases: [] },
+        { id: 3, title: "Bones", namespace: 0, aliases: [] },
+      ]);
+      wiki.queryRedirectPairs.mockImplementation(async (ns: number) =>
+        ns === 0
+          ? [
+              { from: "Whip", to: "Abyssal whip", toPageId: 1 },
+              { from: "Abby whip", to: "Abyssal whip", toPageId: 1 },
+              { from: "Untracked", to: "Something", toPageId: 999 },
+            ]
+          : [{ from: "Update:Foo (old)", to: "Update:Foo", toPageId: 2 }],
+      );
+
+      await makeDumper(tmp, wiki).dumpRedirectList();
+
+      expect(wiki.queryRedirectPairs.mock.calls.map((c) => c[0])).toEqual([0, 112]);
+      const aliases = Object.fromEntries((await tmp.pages()).map((p) => [p.id, p.aliases]));
+      expect(aliases).toEqual({ 1: ["Whip", "Abby whip"], 2: ["Update:Foo (old)"], 3: [] });
     });
 
-    wiki.queryAllPagesPromise.mockResolvedValue([
-      {
-        pageid: 1,
-        title: "Page:1",
-        redirects: [{ title: "NewAlias", ns: 0, pageid: 100 }],
-      },
-    ]);
+    it("writes nothing when the sweep returns no redirects", async () => {
+      await tmp.insertPages([{ id: 1, title: "A", namespace: 0, aliases: ["Kept"] }]);
 
-    await dumper.dumpRedirectList();
+      await makeDumper(tmp, wiki).dumpRedirectList();
 
-    // If the await were missing, batchResolved would still be false here.
-    expect(batchResolved).toBe(true);
-    expect(batchSpy).toHaveBeenCalled();
+      expect((await tmp.pages())[0].aliases).toEqual(["Kept"]);
+    });
+
+    it("writes nothing when the sweep finds far fewer aliases than are stored", async () => {
+      await tmp.insertPages([
+        { id: 1, title: "A", namespace: 0, aliases: ["a1", "a2", "a3", "a4"] },
+        { id: 2, title: "B", namespace: 0, aliases: ["b1", "b2", "b3", "b4"] },
+      ]);
+      wiki.queryRedirectPairs.mockResolvedValue([{ from: "a1", to: "A", toPageId: 1 }]);
+
+      await makeDumper(tmp, wiki).dumpRedirectList();
+
+      const pages = await tmp.pages();
+      expect(pages.map((p) => p.aliases?.length)).toEqual([4, 4]);
+    });
+
+    it("issues no requests for an empty DB", async () => {
+      await makeDumper(tmp, wiki).dumpRedirectList();
+      expect(wiki.queryRedirectPairs).not.toHaveBeenCalled();
+    });
   });
 
-  it("does not issue any DB batch when no aliases changed (delta skip)", async () => {
-    const pages = [makeRow({ id: 1, aliases: ["AlreadyKnown"] })];
-    const { dumper, wiki, batchSpy } = makeDumper(pages);
+  describe("tag lists (registerAndTagPages)", () => {
+    it("registers pages and tags them", async () => {
+      wiki.queryAllPagesPromise.mockResolvedValue([1, 2, 3].map(slim));
 
-    wiki.queryAllPagesPromise.mockResolvedValue([
-      {
-        pageid: 1,
-        title: "Page:1",
-        redirects: [{ title: "AlreadyKnown", ns: 0, pageid: 100 }],
-      },
-    ]);
+      await makeDumper(tmp, wiki).dumpShopPageList();
 
-    await dumper.dumpRedirectList();
+      expect(await tmp.taggedIds(PageTags.SHOP)).toEqual([1, 2, 3]);
+      expect((await tmp.pages()).map((p) => p.title)).toEqual(["Page 1", "Page 2", "Page 3"]);
+    });
 
-    expect(batchSpy).not.toHaveBeenCalled();
-  });
+    it("removes the tag from pages no longer in the list and marks them dirty", async () => {
+      const ids = Array.from({ length: 10 }, (_, i) => i + 1);
+      await tmp.insertPages(
+        ids.map((id) => ({
+          id,
+          title: `Page ${id}`,
+          namespace: 0,
+          text: "x",
+          revisionId: 5,
+          fullfetchRevisionId: 5,
+        })),
+      );
+      await tmp.tag(ids, PageTags.SHOP);
+      await tmp.tag([10], PageTags.NPC);
+      wiki.queryAllPagesPromise.mockResolvedValue(ids.slice(0, 9).map(slim));
 
-  it("queries the wiki in title chunks of 50", async () => {
-    const pages = Array.from({ length: 120 }, (_, i) => makeRow({ id: i + 1, aliases: [] }));
-    const { dumper, wiki } = makeDumper(pages);
+      await makeDumper(tmp, wiki).dumpShopPageList();
 
-    wiki.queryAllPagesPromise.mockResolvedValue([]);
+      expect(await tmp.taggedIds(PageTags.SHOP)).toEqual(ids.slice(0, 9));
+      // Other tags on the same page are untouched.
+      expect(await tmp.taggedIds(PageTags.NPC)).toEqual([10]);
+      const page10 = (await tmp.pages()).find((p) => p.id === 10)!;
+      expect(page10.fullfetchRevisionId).toBeNull();
+      const page1 = (await tmp.pages()).find((p) => p.id === 1)!;
+      expect(page1.fullfetchRevisionId).toBe(5);
+    });
 
-    await dumper.dumpRedirectList();
+    it("does not prune when the new list is much smaller than the tagged set", async () => {
+      const ids = Array.from({ length: 10 }, (_, i) => i + 1);
+      await tmp.insertPages(ids.map((id) => ({ id, title: `Page ${id}`, namespace: 0 })));
+      await tmp.tag(ids, PageTags.SHOP);
+      wiki.queryAllPagesPromise.mockResolvedValue(ids.slice(0, 7).map(slim));
 
-    // 120 / 50 = 3 title chunks (rounded up)
-    expect(wiki.queryAllPagesPromise).toHaveBeenCalledTimes(3);
-    for (const call of wiki.queryAllPagesPromise.mock.calls) {
-      const params = call[2] as { titles: string };
-      expect(params.titles.split("|").length).toBeLessThanOrEqual(50);
-    }
-  });
+      await makeDumper(tmp, wiki).dumpShopPageList();
 
-  it("passes the correct payload through to each DB update", async () => {
-    const pages = [makeRow({ id: 42, aliases: ["Old"] })];
-    const { dumper, wiki, batchedUpdates } = makeDumper(pages);
+      expect(await tmp.taggedIds(PageTags.SHOP)).toEqual(ids);
+    });
 
-    wiki.queryAllPagesPromise.mockResolvedValue([
-      {
-        pageid: 42,
-        title: "Page:42",
-        redirects: [
-          { title: "Old", ns: 0, pageid: 100 },
-          { title: "New", ns: 0, pageid: 101 },
-        ],
-      },
-    ]);
+    it("keeps every tag when the list comes back empty", async () => {
+      await tmp.insertPages([{ id: 1, title: "Page 1", namespace: 0 }]);
+      await tmp.tag([1], PageTags.SHOP);
+      wiki.queryAllPagesPromise.mockResolvedValue([]);
 
-    await dumper.dumpRedirectList();
+      await makeDumper(tmp, wiki).dumpShopPageList();
 
-    // The `set()` payload is `{ aliases }`; the `id` lives in the WHERE
-    // clause (`eq(WikiPage.id, id)`), whose drizzle-internal shape isn't
-    // stable enough to assert on here. The id→aliases mapping is already
-    // proven by the mergeRedirects unit tests; here we just verify the
-    // correct aliases payload reaches the DB.
-    expect(batchedUpdates).toEqual([[{ aliases: ["Old", "New"] }]]);
-  });
+      expect(await tmp.taggedIds(PageTags.SHOP)).toEqual([1]);
+    });
 
-  it("handles an empty page list without issuing any requests", async () => {
-    const { dumper, wiki, batchSpy } = makeDumper([]);
+    it("registers news pages in the game's news namespace", async () => {
+      wiki.queryAllPagesPromise.mockResolvedValue([{ pageid: 7, title: "Update:Hi", ns: 112 }]);
+      const dumper = makeDumper(tmp, wiki);
+      // Don't write the page-list JSON into the working tree.
+      vi.spyOn(
+        dumper as unknown as { saveFile: () => Promise<void> },
+        "saveFile",
+      ).mockResolvedValue();
 
-    await dumper.dumpRedirectList();
+      await dumper.dumpNewsPageList();
 
-    expect(wiki.queryAllPagesPromise).not.toHaveBeenCalled();
-    expect(batchSpy).not.toHaveBeenCalled();
+      expect(wiki.queryAllPagesPromise.mock.calls[0][1]).toMatchObject({ apnamespace: "112" });
+      expect((await tmp.pages())[0].namespace).toBe(112);
+      expect(await tmp.taggedIds(PageTags.NEWS)).toEqual([7]);
+    });
   });
 });

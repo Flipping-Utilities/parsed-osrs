@@ -1,4 +1,5 @@
 import { Injectable, Logger, type OnModuleInit } from "@nestjs/common";
+import { runIncrementalDump, shouldSkipDump } from "../dumpers/dump-cursor";
 import { ModuleDumper } from "../dumpers/module.dumper";
 import { PageContentDumper } from "../dumpers/page-content.dumper";
 import { PageListDumper } from "../dumpers/page-list.dumper";
@@ -21,9 +22,6 @@ import { SpellsExtractor } from "../extractors/spells.extractor";
 import { SpawnExtractor } from "../extractors/spawn.extractor";
 import { TemplateExtractor } from "../extractors/template.extractor";
 import { runSteps } from "../../utils/pipeline-status";
-
-/** KV key recording the ISO timestamp when the last wiki dump *started*. */
-const LAST_DUMP_KEY = "last_wiki_dump_at";
 
 @Injectable()
 export class DevService implements OnModuleInit {
@@ -71,46 +69,23 @@ export class DevService implements OnModuleInit {
   }
 
   async dumpEverything() {
-    if (await this.shouldSkipDump()) {
+    if (await shouldSkipDump(this.databaseService, process.env.MIN_REFRESH_HOURS)) {
       this.logger.log(
         "Skipping wiki dump — last run is more recent than MIN_REFRESH_HOURS. " +
           "Re-extracting only.",
       );
     } else {
-      // Stamp the dump start BEFORE running it. If the dump crashes, the
-      // next run within the window will still skip — which is the safer
-      // behaviour than retrying every cron tick. To force a re-dump, clear
-      // the `last_wiki_dump_at` row in the `kv` table.
-      const previous = await this.databaseService.getKv(LAST_DUMP_KEY);
-      await this.databaseService.setKv(LAST_DUMP_KEY, new Date().toISOString());
-      await this.dumpWikiContent(previous ? new Date(previous) : null);
+      // The skip gate is stamped when the dump starts (a crashing dump is not
+      // retried every cron tick); the recentchanges cursor only advances once
+      // the dump completed. See dump-cursor.ts.
+      await runIncrementalDump(this.databaseService, (since) => this.dumpWikiContent(since));
     }
     await this.extractWikiContent();
   }
 
   /**
-   * Returns `true` when the previous wiki dump started less than
-   * `MIN_REFRESH_HOURS` ago. Extraction always runs — it just re-parses
-   * whatever is already in the DB.
-   *
-   * `MIN_REFRESH_HOURS=0` (the default) disables the gate so the workflow is
-   * unchanged from before.
-   */
-  private async shouldSkipDump(): Promise<boolean> {
-    const minHours = Number(process.env.MIN_REFRESH_HOURS ?? 0);
-    if (!minHours || minHours <= 0) return false;
-
-    const last = await this.databaseService.getKv(LAST_DUMP_KEY);
-    if (!last) return false;
-
-    const ageMs = Date.now() - new Date(last).getTime();
-    const minMs = minHours * 60 * 60 * 1000;
-    return ageMs < minMs;
-  }
-
-  /**
-   * @param previousDumpAt start of the previous dump; pages edited on the
-   *   wiki since then are re-fetched. `null` re-fetches every page.
+   * @param previousDumpAt start of the last completed dump; pages edited on
+   *   the wiki since then are re-fetched. `null` re-fetches every page.
    */
   async dumpWikiContent(previousDumpAt: Date | null = null) {
     await this.pageListDumper.dumpAllItemPageList();
@@ -133,12 +108,14 @@ export class DevService implements OnModuleInit {
     await this.moduleDumper.dumpAllModules();
     await this.pageContentDumper.dumpPagesWithMissingContent();
     await this.pageContentDumper.refreshChangedPages(previousDumpAt);
+    // Rows left dirty by a failed fetch, a crashed run or a pruned tag.
+    await this.pageContentDumper.dumpDirtyPages();
     // Skill-resource identification scans the dumped wikitext in the DB, so
     // it must run after the content dumper has filled the page text.
     await this.pageListDumper.dumpSkillResourcePageList();
-    // Aliases change slowly — fetching them is ~30 min for OSRS (~80k pages
-    // at 50 titles per request, 1s throttle). Gate on SKIP_REDIRECT_REFRESH
-    // so daily cron can opt out and only the weekly run pays the cost.
+    // Aliases change slowly — the sweep is ~1 request per 500 redirects
+    // (a few minutes per game). Gate on SKIP_REDIRECT_REFRESH so daily cron
+    // can opt out and only the weekly run pays the cost.
     if (process.env.SKIP_REDIRECT_REFRESH !== "true") {
       await this.pageListDumper.dumpRedirectList();
     } else {
