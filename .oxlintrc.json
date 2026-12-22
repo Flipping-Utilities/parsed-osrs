@@ -18,14 +18,6 @@
     // Allow unused vars starting with _ (intentional API contract).
     "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }]
   },
-  "overrides": [
-    {
-      // Dead code after an early return in dumpAllWikiPages; remove it there,
-      // then drop this override.
-      "files": ["src/modules/dumpers/page-content.dumper.ts"],
-      "rules": { "no-unreachable": "warn" }
-    }
-  ],
   "ignorePatterns": [
     "dist/**",
     "node_modules/**",

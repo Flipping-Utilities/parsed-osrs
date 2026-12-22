@@ -123,8 +123,8 @@ restore_game() {
 }
 
 # --- scrape -----------------------------------------------------------------
-# Aliases change slowly; the image skips the ~30 min redirect sweep except on
-# Mondays.
+# Aliases change slowly; the image skips the redirect sweep (a few minutes per
+# game) except on Mondays.
 if [ "$(date -u +%u)" = "1" ]; then
   export SKIP_REDIRECT_REFRESH=false
 fi

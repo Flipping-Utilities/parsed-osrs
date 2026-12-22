@@ -1,17 +1,18 @@
 import { DatabaseService } from "../src/modules/database/database.service";
 import { PageTag, WikiPage } from "../src/modules/database/schema";
 
+/** A {@link DatabaseService} backed by an in-memory SQLite database. */
+export class TempDatabaseService extends DatabaseService {
+  protected resolveLibSqlUrl(): string | undefined {
+    return ":memory:";
+  }
+}
+
 /**
  * A real in-memory SQLite database with the production schema, for dumper
  * tests that need actual SQL semantics (deletes, NULL comparisons...).
  */
 export async function createTempDb() {
-  class TempDatabaseService extends DatabaseService {
-    protected resolveLibSqlUrl(): string | undefined {
-      return ":memory:";
-    }
-  }
-
   const service = new TempDatabaseService();
   await service.onModuleInit();
   const db = service.getDb();
