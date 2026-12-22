@@ -162,9 +162,13 @@ function parseImmunity(val: unknown): boolean {
 /** `x:2657,y:3341` (spaces tolerated, `y:` optional as in `x:1364,3186`). */
 const LOC_COORD_RE = /^x\s*:\s*(\d+)\s*,\s*(?:y\s*:\s*)?(\d+)/i;
 
-/** A LocLine text value with inline templates flattened (`({{FloorNumber|uk=1}})` -> ``). */
+/**
+ * A LocLine text value with footnotes dropped and inline templates flattened
+ * (`[[Slayer Tower]] ({{FloorNumber|uk=1}})` -> `Slayer Tower`).
+ */
 function locLineText(raw: string): string {
-  return wikiString(flattenTemplates(raw))
+  const noRefs = raw.replace(/<ref\b[^>]*\/>|<ref\b[^>]*>[\s\S]*?(?:<\/ref\s*>|$)/gi, "");
+  return wikiString(flattenTemplates(noRefs))
     .replace(/\(\s*\)/g, "")
     .replace(/\s+/g, " ")
     .trim();

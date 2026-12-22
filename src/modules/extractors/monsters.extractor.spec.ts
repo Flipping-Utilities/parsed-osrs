@@ -578,6 +578,19 @@ describe("parseMonsterLocations", () => {
   });
 });
 
+describe("parseMonsterLocations location text", () => {
+  it("drops footnotes and flattens inline templates", () => {
+    const text = [
+      '{{LocLine|location=[[Taverley Dungeon]]<ref group="l">Needs {{SCP|Agility|70}}.</ref>}}',
+      "{{LocLine|location=[[Slayer Tower]] ({{FloorNumber|uk=1}})|x:1,y:2}}",
+    ].join("\n");
+    expect(parseMonsterLocations(text).map((l) => l.location)).toEqual([
+      "Taverley Dungeon",
+      "Slayer Tower",
+    ]);
+  });
+});
+
 describe("compareMonsters", () => {
   it("orders by id, then name", () => {
     const m = (id: number, name: string) => ({ id, name }) as Monster;
