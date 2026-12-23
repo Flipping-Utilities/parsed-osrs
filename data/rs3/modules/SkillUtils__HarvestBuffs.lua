@@ -108,16 +108,6 @@ define_buff("Bountiful Harvest 2", 0.07, BUFF_CATEGORIES.CATEGORY_A, {"allotment
 -- Define Boon of Crondis (applies to most patches)
 define_buff("Boon of Crondis", 0.02, BUFF_CATEGORIES.CATEGORY_A, aura_patches)
 
--- Dwarven harvester - applies to almost everything
-local harvester_excluded = {special = true, experience = true}
-local harvester_patches = {}
-for _, patch in ipairs(PATCH_TYPES) do
-    if not harvester_excluded[patch] then
-        table.insert(harvester_patches, patch)
-    end
-end
-define_buff("Dwarven harvester", 1, BUFF_CATEGORIES.CATEGORY_A, harvester_patches)
-
 -- Define buff lookup maps for selectable parameters
 buffs.SELECTION_PARAMS = {
     familiar = {
@@ -149,7 +139,6 @@ buffs.TOGGLE_INPUTS = {
     frog = "Flycatcher perk",
     juju = "Juju farming potion",
     pjuju = "Perfect juju farming/Perfect plus",
-    harvester = "Dwarven harvester",
     boon_of_crondis = "Boon of Crondis"
 }
 

@@ -2628,7 +2628,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Under Betty's Magic Emporium"
+    "region": "Under Betty's Magic Emporium",
+    "leagueRegion": "Asgarnia"
   },
   {
     "name": "Black Arm Gang Hideout",
@@ -9879,6 +9880,7 @@
     "type": "",
     "members": false,
     "region": "Dwarven mines",
+    "leagueRegion": "Fremennik",
     "position": {
       "x": 2967,
       "y": 9811
@@ -10746,7 +10748,8 @@
     ],
     "type": "",
     "members": false,
-    "region": "Rimmington"
+    "region": "Rimmington",
+    "leagueRegion": "Asgarnia"
   },
   {
     "name": "Highweald Forest",
@@ -19867,12 +19870,29 @@
     }
   },
   {
+    "name": "Sunken Tutorial Island",
+    "aliases": [
+      "Sunken island",
+      "Sunken tutorial island",
+      "Underwater tutorial island",
+      "Tutorial Island (Beneath Cursed Tides)"
+    ],
+    "type": "",
+    "members": false,
+    "region": "Misthalin",
+    "leagueRegion": "Misthalin&Asgarnia",
+    "position": {
+      "x": 5217,
+      "y": 794
+    }
+  },
+  {
     "name": "Sunken Tutorial Island cavern",
     "aliases": [],
     "type": "",
     "members": false,
     "region": "Misthalin",
-    "leagueRegion": "Misthalin",
+    "leagueRegion": "Misthalin&Asgarnia",
     "position": {
       "x": 5471,
       "y": 737
@@ -21626,23 +21646,6 @@
     "position": {
       "x": 3232,
       "y": 3238
-    }
-  },
-  {
-    "name": "Tutorial Island",
-    "aliases": [
-      "Sunken island",
-      "Sunken tutorial island",
-      "Underwater tutorial island",
-      "Tutorial Island (Beneath Cursed Tides)"
-    ],
-    "type": "",
-    "members": false,
-    "region": "Misthalin",
-    "leagueRegion": "Misthalin",
-    "position": {
-      "x": 5217,
-      "y": 794
     }
   },
   {

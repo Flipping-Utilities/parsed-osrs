@@ -3,10 +3,12 @@ return {
     icon       = "Sigil of Meticulousness.png",
     item       = "Sigil of Meticulousness",
     alchable   = true,
-    value      = 30000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A power enhancing sigil not yet attuned to you.",
-    usage      = {}
+    examine    = 'You gain 75% more accuracy in all styles against all monsters.',
+    usage      = {},
+    hialch     = 1,
+    lowalch    = 1
 }

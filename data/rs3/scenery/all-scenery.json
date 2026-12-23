@@ -135078,18 +135078,34 @@
     "examine": "A variety of Fishing rods."
   },
   {
-    "id": 100675,
+    "id": 100676,
     "ids": [
-      100675,
-      100676,
+      100676
+    ],
+    "name": "Fishing spot",
+    "aliases": [],
+    "members": false,
+    "quest": "",
+    "location": "Sunken Tutorial Island",
+    "options": [
+      "Examine"
+    ],
+    "examine": "You can see lots of strange sea life."
+  },
+  {
+    "id": 100677,
+    "ids": [
       100677
     ],
     "name": "Fishing spot",
     "aliases": [],
     "members": false,
     "quest": "",
-    "location": "Tutorial Island",
-    "options": [],
+    "location": "Sunken Tutorial Island",
+    "options": [
+      "Fish",
+      "Examine"
+    ],
     "examine": "You can see lots of strange sea life."
   },
   {
@@ -147396,6 +147412,21 @@
       "Examine"
     ],
     "examine": "This leads to the mole lair entrance at Falador Park."
+  },
+  {
+    "id": 140573,
+    "ids": [
+      140573
+    ],
+    "name": "Giant pearl",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Fenmoor",
+    "options": [
+      "Examine"
+    ],
+    "examine": "The bogolins covet these."
   },
   {
     "id": 134728,
@@ -204960,7 +204991,7 @@
     "aliases": [],
     "members": null,
     "quest": "No",
-    "location": "Ourania Cave",
+    "location": "varies",
     "options": [
       "Examine"
     ],
@@ -204975,7 +205006,7 @@
     "aliases": [],
     "members": null,
     "quest": "No",
-    "location": "",
+    "location": "varies",
     "options": [
       "Examine"
     ],
@@ -220302,7 +220333,7 @@
     "name": "Oyster",
     "aliases": [],
     "members": true,
-    "quest": "Beneath Cursed Tides",
+    "quest": "No",
     "location": "Sunken Tutorial Island",
     "options": [],
     "examine": "A noisy noise annoys it."
@@ -220315,7 +220346,7 @@
     "name": "Oyster",
     "aliases": [],
     "members": true,
-    "quest": "Beneath Cursed Tides",
+    "quest": "No",
     "location": "Sunken Tutorial Island",
     "options": [],
     "examine": "A noisy noise annoys it."
@@ -220328,7 +220359,7 @@
     "name": "Oyster",
     "aliases": [],
     "members": true,
-    "quest": "Beneath Cursed Tides",
+    "quest": "No",
     "location": "Sunken Tutorial Island",
     "options": [],
     "examine": "A noisy noise annoys it."

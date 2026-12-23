@@ -4512,6 +4512,24 @@
     "leagueRegion": "Asgarnia"
   },
   {
+    "id": 18554,
+    "name": "Ahrim the Bobbled",
+    "aliases": [
+      "Ahrim bobblehead",
+      "Ahrim pet",
+      "Ahrims bobblehead"
+    ],
+    "members": true,
+    "race": "Wight",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact"
+    ],
+    "examine": "A failed attempt at making a wight. Cute though!"
+  },
+  {
     "id": 15273,
     "name": "Air essling",
     "aliases": [
@@ -6505,6 +6523,24 @@
       "Interact"
     ],
     "examine": "A powerful fighter, when given the green light."
+  },
+  {
+    "id": 26070,
+    "name": "Ambi",
+    "aliases": [
+      "Ambassador pet",
+      "Amby",
+      "Ambi pet",
+      "Abmi",
+      "Amby pet"
+    ],
+    "members": true,
+    "race": "Dragonkin",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "The cutest threat to Gielinor's existence we've seen in a while."
   },
   {
     "id": 15106,
@@ -13626,6 +13662,22 @@
     "leagueRegion": "Misthalin"
   },
   {
+    "id": 22511,
+    "name": "Ava",
+    "aliases": [
+      "Avaryss pet",
+      "Ava (pet",
+      "Ava pet"
+    ],
+    "members": true,
+    "race": "Demon",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "One of the not-so-fearsome-in-this-size demon twins."
+  },
+  {
     "id": 13827,
     "name": "Avalani",
     "aliases": [
@@ -15055,8 +15107,13 @@
     "location": "N/A",
     "quest": "No",
     "gender": "",
-    "options": [],
-    "examine": "Don't think its gaze can hurt anyone!"
+    "options": [
+      "Interact",
+      "Send home",
+      "Examine"
+    ],
+    "examine": "Don't think its gaze can hurt anyone!",
+    "leagueRegion": "Misthalin&Fremennik"
   },
   {
     "id": 26714,
@@ -17859,6 +17916,25 @@
     "leagueRegion": "No"
   },
   {
+    "id": 20535,
+    "name": "Barry",
+    "aliases": [
+      "Arraxor pet",
+      "Barry pet",
+      "Bary"
+    ],
+    "members": true,
+    "race": "Araxyte",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A newspaper will be fine!"
+  },
+  {
     "id": 30386,
     "name": "Bart",
     "aliases": [
@@ -19900,6 +19976,21 @@
     ],
     "examine": "N/A",
     "leagueRegion": "No"
+  },
+  {
+    "id": 19480,
+    "name": "Bill",
+    "aliases": [
+      "Bill pet",
+      "Bill spider"
+    ],
+    "members": true,
+    "race": "Araxyte",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Could explode into an acidic cloud at any second. Still cute, though!"
   },
   {
     "id": 8722,
@@ -22613,6 +22704,23 @@
     ],
     "examine": "He looks a lot happier now he's out of Arposandra prison.",
     "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 20461,
+    "name": "Bombi",
+    "aliases": [
+      "Bambi",
+      "Bombi pet",
+      "Bombii",
+      "Bombie"
+    ],
+    "members": true,
+    "race": "Rock",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Devastation incarnate."
   },
   {
     "id": 5580,
@@ -33490,6 +33598,32 @@
     "examine": "Best of cluck in the race!"
   },
   {
+    "id": 20530,
+    "name": "Chick'arra",
+    "aliases": [
+      "Chickarra",
+      "Chick arra",
+      "Chicarra",
+      "Chik'arra",
+      "Kree pet",
+      "Kree'arra pet",
+      "Armadyl pet",
+      "Chickara",
+      "Chick ara",
+      "Kreearra pet"
+    ],
+    "members": true,
+    "race": "Aviansie",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Little avatar of Armadyl."
+  },
+  {
     "id": 288,
     "name": "Chicken",
     "aliases": [
@@ -36965,6 +37099,30 @@
     "leagueRegion": "Morytania"
   },
   {
+    "id": 20533,
+    "name": "Commander Miniana",
+    "aliases": [
+      "Miniana",
+      "Zilyana pet",
+      "Commander miniana",
+      "Commander zilyana pet",
+      "Zil pet",
+      "Sara pet",
+      "Miniyana",
+      "Zilly pet"
+    ],
+    "members": true,
+    "race": "Icyene",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Commander of Saradomin's forces' pets."
+  },
+  {
     "id": 470,
     "name": "Commander Montai",
     "aliases": [
@@ -39353,6 +39511,28 @@
     ],
     "examine": "A Burthorpe soldier wielding...a baby troll?",
     "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 20538,
+    "name": "Corporeal Puppy",
+    "aliases": [
+      "Corporeal puppy",
+      "Corp puppy",
+      "Corporeal beast pet",
+      "Corporeal pupper",
+      "Corp pet",
+      "Corp pup"
+    ],
+    "members": true,
+    "race": "Unknown",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A vision of miniature horror."
   },
   {
     "id": 1538,
@@ -44706,6 +44886,22 @@
     "leagueRegion": "Kandarin"
   },
   {
+    "id": 19475,
+    "name": "Dave",
+    "aliases": [
+      "Dave (pet",
+      "Dave (pet)",
+      "Dave pet"
+    ],
+    "members": true,
+    "race": "Araxyte",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Spiky, toxic and likely to web you up at any second. How cute!"
+  },
+  {
     "id": 24175,
     "name": "Dave the giant ent",
     "aliases": [],
@@ -47889,6 +48085,24 @@
     "leagueRegion": "Morytania"
   },
   {
+    "id": 18533,
+    "name": "Dharok the Bobbled",
+    "aliases": [
+      "Dharok bobblehead",
+      "Dharok pet"
+    ],
+    "members": true,
+    "race": "Wight",
+    "location": "",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A failed attempt at making a wight. Cute though!"
+  },
+  {
     "id": 19072,
     "name": "Dharok the Wretched",
     "aliases": [
@@ -48076,6 +48290,25 @@
     "options": [],
     "examine": "A toy-seller who looks after people's toys for them.",
     "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 18099,
+    "name": "Diddyzag",
+    "aliases": [
+      "Diddy zag",
+      "Durzag pet",
+      "Beastmaster pet",
+      "Daddy Zag",
+      "Diddy Zag",
+      "Bm pet"
+    ],
+    "members": true,
+    "race": "Airut",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "You wonder how he actually manages to follow you."
   },
   {
     "id": 25872,
@@ -54182,6 +54415,31 @@
     "examine": "A cultist dressed in red-robes."
   },
   {
+    "id": 20292,
+    "name": "Eddy",
+    "aliases": [
+      "Eddy (pet)",
+      "Edimmu pet",
+      "Eddimu pet",
+      "Eddy pet",
+      "Eddi",
+      "Eddie pet",
+      "Edimu pet",
+      "Edi pet",
+      "Edimuu pet",
+      "Eddi pet"
+    ],
+    "members": true,
+    "race": "Edimmu",
+    "location": "",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact"
+    ],
+    "examine": "A tiny, tortured undead ghost. It's tiny, so it's adorable."
+  },
+  {
     "id": 12380,
     "name": "Edgar",
     "aliases": [],
@@ -55927,6 +56185,28 @@
     "options": [],
     "examine": "Perhaps this gardener might look after your crops for you.",
     "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 20537,
+    "name": "Ellie",
+    "aliases": [
+      "Chaos elemental pet",
+      "Ellie pet",
+      "Chaos pet",
+      "Elie",
+      "Elli",
+      "Chaos ele pet"
+    ],
+    "members": false,
+    "race": "Elemental",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "mIniScuLe A crEaTurE!"
   },
   {
     "id": 31055,
@@ -58511,7 +58791,7 @@
     "quest": "Ernest the Chicken",
     "gender": "Male",
     "options": [
-      "Talk to"
+      "Examine"
     ],
     "examine": "A former chicken.",
     "leagueRegion": "Misthalin"
@@ -65145,6 +65425,27 @@
     "leagueRegion": "Wilderness"
   },
   {
+    "id": 32515,
+    "name": "Flesh-hatchling Mhekarnahz",
+    "aliases": [
+      "Mhekarnahz die Fleischbrut",
+      "Fleischbrut",
+      "Flesh-hatchling",
+      "Flesh hatchling"
+    ],
+    "members": true,
+    "race": "Stalker",
+    "location": "N/A",
+    "quest": "No",
+    "gender": "None",
+    "options": [
+      "Interact",
+      "Send home",
+      "Examine"
+    ],
+    "examine": "A bit of an eyesore."
+  },
+  {
     "id": 28960,
     "name": "Fletcher",
     "aliases": [
@@ -69318,6 +69619,20 @@
     "leagueRegion": "Fremennik"
   },
   {
+    "id": 19478,
+    "name": "Gavin",
+    "aliases": [
+      "Gavin pet"
+    ],
+    "members": true,
+    "race": "Araxyte",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "It's like looking in a spidery mirror."
+  },
+  {
     "id": 28705,
     "name": "Gayle",
     "aliases": [],
@@ -69600,6 +69915,30 @@
     "options": [],
     "examine": "Can take a punch.",
     "leagueRegion": "No"
+  },
+  {
+    "id": 20532,
+    "name": "General Awwdor",
+    "aliases": [
+      "Awwdor",
+      "Bandos pet",
+      "General awwdor",
+      "General graardor pet",
+      "Graardor pet",
+      "Graador pet",
+      "General graador pet",
+      "General awdor"
+    ],
+    "members": true,
+    "race": "Ourg",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A tiny war chief."
   },
   {
     "id": 3723,
@@ -75108,6 +75447,378 @@
     "examine": "Dunstan's son."
   },
   {
+    "id": 21366,
+    "name": "Goebie",
+    "aliases": [
+      "Basil",
+      "Gaben",
+      "Gobie",
+      "Gobies",
+      "Goobies",
+      "Gooby",
+      "Simon (Goebie)",
+      "Theresa",
+      "Goebies",
+      "Garry",
+      "Sarah (Goebie)",
+      "Simon (goebie)",
+      "Degland",
+      "Zayn",
+      "Kyle",
+      "Goebiewan",
+      "Kenobi",
+      "Goebie (villager)",
+      "Geobies",
+      "Geobie",
+      "Goobie",
+      "Melinda",
+      "Goebi",
+      "Quarant",
+      "Stodge",
+      "Tantibus",
+      "Toebie",
+      "Zesty",
+      "Cragpole",
+      "Denzel",
+      "Alexander",
+      "Bethany",
+      "Brandon",
+      "Clifford",
+      "Craggers",
+      "Danny",
+      "Debrah",
+      "Debby",
+      "Derrick",
+      "Eileen",
+      "Garethson",
+      "Jamaal",
+      "Jambo",
+      "Jick",
+      "Joel",
+      "Ken",
+      "Wedge",
+      "Maxwell",
+      "Mel",
+      "Melisandre",
+      "Meryl",
+      "Milene",
+      "Miley",
+      "Niall",
+      "Pablo",
+      "Paolo",
+      "Poddle",
+      "Riff",
+      "Rodger",
+      "Sheryl",
+      "Spence",
+      "Terrance",
+      "Vince",
+      "Yann",
+      "Yon",
+      "Shauny goebie",
+      "Goebie shauny",
+      "Goebe",
+      "Gobbie",
+      "Gobi",
+      "Geobi",
+      "Geobe",
+      "Goebbie",
+      "Gobe",
+      "Goebis",
+      "Goibie",
+      "Goabie"
+    ],
+    "members": true,
+    "race": "Goebie",
+    "location": "Mazcab",
+    "quest": "No",
+    "gender": "Varies",
+    "options": [
+      "Talk to"
+    ],
+    "examine": "Poor lil' thing.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 21366,
+    "name": "Goebie",
+    "aliases": [
+      "Basil",
+      "Gaben",
+      "Gobie",
+      "Gobies",
+      "Goobies",
+      "Gooby",
+      "Simon (Goebie)",
+      "Theresa",
+      "Goebies",
+      "Garry",
+      "Sarah (Goebie)",
+      "Simon (goebie)",
+      "Degland",
+      "Zayn",
+      "Kyle",
+      "Goebiewan",
+      "Kenobi",
+      "Goebie (villager)",
+      "Geobies",
+      "Geobie",
+      "Goobie",
+      "Melinda",
+      "Goebi",
+      "Quarant",
+      "Stodge",
+      "Tantibus",
+      "Toebie",
+      "Zesty",
+      "Cragpole",
+      "Denzel",
+      "Alexander",
+      "Bethany",
+      "Brandon",
+      "Clifford",
+      "Craggers",
+      "Danny",
+      "Debrah",
+      "Debby",
+      "Derrick",
+      "Eileen",
+      "Garethson",
+      "Jamaal",
+      "Jambo",
+      "Jick",
+      "Joel",
+      "Ken",
+      "Wedge",
+      "Maxwell",
+      "Mel",
+      "Melisandre",
+      "Meryl",
+      "Milene",
+      "Miley",
+      "Niall",
+      "Pablo",
+      "Paolo",
+      "Poddle",
+      "Riff",
+      "Rodger",
+      "Sheryl",
+      "Spence",
+      "Terrance",
+      "Vince",
+      "Yann",
+      "Yon",
+      "Shauny goebie",
+      "Goebie shauny",
+      "Goebe",
+      "Gobbie",
+      "Gobi",
+      "Geobi",
+      "Geobe",
+      "Goebbie",
+      "Gobe",
+      "Goebis",
+      "Goibie",
+      "Goabie"
+    ],
+    "members": true,
+    "race": "Goebie",
+    "location": "Mazcab",
+    "quest": "No",
+    "gender": "Varies",
+    "options": [
+      "Talk to"
+    ],
+    "examine": "Poor lil' thing.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 21366,
+    "name": "Goebie",
+    "aliases": [
+      "Basil",
+      "Gaben",
+      "Gobie",
+      "Gobies",
+      "Goobies",
+      "Gooby",
+      "Simon (Goebie)",
+      "Theresa",
+      "Goebies",
+      "Garry",
+      "Sarah (Goebie)",
+      "Simon (goebie)",
+      "Degland",
+      "Zayn",
+      "Kyle",
+      "Goebiewan",
+      "Kenobi",
+      "Goebie (villager)",
+      "Geobies",
+      "Geobie",
+      "Goobie",
+      "Melinda",
+      "Goebi",
+      "Quarant",
+      "Stodge",
+      "Tantibus",
+      "Toebie",
+      "Zesty",
+      "Cragpole",
+      "Denzel",
+      "Alexander",
+      "Bethany",
+      "Brandon",
+      "Clifford",
+      "Craggers",
+      "Danny",
+      "Debrah",
+      "Debby",
+      "Derrick",
+      "Eileen",
+      "Garethson",
+      "Jamaal",
+      "Jambo",
+      "Jick",
+      "Joel",
+      "Ken",
+      "Wedge",
+      "Maxwell",
+      "Mel",
+      "Melisandre",
+      "Meryl",
+      "Milene",
+      "Miley",
+      "Niall",
+      "Pablo",
+      "Paolo",
+      "Poddle",
+      "Riff",
+      "Rodger",
+      "Sheryl",
+      "Spence",
+      "Terrance",
+      "Vince",
+      "Yann",
+      "Yon",
+      "Shauny goebie",
+      "Goebie shauny",
+      "Goebe",
+      "Gobbie",
+      "Gobi",
+      "Geobi",
+      "Geobe",
+      "Goebbie",
+      "Gobe",
+      "Goebis",
+      "Goibie",
+      "Goabie"
+    ],
+    "members": true,
+    "race": "Goebie",
+    "location": "Mazcab",
+    "quest": "No",
+    "gender": "Varies",
+    "options": [
+      "Talk to"
+    ],
+    "examine": "Poor lil' thing.",
+    "leagueRegion": "Desert"
+  },
+  {
+    "id": 21366,
+    "name": "Goebie",
+    "aliases": [
+      "Basil",
+      "Gaben",
+      "Gobie",
+      "Gobies",
+      "Goobies",
+      "Gooby",
+      "Simon (Goebie)",
+      "Theresa",
+      "Goebies",
+      "Garry",
+      "Sarah (Goebie)",
+      "Simon (goebie)",
+      "Degland",
+      "Zayn",
+      "Kyle",
+      "Goebiewan",
+      "Kenobi",
+      "Goebie (villager)",
+      "Geobies",
+      "Geobie",
+      "Goobie",
+      "Melinda",
+      "Goebi",
+      "Quarant",
+      "Stodge",
+      "Tantibus",
+      "Toebie",
+      "Zesty",
+      "Cragpole",
+      "Denzel",
+      "Alexander",
+      "Bethany",
+      "Brandon",
+      "Clifford",
+      "Craggers",
+      "Danny",
+      "Debrah",
+      "Debby",
+      "Derrick",
+      "Eileen",
+      "Garethson",
+      "Jamaal",
+      "Jambo",
+      "Jick",
+      "Joel",
+      "Ken",
+      "Wedge",
+      "Maxwell",
+      "Mel",
+      "Melisandre",
+      "Meryl",
+      "Milene",
+      "Miley",
+      "Niall",
+      "Pablo",
+      "Paolo",
+      "Poddle",
+      "Riff",
+      "Rodger",
+      "Sheryl",
+      "Spence",
+      "Terrance",
+      "Vince",
+      "Yann",
+      "Yon",
+      "Shauny goebie",
+      "Goebie shauny",
+      "Goebe",
+      "Gobbie",
+      "Gobi",
+      "Geobi",
+      "Geobe",
+      "Goebbie",
+      "Gobe",
+      "Goebis",
+      "Goibie",
+      "Goabie"
+    ],
+    "members": true,
+    "race": "Goebie",
+    "location": "Mazcab",
+    "quest": "No",
+    "gender": "Varies",
+    "options": [
+      "Talk to"
+    ],
+    "examine": "Poor lil' thing.",
+    "leagueRegion": "Desert"
+  },
+  {
     "id": 21397,
     "name": "Goebie",
     "aliases": [
@@ -77432,6 +78143,24 @@
     "gender": "Male",
     "options": [],
     "examine": "He seems somewhat flustered."
+  },
+  {
+    "id": 22512,
+    "name": "Greg",
+    "aliases": [
+      "Gregorivic pet",
+      "Greg pet",
+      "Gerg",
+      "Gregorovic pet",
+      "Grg"
+    ],
+    "members": true,
+    "race": "Human",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Probably best to lock him out of the room while you sleep..."
   },
   {
     "id": 25191,
@@ -80649,6 +81378,22 @@
     "gender": "Male",
     "options": [],
     "examine": "Tortle-y lost."
+  },
+  {
+    "id": 18534,
+    "name": "Guthan the Bobbled",
+    "aliases": [
+      "Guthan bobblehead"
+    ],
+    "members": true,
+    "race": "Wight",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact"
+    ],
+    "examine": "A failed attempt at making a wight. Cute though!"
   },
   {
     "id": 19075,
@@ -92125,6 +92870,25 @@
     "leagueRegion": "Havenhythe"
   },
   {
+    "id": 32794,
+    "name": "Ivarsson",
+    "aliases": [
+      "Ivar pet",
+      "Ivarrson",
+      "Ivarson"
+    ],
+    "members": false,
+    "race": "Giant",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A bone off the old block."
+  },
+  {
     "id": 8417,
     "name": "Ivy Sophista",
     "aliases": [
@@ -95401,6 +96165,33 @@
     "leagueRegion": "no"
   },
   {
+    "id": 20531,
+    "name": "K'ril Tinyroth",
+    "aliases": [
+      "K'ril tinyroth",
+      "Kril tinyroth",
+      "K ril Tinyroth",
+      "K ril tinyroth",
+      "Kril pet",
+      "Tinyroth",
+      "K'ril pet",
+      "Krill pet",
+      "K'ril Tsutsaroth pet",
+      "Tiny kril",
+      "Kril tiny"
+    ],
+    "members": true,
+    "race": "Demon",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A small servant of the god Zamorak."
+  },
+  {
     "id": 28088,
     "name": "K'ril Tsutsaroth",
     "aliases": [
@@ -95980,6 +96771,72 @@
     "examine": "You won't like them when they're angry."
   },
   {
+    "id": 20542,
+    "name": "Kalphite Grublet",
+    "aliases": [
+      "Grublet",
+      "Kq pet",
+      "Kalphite Grublet (Flying)",
+      "Kalphite grublet",
+      "Kalphite queen pet",
+      "Kalphite grublet flying",
+      "Kalphite Grublet (flying)"
+    ],
+    "members": true,
+    "race": "Kalphite",
+    "location": "N/A",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "I think insect repellent would work quite well."
+  },
+  {
+    "id": 20543,
+    "name": "Kalphite Grublet",
+    "aliases": [
+      "Grublet",
+      "Kq pet",
+      "Kalphite Grublet (Flying)",
+      "Kalphite grublet",
+      "Kalphite queen pet",
+      "Kalphite grublet flying",
+      "Kalphite Grublet (flying)"
+    ],
+    "members": true,
+    "race": "Kalphite",
+    "location": "N/A",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "I think insect repellent would work quite well."
+  },
+  {
+    "id": 20541,
+    "name": "Kalphite Grubling",
+    "aliases": [
+      "Kk pet",
+      "Kalphite grubling",
+      "Grubling",
+      "Kalphite king pet"
+    ],
+    "members": true,
+    "race": "Kalphite",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "This diminutive kalphite is not more powerful than the queen!"
+  },
+  {
     "id": 1161,
     "name": "Kalphite Larva",
     "aliases": [
@@ -96475,6 +97332,23 @@
     "options": [],
     "examine": "A dark and evil crone.",
     "leagueRegion": "Tirannwn"
+  },
+  {
+    "id": 18535,
+    "name": "Karil the Bobbled",
+    "aliases": [
+      "Karil bobblehead",
+      "Karil pet"
+    ],
+    "members": true,
+    "race": "Wight",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact"
+    ],
+    "examine": "A failed attempt at making a wight. Cute though!"
   },
   {
     "id": 19078,
@@ -98749,6 +99623,28 @@
     "options": [],
     "examine": "A brand new cosmetic won from the 300 Million Party. Speak to Party Pete for more information.",
     "leagueRegion": "No"
+  },
+  {
+    "id": 20544,
+    "name": "King Black Dragonling",
+    "aliases": [
+      "Kbd pet",
+      "King black dragon pet",
+      "King black dragonling",
+      "Dragonling",
+      "Prince black dragon",
+      "Black dragonling"
+    ],
+    "members": false,
+    "race": "Dragon",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Was never the biggest, meanest dragon around."
   },
   {
     "id": 469,
@@ -101388,6 +102284,20 @@
     "leagueRegion": "Desert"
   },
   {
+    "id": 19479,
+    "name": "Lana",
+    "aliases": [
+      "Lana pet"
+    ],
+    "members": true,
+    "race": "Araxyte",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Glows with a light that's soothing to spiders."
+  },
+  {
     "id": 19045,
     "name": "Landlord",
     "aliases": [],
@@ -102283,7 +103193,7 @@
     "leagueRegion": "No"
   },
   {
-    "id": 22082,
+    "id": 22083,
     "name": "Large Jellyfish",
     "aliases": [
       "Large jellyfish"
@@ -102298,7 +103208,7 @@
     "leagueRegion": "Asgarnia&Misthalin"
   },
   {
-    "id": 22082,
+    "id": 22084,
     "name": "Large Jellyfish",
     "aliases": [
       "Large jellyfish"
@@ -103550,6 +104460,78 @@
     "leagueRegion": "Kandarin"
   },
   {
+    "id": 20545,
+    "name": "Legio Primulus",
+    "aliases": [
+      "Legio primulus",
+      "Primulus"
+    ],
+    "members": true,
+    "race": "Ascension member",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A less-than-powerful Order of the Ascension unit."
+  },
+  {
+    "id": 20548,
+    "name": "Legio Quartulus",
+    "aliases": [
+      "Legio quartulus",
+      "Quartulus"
+    ],
+    "members": true,
+    "race": "Ascension member",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A less-than-powerful Order of Ascension unit."
+  },
+  {
+    "id": 20549,
+    "name": "Legio Quintulus",
+    "aliases": [
+      "Legio quintulus",
+      "Quintulus"
+    ],
+    "members": true,
+    "race": "Ascension member",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A less-than-powerful Order of Ascension unit."
+  },
+  {
+    "id": 20546,
+    "name": "Legio Secundulus",
+    "aliases": [
+      "Legio secundulus",
+      "Secundulus"
+    ],
+    "members": true,
+    "race": "Ascension member",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A less-than-powerful Order of Ascension unit."
+  },
+  {
     "id": 22213,
     "name": "Legio Septimus",
     "aliases": [
@@ -103562,6 +104544,42 @@
     "gender": "Male",
     "options": [],
     "examine": "Nomad's right hand man."
+  },
+  {
+    "id": 20550,
+    "name": "Legio Sextulus",
+    "aliases": [
+      "Legio sextulus",
+      "Sextulus"
+    ],
+    "members": true,
+    "race": "Ascension member",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A less-than-powerful Order of Ascension unit."
+  },
+  {
+    "id": 20547,
+    "name": "Legio Tertiolus",
+    "aliases": [
+      "Legio tertiolus",
+      "Tertiolus"
+    ],
+    "members": true,
+    "race": "Ascension member",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "A less-than-powerful Order of Ascension unit."
   },
   {
     "id": 26989,
@@ -104455,6 +105473,32 @@
     "examine": "Small but mighty."
   },
   {
+    "id": 21402,
+    "name": "Lil' Tuzzy",
+    "aliases": [
+      "Lil' tuzzy",
+      "Lil tuzzy",
+      "Tuzzy",
+      "Lil' Tuz",
+      "Lil Tuz",
+      "Lil Tuzzy",
+      "Tuzz",
+      "Little tuzzy",
+      "Lil tuzy",
+      "Lil tuzz",
+      "Little tuz",
+      "Lil tuzzy pet",
+      "Tuzzy pet"
+    ],
+    "members": true,
+    "race": "Unknown",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Going through a cute little rebellious phase."
+  },
+  {
     "id": 4294,
     "name": "Lilly",
     "aliases": [],
@@ -104466,6 +105510,20 @@
     "options": [],
     "examine": "Potion shopkeeper",
     "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 22509,
+    "name": "Lilwyr",
+    "aliases": [
+      "Helwyr pet"
+    ],
+    "members": true,
+    "race": "Unknown",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Is it a bear? Is it a wolf? Is it a stag? No, it's a wolf-bear-stag!"
   },
   {
     "id": 31818,
@@ -118565,6 +119623,28 @@
     "leagueRegion": "Desert"
   },
   {
+    "id": 20539,
+    "name": "Molly",
+    "aliases": [
+      "Mole pet",
+      "Giant mole pet",
+      "Molly pet",
+      "Molly mole",
+      "Molly the mole",
+      "Molly (pet"
+    ],
+    "members": false,
+    "race": "Mole",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Mini-mole-y!"
+  },
+  {
     "id": 13293,
     "name": "Monarchist",
     "aliases": [],
@@ -123977,6 +125057,25 @@
     "leagueRegion": "Misthalin"
   },
   {
+    "id": 32795,
+    "name": "Needlemouse",
+    "aliases": [
+      "Fanconic",
+      "Piekasso",
+      "Silverquill pet"
+    ],
+    "members": false,
+    "race": "",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Stroking this pet is an extreme sport."
+  },
+  {
     "id": 24699,
     "name": "Nefertari",
     "aliases": [],
@@ -124772,6 +125871,24 @@
     "leagueRegion": "No"
   },
   {
+    "id": 20534,
+    "name": "Nexterminator",
+    "aliases": [
+      "Nex pet",
+      "Nexling"
+    ],
+    "members": true,
+    "race": "Nihil",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Perhaps the gods don't fear this version..."
+  },
+  {
     "id": 14519,
     "name": "Nezikchened",
     "aliases": [
@@ -125407,7 +126524,11 @@
     "location": "N/A",
     "quest": "No",
     "gender": "",
-    "options": [],
+    "options": [
+      "Interact",
+      "Send home",
+      "Examine"
+    ],
     "examine": "Small but deadly."
   },
   {
@@ -126376,6 +127497,22 @@
     ],
     "examine": "A shiny, happy star sprite.",
     "leagueRegion": "Kandarin&Misthalin&Desert"
+  },
+  {
+    "id": 22510,
+    "name": "Nylessa",
+    "aliases": [
+      "Nymora pet",
+      "Nylissa",
+      "Nylessa pet"
+    ],
+    "members": true,
+    "race": "Demon",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "One of the not-so-fearsome-in-this-size demon twins."
   },
   {
     "id": 22317,
@@ -132229,6 +133366,27 @@
     "leagueRegion": "Kandarin"
   },
   {
+    "id": 20268,
+    "name": "Penny",
+    "aliases": [
+      "Penny pet",
+      "Penumbra pet",
+      "Penumbra",
+      "Shadow pet",
+      "Shadow creature pet",
+      "Peny",
+      "Dark lord pet",
+      "Dark core pet"
+    ],
+    "members": true,
+    "race": "Shadow creature",
+    "location": "",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "It's almost cute."
+  },
+  {
     "id": 3126,
     "name": "Pentyn",
     "aliases": [],
@@ -132830,6 +133988,20 @@
     ],
     "examine": "The man of the pet shop.",
     "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 19477,
+    "name": "Pete",
+    "aliases": [
+      "Pete (pet"
+    ],
+    "members": true,
+    "race": "Araxyte",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Spiky, toxic and likely to web you up at any second. How cute!"
   },
   {
     "id": 7029,
@@ -137404,7 +138576,10 @@
     "location": "N/A",
     "quest": "No",
     "gender": "",
-    "options": [],
+    "options": [
+      "Interact",
+      "Send home"
+    ],
     "examine": "A mini Dagannoth King, rumoured to fly on the gentle northern breezes. [Player] has [number] Dagannoth Kings kills.",
     "leagueRegion": "Fremennik"
   },
@@ -139094,6 +140269,26 @@
     ],
     "examine": "Your faithful (and somewhat strange) quartermaster.",
     "leagueRegion": "Wilderness"
+  },
+  {
+    "id": 20551,
+    "name": "Queen Black Dragonling",
+    "aliases": [
+      "Qbd pet",
+      "Cooby pet",
+      "Queen black dragonling",
+      "Queen black dragon pet"
+    ],
+    "members": true,
+    "race": "Dragon",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Wonder if there are tiny grotworms, too..."
   },
   {
     "id": 32226,
@@ -143120,6 +144315,24 @@
     "examine": "A strange beast from another plane."
   },
   {
+    "id": 22508,
+    "name": "Rawrvek",
+    "aliases": [
+      "Gorvek pet",
+      "Gorvektimus prime",
+      "Rawvek",
+      "Rawrek",
+      "Rawvrek"
+    ],
+    "members": true,
+    "race": "Dragon",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Probably still not a good size to ride."
+  },
+  {
     "id": 32558,
     "name": "Raz",
     "aliases": [
@@ -143772,6 +144985,25 @@
     "options": [],
     "examine": "Reeso seems to be covered in sand.",
     "leagueRegion": "Fremennik"
+  },
+  {
+    "id": 24021,
+    "name": "Reeves",
+    "aliases": [
+      "Aod pet",
+      "Reeves pet",
+      "Blood reaver pet",
+      "Reaves",
+      "Reves",
+      "Spaghet dog"
+    ],
+    "members": true,
+    "race": "Virius",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "The cutest blood reaver that ever was."
   },
   {
     "id": 4299,
@@ -145293,7 +146525,10 @@
     "location": "N/A",
     "quest": "No",
     "gender": "",
-    "options": [],
+    "options": [
+      "Interact",
+      "Send home"
+    ],
     "examine": "Firstborn of the mini Dagannoth Kings."
   },
   {
@@ -154467,11 +155702,12 @@
     ],
     "members": false,
     "race": "Bird",
-    "location": "Daemonheim, Garden of Kharid, Sunlight Sands, Wendlewick",
+    "location": "Daemonheim, Garden of Kharid, Port Sarim, Sunlight Sands, Wendlewick",
     "quest": "No",
     "gender": "hide",
     "options": [],
-    "examine": "Watch your food."
+    "examine": "Watch your food.",
+    "leagueRegion": "Wilderness,Desert,Havenhythe"
   },
   {
     "id": 13256,
@@ -159224,6 +160460,28 @@
     "options": [],
     "examine": "Enjoying the show.",
     "leagueRegion": "Misthalin"
+  },
+  {
+    "id": 20540,
+    "name": "Shrimpy",
+    "aliases": [
+      "Har aken pet",
+      "Shrimpy pet",
+      "Kiln pet",
+      "Haraken pet",
+      "Shirmpy",
+      "Schrimpi"
+    ],
+    "members": true,
+    "race": "TokHaar",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "This is the little head of Shrimpy."
   },
   {
     "id": 23555,
@@ -169494,6 +170752,20 @@
     "leagueRegion": "No"
   },
   {
+    "id": 19476,
+    "name": "Steve",
+    "aliases": [
+      "Steve pet"
+    ],
+    "members": true,
+    "race": "Araxyte",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Spiky, toxic and likely to web you up at any second. How cute!"
+  },
+  {
     "id": 20244,
     "name": "Steve-o",
     "aliases": [],
@@ -170601,7 +171873,10 @@
     "location": "N/A",
     "quest": "No",
     "gender": "",
-    "options": [],
+    "options": [
+      "Interact",
+      "Send home"
+    ],
     "examine": "The Dagannoth King responsible for the nibbling of Bukalla."
   },
   {
@@ -172890,6 +174165,22 @@
     "options": [],
     "examine": "A mama's boy.",
     "leagueRegion": "Asgarnia"
+  },
+  {
+    "id": 22925,
+    "name": "Tess",
+    "aliases": [
+      "Telos pet",
+      "Tess pet",
+      "Telos golem pet"
+    ],
+    "members": true,
+    "race": "Anima construct",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "Hopefully not as strong as the bigger version."
   },
   {
     "id": 9010,
@@ -179718,6 +181009,23 @@
     "leagueRegion": "No"
   },
   {
+    "id": 18536,
+    "name": "Torag the Bobbled",
+    "aliases": [
+      "Torag bobblehead",
+      "Torag pet"
+    ],
+    "members": true,
+    "race": "Wight",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact"
+    ],
+    "examine": "A failed attempt at making a wight. Cute though!"
+  },
+  {
     "id": 19081,
     "name": "Torag the Corrupted",
     "aliases": [
@@ -185019,6 +186327,73 @@
     "leagueRegion": "Misthalin"
   },
   {
+    "id": 24140,
+    "name": "TzRek-Jad",
+    "aliases": [
+      "TzRek-jad",
+      "Tzrek-jad",
+      "Tzrek jad",
+      "Tzrek",
+      "Pet jad",
+      "Jad pet",
+      "Tzrex Jad",
+      "Baby/Pet Jad",
+      "Baby jad",
+      "Tz rek jad",
+      "Tz-Rek Jad",
+      "TzRek Jad",
+      "Tz-rek-jad",
+      "Mini jad",
+      "Tz-rek jad",
+      "Infant TzRek-Jad",
+      "Tz-rek",
+      "Tzrekjad",
+      "Tzrex-jad",
+      "Tztok-jad pet",
+      "Baby TzRek Jad",
+      "Tz rek",
+      "Tzhaar pet",
+      "JadPet",
+      "Rek",
+      "Tezrek jad",
+      "Tzred jad",
+      "Infant jad",
+      "Jade pet",
+      "Baby jad pet",
+      "Tz-Rekjad",
+      "TzRek-Jad pet",
+      "Jad baby",
+      "Tz-Rex Jad",
+      "Tztok-rek",
+      "Tzrek-had",
+      "Tzrek jed",
+      "Tzrek had",
+      "Tzred-jad",
+      "Tz-red jad",
+      "Tzrec-jad",
+      "TxRek-Jad",
+      "Trzek-jad",
+      "Trek jad",
+      "Tz-rek jd",
+      "Rek jad",
+      "Tzrek-Jad",
+      "Tz-rek Jad",
+      "Tzrek Jad",
+      "Tz-Rek-Jad",
+      "Had pet"
+    ],
+    "members": true,
+    "race": "TzHaar",
+    "location": "",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Talk to",
+      "Send home"
+    ],
+    "examine": "A fearsome obsidian beast... Aww; so cute."
+  },
+  {
     "id": 8046,
     "name": "Ube",
     "aliases": [
@@ -187960,6 +189335,23 @@
     "leagueRegion": "Anachronia"
   },
   {
+    "id": 18537,
+    "name": "Verac the Bobbled",
+    "aliases": [
+      "Verac bobblehead",
+      "Verac pet"
+    ],
+    "members": true,
+    "race": "Wight",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact"
+    ],
+    "examine": "A failed attempt at making a wight. Cute though!"
+  },
+  {
     "id": 19084,
     "name": "Verac the Defiled",
     "aliases": [
@@ -189949,6 +191341,24 @@
     "leagueRegion": "Desert"
   },
   {
+    "id": 22507,
+    "name": "Vindiddy",
+    "aliases": [
+      "Vindicta pet",
+      "Vinddy",
+      "Vindi pet",
+      "Vindy pet",
+      "Vindidy"
+    ],
+    "members": true,
+    "race": "Ilujanka",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "I wonder how cute the dragon she rides is?"
+  },
+  {
     "id": 31261,
     "name": "Vine",
     "aliases": [],
@@ -190264,6 +191674,25 @@
     "options": [],
     "examine": "It looks fluffy and cute; it's probably deadly.",
     "leagueRegion": "Kandarin"
+  },
+  {
+    "id": 17181,
+    "name": "Vitalis",
+    "aliases": [
+      "Vitalis pet",
+      "Vitalis (pet",
+      "Vit pet"
+    ],
+    "members": true,
+    "race": "Rock",
+    "location": "",
+    "quest": "No",
+    "gender": "",
+    "options": [
+      "Interact",
+      "Send home"
+    ],
+    "examine": "Fast and dangerous!"
   },
   {
     "id": 14837,
@@ -200517,6 +201946,23 @@
     "options": [],
     "examine": "The embodiment of helmets.",
     "leagueRegion": "Desert"
+  },
+  {
+    "id": 18033,
+    "name": "Yakaminu",
+    "aliases": [
+      "Yakamaru pet",
+      "Yaka pet",
+      "Yakamini",
+      "Yak pet"
+    ],
+    "members": true,
+    "race": "Mazcab guardian spirit",
+    "location": "No",
+    "quest": "No",
+    "gender": "",
+    "options": [],
+    "examine": "The smallest and most powerful embodiment of water you ever did see."
   },
   {
     "id": 26846,

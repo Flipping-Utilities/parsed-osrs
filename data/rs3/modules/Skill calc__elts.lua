@@ -110,9 +110,7 @@ return {
         {'', 'Name', 'Level', 'XP', '# needed', 'Materials', 'Raw cost', 'Product cost', 'Profit/Loss', p2pf2p},
     ["Runecrafting-Tiaras"] =
         {'', 'Name', 'XP', '# needed', 'Materials', 'Raw cost', 'Product cost', 'Profit/Loss', p2pf2p},
-    ["Runecrafting-Runespan - Free"] =
-        {'', 'Name', 'Level', 'XP', '# needed', p2pf2p},
-    ["Runecrafting-Runespan - Members"] =
+    ["Runecrafting-Runespan"] =
         {'', 'Name', 'Level', 'XP', '# needed', p2pf2p},
     ["Slayer"] = 
         {'', 'Name', 'Level', 'Slayer Level', 'XP', '# needed', p2pf2p},

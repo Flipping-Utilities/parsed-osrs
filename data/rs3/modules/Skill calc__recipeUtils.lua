@@ -1,15 +1,47 @@
+---@class Chain
+---@field name string entry name
+---@field recipes string[] recipe names, the first one making the entry's product. A page name means the first recipe for the skill on that page. To pick another, give the recipe's full name from the bucket's page_name_sub field, e.g. "Crossbow string#Crossbow string_2"
+---@field cancel_returned? boolean subtract byproducts from materials, for tools that are used in one recipe and returned by another, e.g. "Cake tin"
+
+---@class Material
+---@field count number
+---@field priced boolean true if the material has a GE price
+
+---@class Recipe
+---@field name string page name
+---@field product string item name of the product
+---@field icon? string file name of the product's image, without the extension
+---@field title? string entry name, only set by recipe_chains
+---@field level number level required in the skill
+---@field xp number experience gained in the skill
+---@field ticks? number game ticks one action takes, nil if the wiki has no value
+---@field members boolean true if the recipe is members only
+---@field product_priced boolean true if the product has a GE price
+---@field output_count number number of products one action makes
+---@field materials table<string, Material> map from material name to material
+---@field byproducts table<string, number> map from item name to count, for every output after the first
+
+---@class CalculatorEntry
+---@field name string
+---@field icon? string
+---@field title? string
+---@field level number
+---@field xp number
+---@field members boolean
+---@field material (number|string)[] { count, "Item name", ... }, materials with a GE price first, then by name
+---@field mcount number number of materials with a GE price, so only those are priced
+---@field mtrade? number 0 if no material has a GE price, otherwise unset
+---@field trade? number 0 if the product has no GE price, otherwise unset
+---@field multiplier? number number of products one action makes, if more than one
+
 --------------------------------------------------------------------------------
 -- Bucket access: load recipes and combine them into chains
 --------------------------------------------------------------------------------
 
---[=[ recipe_chains_using
--- Finds every recipe for the skill that uses at least one of the given materials.
--- Inputs:
---      skill       skill the recipes train, e.g. "Crafting"
---      materials   sequence of item names
--- Returns:
---      sequence of one-recipe chains, in no particular order, to pass to recipe_chains
---]=]
+---Finds every recipe for the skill that uses at least one of the given materials.
+---@param skill string skill the recipes train, e.g. "Crafting"
+---@param materials string[] item names
+---@return Chain[] # one-recipe chains, in no particular order, to pass to recipe_chains
 local function recipe_chains_using(skill, materials)
     local conditions = {}
     for _, material in ipairs(materials) do
@@ -28,27 +60,10 @@ local function recipe_chains_using(skill, materials)
     return chains
 end
 
---[=[ extract_recipe_data
--- Loads recipes from the recipe bucket, using one query for the named recipes.
--- Inputs:
---      skill       skill the recipes train, e.g. "Crafting"
---      names       sequence of recipe names. A page name means the first recipe for the
---                  skill on that page. To pick another, give the recipe's full name from
---                  the bucket's page_name_sub field, e.g. "Crossbow string#Crossbow string_2"
--- Returns:
---      sequence of recipes in the same order as names, each with
---          - name              page name
---          - product           item name of the product
---          - icon              file name of the product's image, without the extension
---          - level             level required in the skill
---          - xp                experience gained in the skill
---          - ticks             game ticks one action takes, nil if the wiki has no value
---          - members           true if the recipe is members only
---          - product_priced    true if the product has a GE price
---          - output_count      number of products one action makes
---          - materials         map from material name to { count, priced }, priced being
---                              true if the material has a GE price
---]=]
+---Loads recipes from the recipe bucket, using one query for the named recipes.
+---@param skill string skill the recipes train, e.g. "Crafting"
+---@param names string[] recipe names, as in Chain.recipes
+---@return table<integer, Recipe> # recipes at the same index as their name, nil where none was found
 local function extract_data_from_bucket(skill, names)
     local conditions = {}
     -- A page can contain multiple recipes. In those
@@ -88,6 +103,7 @@ local function extract_data_from_bucket(skill, names)
                 output_count = tonumber(production.outputs[1].quantity),
                 ticks = tonumber(production.ticks),
                 materials = {},
+                byproducts = {},
             }
             for _, requirement in ipairs(production.skills) do
                 if string.lower(requirement.name) == string.lower(skill) then
@@ -101,24 +117,23 @@ local function extract_data_from_bucket(skill, names)
                     priced = material.cost_method == "gemw",
                 }
             end
+            for output_index = 2, #production.outputs do
+                local output = production.outputs[output_index]
+                recipe.byproducts[output.name] = tonumber(output.quantity)
+            end
             recipes[i] = recipe
         end
     end
     return recipes
 end
 
---[=[ add_recipe
--- Adds a recipe's experience and materials to an entry. Any material that is itself made
--- by a recipe of the chain is replaced by that recipe, by calling this function again.
--- Inputs:
---      entry           entry to add to, changed in place
---      recipe_contents map from recipe id, as given in the chain, to its recipe as
---                      returned by extract_recipe_data
---      chain_products  map from the product each of the chain's recipes makes to that
---                      recipe's name
---      name            name of the recipe to add
---      count           number of its product required
---]=]
+---Adds a recipe's experience, materials and byproducts to an entry. Any material that is
+---itself made by a recipe of the chain is replaced by that recipe, by calling this function again.
+---@param entry Recipe entry to add to, changed in place
+---@param recipe_contents table<string, Recipe> map from recipe name, as given in the chain, to its recipe
+---@param chain_products table<string, string> map from the page name of each of the chain's recipes to its recipe name, as given in the chain
+---@param name string name of the recipe to add
+---@param count number number of its product required
 local function add_recipe(entry, recipe_contents, chain_products, name, count)
     local step = recipe_contents[name]
     -- How many of this recipe are required overall
@@ -127,6 +142,9 @@ local function add_recipe(entry, recipe_contents, chain_products, name, count)
     entry.xp = entry.xp + step.xp * multiplier
     entry.ticks = entry.ticks and step.ticks and entry.ticks + step.ticks * multiplier
     entry.members = entry.members or step.members
+    for byproduct_name, byproduct_count in pairs(step.byproducts) do
+        entry.byproducts[byproduct_name] = (entry.byproducts[byproduct_name] or 0) + byproduct_count * multiplier
+    end
     -- Recurse over every material this recipe needs
     for material_name, material in pairs(step.materials) do
         -- If this material is one of the chain's products, add the recipe that makes it
@@ -141,31 +159,15 @@ local function add_recipe(entry, recipe_contents, chain_products, name, count)
     end
 end
 
---[=[ recipe_chains
--- Combines several recipes into one table entry each, using one query for every recipe named.
--- Inputs:
---      skill       skill the recipes train, e.g. "Crafting"
---      chains      sequence of { name = "Entry name", recipes = { "Recipe" } }, with recipe
---                  names as extract_recipe_data takes them, and the first one making the
---                  entry's product
--- Returns:
---      sequence of recipes in the same order as chains, shaped as in extract_recipe_data,
---      each for one action of the chain's first recipe, with
---          - name              page name of the first recipe
---          - product           item name of the first recipe's product
---          - icon              icon of the first recipe
---          - title             entry name
---          - level             highest level required in the skill
---          - xp                total experience gained in the skill, other recipes
---                              counted as many times as their products are needed
---          - ticks             total game ticks, other recipes counted the same way,
---                              nil if any recipe has no value
---          - members           true if any recipe is members only
---          - product_priced    true if the first recipe's product has a GE price
---          - output_count      number of products one action of the first recipe makes
---          - materials         every material not made by a recipe of the chain, with
---                              counts scaled the same way and summed across recipes
---]=]
+---Combines several recipes into one table entry each, using one query for every recipe named.
+---Each entry is for one action of the chain's first recipe. Experience, ticks, materials and
+---byproducts are summed over the chain, with other recipes counted as many times as their
+---products are needed. Materials made by a recipe of the chain are left out.
+---level is the highest of any recipe, members is true if any recipe is members only, and
+---ticks is nil if any recipe has no value.
+---@param skill string skill the recipes train, e.g. "Crafting"
+---@param chains Chain[]
+---@return Recipe[] # in the same order as chains, leaving out chains with a recipe that was not found
 local function recipe_chains(skill, chains)
     -- Accumulate all recipes in all chains into
     -- a single set.
@@ -206,6 +208,7 @@ local function recipe_chains(skill, chains)
                 product_priced = final_recipe.product_priced,
                 output_count = final_recipe.output_count,
                 materials = {},
+                byproducts = {},
             }
             --
             local chain_products = {}
@@ -213,25 +216,36 @@ local function recipe_chains(skill, chains)
                 chain_products[recipe_contents[recipe].name] = recipe
             end
             add_recipe(entry, recipe_contents, chain_products, final_product_name, final_recipe.output_count)
+            if chain.cancel_returned then
+                for byproduct_name, byproduct_count in pairs(entry.byproducts) do
+                    local material = entry.materials[byproduct_name]
+                    if material then
+                        material.count = material.count - byproduct_count
+                        if material.count < 1e-9 then
+                            entry.materials[byproduct_name] = nil
+                        end
+                    end
+                end
+            end
             table.insert(combined, entry)
         end
     end
     return combined
 end
 
---[=[ single_recipes
--- Loads recipes that each stand as their own table entry.
--- Inputs:
---      skill       skill the recipes train, e.g. "Crafting"
---      recipe_ids  sequence of recipe ids as extract_recipe_data takes them
--- Returns:
---      sequence of recipes as returned by recipe_chains, each a chain of one recipe named
---      after its page
---]=]
-local function single_recipes(skill, recipe_ids)
+---Loads recipes that each stand as their own table entry, titled with their page name.
+---@param skill string skill the recipes train, e.g. "Crafting"
+---@param recipe_ids string[] recipe names, as in Chain.recipes
+---@param cancel_returned? boolean as in Chain.cancel_returned, applied to every recipe
+---@return Recipe[]
+local function single_recipes(skill, recipe_ids, cancel_returned)
     local chains = {}
     for _, recipe_id in ipairs(recipe_ids) do
-        table.insert(chains, { name = string.match(recipe_id, "^[^#]*"), recipes = { recipe_id } })
+        table.insert(chains, {
+            name = string.match(recipe_id, "^[^#]*"),
+            recipes = { recipe_id },
+            cancel_returned = cancel_returned,
+        })
     end
     return recipe_chains(skill, chains)
 end
@@ -240,22 +254,11 @@ end
 -- Helpers
 --------------------------------------------------------------------------------
 
---[=[ format_for_calculator
--- Converts recipes into the entry format Module:Skill calc reads.
--- This is compatibility code: it can be removed by updating Skill calc
--- to use the bucket based data types.
--- Inputs:
---      recipes     sequence of recipes as returned by extract_recipe_data or recipe_chains
--- Returns:
---      sequence of entries in the same order, each with
---          - name, icon, title, level, xp, members   copied from the recipe
---          - material  { count, "Item name", ... }, materials with a GE price first,
---                      then by name
---          - mcount    number of materials with a GE price, so only those are priced
---          - mtrade    0 if no material has a GE price, otherwise unset
---          - trade     0 if the product has no GE price, otherwise unset
---          - multiplier    number of products one action makes, if more than one
---]=]
+---Converts recipes into the entry format Module:Skill calc reads.
+---This is compatibility code: it can be removed by updating Skill calc
+---to use the bucket based data types.
+---@param recipes Recipe[]
+---@return CalculatorEntry[] # in the same order as recipes
 local function format_for_calculator(recipes)
     local entries = {}
     for _, recipe in ipairs(recipes) do
@@ -300,13 +303,10 @@ local function format_for_calculator(recipes)
     return entries
 end
 
---[=[ concat
--- Helper: Concatenate a set of sequences.
--- Inputs:
---      ...         sequences
--- Returns:
---      one sequence holding the values of every input, in order
---]=]
+---Concatenates a set of sequences.
+---@generic T
+---@param ... T[]
+---@return T[] # the values of every input, in order
 local function concat(...)
     local result = {}
     for _, list in ipairs({ ... }) do

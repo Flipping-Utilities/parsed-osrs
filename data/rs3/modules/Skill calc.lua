@@ -107,8 +107,7 @@ local bonusExceptions = { "Dungeoneering", "Blast furnace" }
 local abyssExceptions = {
 	"Impure Runes",
 	"Pouches",
-	"Runespan - Free",
-	"Runespan - Members",
+	"Runespan",
 	"Tiaras",
 }
 local boonExceptions = {
@@ -234,8 +233,7 @@ function p.noValue(frame)
 		"Mining-Gems",
 		"Multiples",
 		"Rooms",
-		"Runespan - Free",
-		"Runespan - Members",
+		"Runespan",
 		"Scrolls",
 		"Summoning-Pets",
 		"Summoning-Dungeoneering - Pouches",
@@ -263,8 +261,7 @@ function p.noValue(frame)
 	-- Elite skills
 	local eliteSkills        = { ["Invention"] = true,	}
 	local freeToPlay = {
-		"Free-to-Play",
-		"Runecrafting-Runespan - Free",
+		"Free-to-Play"
 	}
 	local isEliteSkill = eliteSkills[args.skill] or false
 

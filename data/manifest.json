@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T07:05:44.007Z",
+  "generatedAt": "2026-12-23T06:15:58.157Z",
   "scraper": {
-    "gitSha": "f3910dc9e6e0756ab5324310308ff60507104368",
+    "gitSha": "8c9a014609aac4d7f1a1558061f4611d314721cb",
     "imageTag": null
   },
   "games": [
@@ -13,8 +13,8 @@
   "files": {
     "data/activities/all-activities.json": {
       "count": 103,
-      "bytes": 164067,
-      "sha256": "a6b931b8b7e2b03497afbc1ddb4f6c9f99128cf87cb517bcd1c92637647519e4"
+      "bytes": 164125,
+      "sha256": "5dc107cec2824772e74e067775fb34f3a60e98499144cfedd58e130d2f5a7928"
     },
     "data/items/all-items.json": {
       "count": 16022,
@@ -22,9 +22,9 @@
       "sha256": "09537ae4a9ba2492bb9e86013bc984f38bbc6eee03cf71ea54df694ef2771131"
     },
     "data/items/all-recipes.json": {
-      "count": 6358,
-      "bytes": 1461627,
-      "sha256": "f1b1bf8a75ecc04b92e615f6be06759420155fba8c85419ff20a456f299afd1e"
+      "count": 6359,
+      "bytes": 1461779,
+      "sha256": "98c20f2c5aa555f36e524c15c64745dc79801b5821acefc120b76e932696fe04"
     },
     "data/items/all-sets.json": {
       "count": 132,
@@ -48,8 +48,8 @@
     },
     "data/monsters/all-monsters.json": {
       "count": 3095,
-      "bytes": 10124715,
-      "sha256": "fb199b6e5145b114adfb0cccd3b36279d6a4c886f7954a460072913d68a37e29"
+      "bytes": 10124735,
+      "sha256": "2faf16feb0daa02a1da001443592d77dabd8d824007244b5aa7660111732c7b2"
     },
     "data/music/all-music.json": {
       "count": 1233,
@@ -62,9 +62,9 @@
       "sha256": "f1a6dd0aa472e73089390de7b177fa814acd3d13c946142abb395642d4230e5d"
     },
     "data/npcs/all-npcs.json": {
-      "count": 7170,
-      "bytes": 3167041,
-      "sha256": "44054e48864c92dec064065d72e1c55ca404e1ea18fb8f1c73f403cc31215220"
+      "count": 7176,
+      "bytes": 3169415,
+      "sha256": "226833336dccbd8ac6a62f8146c56ea5d2aeeb5898bb2d1ba033ac3aafc71d36"
     },
     "data/prayers/all-prayers.json": {
       "count": 57,
@@ -73,8 +73,8 @@
     },
     "data/quests/all-quests.json": {
       "count": 206,
-      "bytes": 3441242,
-      "sha256": "ad13eabfc712e68a83f6467baef076450edae3cb527de6f156d91d928c9810ea"
+      "bytes": 3441276,
+      "sha256": "e727b63d6bba89278b0de4ea2cfbfa0c9d5e6e5dbc6bc698616c3d5e316f237c"
     },
     "data/rs3/activities/all-activities.json": {
       "count": 32,
@@ -82,19 +82,19 @@
       "sha256": "b3f6a28d9ca2fb4fe29f9673f07ae198d2c63505bb78f49035fd227f3e261420"
     },
     "data/rs3/items/all-items.json": {
-      "count": 33964,
-      "bytes": 29367228,
-      "sha256": "3f175deefb2eb779518ddd165a4773bd381ecc894e571b39c3e22856d0139e03"
+      "count": 34019,
+      "bytes": 29395659,
+      "sha256": "a4e55d7db5299054425620c0598c37f9c107f9049b22b77f144b3b815ce548a3"
     },
     "data/rs3/items/all-recipes.json": {
       "count": 13793,
-      "bytes": 3603917,
-      "sha256": "ce74a7e6f017d81a9222e94734190baf391a43a1db1faddaa6f46305c3d03431"
+      "bytes": 3603947,
+      "sha256": "489076fd60e65a59a0cb7af0c1f4e90262dfe40d21ec08a75a759e946e3c834d"
     },
     "data/rs3/items/all-shops.json": {
       "count": 526,
-      "bytes": 783398,
-      "sha256": "adc35625484933f8f89b5834903b6f4f54362d3ace290d6a105725c64266f315"
+      "bytes": 783465,
+      "sha256": "a7a6a7e8be3411bd2e3ab7211b6a02408aea0564b0b747265b8db1a5a9f01249"
     },
     "data/rs3/items/all-spawns.json": {
       "count": 1252,
@@ -103,13 +103,13 @@
     },
     "data/rs3/locations/all-locations.json": {
       "count": 1146,
-      "bytes": 506284,
-      "sha256": "e3030e70b8b414b6a50f02b3907cf0cbe44ba823605bc89356c98aeb90ecab8b"
+      "bytes": 506406,
+      "sha256": "99f810fff275a59816108d16371e7b5b8577468f692b3e87ffdb26f5bf4e5541"
     },
     "data/rs3/monsters/all-monsters.json": {
-      "count": 5604,
-      "bytes": 11757951,
-      "sha256": "0a59f659df83d89382545d4f00536135a985e5e192f7c6596e883fb51dc4ff1b"
+      "count": 5601,
+      "bytes": 11726571,
+      "sha256": "b54996c4297a3dd3a3ea780fc9040ecc0c0b041015940afafaebfc324f82f5e4"
     },
     "data/rs3/music/all-music.json": {
       "count": 1425,
@@ -122,9 +122,9 @@
       "sha256": "b65dd8844d9f5f2792d0842026054030498765f6ce1f1751307dc7f38946c500"
     },
     "data/rs3/npcs/all-npcs.json": {
-      "count": 10150,
-      "bytes": 4433984,
-      "sha256": "995b086a0bc73ddf1da73c5127508140ae2128f19b690dff8846b50647036a79"
+      "count": 10207,
+      "bytes": 4461176,
+      "sha256": "a0d99e3d8456b41305e40846410d4c1a095e6a95329358ab3038beb86cf582ac"
     },
     "data/rs3/prayers/all-prayers.json": {
       "count": 91,
@@ -133,13 +133,13 @@
     },
     "data/rs3/quests/all-quests.json": {
       "count": 315,
-      "bytes": 5660752,
-      "sha256": "2c0f34a9cde8e7a4666599a96c83abc003b4f18025f82a82e7cff58f35c85d41"
+      "bytes": 5661091,
+      "sha256": "968a34ff5af676dcdd4eb095aace5c486fb5704a45465337e0c5400300c6b6dc"
     },
     "data/rs3/scenery/all-scenery.json": {
-      "count": 19829,
-      "bytes": 6811285,
-      "sha256": "1741d6efcba7e38310ec3846f8fe6ccf9adc353c0029c8137e5bfe15b08d6478"
+      "count": 19831,
+      "bytes": 6811784,
+      "sha256": "98471cafbe92b2b9e3c22037ffbd4544252935182006dd4002f83a2af5b9a930"
     },
     "data/rs3/skill-resources/all-skill-resources.json": {
       "count": 1468,
@@ -152,9 +152,9 @@
       "sha256": "2a6e26d475cbec43b31a3d1f32b2a028b400c42d0ff2d528e581fb44f6e9d40c"
     },
     "data/scenery/all-scenery.json": {
-      "count": 12656,
-      "bytes": 4242791,
-      "sha256": "c35d9a8a04601d240f768267e5802bc4033d17720b035a0e097b786c71f2ac43"
+      "count": 12659,
+      "bytes": 4244193,
+      "sha256": "966897c6edfffdb1a3bf359d751be2c8c3ea0937ca90c8dd1455a638f684c257"
     },
     "data/skill-resources/all-skill-resources.json": {
       "count": 1622,
@@ -163,8 +163,8 @@
     },
     "data/spells/all-spells.json": {
       "count": 226,
-      "bytes": 181168,
-      "sha256": "4ad001894ef81923fd6b81715463df6e0b067a619f8c90bfdbce298b45c4ad85"
+      "bytes": 180725,
+      "sha256": "1ac0c0da0582b69979591f8f9b7e5ab9433dc8133f61127e71faa5c403f3bb41"
     }
   }
 }

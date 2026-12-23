@@ -3,6 +3,7 @@
 -- Please test changes to this module at [[Module:Infobox Monster/sandbox]] first
 ------------------------
 local p = {}
+local h = {}
 
 local onmain = require('Module:Mainonly').on_main
 local paramtest = require('Module:Paramtest')
@@ -45,7 +46,7 @@ local slay_masters_map = {
 	raptor = 'Raptor',
 	no = 'none',
 	none = 'none',
-	['n/a'] = 'none'
+	['n/a'] = 'none',
 }
 local slay_masters_order = { 'Turael', 'Jacquelyn', 'Raptor', 'Vannaka', 'Mazchna', 'Chaeldar', 'Sumona', 'Duradel', 'Kuradal', 'Morvran', 'Laniakea', 'Mandrith' }
 local slayer_info = require('Module:Slayer assignments')
@@ -65,7 +66,7 @@ local attack_styles = {
 	necromancy = { image = 'Necromancy-icon', link = 'Necromancy' },
 	dragonfire = { image = 'Dragonfire icon', link = 'Dragonfire' },
 	na = { image = 'Zero weakness icon', link = '' },
-	typeless = { image = 'Zero weakness icon', link = '' }
+	typeless = { image = 'Zero weakness icon', link = '' },
 }
 
 local styles_map = {
@@ -83,7 +84,7 @@ local styles_map = {
 	['dragon breath'] = 'dragonfire',
 	['n/a'] = 'na',
 	na = 'na',
-	none = 'na'
+	none = 'na',
 }
 
 local primary_styles = {
@@ -107,7 +108,7 @@ local speed_map = {
 	['15'] = 15,
 	['n/a'] = 0,
 	['random'] = 'random',
-	['0'] = 0
+	['0'] = 0,
 }
 local bucket_speed_map = {
 	['1'] = 1,
@@ -123,7 +124,7 @@ local bucket_speed_map = {
 	['15'] = 15,
 	['n/a'] = 0,
 	['random'] = -1,
-	['0'] = 0
+	['0'] = 0,
 }
 
 -- load weaknesses instead of remapping
@@ -141,19 +142,20 @@ local restriction_map = {
 	familiar = 'familiar',
 	gone = 'removed',
 	removed = 'removed',
-	limited = 'limited'
+	limited = 'limited',
 }
 
-local imgarg, imgback, numberargs, combatarg, numargcommas, numargraw, numargraw2,
-sizearg, sizedisp, hpxparg, xparg, xpmodarg, wepxparg, boolargs, boolbucketargs, immuneargs, immunebucketargs,
-poisonarg, stylearg, styleimgarg, styletxtarg, leaguesArg,
-primarystylebucketarg, weaknessarg, weaknessimgarg, weaknesstxtarg,
-explicitwkarg, aff_weakness_arg, aff_weakness_bucket_arg, generalweaknessarg,
-wkcats, susceptarg_bucket, susceptarg, slayercatarg, slayercatdisparg,
-slayercatbucketarg, slaycats, slayerarg, slayerimgarg, slayerbucketarg, racearg, racedisp,
-notassarg, abilistarg, abilbucketarg, abildisparg, prayerarg, prayerbucketarg, prayerdisparg,
-speedarg, speed_bucket, restrictionarg, iddisp, idbucket, optionarg, optionbucket,
-make_chisel_links, badarg, dropversionparg, bucketarg, addcategories
+-- Disable because of 'more than 60 upvalues'
+-- local imgarg, imgback, numberargs, combatarg, numargcommas, numargraw, numargraw2,
+-- sizearg, sizedisp, questarg, hpxparg, xparg, xpmodarg, wepxparg, boolargs, boolbucketargs, immuneargs, immunebucketargs,
+-- poisonarg, stylearg, styleimgarg, styletxtarg, leaguesArg,
+-- primarystylebucketarg, weaknessarg, weaknessimgarg, weaknesstxtarg,
+-- explicitwkarg, aff_weakness_arg, aff_weakness_bucket_arg, generalweaknessarg,
+-- wkcats, susceptarg_bucket, susceptarg, slayercatarg, slayercatdisparg,
+-- slayercatbucketarg, slaycats, slayerarg, slayerimgarg, slayerbucketarg, racearg, racedisp,
+-- notassarg, abilistarg, abilbucketarg, abildisparg, prayerarg, prayerbucketarg, prayerdisparg,
+-- speedarg, speed_bucket, restrictionarg, configname_disp, iddisp, idbucket, optionarg, optionbucket,
+-- make_chisel_links, badarg, dropversionparg, bucketarg, addcategories
 
 -- Main function called with invokes
 function p.main(frame)
@@ -161,11 +163,11 @@ function p.main(frame)
 	local ret = infobox.new(args)
 	local yn_args = {
 		'aggressive',
-		'in_wilderness'
+		'in_wilderness',
 	}
 	local immune_args = {
 		'immune_to_poison', 'immune_to_deflect',
-		'immune_to_stun', 'immune_to_drain'
+		'immune_to_stun', 'immune_to_drain',
 	}
 	local num_args = {
 		'slaylvl', 'slayxp',
@@ -176,102 +178,127 @@ function p.main(frame)
 	}
 
 	for _, v in ipairs(yn_args) do
-		ret:defineParams { { name = v, func = { name = boolargs, params = { v, v }, flag = { 'p', 'r' } } } }
-		ret:defineParams { { name = v .. '_bucket', func = { name = boolbucketargs, params = { v }, flag = { 'd' } } } }
+		ret:defineParams { { name = v, func = { name = h.boolargs, params = { v, v }, flag = { 'p', 'r' } } } }
+		ret:defineParams { { name = v .. '_bucket', func = { name = h.boolbucketargs, params = { v }, flag = { 'd' } } } }
 	end
 	for _, v in ipairs(immune_args) do
-		ret:defineParams { { name = v, func = { name = immuneargs, params = { v, v }, flag = { 'p', 'r' } } } }
-		ret:defineParams { { name = v .. '_bucket', func = { name = immunebucketargs, params = { v }, flag = { 'd' } } } }
+		ret:defineParams { { name = v, func = { name = h.immuneargs, params = { v, v }, flag = { 'p', 'r' } } } }
+		ret:defineParams { { name = v .. '_bucket', func = { name = h.immunebucketargs, params = { v }, flag = { 'd' } } } }
 	end
 
 	for _, v in ipairs(num_args) do
 		ret:defineParams {
-			{ name = v, func = { name = numargcommas, params = { v, v }, flag = { 'p', 'r' } } },
-			{ name = v .. '_bucket', func = { name = numargraw2, params = { v }, flag = 'd' } }
+			{ name = v, func = { name = h.numargcommas, params = { v, v }, flag = { 'p', 'r' } } },
+			{ name = v .. '_bucket', func = { name = h.numargraw2, params = { v }, flag = 'd' } },
 		}
 	end
 	-- Define parameters
 	ret:defineParams {
+		-- Common params
 		{ name = 'name', func = 'name' },
-		{ name = 'image', func = { name = imgarg, params = { 'image' }, flag = 'd' } },
-		{ name = 'imagebackground', func = { name = imgback, params = { 'imagebackground' }, flag = { 'd' } }, dupes = true },
+		{ name = 'image', func = { name = h.imgarg, params = { 'image' }, flag = 'd' } },
+		{ name = 'imagebackground', func = { name = h.imgback, params = { 'imagebackground' }, flag = { 'd' } }, dupes = true },
 		{ name = 'release', func = 'release' },
 		{ name = 'removal', func = 'removal' },
-		{ name = 'aka', func = 'has_content' },
-		{ name = 'size', func = { name = sizearg, params = { 'size' }, flag = 'p' } },
-		{ name = 'size_disp', func = { name = sizedisp, params = { 'size' }, flag = 'p' } },
 		{ name = 'members', func = 'has_content' },
-		{ name = 'examine', func = 'has_content' },
-		{ name = 'leagueRegion', func = leaguesArg },
-		{ name = 'leagueRegion_raw', func = { name = 'has_content', params = { 'leagueRegion' }, flag = 'p' } },
-		{ name = 'restriction', func = restrictionarg },
-		{ name = 'poisonous', func = { name = poisonarg, params = { 'poisonous' }, flag = 'p' } },
-		{ name = 'poisonous_bucket', func = { name = boolbucketargs, params = { 'poisonous' }, flag = 'd' } },
-		{ name = 'speed', func = speedarg },
-		{ name = 'speed_bucket', func = { name = speed_bucket, params = { 'speed' }, flag = 'p' } },
-		{ name = 'level', func = combatarg },
-		{ name = 'level_bucket', func = { name = numargraw2, params = { 'level' }, flag = 'p' } },
-		{ name = 'style', func = stylearg },
-		{ name = 'styleimg', func = { name = styleimgarg, params = { 'style' }, flag = 'p', dupes = true } },
-		{ name = 'styletxt', func = { name = styletxtarg, params = { 'style' }, flag = 'p', dupes = true } },
-		{ name = 'primarystyle_bucket', func = { name = primarystylebucketarg, params = { 'primarystyle' }, flag = 'p', dupes = true } },
-		{ name = 'lifepoints', func = { name = numargcommas, params = { 'lifepoints', 'lifepoints' }, flag = { 'd', 'r' } } },
-		{ name = 'lpraw', func = { name = numargraw, params = { 'lifepoints' }, flag = 'p' } },
-		{ name = 'experience', func = { name = xparg, params = { 'experience', 'lifepoints' }, flag = { 'd', 'p' } } },
-		{ name = 'xpraw', func = { name = numargraw2, params = { 'experience' }, flag = 'd' } },
-		{ name = 'xpmod', func = { name = xpmodarg, params = { 'experience', 'lifepoints' }, flag = 'p' } },
-		{ name = 'hpxp', func = { name = hpxparg, params = { 'experience' } } },
-		{ name = 'wepxp2h', func = { name = numargcommas, params = { 'wepxp2h', 'wepxp2h' }, flag = { 'd', 'r' } } },
-		{ name = 'wepxpmhandarmour', func = { name = numargcommas, params = { 'wepxpmhandarmour', 'wepxpmhandarmour' }, flag = { 'd', 'r' } } },
-		{ name = 'wepxpoh', func = { name = numargcommas, params = { 'wepxpoh', 'wepxpoh' }, flag = { 'd', 'r' } } },
-		{ name = 'wepxp', func = { name = wepxparg, params = { 'experience', 'wepxp2h', 'wepxpmhandarmour', 'wepxpoh' } } },
-		{ name = 'weakness', func = weaknessarg },
-		{ name = 'generalweakness', func = { name = generalweaknessarg, params = { 'aff_melee', 'aff_ranged', 'aff_magic' } } },
-		{ name = 'weaknessimg', func = { name = weaknessimgarg, params = { 'weakness' }, flag = 'p', dupes = true } },
-		{ name = 'weaknesstxt', func = { name = weaknesstxtarg, params = { 'weakness' }, flag = 'p', dupes = true } },
-		{ name = 'explicit_weakness', func = { name = explicitwkarg, params = { 'weakness' }, flag = 'p' } },
-		{ name = 'aff_weakness', func = { name = aff_weakness_arg, params = { 'aff_weakness', 'aff_weakness', 'weakness' }, flag = { 'p', 'r', 'p' } } },
-		{ name = 'aff_weakness_bucket', func = { name = aff_weakness_bucket_arg, params = { 'aff_weakness', }, flag = { 'd' } } },
-		{ name = 'susceptibility_bucket', func = { name = susceptarg_bucket, params = { 'susceptibility', 'weakness', 'primarystyle', 'derived_susceptibility', 'restriction' }, flag = { 'p', 'p', 'p', 'p', 'd' } } },
-		{ name = 'susceptibility', func = { name = susceptarg, params = { 'susceptibility_bucket' }, flag = 'd' } },
-		{ name = 'abilities', func = abilistarg },
-		{ name = 'abilities_disp', func = { name = abildisparg, params = { 'abilities' }, flag = 'd' } },
-		{ name = 'abilities_bucket', func = { name = abilbucketarg, params = { 'abilities' }, flag = 'd' } },
-		{ name = 'prayers', func = prayerarg },
-		{ name = 'prayers_disp', func = { name = prayerdisparg, params = { 'prayers' }, flag = 'd' } },
-		{ name = 'prayers_bucket', func = { name = prayerbucketarg, params = { 'prayers' }, flag = 'd' } },
-		{ name = 'slayercat', func = slayercatarg },
-		{ name = 'slayercat_disp', func = { name = slayercatdisparg, params = { 'slayercat' }, flag = 'd' } },
-		{ name = 'slayercat_bucket', func = { name = slayercatbucketarg, params = { 'slayercat' }, flag = 'd' } },
-		{ name = 'race', func = { name = racearg, params = { 'race', 'slayercat' }, flag = { 'p', 'd' } } },
-		{ name = 'race_disp', func = { name = racedisp, params = { 'race' }, flag = { 'd' } } },
-		{ name = 'assigned_by_raw', func = { name = slayerarg, params = { 'slayercat', 'assigned_by_override', 'assigned_by', 'in_wilderness_bucket' }, flag = 'd' } },
-		{ name = 'assigned_by_img', func = { name = slayerimgarg, params = { 'assigned_by_raw' }, flag = 'd', dupes = true } },
-		{ name = 'assigned_by_bucket', func = { name = slayerbucketarg, params = { 'assigned_by_raw' }, flag = 'd' } },
-		{ name = 'not_assigned', func = { name = notassarg, params = { 'assigned_by_raw' }, flag = 'd' } },
-		{ name = 'gender', func = 'has_content' },
-		{ name = 'options', func = { name = optionarg, params = { 'options', 'actions' }, flag = 'd' } },
-		{ name = 'options_bucket', func = { name = optionbucket, params = { 'options', 'actions' }, flag = 'p' }, dupes = true },
-		{ name = 'voice', func = 'has_content' },
-		{ name = 'thievelvl', func = { name = numberargs, params = { 'thievelvl', 'thievelvl' }, flag = { 'p', 'r' } } },
-		{ name = 'thievelvl_bucket', func = { name = numargraw2, params = { 'thievelvl' }, flag = 'p' } },
 		{ name = 'vanchor', func = { name = 'has_content', params = { 'version' }, flag = 'p' } },
 
-		-- not used; only for categories
-		{ name = 'id', func = iddisp },
-		{ name = 'id_bucket', func = { name = idbucket, params = { 'id' }, flag = 'p' } },
-		{ name = 'chisel_links', func = { name = make_chisel_links, params = { 'id_bucket', 'name' }, flag = 'd' } },
+		-- Infobox NPC
+		{ name = 'aka', func = 'has_content' },
+		{ name = 'quest', func = { name = h.questarg, params = { 'quest' }, flag = { 'd' } } },
+		{ name = 'size', func = { name = h.sizearg, params = { 'size' }, flag = 'p' } },
+		{ name = 'size_disp', func = { name = h.sizedisp, params = { 'size' }, flag = 'p' } },
+		{ name = 'options', func = { name = h.optionarg, params = { 'options', 'actions' }, flag = 'd' } },
+		{ name = 'options_bucket', func = { name = h.optionbucket, params = { 'options', 'actions' }, flag = 'p' }, dupes = true },
+		{ name = 'gender', func = 'has_content' },
+		{ name = 'voice', func = 'has_content' },
+		{ name = 'examine', func = 'has_content' },
+		{ name = 'leagueRegion', func = h.leaguesArg },
+		{ name = 'leagueRegion_raw', func = { name = 'has_content', params = { 'leagueRegion' }, flag = 'p' } },
+
+		-- Infobox Monster
+		{ name = 'restriction', func = h.restrictionarg },
+		-- Combat info
+		{ name = 'level', func = h.combatarg },
+		{ name = 'level_bucket', func = { name = h.numargraw2, params = { 'level' }, flag = 'p' } },
+		{ name = 'lifepoints', func = { name = h.numargcommas, params = { 'lifepoints', 'lifepoints' }, flag = { 'd', 'r' } } },
+		{ name = 'lpraw', func = { name = h.numargraw, params = { 'lifepoints' }, flag = 'p' } },
+
+		{ name = 'poisonous', func = { name = h.poisonarg, params = { 'poisonous' }, flag = 'p' } },
+		{ name = 'poisonous_bucket', func = { name = h.boolbucketargs, params = { 'poisonous' }, flag = 'd' } },
+
+		-- Combat experience
+		{ name = 'experience', func = { name = h.xparg, params = { 'experience', 'lifepoints' }, flag = { 'd', 'p' } } },
+		{ name = 'xpraw', func = { name = h.numargraw2, params = { 'experience' }, flag = 'd' } },
+		{ name = 'xpmod', func = { name = h.xpmodarg, params = { 'experience', 'lifepoints' }, flag = 'p' } },
+		{ name = 'hpxp', func = { name = h.hpxparg, params = { 'experience' } } },
+		{ name = 'wepxp2h', func = { name = h.numargcommas, params = { 'wepxp2h', 'wepxp2h' }, flag = { 'd', 'r' } } },
+		{ name = 'wepxpmhandarmour', func = { name = h.numargcommas, params = { 'wepxpmhandarmour', 'wepxpmhandarmour' }, flag = { 'd', 'r' } } },
+		{ name = 'wepxpoh', func = { name = h.numargcommas, params = { 'wepxpoh', 'wepxpoh' }, flag = { 'd', 'r' } } },
+		{ name = 'wepxp', func = { name = h.wepxparg, params = { 'experience', 'wepxp2h', 'wepxpmhandarmour', 'wepxpoh' } } },
+
+		-- Slayer
+		{ name = 'slayercat', func = h.slayercatarg },
+		{ name = 'slayercat_disp', func = { name = h.slayercatdisparg, params = { 'slayercat' }, flag = 'd' } },
+		{ name = 'slayercat_bucket', func = { name = h.slayercatbucketarg, params = { 'slayercat' }, flag = 'd' } },
+		{ name = 'race', func = { name = h.racearg, params = { 'race', 'slayercat' }, flag = { 'p', 'd' } } },
+		{ name = 'race_disp', func = { name = h.racedisp, params = { 'race' }, flag = { 'd' } } },
+		{ name = 'assigned_by_raw', func = { name = h.slayerarg, params = { 'slayercat', 'assigned_by_override', 'assigned_by', 'in_wilderness_bucket' }, flag = 'd' } },
+		{ name = 'assigned_by_img', func = { name = h.slayerimgarg, params = { 'assigned_by_raw' }, flag = 'd', dupes = true } },
+		{ name = 'assigned_by_bucket', func = { name = h.slayerbucketarg, params = { 'assigned_by_raw' }, flag = 'd' } },
+		{ name = 'not_assigned', func = { name = h.notassarg, params = { 'assigned_by_raw' }, flag = 'd' } },
+
+		-- Offensive
+		{ name = 'style', func = h.stylearg },
+		{ name = 'styleimg', func = { name = h.styleimgarg, params = { 'style' }, flag = 'p', dupes = true } },
+		{ name = 'styletxt', func = { name = h.styletxtarg, params = { 'style' }, flag = 'p', dupes = true } },
+		{ name = 'primarystyle_bucket', func = { name = h.primarystylebucketarg, params = { 'primarystyle' }, flag = 'p', dupes = true } },
+
+		{ name = 'speed', func = h.speedarg },
+		{ name = 'speed_bucket', func = { name = h.speed_bucket, params = { 'speed' }, flag = 'p' } },
+
+		{ name = 'abilities', func = h.abilistarg },
+		{ name = 'abilities_disp', func = { name = h.abildisparg, params = { 'abilities' }, flag = 'd' } },
+		{ name = 'abilities_bucket', func = { name = h.abilbucketarg, params = { 'abilities' }, flag = 'd' } },
+
+		{ name = 'prayers', func = h.prayerarg },
+		{ name = 'prayers_disp', func = { name = h.prayerdisparg, params = { 'prayers' }, flag = 'd' } },
+		{ name = 'prayers_bucket', func = { name = h.prayerbucketarg, params = { 'prayers' }, flag = 'd' } },
+
+		-- Defensive
+		{ name = 'weakness', func = h.weaknessarg },
+		{ name = 'generalweakness', func = { name = h.generalweaknessarg, params = { 'aff_melee', 'aff_ranged', 'aff_magic' } } },
+		{ name = 'weaknessimg', func = { name = h.weaknessimgarg, params = { 'weakness' }, flag = 'p', dupes = true } },
+		{ name = 'weaknesstxt', func = { name = h.weaknesstxtarg, params = { 'weakness' }, flag = 'p', dupes = true } },
+		{ name = 'explicit_weakness', func = { name = h.explicitwkarg, params = { 'weakness' }, flag = 'p' } },
+		{ name = 'aff_weakness', func = { name = h.aff_weakness_arg, params = { 'aff_weakness', 'aff_weakness', 'weakness' }, flag = { 'p', 'r', 'p' } } },
+		{ name = 'aff_weakness_bucket', func = { name = h.aff_weakness_bucket_arg, params = { 'aff_weakness' }, flag = { 'd' } } },
+		{ name = 'susceptibility_bucket', func = { name = h.susceptarg_bucket, params = { 'susceptibility', 'weakness', 'primarystyle', 'derived_susceptibility', 'restriction' }, flag = { 'p', 'p', 'p', 'p', 'd' } } },
+		{ name = 'susceptibility', func = { name = h.susceptarg, params = { 'susceptibility_bucket' }, flag = 'd' } },
+
+		-- Deprecated
+		{ name = 'thievelvl', func = { name = h.numberargs, params = { 'thievelvl', 'thievelvl' }, flag = { 'p', 'r' } } },
+		{ name = 'thievelvl_bucket', func = { name = h.numargraw2, params = { 'thievelvl' }, flag = 'p' } },
+
+		-- Advanced data
+		{ name = 'configname', func = { name = h.configname_disp, params = { 'configname' } } },
+		{ name = 'configname_raw', func = { name = 'has_content', params = { 'configname' }, flag = 'p' } },
+		{ name = 'id', func = h.iddisp },
+		{ name = 'id_bucket', func = { name = h.idbucket, params = { 'id' }, flag = 'p' } },
+		{ name = 'chisel_links', func = { name = h.make_chisel_links, params = { 'id_bucket', 'name' }, flag = 'd' } },
+		{ name = 'histid', func = { name = h.iddisp, params = { 'histid' }, flag = 'p' } },
+		{ name = 'hist_chisel_links', func = { name = 'make_chisel_links', params = { 'name', '<br>', 'mrnd', 'histid', 'mrod', 'histobjectid' }, flag = { 'p', 'r', 'r', 'p', 'r', 'p' } } },
 		{ name = 'rscid', func = 'numbers' },
-		{ name = 'dropversion', func = { name = dropversionparg, params = { 'dropversion', 'version' }, flag = 'd' } },
-		{ name = 'dropversion_bucket', func = { name = dropversionbucketparg, params = { 'name', 'dropversion', 'version' }, flag = 'd' } },
-		{ name = 'bucketarg', func = { name = bucketarg, params = { 'id_bucket', 'name', 'vanchor', 'level_bucket', 'size', 'examine', 'leagueRegion_raw', 'xpraw', 'thievelvl_bucket', 'members',
+		{ name = 'dropversion', func = { name = h.dropversionparg, params = { 'dropversion', 'version' }, flag = 'd' } },
+		{ name = 'dropversion_bucket', func = { name = h.dropversionbucketparg, params = { 'name', 'dropversion', 'version' }, flag = 'd' } },
+		{ name = 'bucketarg', func = { name = h.bucketarg, params = { 'id_bucket', 'name', 'vanchor', 'level_bucket', 'size', 'examine', 'leagueRegion_raw', 'xpraw', 'thievelvl_bucket', 'members',
 			'options_bucket', 'styleimg', 'styletxt', 'primarystyle_bucket', 'lpraw', 'weaknessimg', 'weaknesstxt', 'generalweakness',
 			'susceptibility_bucket', 'slayercat_bucket', 'slaylvl_bucket', 'slayxp_bucket', 'assigned_by_bucket', 'restriction',
 			'attack_bucket', 'magic_bucket', 'ranged_bucket', 'defence_bucket', 'max_melee_bucket', 'max_magic_bucket', 'max_ranged_bucket',
 			'max_spec_bucket', 'acc_melee_bucket', 'acc_magic_bucket', 'acc_ranged_bucket', 'armour_bucket', 'aff_melee_bucket',
 			'aff_magic_bucket', 'aff_ranged_bucket', 'aff_weakness_bucket', 'aggressive_bucket', 'poisonous_bucket',
 			'immune_to_poison_bucket', 'immune_to_deflect_bucket', 'immune_to_stun_bucket', 'immune_to_drain_bucket', 'speed_bucket',
-			'abilities_bucket', 'prayers_bucket', 'dropversion_bucket'}, flag = 'd', dupes = true } }
+			'abilities_bucket', 'prayers_bucket', 'dropversion_bucket' }, flag = 'd', dupes = true } },
 	}
 
 	ret:useBucket('infobox_monster', {
@@ -324,23 +351,23 @@ function p.main(frame)
 		speed_bucket = 'attack_rate',
 		abilities_bucket = 'uses_ability',
 		prayers_bucket = 'uses_prayer',
-        dropversion_bucket = 'dropversion',
+		dropversion_bucket = 'dropversion',
 		bucketarg = 'json',
 	})
 
 	ret:useBucket('npc_id', {
-		id_bucket = 'id'
+		id_bucket = 'id',
 	})
 
 	ret:linkParams {
-		image = 'imagebackground'
+		image = 'imagebackground',
 	}
-	ret:defineLinks({
+	ret:defineLinks {
 		links = {
 			{ 'Template:Infobox Monster', '[view]' },
-			{ 'Template talk:Infobox Monster', '[talk]' }
-		}
-	})
+			{ 'Template talk:Infobox Monster', '[talk]' },
+		},
+	}
 	ret:customButtonPlacement(true)
 	ret:create()
 	ret:cleanParams()
@@ -362,35 +389,86 @@ function p.main(frame)
 			end
 		end
 	end
+
 	-- PARAMETER: name
 	ret:addRow {
-		{ tag = 'argh', content = 'name', class = 'infobox-header', colspan = '60' }
+		{ tag = 'argh', content = 'name', class = 'infobox-header', colspan = '60' },
 	}
 		:pad(60)
+
 	-- PARAMETER: image
 	ret:addRow {
 		{ tag = 'argd', content = 'image', class = 'infobox-image infobox-full-width-content', colspan = '60' },
-		meta = { addClass = ret:param('imagebackground', 'r') }
+		meta = { addClass = ret:param('imagebackground', 'r') },
 	}
 		:pad(60)
+
 	-- PARAMETER: release
 	-- (update included automatically by infobox)
 	ret:addRow { { tag = 'th', content = 'Release', colspan = '20' },
 		{ tag = 'argd', content = 'release', css = { ['text-align'] = 'left' }, colspan = '40' } }
+
 	-- PARAMETER: removal
 	if ret:paramDefined('removal') then
 		ret:addRow { { tag = 'th', content = 'Removal', colspan = '20' },
 			{ tag = 'argd', content = 'removal', css = { ['text-align'] = 'left' }, colspan = '40' } }
 	end
+
 	-- PARAMETER: aka
 	-- add only if it exists
 	if ret:paramDefined('aka') then
 		ret:addRow { { tag = 'th', content = 'AKA', colspan = '20' },
 			{ tag = 'argd', content = 'aka', css = { ['text-align'] = 'left', ['max-width'] = '100px' }, colspan = '40' } }
 	end
+
 	-- PARAMETER: members
 	ret:addRow { { tag = 'th', content = '[[Members]]', colspan = '20' },
 		{ tag = 'argd', content = 'members', css = { ['text-align'] = 'left' }, colspan = '40' } }
+
+	-- PARAMETER: race
+	ret:addRow { { tag = 'th', content = '[[List of races|Race]]', colspan = '20' },
+		{ tag = 'argd', content = 'race_disp', css = { ['text-align'] = 'left' }, colspan = '40' } }
+
+	-- PARAMETER: size
+	if ret:paramDefined('size', 'all') then
+		ret:addRow {
+			{ tag = 'th', content = '[[Game square|Size]]', colspan = '20' },
+			{ tag = 'argd', content = 'size_disp', css = { ['text-align'] = 'left' }, colspan = '40' },
+		}
+	end
+
+	-- PARAMETER: quest
+	-- Add only when quest-dependent (quest-related)
+	local restriction = ret:param('restriction', 'f')
+	local quest_monster = false
+	if infobox.isDefined(restriction.d) and restriction.d == 'quest' then
+		quest_monster = true
+	end
+	if not quest_monster and restriction.switches then
+		for _, v in ipairs(restriction.switches) do
+			if v == 'quest' then
+				quest_monster = true
+				break
+			end
+		end
+	end
+	if quest_monster then
+		ret:addRow {
+			{ tag = 'th', content = '[[Quests|Quest]]', colspan = '20' },
+			{ tag = 'argd', content = 'quest', css = { ['text-align'] = 'left' }, colspan = '40' },
+		}
+	end
+
+	-- PARAMETER: leagueRegion
+	if ret:paramDefined('leagueRegion', 'all') then
+		local leagues = require('Module:LeagueRegion')
+		ret:addRow {
+			{ tag = 'th', content = '[[' .. leagues.DEFAULT_LEAGUE .. '|League]] region', css = { ['vertical-align'] = 'middle' }, colspan = '20' },
+			{ tag = 'argd', content = 'leagueRegion', css = { ['text-align'] = 'left', ['vertical-align'] = 'middle' }, colspan = '40' },
+			meta = { addClass = 'leagues-global-flag' },
+		}
+	end
+
 	-- PARAMETER: gender
 	-- add only if it exists
 	local gender = ret:param('gender', 'f')
@@ -410,38 +488,24 @@ function p.main(frame)
 		ret:addRow { { tag = 'th', content = '[[Gender]]', colspan = '20' },
 			{ tag = 'argd', content = 'gender', css = { ['text-align'] = 'left' }, colspan = '40' } }
 	end
+
 	-- PARAMETER: options
 	ret:addRow { { tag = 'th', content = '[[Choose Option|Options]]', colspan = '20' },
 		{ tag = 'argd', content = 'options', css = { ['text-align'] = 'left' }, colspan = '40' } }
-	-- PARAMETER: race
-	ret:addRow { { tag = 'th', content = '[[List of races|Race]]', colspan = '20' },
-		{ tag = 'argd', content = 'race_disp', css = { ['text-align'] = 'left' }, colspan = '40' } }
-	-- PARAMETER: size
-	if ret:paramDefined('size', 'all') then
-		ret:addRow {
-			{ tag = 'th', content = '[[Game square|Size]]', colspan = '20' },
-			{ tag = 'argd', content = 'size_disp', css = { ['text-align'] = 'left' }, colspan = '40' }
-		}
-	end
+
 	-- PARAMETER: examine
-	ret:addRow { 
+	ret:addRow {
 		{ tag = 'th', content = '[[Examine]]', colspan = '20' },
 		{ tag = 'argd', content = 'examine', css = { ['text-align'] = 'left' }, colspan = '40' } }
-	
-	-- PARAMETER: leagueRegion
-	if ret:paramDefined('leagueRegion', 'all') then
-		local leagues = require('Module:LeagueRegion')
-		ret:addRow{
-			{ tag = 'th', content = '[[' .. leagues.DEFAULT_LEAGUE .. '|League]] region', css = { ['vertical-align'] = 'middle' },  colspan = '20' },
-			{ tag = 'argd', content = 'leagueRegion', css = {['text-align'] = 'left', ['vertical-align'] = 'middle' }, colspan = '40' },
-			meta = {addClass = 'leagues-global-flag'}
-		}
-	end
 
-	-- COMBAT INFO
+	----------------
+	-- Combat info
+	----------------
 	ret:pad(60)
 		:addRow { { tag = 'th', content = 'Combat info', colspan = '60', class = 'infobox-subheader' } }
 		:pad(60)
+
+	ret
 		:addRow { { tag = 'th', content = '[[Combat level]]', colspan = '20' },
 			{ tag = 'argd', content = 'level', css = { ['text-align'] = 'left' }, colspan = '40' } }
 		:addRow { { tag = 'th', content = '[[Life points]]', colspan = '20' },
@@ -450,22 +514,32 @@ function p.main(frame)
 			{ tag = 'argd', content = 'aggressive', css = { ['text-align'] = 'left' }, colspan = '40' } }
 		:addRow { { tag = 'th', content = '[[Poison|Poisonous]]', colspan = '20' },
 			{ tag = 'argd', content = 'poisonous', css = { ['text-align'] = 'left' }, colspan = '40' } }
-	-- COMBAT INFO
-		:pad(60)
+
+	----------------
+	-- Combat experience
+	----------------
+	ret:pad(60)
 		:addRow { { tag = 'th', content = 'Combat experience', colspan = '60', class = 'combat-info-header infobox-subheader' } }
 		:pad(60)
+
 	-- PARAKATER: "Number of kills" - MediaWiki:Gadget-killCalc.js contains the JS element that varies the combat XP based on the input
 	-- PARAMETER: level | lifepoints | experience | hpxp
-		:addRow { { tag = 'th', content = '[[File:Multicombat.png|link=|20px]] XP', colspan = '20' },
-			{ tag = 'argd', class = 'mob-cb-xp', css = { ['text-align'] = 'left' }, content = 'experience', colspan = '40' } }
+	ret:addRow { { tag = 'th', content = '[[File:Combat swords.png|link=|20px]] XP', colspan = '20' },
+		{ tag = 'argd', class = 'mob-cb-xp', css = { ['text-align'] = 'left' }, content = 'experience', colspan = '40' } }
+
 	if _not_assigned == false or slayer_level == true then
 		ret:addRow { { tag = 'th', content = '[[File:Slayer-icon.png|link=|20px]] XP', colspan = '20' },
 			{ tag = 'argd', class = 'mob-slay-xp', css = { ['text-align'] = 'left' }, content = 'slayxp', colspan = '40' } }
 	end
+
 	ret:addRow { { tag = 'th', content = '[[File:Constitution-icon.png|link=|20px]] XP', colspan = '20' },
 		{ tag = 'argd', class = 'mob-hp-xp', css = { ['text-align'] = 'left' }, content = 'hpxp', colspan = '40' } }
 		:addRow { { tag = 'th', content = '[[File:Invention-icon.png|link=|20px]] [[Equipment level#Equipment experience|XP]]', colspan = '20' },
 			{ tag = 'argd', class = 'mob-eq-xp', css = { ['text-align'] = 'left' }, content = 'wepxp', colspan = '40' } }
+
+	----------------
+	-- Slayer info
+	----------------
 	if _not_assigned == false or slayer_level == true then
 		ret:pad(60)
 			:addRow { {
@@ -475,6 +549,8 @@ function p.main(frame)
 				class = { "infobox-subheader", "slayer-header" },
 			} }
 			:pad(60)
+
+		ret
 			:addRow { { tag = 'th', content = '[[File:Slayer-icon.png|link=|20px]] Level', colspan = '20' },
 				{ tag = 'argd', content = 'slaylvl', css = { ['text-align'] = 'left' }, colspan = '40' } }
 			:addRow { { tag = 'th', content = '[[Slayer assignment|Assignment]]', colspan = '20' },
@@ -485,18 +561,21 @@ function p.main(frame)
 
 	----------------
 	-- OFFENSIVE STATS
+	----------------
 	local max_disc = 'This value is the standard, non-legacy value. The number reflects the BASE maximum hit used by the monster in damage calculations. Damage-boosting mechanics such as enrage are not taken into consideration.'
 	ret:pad(60)
 		:addRow { { tag = 'th', content = 'Offensive', class = { 'infobox-subheader', 'offensive-header' }, colspan = '60' } }
 
-		:addRow { { tag = 'th', content = '[[Maximum hit|Max hit]]', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
+		:addRow { { tag = 'th', content = 'Max standard hit', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
 	-- PARAMETER: max_melee | max_ranged | max_magic | max_necromancy | max_spec
-		:addRow { { tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Maximum standard melee hit', colspan = '12' },
+		:addRow {
+			{ tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Maximum standard melee hit', colspan = '12' },
 			{ tag = 'td', content = '[[File:Ranged-icon.png|20px|link=]]', title = 'Maximum standard ranged hit', colspan = '12' },
 			{ tag = 'td', content = '[[File:Magic-icon.png|20px|link=]]', title = 'Maximum standard magic hit', colspan = '12' },
 			{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Maximum standard necromancy hit', colspan = '12' },
 			{ tag = 'td', content = '[[File:Weapon Special Attack.png|20px|link=]]', title = 'Maximum typeless/special hit', colspan = '12' } }
-		:addRow { { tag = 'argd', content = 'max_melee', title = max_disc, colspan = '12' },
+		:addRow {
+			{ tag = 'argd', content = 'max_melee', title = max_disc, colspan = '12' },
 			{ tag = 'argd', content = 'max_ranged', title = max_disc, colspan = '12' },
 			{ tag = 'argd', content = 'max_magic', title = max_disc, colspan = '12' },
 			{ tag = 'argd', content = 'max_necromancy', title = max_disc, colspan = '12' },
@@ -509,7 +588,7 @@ function p.main(frame)
 		:addRow { { tag = 'argd', content = 'style', colspan = '30' },
 			{ tag = 'argd', content = 'speed', colspan = '30' } }
 
-		:addRow { { tag = 'th', content = 'Combat levels', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
+		:addRow { { tag = 'th', content = 'Skill levels', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
 
 	-- Accuracy parameters
 	local levels_disc = "This is the monster's level in this combat skill. It functions in the same way a player's does - it affects the accuracy or armour in the same way (but not damage)."
@@ -519,33 +598,33 @@ function p.main(frame)
 		{ tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Attack level', colspan = '15' },
 		{ tag = 'td', content = '[[File:Ranged-icon.png|20px|link=]]', title = 'Ranged level', colspan = '15' },
 		{ tag = 'td', content = '[[File:Magic-icon.png|20px|link=]]', title = 'Magic level', colspan = '15' },
-		{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Necromancy level', colspan = '15' }
+		{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Necromancy level', colspan = '15' },
 	}
 
 		:addRow {
 			{ tag = 'argd', content = 'attack', title = levels_disc, colspan = '15' },
 			{ tag = 'argd', content = 'ranged', title = levels_disc, colspan = '15' },
 			{ tag = 'argd', content = 'magic', title = levels_disc, colspan = '15' },
-			{ tag = 'argd', content = 'necromancy', title = levels_disc, colspan = '15' }
+			{ tag = 'argd', content = 'necromancy', title = levels_disc, colspan = '15' },
 		}
 
 	-- PARAMETER: acc_melee | acc_ranged | acc_magic | acc_necromancy
 		:addRow {
-			{ tag = 'th', content = '[[Hit chance|Accuracy]]', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' }
+			{ tag = 'th', content = '[[Hit chance|Accuracy]]', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' },
 		}
 
 		:addRow {
 			{ tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Melee accuracy as a function of 2.5 * f(x)', colspan = '15' },
 			{ tag = 'td', content = '[[File:Ranged-icon.png|20px|link=]]', title = 'Ranged accuracy as a function of 2.5 * f(x)', colspan = '15' },
 			{ tag = 'td', content = '[[File:Magic-icon.png|20px|link=]]', title = 'Magic accuracy as a function of 2.5 * f(x)', colspan = '15' },
-			{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Necromancy accuracy as a function of 2.5 * f(x)', colspan = '15' }
+			{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Necromancy accuracy as a function of 2.5 * f(x)', colspan = '15' },
 		}
 
 		:addRow {
 			{ tag = 'argd', content = 'acc_melee', colspan = '15' },
 			{ tag = 'argd', content = 'acc_ranged', colspan = '15' },
 			{ tag = 'argd', content = 'acc_magic', colspan = '15' },
-			{ tag = 'argd', content = 'acc_necromancy', colspan = '15' }
+			{ tag = 'argd', content = 'acc_necromancy', colspan = '15' },
 		}
 
 	-- PARAMETER: abilities
@@ -587,7 +666,10 @@ function p.main(frame)
 		ret:addRow { { tag = 'th', content = 'Prayers used', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
 			:addRow { { tag = 'argd', content = 'prayers_disp', colspan = '60' } }
 	end
+
+	----------------
 	-- DEFENSIVE STATS
+	----------------
 	ret:addRow { { tag = 'th', content = 'Defensive', class = { 'infobox-subheader', 'defensive-header' }, colspan = '60' } }
 	-- PARAMETER: armour | defence | weakness
 		:addRow { { tag = 'th', content = 'Armour', class = { 'infobox-subheader', 'defensive-subheader' }, css = { ['padding-left'] = '0', ['padding-right'] = '0' }, colspan = '10' },
@@ -623,21 +705,23 @@ function p.main(frame)
 			{ tag = 'argd', content = 'immune_to_stun', colspan = '15' },
 			{ tag = 'argd', content = 'immune_to_drain', colspan = '15' } }
 
+	----------------
 	-- advanced data
+	----------------
 	ret:addRow {
 		{ tag = 'th', content = 'Advanced data', class = 'infobox-subheader', colspan = '60' },
-		meta = { addClass = 'advanced-data' }
+		meta = { addClass = 'advanced-data' },
 	}
 		:pad(60, 'advanced-data')
 		:addRow {
 			{ tag = 'th', content = 'NPC ID', colspan = '15' },
 			{ tag = 'argd', content = 'id', css = { ['text-align'] = 'left' }, colspan = '45' },
-			meta = { addClass = 'advanced-data' }
+			meta = { addClass = 'advanced-data' },
 		}
 		:addRow {
 			{ tag = 'th', content = 'Links', colspan = '15' },
 			{ tag = 'argd', content = 'chisel_links', css = { ['text-align'] = 'left' }, colspan = '45' },
-			meta = { addClass = 'advanced-data' }
+			meta = { addClass = 'advanced-data' },
 		}
 		:pad(60, 'advanced-data')
 
@@ -653,7 +737,7 @@ function p.main(frame)
 	if onmain() then
 		local a1 = ret:param('all')
 		local a2 = ret:categoryData()
-		ret:wikitext(addcategories(a1, a2))
+		ret:wikitext(h.addcategories(a1, a2))
 	else
 		ret.suppressAllBucket = true
 	end
@@ -663,14 +747,14 @@ function p.main(frame)
 end
 
 -- For clean images
-function imgarg(arg)
+function h.imgarg(arg)
 	if infobox.isDefined(arg) then
 		return cleanimg { file = arg, width = 300, height = 300 }
 	end
 	return nil
 end
 
-function imgback(arg)
+function h.imgback(arg)
 	if infobox.isDefined(arg) then
 		if yesno(arg) then
 			return 'infobox-imgbg'
@@ -680,7 +764,7 @@ function imgback(arg)
 end
 
 -- For numerical args
-function numberargs(arg, arg_name)
+function h.numberargs(arg, arg_name)
 	local arg_v = (arg or ''):find('%S') and string.gsub(arg, ',', '') or -1
 	local arg_i
 	if arg_v == -1 then
@@ -692,14 +776,14 @@ function numberargs(arg, arg_name)
 	else
 		arg_i = tonumber(arg_v:gsub(',', ''), 10)
 		if not arg_i then
-			arg_i = badarg(arg_name, 'should be a single numerical value.')
+			arg_i = h.badarg(arg_name, 'should be a single numerical value.')
 		end
 	end
 	return arg_i
 end
 
 -- For combat level
-function combatarg(arg)
+function h.combatarg(arg)
 	local arg_v = (arg or ''):find('%S') and string.gsub(arg, ',', '') or -1
 	local arg_i
 	if arg_v == -1 then
@@ -709,7 +793,7 @@ function combatarg(arg)
 	else
 		arg_i = tonumber(arg_v:gsub(',', ''), 10)
 		if not arg_i then
-			arg_i = badarg('level', 'should be a single numerical value.')
+			arg_i = h.badarg('level', 'should be a single numerical value.')
 		else
 			arg_i = commas(arg_i)
 		end
@@ -718,8 +802,8 @@ function combatarg(arg)
 end
 
 -- For numbers (adds commas)
-function numargcommas(arg, arg_name)
-	local ret = numberargs(arg, arg_name)
+function h.numargcommas(arg, arg_name)
+	local ret = h.numberargs(arg, arg_name)
 	if type(ret) == 'number' then
 		return commas(ret)
 	else
@@ -728,7 +812,7 @@ function numargcommas(arg, arg_name)
 end
 
 -- For numbers
-function numargraw(arg)
+function h.numargraw(arg)
 	if not arg then return 0 end
 	if type(arg) ~= 'number' then
 		arg = tostring(arg)
@@ -737,7 +821,7 @@ function numargraw(arg)
 	return tonumber(arg) or 0
 end
 
-function numargraw2(arg)
+function h.numargraw2(arg)
 	if not arg then return nil end
 	if type(arg) ~= 'number' then
 		arg = tostring(arg)
@@ -747,7 +831,7 @@ function numargraw2(arg)
 end
 
 -- For hp xp
-function hpxparg(arg)
+function h.hpxparg(arg)
 	local xp = string.gsub(arg or '', ',', '')
 	if string.lower(xp) == 'n/a' then
 		return 'N/A'
@@ -760,8 +844,8 @@ function hpxparg(arg)
 	end
 end
 
-function xparg(experience, lifepoints)
-	local xp = numberargs(experience, 'experience')
+function h.xparg(experience, lifepoints)
+	local xp = h.numberargs(experience, 'experience')
 
 	if xp == nil then
 		local lp = string.lower(string.gsub(lifepoints or '', ',', ''))
@@ -780,7 +864,7 @@ function xparg(experience, lifepoints)
 	end
 end
 
-function xpmodarg(experience, lifepoints)
+function h.xpmodarg(experience, lifepoints)
 	local xp = string.lower(string.gsub(experience or '', ',', ''))
 	local lp = string.lower(string.gsub(lifepoints or '', ',', ''))
 
@@ -794,7 +878,7 @@ function xpmodarg(experience, lifepoints)
 end
 
 -- weapon xp
-function wepxparg(combatxp, wepxp2h, wepxpmhandarmour)
+function h.wepxparg(combatxp, wepxp2h, wepxpmhandarmour)
 	local xp = string.gsub(combatxp or '', ',', '')
 	local xp2h = string.gsub(wepxp2h or '', ',', '')
 	local xpmh = string.gsub(wepxpmhandarmour or '', ',', '')
@@ -835,7 +919,7 @@ function wepxparg(combatxp, wepxp2h, wepxpmhandarmour)
 end
 
 -- For true/false
-function boolargs(arg, argr)
+function h.boolargs(arg, argr)
 	local arg_v = (arg or ''):find('%S') and arg or -1
 	local arg_ret
 
@@ -861,7 +945,7 @@ function boolargs(arg, argr)
 	return arg_ret
 end
 
-function boolbucketargs(arg)
+function h.boolbucketargs(arg)
 	if infobox.isDefined(arg) then
 		arg = string.lower(arg)
 		if arg:find('yes check') then
@@ -873,14 +957,14 @@ function boolbucketargs(arg)
 	return nil
 end
 
-function leaguesArg(region)
+function h.leaguesArg(region)
 	if region ~= nil and region ~= '' then
 		local leagues = require('Module:LeagueRegion')
 		return leagues.regionsForInfobox(region)
 	end
 end
 
-function immuneargs(arg, argr)
+function h.immuneargs(arg, argr)
 	local arg_v = (arg or ''):find('%S') and arg or -1
 
 	local arg_ret
@@ -910,7 +994,7 @@ function immuneargs(arg, argr)
 	return arg_ret
 end
 
-function immunebucketargs(arg)
+function h.immunebucketargs(arg)
 	if infobox.isDefined(arg) then
 		arg = string.lower(arg)
 		if arg:find('is not immune') then
@@ -923,7 +1007,7 @@ function immunebucketargs(arg)
 end
 
 -- Poison
-function poisonarg(arg)
+function h.poisonarg(arg)
 	arg = string.gsub(arg or '', ',', '')
 	arg = string.lower(arg)
 
@@ -939,7 +1023,7 @@ function poisonarg(arg)
 end
 
 -- style
-function stylearg(arg)
+function h.stylearg(arg)
 	-- split by commas
 	local atts = mw.text.split(string.lower(arg or ''), '%s*,%s*')
 	local _atts = {}
@@ -963,7 +1047,7 @@ function stylearg(arg)
 	return p_att
 end
 
-function styleimgarg(arg)
+function h.styleimgarg(arg)
 	-- split by commas
 	local atts = mw.text.split(string.lower(arg or ''), '%s*,%s*')
 	local _atts = {}
@@ -983,7 +1067,7 @@ function styleimgarg(arg)
 	return table.concat(p_att, infobox.splitpoint)
 end
 
-function styletxtarg(arg)
+function h.styletxtarg(arg)
 	-- split by commas
 	local atts = mw.text.split(string.lower(arg or ''), '%s*,%s*')
 	local _atts = {}
@@ -997,7 +1081,7 @@ function styletxtarg(arg)
 	return table.concat(_atts, infobox.splitpoint)
 end
 
-function primarystylebucketarg(ps)
+function h.primarystylebucketarg(ps)
 	if infobox.isDefined(ps) then
 		ps = mw.text.trim(ps:lower())
 	end
@@ -1008,7 +1092,7 @@ function primarystylebucketarg(ps)
 end
 
 -- weakness
-function weaknessarg(arg)
+function h.weaknessarg(arg)
 	-- split by commas
 	local wk = mw.text.split(string.lower(arg or ''), '%s*,%s*')
 	local _wk = {}
@@ -1033,7 +1117,7 @@ function weaknessarg(arg)
 	return p_wk
 end
 
-function weaknessimgarg(arg)
+function h.weaknessimgarg(arg)
 	-- split by commas
 	local wk = mw.text.split(string.lower(arg or ''), '%s*,%s*')
 	local _wk = {}
@@ -1052,7 +1136,7 @@ function weaknessimgarg(arg)
 	return table.concat(p_wk, infobox.splitpoint)
 end
 
-function weaknesstxtarg(arg)
+function h.weaknesstxtarg(arg)
 	-- split by commas
 	local wk = mw.text.split(string.lower(arg or ''), '%s*,%s*')
 	local _wk = {}
@@ -1069,7 +1153,7 @@ end
 
 -- Explicit weakness
 -- weakness / explicit weakness
-function explicitwkarg(arg)
+function h.explicitwkarg(arg)
 	-- split by commas
 	local wk = mw.text.split(string.lower(arg or ''), '%s*,%s*')
 	local _wk = weaknesses[wk[1]]
@@ -1080,18 +1164,18 @@ function explicitwkarg(arg)
 	end
 end
 
-function aff_weakness_arg(aff, aff_r, weakness)
+function h.aff_weakness_arg(aff, aff_r, weakness)
 	-- split by commas
 	local wk = mw.text.split(string.lower(weakness or ''), '%s*,%s*')
 	local _wk = weaknesses[wk[1]]
 	if _wk and _wk.text == 'Nothing' then
 		return '-'
 	else
-		return numberargs(aff, aff_r)
+		return h.numberargs(aff, aff_r)
 	end
 end
 
-function aff_weakness_bucket_arg(aff)
+function h.aff_weakness_bucket_arg(aff)
 	if tonumber(aff) then
 		return tonumber(aff)
 	end
@@ -1101,7 +1185,7 @@ end
 -- generally weak to (class)
 --	looks for the class that the mob is weakest to
 --	if multiple equally weak, then none
-function generalweaknessarg(aff_melee, aff_ranged, aff_magic)
+function h.generalweaknessarg(aff_melee, aff_ranged, aff_magic)
 	aff_melee = tonumber(aff_melee) or 0
 	aff_ranged = tonumber(aff_ranged) or 0
 	aff_magic = tonumber(aff_magic) or 0
@@ -1126,7 +1210,7 @@ function generalweaknessarg(aff_melee, aff_ranged, aff_magic)
 	return 'none'
 end
 
-function wkcats(arg, tbl)
+function h.wkcats(arg, tbl)
 	for v in mw.text.gsplit(arg, infobox.splitpoint) do
 		local weakness = weaknesses[v]
 		if weakness then
@@ -1150,7 +1234,7 @@ function wkcats(arg, tbl)
 	end
 end
 
-function susceptarg_bucket(sus, wk, ps, derived_susceptibility, restriction)
+function h.susceptarg_bucket(sus, wk, ps, derived_susceptibility, restriction)
 	local sus_check = {}
 	local suscepts = {}
 
@@ -1201,7 +1285,7 @@ function susceptarg_bucket(sus, wk, ps, derived_susceptibility, restriction)
 	return table.concat(suscepts, infobox.splitpoint)
 end
 
-function susceptarg(sus_bucket)
+function h.susceptarg(sus_bucket)
 	local suscepts = {}
 	if not infobox.isDefined(sus_bucket) then
 		return "None"
@@ -1218,7 +1302,7 @@ function susceptarg(sus_bucket)
 	return table.concat(suscepts, ' ')
 end
 
-function slayercatarg(arg)
+function h.slayercatarg(arg)
 	if string.match(arg or '', '%S') then
 		local sl = string.lower(tostring(arg))
 		if sl == 'n/a' or sl == 'no' or sl == 'none' then
@@ -1233,7 +1317,7 @@ function slayercatarg(arg)
 	return nil
 end
 
-function slayercatdisparg(arg)
+function h.slayercatdisparg(arg)
 	if infobox.isDefined(arg) then
 		if arg == 'N/A' then
 			return 'N/A'
@@ -1247,7 +1331,7 @@ function slayercatdisparg(arg)
 	return nil
 end
 
-function slayercatbucketarg(cat)
+function h.slayercatbucketarg(cat)
 	if infobox.isDefined(cat) then
 		cat = string.lower(tostring(cat))
 		if cat == 'n/a' or cat == 'no' or cat == 'none' then
@@ -1260,7 +1344,7 @@ function slayercatbucketarg(cat)
 	return nil
 end
 
-function slaycats(arg, tbl)
+function h.slaycats(arg, tbl)
 	for k, v in pairs(arg) do
 		if v then
 			local slay_master = slay_masters[string.lower(k)]
@@ -1272,7 +1356,7 @@ function slaycats(arg, tbl)
 end
 
 -- Slayer assigners
-function slayerarg(cat, assignedbyoverride, assignedby, in_wilderness)
+function h.slayerarg(cat, assignedbyoverride, assignedby, in_wilderness)
 	-- check for +override & fallback
 	local override = nil
 	if infobox.isDefined(assignedbyoverride) then
@@ -1296,7 +1380,7 @@ function slayerarg(cat, assignedbyoverride, assignedby, in_wilderness)
 			morvran = false,
 			mandrith = false,
 			raptor = false,
-			all_none = true
+			all_none = true,
 		}
 		local override_assignedby = mw.text.split(string.lower(override), '%s*,%s*')
 		for _, v in ipairs(override_assignedby) do
@@ -1332,7 +1416,7 @@ function slayerarg(cat, assignedbyoverride, assignedby, in_wilderness)
 	return slayer_master_list
 end
 
-function slayerimgarg(slayer_master_list)
+function h.slayerimgarg(slayer_master_list)
 	if slayer_master_list.all_none then
 		return 'Not assigned'
 	end
@@ -1357,7 +1441,7 @@ function slayerimgarg(slayer_master_list)
 	return table.concat(out, '<br>')
 end
 
-function slayerbucketarg(slayer_master_list)
+function h.slayerbucketarg(slayer_master_list)
 	if slayer_master_list.all_none then
 		return nil
 	end
@@ -1371,7 +1455,7 @@ function slayerbucketarg(slayer_master_list)
 	return table.concat(out, infobox.splitpoint)
 end
 
-function racearg(race_arg, slayercats)
+function h.racearg(race_arg, slayercats)
 	if infobox.isDefined(race_arg) then
 		local races = {}
 		local raceStr = string.lower(race_arg)
@@ -1399,7 +1483,7 @@ function racearg(race_arg, slayercats)
 end
 
 -- Race
-function racedisp(races)
+function h.racedisp(races)
 	if not type(races) == 'table' then
 		return nil
 	end
@@ -1425,12 +1509,12 @@ function racedisp(races)
 end
 
 -- Not assigned
-function notassarg(slayer_master_list)
+function h.notassarg(slayer_master_list)
 	return not slayer_master_list or slayer_master_list.all_none
 end
 
 -- Abilities used
-function abilistarg(arg)
+function h.abilistarg(arg)
 	arg = paramtest.default_to(arg, false)
 	if not arg then
 		return nil
@@ -1448,7 +1532,7 @@ function abilistarg(arg)
 	end
 end
 
-function abilbucketarg(arg)
+function h.abilbucketarg(arg)
 	arg = paramtest.default_to(arg, false)
 	if not arg or arg == 'nil' or not infobox.isDefined(arg) then
 		return nil
@@ -1463,7 +1547,7 @@ function abilbucketarg(arg)
 	end
 end
 
-function abildisparg(arg)
+function h.abildisparg(arg)
 	arg = paramtest.default_to(arg, false)
 	if not arg or tostring(arg) == 'nil' or not infobox.isDefined(arg) then
 		return nil
@@ -1479,7 +1563,7 @@ function abildisparg(arg)
 end
 
 -- Prayers used
-function prayerarg(arg)
+function h.prayerarg(arg)
 	arg = paramtest.default_to(arg, false)
 	if not arg then
 		return nil
@@ -1497,7 +1581,7 @@ function prayerarg(arg)
 	end
 end
 
-function prayerbucketarg(arg)
+function h.prayerbucketarg(arg)
 	arg = paramtest.default_to(arg, false)
 	if not arg or arg == 'nil' or not infobox.isDefined(arg) then
 		return nil
@@ -1512,7 +1596,7 @@ function prayerbucketarg(arg)
 	end
 end
 
-function prayerdisparg(arg)
+function h.prayerdisparg(arg)
 	arg = paramtest.default_to(arg, false)
 	if not arg or tostring(arg) == 'nil' or not infobox.isDefined(arg) then
 		return nil
@@ -1528,16 +1612,16 @@ function prayerdisparg(arg)
 end
 
 -- Attacks speed
-function speedarg(arg)
+function h.speedarg(arg)
 	if not infobox.isDefined(arg) then
 		return nil
 	end
 	local _, _, arg_find = string.find(arg:lower() .. ' ', '^(.-)%s')
-	arg_find = tostring(attack_speed_bar(speed_map[arg_find])) or badarg('speed', ' is not a valid attack rate')
+	arg_find = tostring(attack_speed_bar(speed_map[arg_find])) or h.badarg('speed', ' is not a valid attack rate')
 	return arg_find
 end
 
-function speed_bucket(arg)
+function h.speed_bucket(arg)
 	if not infobox.isDefined(arg) then
 		return nil
 	end
@@ -1550,21 +1634,29 @@ function speed_bucket(arg)
 	return arg
 end
 
-function restrictionarg(arg)
+function h.restrictionarg(arg)
 	if paramtest.is_empty(arg) then
 		return nil
 	end
 	return restriction_map[string.lower(arg)]
 end
 
-function iddisp(id)
+function h.configname_disp(name)
+	if not infobox.isDefined(name) then
+		return nil
+	end
+
+	return string.gsub(name, "_", "_<wbr>")
+end
+
+function h.iddisp(id)
 	if infobox.isDefined(id) then
 		return string.gsub(id, ', *', ', ')
 	end
 	return nil
 end
 
-function idbucket(id)
+function h.idbucket(id)
 	if infobox.isDefined(id) then
 		if string.lower(tostring(id)) == 'no' then
 			return nil
@@ -1575,7 +1667,7 @@ function idbucket(id)
 	return nil
 end
 
-function optionarg(arg, arg_old)
+function h.optionarg(arg, arg_old)
 	if not infobox.isDefined(arg) and infobox.isDefined(arg_old) then
 		arg = arg_old
 	end
@@ -1600,7 +1692,7 @@ function optionarg(arg, arg_old)
 	return nil
 end
 
-function optionbucket(arg, arg_old)
+function h.optionbucket(arg, arg_old)
 	if not infobox.isDefined(arg) and infobox.isDefined(arg_old) then
 		arg = arg_old
 	end
@@ -1619,7 +1711,7 @@ function optionbucket(arg, arg_old)
 	return nil
 end
 
-function make_chisel_links(id, name)
+function h.make_chisel_links(id, name)
 	local link1 = 'https://chisel.weirdgloop.org/bestiary/'
 	local link2 = 'https://chisel.weirdgloop.org/gazproj/mrnd'
 	if infobox.isDefined(id) then
@@ -1650,7 +1742,7 @@ function make_chisel_links(id, name)
 end
 
 -- red ERR span with title hover for explanation
-function badarg(argname, argmessage)
+function h.badarg(argname, argmessage)
 	argname = argname or '(unknown)'
 	argmessage = argmessage or '(empty)'
 	return '<span ' ..
@@ -1659,7 +1751,30 @@ function badarg(argname, argmessage)
 		'ERR</span>'
 end
 
-function sizearg(arg)
+function h.questarg(arg)
+	if infobox.isDefined(arg) then
+		if string.lower(arg) == 'no' then
+			return 'No'
+		else
+			local items = mw.text.split(arg, ',')
+			if #items == 1 then
+				return mw.text.trim(items[1])
+			else
+				local ret = mw.html.create('ul'):css('margin-top', '0')
+				local r = mw.ustring.gsub(arg, '%[*Missing, Presumed Death%]*', '!foo!')
+				for x in mw.text.gsplit(r, ',') do
+					ret:tag('li'):wikitext(mw.text.trim(x))
+				end
+				ret = tostring(ret)
+				ret = mw.ustring.gsub(ret, '!foo!', '[[Missing, Presumed Death]]')
+				return ret
+			end
+		end
+	end
+	return nil
+end
+
+function h.sizearg(arg)
 	if not infobox.isDefined(arg) then
 		return nil
 	end
@@ -1677,7 +1792,7 @@ function sizearg(arg)
 	return arg
 end
 
-function sizedisp(arg)
+function h.sizedisp(arg)
 	if not infobox.isDefined(arg) then
 		return nil
 	end
@@ -1685,7 +1800,7 @@ function sizedisp(arg)
 	return string.format('%s×%s', arg, arg)
 end
 
-function dropversionparg(drop, ver)
+function h.dropversionparg(drop, ver)
 	if infobox.isDefined(drop) then
 		return drop
 	elseif infobox.isDefined(ver) then
@@ -1695,7 +1810,7 @@ function dropversionparg(drop, ver)
 	return nil
 end
 
-function dropversionbucketparg(name, drop, ver)
+function h.dropversionbucketparg(name, drop, ver)
 	local return_string = name
 	if infobox.isDefined(drop) then
 		return_string = return_string .. "#" .. drop
@@ -1716,14 +1831,14 @@ end
 			'immune_to_poison_bucket', 'immune_to_deflect_bucket', 'immune_to_stun_bucket', 'immune_to_drain_bucket', 'speed_bucket',
 			'abilities_bucket', 'prayers_bucket' }, flag = 'd', dupes = true } }
 --]=]
-function bucketarg(id_bucket, name, vanchor, level_bucket, size, examine, leagueRegion_raw, xpraw, thievelvl_bucket, members,
-				   options_bucket, styleimg, styletxt, primarystyle_bucket, lpraw, weaknessimg, weaknesstxt, generalweakness,
-				   susceptibility_bucket, slayercat_bucket, slaylvl_bucket, slayxp_bucket, assigned_by_bucket, restriction,
-				   attack_bucket, magic_bucket, ranged_bucket, defence_bucket, max_melee_bucket, max_magic_bucket, max_ranged_bucket,
-				   max_spec_bucket, acc_melee_bucket, acc_magic_bucket, acc_ranged_bucket, armour_bucket, aff_melee_bucket,
-				   aff_magic_bucket, aff_ranged_bucket, aff_weakness_bucket, aggressive_bucket, poisonous_bucket,
-				   immune_to_poison_bucket, immune_to_deflect_bucket, immune_to_stun_bucket, immune_to_drain_bucket, speed_bucket,
-				   abilities_bucket, prayers_bucket, dropversion_bucket)
+function h.bucketarg(id_bucket, name, vanchor, level_bucket, size, examine, leagueRegion_raw, xpraw, thievelvl_bucket, members,
+					 options_bucket, styleimg, styletxt, primarystyle_bucket, lpraw, weaknessimg, weaknesstxt, generalweakness,
+					 susceptibility_bucket, slayercat_bucket, slaylvl_bucket, slayxp_bucket, assigned_by_bucket, restriction,
+					 attack_bucket, magic_bucket, ranged_bucket, defence_bucket, max_melee_bucket, max_magic_bucket, max_ranged_bucket,
+					 max_spec_bucket, acc_melee_bucket, acc_magic_bucket, acc_ranged_bucket, armour_bucket, aff_melee_bucket,
+					 aff_magic_bucket, aff_ranged_bucket, aff_weakness_bucket, aggressive_bucket, poisonous_bucket,
+					 immune_to_poison_bucket, immune_to_deflect_bucket, immune_to_stun_bucket, immune_to_drain_bucket, speed_bucket,
+					 abilities_bucket, prayers_bucket, dropversion_bucket)
 	local toJSON = {
 		id = mw.text.split(id_bucket, infobox.splitpoint),
 		name = name,
@@ -1776,7 +1891,7 @@ function bucketarg(id_bucket, name, vanchor, level_bucket, size, examine, league
 		uses_prayer = mw.text.split(prayers_bucket or '', infobox.splitpoint),
 		dropversion = mw.text.split(dropversion_bucket or '', infobox.splitpoint),
 	}
-	
+
 	-- edit links kill the entire JSON field; strip any such keys before encoding
 	for k, v in pairs(toJSON) do
 		if type(v) == "table" then
@@ -1793,7 +1908,7 @@ function bucketarg(id_bucket, name, vanchor, level_bucket, size, examine, league
 	return mw.text.jsonEncode(toJSON)
 end
 
-function addcategories(args, catargs)
+function h.addcategories(args, catargs)
 	local ret = { 'Cache NPCs', 'Bestiary' }
 	local cat_map = {
 		-- Added if the parameter has content
@@ -1833,6 +1948,7 @@ function addcategories(args, catargs)
 			immune_to_poison = { ['is immune'] = 'Poison-immune monsters', ['is not immune'] = 'Poison-susceptible monsters' },
 			immune_to_deflect = { ['is immune'] = 'Deflect-immune monsters', ['is not immune'] = 'Deflect-susceptible monsters' },
 			immune_to_drain = { ['is immune'] = 'Drain-immune monsters', ['is not immune'] = 'Drain-susceptible monsters' },
+			restriction = { ['quest'] = 'Quest monsters' },
 		},
 	}
 
@@ -1952,22 +2068,22 @@ function addcategories(args, catargs)
 		end
 	end
 	if args.weaknesstxt.d then
-		wkcats(args.weaknesstxt.d, ret)
+		h.wkcats(args.weaknesstxt.d, ret)
 	end
 	if args.weaknesstxt.switches then
 		for _, v in ipairs(args.weaknesstxt.switches) do
 			if v ~= nil then
-				wkcats(v, ret)
+				h.wkcats(v, ret)
 			end
 		end
 	end
 	if args.susceptibility_bucket.d then
-		wkcats(args.susceptibility_bucket.d, ret)
+		h.wkcats(args.susceptibility_bucket.d, ret)
 	end
 	if args.susceptibility_bucket.switches then
 		for _, v in ipairs(args.susceptibility_bucket.switches) do
 			if v ~= nil then
-				wkcats(v, ret)
+				h.wkcats(v, ret)
 			end
 		end
 	end
@@ -1981,12 +2097,12 @@ function addcategories(args, catargs)
 		end
 	end
 	if args.assigned_by_raw.d then
-		slaycats(args.assigned_by_raw.d, ret)
+		h.slaycats(args.assigned_by_raw.d, ret)
 	end
 	if args.assigned_by_raw.switches then
 		for _, v in ipairs(args.assigned_by_raw.switches) do
 			if v ~= nil then
-				slaycats(v, ret)
+				h.slaycats(v, ret)
 			end
 		end
 	end

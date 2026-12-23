@@ -3,10 +3,10 @@ return {
     icon       = "Sigil of Resistance.png",
     item       = "Sigil of Resistance",
     alchable   = false,
-    value      = 10000,
+    value      = 1,
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A power enhancing sigil not yet attuned to you.",
+    examine    = 'All attacks from monsters do 25% less damage. The damage reduction effect does not stack with the Sigil of Titanium.',
     usage      = {}
 }

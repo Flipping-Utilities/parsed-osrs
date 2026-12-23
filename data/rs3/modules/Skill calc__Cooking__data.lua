@@ -493,79 +493,95 @@ local function potatoes_methods()
                 "Baked potato",
             },
         },
+        {
+            name = "Chilli potato (Scratch)",
+            recipes = {
+                "Chilli potato",
+                "Potato with butter",
+                "Baked potato",
+                "Chilli con carne",
+                "Spicy sauce",
+                "Chopped garlic",
+            },
+        },
+        {
+            name = "Egg potato (Scratch)",
+            recipes = {
+                "Egg potato",
+                "Potato with butter",
+                "Baked potato",
+                "Egg and tomato",
+                "Scrambled egg",
+                "Uncooked egg",
+            },
+        },
+        {
+            name = "Mushroom potato (Scratch)",
+            recipes = {
+                "Mushroom potato",
+                "Potato with butter",
+                "Baked potato",
+                "Mushroom and onion",
+                "Fried mushrooms",
+                "Sliced mushrooms",
+                "Fried onions",
+                "Chopped onion",
+            },
+        },
+        {
+            name = "Tuna potato (Semi-Scratch)",
+            recipes = {
+                "Tuna potato",
+                "Tuna and corn",
+                "Chopped tuna",
+                "Cooked sweetcorn",
+            },
+        },
+        {
+            name = "Tuna potato (Scratch)",
+            recipes = {
+                "Tuna potato",
+                "Potato with butter",
+                "Baked potato",
+                "Tuna and corn",
+                "Chopped tuna",
+                "Tuna",
+                "Cooked sweetcorn",
+            },
+        },
     })
     local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
-    local hardcoded = {
-        {
-            name        = "Chilli potato",
-            title       = "Chilli potato (Scratch)",
-            level       = 41,
-            xp          = 120,
-            material    = {1, "Raw potato", 1, "Pat of butter", 1, "Cooked meat", 1, "Garlic", 1, "Gnome spice"},
-            mcount      = 5,
-            members     = true
-        },
-        {
-            name        = "Egg potato",
-            title       = "Egg potato (Scratch)",
-            level       = 51,
-            xp          = 200,
-            material    = {1, "Raw potato", 1, "Pat of butter", 1,"Egg", 1,"Tomato"},
-            mcount      = 4,
-            members     = true
-        },
-        {
-            name        = "Mushroom potato",
-            title       = "Mushroom potato (Scratch)",
-            level       = 64,
-            xp          = 352,
-            material    = {1, "Raw potato", 1, "Pat of butter", 1, "Onion", 1, "Bittercap mushroom"},
-            mcount      = 4,
-            members     = true
-        },
-        {
-            name        = "Tuna potato",
-            title       = "Tuna potato (Semi-Scratch)",
-            level       = 68,
-            xp          = 214,
-            material    = {1, "Potato with butter", 1, "Tuna", 1, "Sweetcorn"},
-            mcount      = 3,
-            members     = true
-        },
-        {
-            name        = "Tuna potato",
-            title       = "Tuna potato (Scratch)",
-            level       = 68,
-            xp          = 433,
-            material    = {1, "Raw potato", 1, "Pat of butter", 1, "Raw tuna", 1, "Sweetcorn"},
-            mcount      = 4,
-            members     = true
-        },
-    }
 
-    return recipe_utils.concat(entries, hardcoded)
+    return entries
 end
 
 local function brewing_methods()
-    return {
+    local recipes = recipe_utils.single_recipes("Cooking", {
+        "Dwarven stout (keg)#Dwarven stout (4)_1",
+        "Asgarnian ale (keg)#Asgarnian ale (4)_1",
+        "Greenman's ale (keg)#Greenman's ale (4)_1",
+        "Mind bomb#Mind bomb (4)_1",
+        "Dragon bitter (keg)#Dragon bitter (4)_1",
+        "Moonlight mead (keg)#Moonlight mead (4)_1",
+        "Axeman's folly (keg)#Axeman's folly (4)_1",
+        "Chef's delight (keg)#Chef's delight (4)_1",
+        "Slayer's respite (keg)#Slayer's respite (4)_1",
+    })
+	-- The page name and GE name for kegs differ, have to remap manually.
+	-- Correct fix is an optional map from page name -> GE name
+	for _, recipe in ipairs(recipes) do
+        recipe.name = recipe.product
+        recipe.title = recipe.product
+    end
+    local chained_recipes = recipe_utils.recipe_chains("Cooking", {
+        { name = "Jug of wine", recipes = { "Jug of wine#Jug of wine_2", "Unfermented wine" } },
+    })
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    for _, entry in ipairs(entries) do
+        entry.urns = false
+    end
+    local hardcoded = {
         {
-            name        = "Nettle tea",
-            level       = 20,
-            xp          = 53,
-            urns        = false,
-            material    = {1, "Bowl of water", 1, "Nettles"},
-            mcount      = 2,
-            trade       = 0,
-            mtrade      = 0,
-            members     = true
-        }, {
-            name        = "Jug of wine",
-            level       = 35,
-            xp          = 200,
-            urns        = false,
-            material    = {1, "Jug of water", 1, "Grapes"},
-            mcount      = 2
-        }, {
             name        = "Cider (4)",
             level       = 14,
             xp          = 182,
@@ -573,76 +589,8 @@ local function brewing_methods()
             material    = {16, "Cooking apple", 1, "Ale yeast", 2, "Calquat keg"},
             mcount      = 3,
             members     = true
-        }, {
-            name        = "Dwarven stout (4)",
-            level       = 19,
-            xp          = 215,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Hammerstone hops", 1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5
-        }, {
-            name        = "Asgarnian ale (4)",
-            level       = 24,
-            xp          = 248,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Asgarnian hops", 1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5
-        }, {
-            name        = "Greenman's ale (4)",
-            level       = 29,
-            xp          = 281,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Clean harralander", 1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5,
-            members     = true
-        }, {
-            name        = "Mind bomb (4)",
-            level       = 34,
-            xp          = 314,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Yanillian hops",  1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5
-        }, {
-            name        = "Dragon bitter (4)",
-            level       = 39,
-            xp          = 347,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Krandorian hops",  1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5,
-            members     = true
-        }, {
-            name        = "Moonlight mead (4)",
-            level       = 44,
-            xp          = 380,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Bittercap mushroom", 1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5,
-            members     = true
-        }, {
-            name        = "Axeman's folly (4)",
-            level       = 49,
-            xp          = 413,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 1, "Oak roots", 1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5,
-            members     = true
-        }, {
-            name        = "Chef's delight (4)",
-            level       = 54,
-            xp          = 446,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Chocolate dust", 1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5,
-            members     = true
-        }, {
-            name        = "Slayer's respite (4)",
-            level       = 59,
-            xp          = 479,
-            urns        = false,
-            material    = { 2, "Bucket of water", 2, "Barley malt", 4, "Wildblood hops", 1, "Ale yeast", 2, "Calquat keg"},
-            mcount      = 5,
-            members     = true
-        }, {
+        },
+        {
             name        = "Pigswill (4)",
             level       = 64,
             xp          = 380,
@@ -650,8 +598,10 @@ local function brewing_methods()
             material    = { 2, "Bucket of water", 2, "Barley malt", 1, "Ale yeast", 2, "Calquat keg"},
             mcount      = 5,
             members     = true
-        }
+        },
     }
+
+    return recipe_utils.concat(entries, hardcoded)
 end
 
 local function churning_methods()
@@ -798,102 +748,150 @@ local function gnome_drinks_methods()
 end
 
 local function gnome_baking_methods()
-    return {
+    local recipes = recipe_utils.recipe_chains("Cooking", {
         {
-            name        = "Toad crunchies",
-            level       = 10,
-            xp          = 100,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 1, "Toad's legs"},
-            mcount      = 3,
-            members     = true
-        }, {
-            name        = "Spicy crunchies",
-            level       = 12,
-            xp          = 100,
-            material    = {2, "Equa leaves", 1, "Gianne dough"},
-            mcount      = 2,
-            members     = true
-        }, {
-            name        = "Worm crunchies",
-            level       = 14,
-            xp          = 100,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 2, "King worm"},
-            mcount      = 3,
-            members     = true
-        }, {
-            name        = "Chocchip crunchies",
-            title		= "Chocolate chip crunchies",
-            level       = 16,
-            xp          = 100,
-            material    = {1, "Gianne dough", 2, "Chocolate bar", 1, "Chocolate dust"},
-            mcount      = 3,
-            members     = true
-        }, {
-            name        = "Fruit batta",
-            level       = 25,
-            xp          = 150,
-            material    = {4, "Equa leaves", 1, "Gianne dough", 1, "Orange chunks", 1, "Lime chunks", 1, "Pineapple chunks"},
-            mcount      = 5,
-            members     = true
-        }, {
-            name        = "Toad batta",
-            level       = 26,
-            xp          = 152,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 1, "Toad's legs", 1, "Cheese"},
-            mcount      = 4,
-            members     = true
-        }, {
-            name        = "Worm batta",
-            level       = 27,
-            xp          = 154,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 1, "King worm", 1, "Cheese"},
-            mcount      = 4,
-            members     = true
-        }, {
-            name        = "Vegetable batta",
-            level       = 28,
-            xp          = 156,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 2, "Tomato", 1, "Dwellberries", 1, "Cabbage", 1, "Cheese", 1, "Onion"},
-            mcount      = 7,
-            members     = true
-        }, {
-            name        = "Cheese+tom batta",
-            title       = "Cheese and tomato batta",
-            level       = 29,
-            xp          = 158,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 1, "Tomato", 1, "Cheese"},
-            mcount      = 4,
-            members     = true
-        }, {
-            name        = "Worm hole",
-            level       = 30,
-            xp          = 170,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 4, "King worm", 2, "Onion"},
-            mcount      = 4,
-            members     = true
-        }, {
-            name        = "Veg ball",
-            level       = 35,
-            xp          = 175,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 2, "Onion", 2, "Raw potato"},
-            mcount      = 4,
-            members     = true
-        }, {
-            name        = "Tangled toads' legs",
-            level       = 40,
-            xp          = 185,
-            material    = {2, "Equa leaves", 1, "Gianne dough", 4, "Toad's legs", 2, "Cheese", 1, "Dwellberries"},
-            mcount      = 5,
-            members     = true
-        }, {
-            name        = "Chocolate bomb",
-            level       = 42,
-            xp          = 190,
-            material    = {1, "Equa leaves", 1, "Gianne dough", 4, "Chocolate bar", 2, "Pot of cream", 1, "Chocolate dust"},
-            mcount      = 5,
-            members     = true
-        }
-    }
+            name = "Toad crunchies",
+            cancel_returned = true,
+            recipes = {
+                "Toad crunchies",
+                "Unfinished toad crunchy",
+                "Half made toad crunchy",
+                "Half baked crunchy",
+                "Raw crunchies",
+            },
+        },
+        {
+            name = "Spicy crunchies",
+            cancel_returned = true,
+            recipes = {
+                "Spicy crunchies",
+                "Unfinished spicy crunchy",
+                "Half made spicy crunchy",
+                "Half baked crunchy",
+                "Raw crunchies",
+            },
+        },
+        {
+            name = "Worm crunchies",
+            cancel_returned = true,
+            recipes = {
+                "Worm crunchies",
+                "Unfinished worm crunchy",
+                "Half made worm crunchy",
+                "Half baked crunchy",
+                "Raw crunchies",
+            },
+        },
+        {
+            name = "Chocolate chip crunchies",
+            cancel_returned = true,
+            recipes = {
+                "Chocchip crunchies",
+                "Unfinished choc chip crunchy",
+                "Half made choc chip crunchy",
+                "Half baked crunchy",
+                "Raw crunchies",
+            },
+        },
+        {
+            name = "Fruit batta",
+            cancel_returned = true,
+            recipes = {
+                "Fruit batta",
+                "Unfinished fruit batta",
+                "Half made fruit batta",
+                "Half baked batta",
+                "Raw batta",
+            },
+        },
+        {
+            name = "Toad batta",
+            cancel_returned = true,
+            recipes = {
+                "Toad batta",
+                "Half made toad batta",
+                "Half baked batta",
+                "Raw batta",
+            },
+        },
+        {
+            name = "Worm batta",
+            cancel_returned = true,
+            recipes = {
+                "Worm batta",
+                "Unfinished worm batta",
+                "Half made worm batta",
+                "Half baked batta",
+                "Raw batta",
+            },
+        },
+        {
+            name = "Vegetable batta",
+            cancel_returned = true,
+            recipes = {
+                "Vegetable batta",
+                "Unfinished veg batta",
+                "Half made veg batta",
+                "Half baked batta",
+                "Raw batta",
+            },
+        },
+        {
+            name = "Cheese and tomato batta",
+            cancel_returned = true,
+            recipes = {
+                "Cheese+tom batta",
+                "Unfinished cheese and tom batta",
+                "Half made cheese and tom batta",
+                "Half baked batta",
+                "Raw batta",
+            },
+        },
+        {
+            name = "Worm hole",
+            cancel_returned = true,
+            recipes = {
+                "Worm hole",
+                "Unfinished worm bowl",
+                "Half made worm bowl",
+                "Half baked bowl",
+                "Raw gnomebowl",
+            },
+        },
+        {
+            name = "Veg ball",
+            cancel_returned = true,
+            recipes = {
+                "Veg ball",
+                "Unfinished veg bowl",
+                "Half made veg bowl",
+                "Half baked bowl",
+                "Raw gnomebowl",
+            },
+        },
+        {
+            name = "Tangled toads' legs",
+            cancel_returned = true,
+            recipes = {
+                "Tangled toads' legs",
+                "Half made toad bowl",
+                "Half baked bowl",
+                "Raw gnomebowl",
+            },
+        },
+        {
+            name = "Chocolate bomb",
+            cancel_returned = true,
+            recipes = {
+                "Chocolate bomb",
+                "Unfinished choc bowl",
+                "Half made choc bowl",
+                "Half baked bowl",
+                "Raw gnomebowl",
+            },
+        },
+    })
+    return recipe_utils.format_for_calculator(recipes)
 end
 
 local function primal_feast_methods()

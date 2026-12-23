@@ -106,35 +106,6 @@ local function getActiveBuffs(args, patch_type)
     return active_buffs
 end
 
--- Ugh do people even have these anymore
-local function handleHarvester(active_buffs)
-    -- Find flower harvester buff if present
-    local flower_harvester_buff = nil
-
-    -- Look for any buff that might be a flower harvester
-    for name, buff in pairs(active_buffs) do
-        if name:find("flower harvester") then
-            flower_harvester_buff = buff
-            break
-        end
-    end
-
-    -- If we have both Dwarven harvester and a flower harvester, combine them
-    if flower_harvester_buff and active_buffs["Dwarven harvester"] then
-        -- Create a new copy of the Dwarven harvester buff
-        local combined_buff = {
-            name = "Dwarven harvester",
-            boost = active_buffs["Dwarven harvester"].boost + flower_harvester_buff.boost,
-            category = "category_a_multiplicative"
-        }
-
-        -- Replace the original Dwarven harvester with the combined one
-        active_buffs["Dwarven harvester"] = combined_buff
-    end
-
-    return active_buffs
-end
-
 -- Calculate final buff values
 local function calculateBuffValues(active_buffs)
     local buffs_data = {
@@ -246,20 +217,12 @@ function p.main(frame)
 
             active_buffs[flower_harvester_buff.name] = flower_harvester_buff
 
-            if active_buffs["Dwarven harvester"] then
-                active_buffs = handleHarvester(active_buffs)
-            end
-
             table.insert(all_buffs_data, {data=calculateBuffValues(active_buffs), tier=tier_name})
         end
         ssc_args = p._flower_harvests(crop_name, base_harvests, level_requirement, all_buffs_data)
     else
         local all_buffs_data = {}
         local active_buffs = getActiveBuffs(args, patch_type)
-
-        if active_buffs["Dwarven harvester"] then
-            active_buffs = handleHarvester(active_buffs)
-        end
 
         all_buffs_data = calculateBuffValues(active_buffs)
 

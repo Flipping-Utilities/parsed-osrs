@@ -439,7 +439,7 @@ function eltData.generate_ProfitNoLoss(frame)
             table.insert(elts, 6, printCoins(rawCost * needed, "int", currLv, T.level, true))
             table.insert(elts, 7, printCoins((productCost * needed), "int", currLv, T.level, true))
             table.insert(elts, 8, printCoins((productCost - rawCost ) * needed, "int", currLv, T.level, true))
-        elseif eltArgs.disp == "Runespan - Free" or eltArgs.disp == "Runespan - Members" then
+        elseif eltArgs.disp == "Runespan" then
             table.insert(elts, 4, commas(unitExp,1))
             table.insert(elts, 5, commas(needed))
         else

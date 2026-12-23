@@ -19,7 +19,6 @@ local cellDef = {
 	['prayer'] = { header = 'Prayer<br>bonus', align = 'right' },
 	['ability_damage'] = { header = 'Ability<br>damage', align = 'right' },
 	['damage'] = { header = 'Damage', align = 'right' },
-	['speed'] = { header = 'Speed', align = 'right' },
 	['accuracy'] = { header = 'Accuracy', align = 'right' },
 	['attack_range'] = { header = 'Attack<br>range', align = 'right' },
 }
@@ -61,8 +60,8 @@ local printouts = {
 		ammo = 5,
 	},
 	[1] = { 'class', 'tier', 'type', 'armour', 'lp', 'strength', 'magic', 'ranged', 'necromancy', 'prayer' },                           -- armour
-	[2] = { 'class', 'tier', 'type', 'style', 'ability_damage', 'accuracy', 'damage', 'prayer', 'speed', 'attack_range' },              -- mh/2h weapons
-	[3] = { 'class', 'tier', 'type', 'style', 'ability_damage', 'accuracy', 'damage', 'armour', 'lp', 'prayer', 'speed', 'attack_range' }, -- offhands inc shields
+	[2] = { 'class', 'tier', 'type', 'style', 'ability_damage', 'accuracy', 'damage', 'prayer', 'attack_range' },              -- mh/2h weapons
+	[3] = { 'class', 'tier', 'type', 'style', 'ability_damage', 'accuracy', 'damage', 'armour', 'lp', 'prayer', 'attack_range' }, -- offhands inc shields
 	[4] = { 'class', 'tier', 'armour', 'strength', 'magic', 'ranged', 'necromancy', 'prayer' },                                         -- ring neck pocket
 	[5] = { 'class', 'tier', 'damage', 'prayer', 'strength', 'magic', 'ranged', 'necromancy', 'armour' },                               -- ammo
 }
@@ -199,8 +198,8 @@ function p._main(args)
 
 	local headers = ret:tag('tr')
 		:tag('th')
-		:wikitext('Item')
-		:css('min-width', '250px')
+			:wikitext('Item')
+			:css('min-width', '250px')
 		:done()
 
 	for i, v in ipairs(rowLayout) do

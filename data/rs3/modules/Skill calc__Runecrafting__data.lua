@@ -118,7 +118,128 @@ return function(trainMethod)
         }
         return methods
     end
-
+	
+    -- Runes (Exalted essence)
+    if trainMethod == "Runes (Exalted essence)" then
+        local methods = 
+        {
+            {
+                name        = "Air rune",
+                level       = 65,
+                xp          = 15,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+            }, {
+				name        = "Mind rune",
+                level       = 65,
+                xp          = 16.5,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Water rune",
+                level       = 65,
+                xp          = 18,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Earth rune",
+                level       = 65,
+                xp          = 19.5,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Fire rune",
+                level       = 65,
+                xp          = 21,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Body rune",
+                level       = 65,
+                xp          = 22.5,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Cosmic rune",
+                level       = 65,
+                xp          = 24,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Chaos rune",
+                level       = 65,
+                xp          = 25.5,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Astral rune",
+                level       = 65,
+                xp          = 26.1,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Nature rune",
+                level       = 65,
+                xp          = 27,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Law rune",
+                level       = 65,
+                xp          = 28.5,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Death rune",
+                level       = 65,
+                xp          = 30,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Blood rune",
+                level       = 77,
+                xp          = 31.5,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+			}, {
+				name        = "Time rune",
+                level       = 100,
+                xp          = 46.5,
+                multiplier  = 4,
+                material    = {1, "Exalted essence"},
+                mcount      = 1,
+                members     = true
+            }
+        }
+        return methods
+    end
+	
     -- Combination runes
     if trainMethod == "Combination runes" then
         local methods = 
@@ -305,8 +426,8 @@ return function(trainMethod)
     return methods
     end
 
-    -- Runespan - Free
-    if trainMethod == "Runespan - Free" then
+    -- Runespan
+    if trainMethod == "Runespan" then
         local methods = 
         {
             {
@@ -410,16 +531,7 @@ return function(trainMethod)
                 level       = 33,
                 xp          = 41.7,
                 trade       = 0
-            }
-        }
-    return methods
-    end
-
-    -- Runespan - Members
-    if trainMethod == "Runespan - Members" then
-        local methods = 
-        {
-            {
+            }, {
                 name        = "Cosmic esshound",
                 icon        = "Cosmic esshound icon",
                 level       = 33,
@@ -568,7 +680,7 @@ return function(trainMethod)
                 members     = true
             }
         }
-        return methods
+    return methods
     end
 
     -- Runecrafting Urns
@@ -762,6 +874,469 @@ return function(trainMethod)
                 material    = {1, "Impure essence"},
                 members     = true
             }
+        }
+        return methods
+    end
+
+	    -- Weapons (Upgraded from lowest tier)
+    if trainMethod == "Weapons (Upgraded from lowest tier)" then
+        local methods = 
+        {
+			-- Wands
+            {
+                name        = "Eternal magic wand (meagre)",
+                level       = 100,
+                xp          = 4500,
+                material    = {1, "Eternal magic wand (inert)", 50, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic wand (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 4500,
+                material    = {1, "Eternal magic wand (inert)", 42, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic wand (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 4500,
+                material    = {1, "Eternal magic wand (inert)", 39, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic wand (saturated)",
+                level       = 100,
+                xp          = 72000,
+                material    = {1, "Eternal magic wand (inert)", 800, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic wand (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 72000,
+                material    = {1, "Eternal magic wand (inert)", 669, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic wand (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 72000,
+                material    = {1, "Eternal magic wand (inert)", 618, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic wand (ascended)",
+                level       = 100,
+                xp          = 94500,
+                material    = {1, "Eternal magic wand (inert)", 800, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+            }, {
+				name        = "Eternal magic wand (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 94500,
+                material    = {1, "Eternal magic wand (inert)", 669, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+            }, {
+				name        = "Eternal magic wand (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 105,
+                xp          = 95625,
+                material    = {1, "Eternal magic wand (inert)", 669, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic wand (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 95625,
+                material    = {1, "Eternal magic wand (inert)", 618, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic wand (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 108,
+                xp          = 96750,
+                material    = {1, "Eternal magic wand (inert)", 618, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, 
+			-- Orbs
+			   {
+                name        = "Eternal magic orb (meagre)",
+                level       = 100,
+                xp          = 4500,
+                material    = {1, "Eternal magic orb (inert)", 50, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic orb (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 4500,
+                material    = {1, "Eternal magic orb (inert)", 42, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic orb (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 4500,
+                material    = {1, "Eternal magic orb (inert)", 39, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic orb (saturated)",
+                level       = 100,
+                xp          = 72000,
+                material    = {1, "Eternal magic orb (inert)", 800, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic orb (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 72000,
+                material    = {1, "Eternal magic orb (inert)", 669, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic orb (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 72000,
+                material    = {1, "Eternal magic orb (inert)", 618, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic orb (ascended)",
+                level       = 100,
+                xp          = 94500,
+                material    = {1, "Eternal magic orb (inert)", 800, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+            }, {
+				name        = "Eternal magic orb (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 94500,
+                material    = {1, "Eternal magic orb (inert)", 669, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+            }, {
+				name        = "Eternal magic orb (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 105,
+                xp          = 95625,
+                material    = {1, "Eternal magic orb (inert)", 669, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic orb (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 95625,
+                material    = {1, "Eternal magic orb (inert)", 618, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic orb (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 108,
+                xp          = 96750,
+                material    = {1, "Eternal magic orb (inert)", 618, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			},
+			-- Staves
+			   {
+				name        = "Eternal magic staff (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 104,
+                xp          = 6300,
+                material    = {1, "Eternal magic staff (inert)", 50, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic staff (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 6300,
+                material    = {1, "Eternal magic staff (inert)", 47, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic staff (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 104,
+                xp          = 100800,
+                material    = {1, "Eternal magic staff (inert)", 800, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic staff (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 100800,
+                material    = {1, "Eternal magic staff (inert)", 742, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic staff (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 104,
+                xp          = 132360,
+                material    = {1, "Eternal magic staff (inert)", 800, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic staff (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 133938,
+                material    = {1, "Eternal magic staff (inert)", 742, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic staff (ascended)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 109,
+                xp          = 135516,
+                material    = {1, "Eternal magic staff (inert)", 742, "Pure essence"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}
+        }
+        return methods
+    end
+
+	    -- Weapons (Upgraded from previous tradeable tier)
+    if trainMethod == "Weapons (Upgraded from previous tradeable tier)" then
+        local methods = 
+        {
+			-- Wands
+            {
+                name        = "Eternal magic wand (meagre)",
+                level       = 100,
+                xp          = 4500,
+                material    = {1, "Eternal magic wand (inert)", 50, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic wand (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 4500,
+                material    = {1, "Eternal magic wand (inert)", 42, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic wand (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 4500,
+                material    = {1, "Eternal magic wand (inert)", 39, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic wand (saturated)",
+                level       = 100,
+                xp          = 67500,
+                material    = {1, "Eternal magic wand (meagre)", 750, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic wand (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 67500,
+                material    = {1, "Eternal magic wand (meagre)", 627, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic wand (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 67500,
+                material    = {1, "Eternal magic wand (meagre)", 579, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic wand (ascended)",
+                level       = 100,
+                xp          = 22500,
+                material    = {1, "Eternal magic wand (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+            }, {
+				name        = "Eternal magic wand (ascended)",
+                level       = 105,
+                xp          = 23625,
+                material    = {1, "Eternal magic wand (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic wand (ascended)",
+                level       = 108,
+                xp          = 24750,
+                material    = {1, "Eternal magic wand (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, 
+			-- Orbs
+            {
+                name        = "Eternal magic orb (meagre)",
+                level       = 100,
+                xp          = 4500,
+                material    = {1, "Eternal magic orb (inert)", 50, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic orb (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 4500,
+                material    = {1, "Eternal magic orb (inert)", 42, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic orb (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 4500,
+                material    = {1, "Eternal magic orb (inert)", 39, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic orb (saturated)",
+                level       = 100,
+                xp          = 67500,
+                material    = {1, "Eternal magic orb (meagre)", 750, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic orb (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 101,
+                xp          = 67500,
+                material    = {1, "Eternal magic orb (meagre)", 627, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic orb (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 67500,
+                material    = {1, "Eternal magic orb (meagre)", 579, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+                name        = "Eternal magic orb (ascended)",
+                level       = 100,
+                xp          = 22500,
+                material    = {1, "Eternal magic orb (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+            }, {
+				name        = "Eternal magic orb (ascended)",
+                level       = 105,
+                xp          = 23625,
+                material    = {1, "Eternal magic orb (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic orb (ascended)",
+                level       = 108,
+                xp          = 24750,
+                material    = {1, "Eternal magic orb (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, 
+			-- Staves
+			   {
+				name        = "Eternal magic staff (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 104,
+                xp          = 6300,
+                material    = {1, "Eternal magic staff (inert)", 50, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic staff (meagre)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 6300,
+                material    = {1, "Eternal magic staff (inert)", 47, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic staff (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|elemental imbuing]]",
+                level       = 104,
+                xp          = 94500,
+                material    = {1, "Eternal magic staff (meagre)", 750, "Pure essence"},
+                mcount      = 2,
+                members     = true
+			}, {
+				name        = "Eternal magic staff (saturated)",
+				eLink       = "via [[Runecrafting_altars#Locations|catalytic imbuing]]",
+                level       = 106,
+                xp          = 94500,
+                material    = {1, "Eternal magic staff (meagre)", 695, "Pure essence"},
+                mcount      = 2,
+                members     = true
+            }, {
+				name        = "Eternal magic staff (ascended)",
+                level       = 104,
+                xp          = 31560,
+                material    = {1, "Eternal magic staff (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic staff (ascended)",
+                level       = 106,
+                xp          = 33138,
+                material    = {1, "Eternal magic staff (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}, {
+				name        = "Eternal magic staff (ascended)",
+                level       = 109,
+                xp          = 34716,
+                material    = {1, "Eternal magic staff (saturated)"},
+                mcount      = 2,
+                members     = true,
+				trade       = 0
+			}
         }
         return methods
     end

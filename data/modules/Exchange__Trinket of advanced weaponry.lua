@@ -7,6 +7,6 @@ return {
     limit      = nil,
     members    = true,
     category   = nil,
-    examine    = "A magic rock! This one gives you a random blighted weapon instead.",
+    examine    = 'A magic rock! This one gives you a random corrupted weapon instead.',
     usage      = {}
 }

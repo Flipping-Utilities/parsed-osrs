@@ -17,6 +17,142 @@
 --]=]
 local skillData = {}
 
+local recipe_utils = require("Module:Skill calc/recipeUtils")
+
+local function sign_and_portent_methods()
+    local recipes = recipe_utils.single_recipes("Divination", {
+        "Portent of restoration I#Portent of restoration I_1",
+        "Portent of restoration I#Portent of restoration I_2",
+        "Portent of restoration I#Portent of restoration I_3",
+        "Portent of restoration I#Portent of restoration I_4",
+        "Portent of restoration I#Portent of restoration I_5",
+        "Portent of restoration I#Portent of restoration I_6",
+        "Attuned portent of restoration I#Attuned portent of restoration I_1",
+        "Attuned portent of restoration I#Attuned portent of restoration I_2",
+        "Attuned portent of restoration I#Attuned portent of restoration I_3",
+        "Attuned portent of restoration I#Attuned portent of restoration I_4",
+        "Attuned portent of restoration I#Attuned portent of restoration I_5",
+        "Attuned portent of restoration I#Attuned portent of restoration I_6",
+        "Sign of the porter I",
+        "Sign of respite I",
+        "Sign of respite I#Sign of respite I_2",
+        "Portent of restoration II",
+        "Attuned portent of restoration II",
+        "Sign of respite II",
+        "Sign of respite II#Sign of respite II_2",
+        "Portent of restoration III",
+        "Attuned portent of restoration III",
+        "Sign of the porter II",
+        "Portent of restoration IV",
+        "Attuned portent of restoration IV",
+        "Sign of respite III",
+        "Sign of respite III#Sign of respite III_2",
+        "Portent of restoration V",
+        "Attuned portent of restoration V",
+        "Sign of the porter III",
+        "Portent of restoration VI",
+        "Attuned portent of restoration VI",
+        "Portent of restoration VII",
+        "Attuned portent of restoration VII",
+        "Sign of the porter IV",
+        "Sign of the porter IV#Sign of the porter IV_2",
+        "Sign of item protection",
+        "Sign of item protection#Sign of item protection_2",
+        "Portent of restoration VIII",
+        "Portent of degradation I",
+        "Attuned portent of restoration VIII",
+        "Attuned portent of degradation I",
+        "Sign of life",
+        "Sign of life#Sign of life_2",
+        "Sign of death",
+        "Portent of restoration IX",
+        "Portent of degradation II",
+        "Attuned portent of restoration IX",
+        "Attuned portent of degradation II",
+        "Sign of the porter V",
+        "Sign of the porter V#Sign of the porter V_2",
+        "Portent of item protection",
+        "Sign of the porter VI",
+        "Sign of the porter VI#Sign of the porter VI_2",
+        "Portent of restoration X",
+        "Portent of degradation III",
+        "Attuned portent of restoration X",
+        "Attuned portent of degradation III",
+        "Portent of life",
+        "Sign of the porter VII",
+        "Sign of the porter VII#Sign of the porter VII_2",
+        "Portent of death",
+    })
+    return recipe_utils.format_for_calculator(recipes)
+end
+
+local function transmutation_methods()
+    local recipes = recipe_utils.single_recipes("Divination", {
+        "Broken memento",
+        "Oak logs",
+        "Iron ore#Iron ore_1",
+        "Iron ore#Iron ore_2",
+        "Raw trout#Raw trout_1",
+        "Raw trout#Raw trout_2",
+        "Raw trout#Raw trout_3",
+        "Raw trout#Raw trout_4",
+        "Fragile memento",
+        "Silver ore",
+        "Coal",
+        "Uncut emerald",
+        "Willow logs",
+        "Uncut ruby",
+        "Raw tuna",
+        "Mithril ore",
+        "Gold ore",
+        "Uncut diamond",
+        "Luminite",
+        "Raw bass",
+        "Adamantite ore",
+        "Maple logs",
+        "Runite ore#Runite ore_1",
+        "Runite ore#Runite ore_2",
+        "Uncut dragonstone",
+        "Spirit memento",
+        "Orichalcite ore",
+        "Green charm#Green charm_2",
+        "Drakolith",
+        "Raw monkfish",
+        "Necrite ore",
+        "Yew logs",
+        "Crimson charm#Crimson charm_2",
+        "Raw shark",
+        "Phasmatite",
+        "Aviansie talons#Aviansie talons_1",
+        "Aviansie talons#Aviansie talons_2",
+        "Aviansie talons#Aviansie talons_3",
+        "Demon horn#Demon horn_1",
+        "Demon horn#Demon horn_2",
+        "Demon horn#Demon horn_3",
+        "Icyene feather#Icyene feather_1",
+        "Icyene feather#Icyene feather_2",
+        "Icyene feather#Icyene feather_3",
+        "Vampyre fangs#Vampyre fangs_1",
+        "Vampyre fangs#Vampyre fangs_2",
+        "Vampyre fangs#Vampyre fangs_3",
+        "Raw sea turtle",
+        "Blue charm#Blue charm_2",
+        "Banite ore#Banite ore_1",
+        "Banite ore#Banite ore_2",
+        "Raw cavefish",
+        "Robust memento",
+        "Uncut moonstone",
+        "Magic logs#Magic logs_2",
+        "Raw manta ray",
+        "Dark animica",
+        "Powerful memento",
+        "Light animica",
+        "Uncut onyx",
+        "Raw rocktail",
+    })
+    return recipe_utils.format_for_calculator(recipes)
+end
+
 return function(trainMethod)
 
     -- Harvest
@@ -629,819 +765,11 @@ return function(trainMethod)
     end
 
     if trainMethod == "Signs and Portents" then
-        local methods =
-        {
-            {
-                name        = "Portent of restoration I",
-                level       = 2,
-                xp          = 1,
-                material    = {30, "Pale energy", 1, "Crayfish"},
-                mcount      = 2
-            }, {
-                name        = "Portent of restoration I",
-                level       = 2.01,
-                xp          = 1,
-                material    = {30, "Pale energy", 1, "Anchovies"},
-                mcount      = 2
-            }, {
-                name        = "Portent of restoration I",
-                level       = 2.02,
-                xp          = 1,
-                material    = {30, "Pale energy", 1, "Shrimps"},
-                mcount      = 2
-            }, {
-                name        = "Portent of restoration I",
-                level       = 2.03,
-                xp          = 1,
-                material    = {30, "Pale energy", 1, "Sardine"},
-                mcount      = 2
-            }, {
-                name        = "Portent of restoration I",
-                level       = 2.04,
-                xp          = 1,
-                material    = {30, "Pale energy", 1, "Cooked chicken"},
-                mcount      = 2
-            }, {
-                name        = "Portent of restoration I",
-                level       = 2.05,
-                xp          = 1,
-                material    = {30, "Pale energy", 1, "Cooked meat"},
-                mcount      = 2
-            }, {
-                name        = "Attuned portent of restoration I",
-                level       = 5,
-                xp          = 1.5,
-                material    = {30, "Pale energy", 1, "Crayfish"},
-                mcount      = 2,
-                trade       = 0
-            }, {
-                name        = "Attuned portent of restoration I",
-                level       = 5.01,
-                xp          = 1.5,
-                material    = {30, "Pale energy", 1, "Anchovies"},
-                mcount      = 2,
-                trade       = 0
-            }, {
-                name        = "Attuned portent of restoration I",
-                level       = 5.02,
-                xp          = 1.5,
-                material    = {30, "Pale energy", 1, "Shrimps"},
-                mcount      = 2,
-                trade       = 0
-            }, {
-                name        = "Attuned portent of restoration I",
-                level       = 5.03,
-                xp          = 1.5,
-                material    = {30, "Pale energy", 1, "Sardine"},
-                mcount      = 2,
-                trade       = 0
-            }, {
-                name        = "Attuned portent of restoration I",
-                level       = 5.04,
-                xp          = 1.5,
-                material    = {30, "Pale energy", 1, "Cooked chicken"},
-                mcount      = 2,
-                trade       = 0
-            }, {
-                name        = "Attuned portent of restoration I",
-                level       = 5.05,
-                xp          = 1.5,
-                material    = {30, "Pale energy", 1, "Cooked meat"},
-                mcount      = 2,
-                trade       = 0
-            }, {
-                name        = "Sign of the porter I",
-                level       = 6,
-                xp          = 1.7,
-                material    = {30, "Pale energy", 1, "Sapphire necklace"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of respite I",
-                level       = 8,
-                xp          = 2,
-                material    = {25, "Pale energy", 4, "Limestone"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Sign of respite I",
-                level       = 8.1,
-                xp          = 2,
-                material    = {1, "Memory shard"},
-                mtrade      = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration II",
-                level       = 15,
-                xp          = 3.4,
-                material    = {30, "Flickering energy", 1, "Trout"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration II",
-                level       = 18,
-                xp          = 3.9,
-                material    = {30, "Flickering energy", 1, "Trout"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of respite II",
-                level       = 23,
-                xp          = 5.3,
-                material    = {30, "Bright energy", 4, "Limestone"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of respite II",
-                level       = 23.1,
-                xp          = 5.3,
-                material    = {2, "Memory shard"},
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration III",
-                level       = 25,
-                xp          = 5.6,
-                material    = {30, "Bright energy", 1, "Salmon"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration III",
-                level       = 27,
-                xp          = 5.8,
-                material    = {30, "Bright energy", 1, "Salmon"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter II",
-                level       = 28,
-                xp          = 5.9,
-                material    = {35, "Bright energy", 1, "Sapphire necklace"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration IV",
-                level       = 35,
-                xp          = 7.6,
-                material    = {30, "Glowing energy", 1, "Tuna"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration IV",
-                level       = 37,
-                xp          = 7.8,
-                material    = {30, "Glowing energy", 1, "Tuna"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of respite III",
-                level       = 38,
-                xp          = 7.9,
-                material    = {35, "Glowing energy", 4, "Limestone"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Sign of respite III",
-                level       = 38.1,
-                xp          = 7.9,
-                material    = {3, "Memory shard"},
-                mtrade      = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration V",
-                level       = 45,
-                xp          = 9.4,
-                material    = {35, "Sparkling energy", 1, "Lobster"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration V",
-                level       = 47,
-                xp          = 9.7,
-                material    = {35, "Sparkling energy", 1, "Lobster"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter III",
-                level       = 48,
-                xp          = 9.9,
-                material    = {40, "Sparkling energy", 1, "Emerald necklace"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration VI",
-                level       = 55,
-                xp          = 11.5,
-                material    = {40, "Gleaming energy", 1, "Swordfish"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration VI",
-                level       = 57,
-                xp          = 11.8,
-                material    = {40, "Gleaming energy", 1, "Swordfish"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration VII",
-                level       = 65,
-                xp          = 13.6,
-                material    = {45, "Vibrant energy", 1, "Monkfish"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration VII",
-                level       = 67,
-                xp          = 13.8,
-                material    = {45, "Vibrant energy", 1, "Monkfish"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter IV",
-                level       = 68,
-                xp          = 13.9,
-                material    = {45, "Vibrant energy", 1, "Emerald necklace"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter IV",
-                level       = 68.1,
-                xp          = 13.9,
-                material    = {16, "Memory shard"},
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of item protection",
-                level       = 69,
-                xp          = 14,
-                material    = {45, "Vibrant energy", 4, "Prayer potion (4)"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Sign of item protection",
-                level       = 69.1,
-                xp          = 14,
-                material    = {10, "Memory shard"},
-                mtrade      = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration VIII",
-                level       = 75,
-                xp          = 15.5,
-                material    = {50, "Lustrous energy", 1, "Shark"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Portent of degradation I",
-                level       = 75.1,
-                xp          = 15.5,
-                material    = {50, "Elder energy", 1, "Shark"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration VIII",
-                level       = 77,
-                xp          = 15.8,
-                material    = {50, "Lustrous energy", 1, "Shark"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Attuned portent of degradation I",
-                level       = 77.1,
-                xp          = 15.8,
-                material    = {50, "Elder energy", 1, "Shark"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of life",
-                level       = 78,
-                xp          = 16,
-                material    = {100, "Lustrous energy", 1, "Diamond ring"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Sign of life",
-                level       = 78.1,
-                xp          = 16,
-                material    = {30, "Memory shard"},
-                mtrade      = 0,
-                members     = true
-            }, {
-                name        = "Sign of death",
-                level       = 79,
-                xp          = 16,
-                material    = {100, "Elder energy", 1, "Diamond ring"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Portent of restoration IX",
-                level       = 86,
-                xp          = 19.3,
-                material    = {50, "Radiant energy", 1, "Cavefish"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Portent of degradation II",
-                level       = 86.1,
-                xp          = 19.3,
-                material    = {50, "Elder energy", 1, "Cavefish"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration IX",
-                level       = 87,
-                xp          = 19.7,
-                material    = {50, "Radiant energy", 1, "Cavefish"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Attuned portent of degradation II",
-                level       = 87.1,
-                xp          = 19.7,
-                material    = {50, "Elder energy", 1, "Cavefish"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter V",
-                level       = 88,
-                xp          = 20,
-                material    = {60, "Radiant energy", 1, "Ruby necklace"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter V",
-                level       = 88.1,
-                xp          = 20,
-                material    = {22, "Memory shard"},
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of item protection",
-                level       = 92,
-                xp          = 21.3,
-                material    = {60, "Luminous energy", 4, "Prayer potion (4)"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter VI",
-                level       = 94,
-                xp          = 24,
-                material    = {80, "Luminous energy", 1, "Diamond necklace"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter VI",
-                level       = 94.1,
-                xp          = 24,
-                material    = {30, "Memory shard"},
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of restoration X",
-                level       = 97,
-                xp          = 23.4,
-                material    = {60, "Incandescent energy", 1, "Rocktail"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Portent of degradation III",
-                level       = 97.1,
-                xp          = 23.4,
-                material    = {60, "Elder energy", 1, "Rocktail"},
-                mcount      = 2,
-                members     = true
-            }, {
-                name        = "Attuned portent of restoration X",
-                level       = 98,
-                xp          = 23.6,
-                material    = {60, "Incandescent energy", 1, "Rocktail"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Attuned portent of degradation III",
-                level       = 98.1,
-                xp          = 23.6,
-                material    = {60, "Elder energy", 1, "Rocktail"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of life",
-                level       = 99,
-                xp          = 24,
-                material    = {100, "Incandescent energy", 1, "Diamond ring"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter VII",
-                level       = 99.1,
-                xp          = 30,
-                material    = {120, "Incandescent energy", 1, "Dragonstone necklace"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sign of the porter VII",
-                level       = 99.2,
-                xp          = 30,
-                material    = {50, "Memory shard"},
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Portent of death",
-                level       = 99.3,
-                xp          = 24,
-                material    = {100, "Elder energy", 1, "Diamond ring"},
-                mcount      = 2,
-                trade       = 0,
-                members     = true
-            }
-        }
-        return methods
+        return sign_and_portent_methods()
     end
 
     if trainMethod == "Transmutation" then
-        local methods =
-        {
-            {
-                sLink       = "Transmute:",
-                name        = "Oak logs",
-                level       = 13,
-                xp          = 3.3,
-                urns        = false,
-                material    = {2, "Flickering energy", 3, "Logs"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Raw trout",
-                level       = 16,
-                xp          = 3.6,
-                urns        = false,
-                material    = {2, "Flickering energy", 3, "Raw sardine"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Raw trout",
-                level       = 16.1,
-                xp          = 3.6,
-                urns        = false,
-                material    = {2, "Flickering energy", 3, "Raw crayfish"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Raw trout",
-                level       = 16.2,
-                xp          = 3.6,
-                urns        = false,
-                material    = {2, "Flickering energy", 3, "Raw anchovies"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Raw trout",
-                level       = 16.3,
-                xp          = 3.6,
-                urns        = false,
-                material    = {2, "Flickering energy", 3, "Raw shrimps"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Iron ore",
-                level       = 17,
-                xp          = 3.7,
-                urns        = false,
-                material    = {2, "Flickering energy", 3, "Copper ore"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Iron ore",
-                level       = 17.1,
-                xp          = 3.7,
-                urns        = false,
-                material    = {2, "Flickering energy", 3, "Tin ore"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Silver ore",
-                level       = 22,
-                xp          = 5.2,
-                urns        = false,
-                material    = {2, "Bright energy", 3, "Iron ore"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Uncut emerald",
-                level       = 26,
-                xp          = 5.7,
-                urns        = false,
-                material    = {2, "Bright energy", 3, "Uncut sapphire"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Coal",
-                level       = 29,
-                xp          = 6,
-                urns        = false,
-                material    = {2, "Bright energy", 3, "Iron ore"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Willow logs",
-                level       = 32,
-                xp          = 7.3,
-                urns        = false,
-                material    = {2, "Glowing energy", 3, "Oak logs"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Uncut ruby",
-                level       = 33,
-                xp          = 7.4,
-                urns        = false,
-                material    = {2, "Glowing energy", 3, "Uncut emerald"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Raw tuna",
-                level       = 36,
-                xp          = 7.7,
-                urns        = false,
-                material    = {2, "Glowing energy", 4, "Raw trout"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Gold ore",
-                level       = 39,
-                xp          = 8,
-                urns        = false,
-                material    = {2, "Glowing energy", 3, "Silver ore"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Uncut diamond",
-                level       = 42,
-                xp          = 9.1,
-                urns        = false,
-                material    = {2, "Sparkling energy", 3, "Uncut ruby"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Raw bass",
-                level       = 46,
-                xp          = 9.6,
-                urns        = false,
-                material    = {2, "Sparkling energy", 3, "Raw tuna"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Maple logs",
-                level       = 49,
-                xp          = 10,
-                urns        = false,
-                material    = {2, "Sparkling energy", 3, "Willow logs"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Uncut dragonstone",
-                level       = 58,
-                xp          = 12,
-                urns        = false,
-                material    = {2, "Gleaming energy", 5, "Uncut diamond"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Mithril ore",
-                level       = 63,
-                xp          = 13.3,
-                urns        = false,
-                material    = {2, "Vibrant energy", 3, "Coal"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute: 10 ×",
-                name        = "Green charm",
-                level       = 64,
-                xp          = 134,
-                urns        = false,
-                material    = {250, "Vibrant energy", 20, "Gold charm"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Raw monkfish",
-                level       = 66,
-                xp          = 13.7,
-                urns        = false,
-                material    = {2, "Vibrant energy", 3, "Raw bass"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Yew logs",
-                level       = 72,
-                xp          = 15.2,
-                urns        = false,
-                material    = {2, "Lustrous energy", 3, "Maple logs"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute: 10 ×",
-                name        = "Crimson charm",
-                level       = 74,
-                xp          = 154,
-                urns        = false,
-                material    = {750, "Lustrous energy", 30, "Green charm"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Adamantite ore",
-                level       = 76,
-                xp          = 15.7,
-                urns        = false,
-                material    = {2, "Lustrous energy", 3, "Mithril ore"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Aviansie talons",
-                level       = 81,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Demon horn"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Aviansie talons",
-                level       = 81.01,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Icyene feather"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Aviansie talons",
-                level       = 81.02,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Vampyre fangs"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Demon horn",
-                level       = 81.03,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Aviansie talons"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Demon horn",
-                level       = 81.04,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Icyene feather"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Demon horn",
-                level       = 81.05,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Vampyre fangs"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Icyene feather",
-                level       = 81.06,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Aviansie talons"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Icyene feather",
-                level       = 81.07,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Demon horn"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Icyene feather",
-                level       = 81.08,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Vampyre fangs"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Vampyre fangs",
-                level       = 81.09,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Aviansie talons"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Vampyre fangs",
-                level       = 81.10,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Demon horn"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Vampyre fangs",
-                level       = 81.11,
-                xp          = 1,
-                urns        = false,
-                material    = {10, "Elder energy", 1, "Icyene feather"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute: 10 ×",
-                name        = "Blue charm",
-                level       = 84,
-                xp          = 174,
-                urns        = false,
-                material    = {1500, "Brilliant energy", 20, "Crimson charm"},
-                trade       = 0,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Magic logs",
-                level       = 93,
-                xp          = 21.7,
-                urns        = false,
-                material    = {2, "Luminous energy", 3, "Yew logs"},
-                mcount      = 2,
-                members     = true
-            }, {
-                sLink       = "Transmute:",
-                name        = "Runite ore",
-                level       = 96,
-                xp          = 23.2,
-                urns        = false,
-                material    = {10, "Incandescent energy", 6, "Adamantite ore"},
-                mcount      = 2,
-                members     = true
-            }
-        }
-        return methods
+        return transmutation_methods()
     end
 
     if trainMethod == "Dungeoneering" then
@@ -1871,33 +1199,6 @@ return function(trainMethod)
         }
         return methods
     end
-
-    if trainMethod == "Other" then
-        local methods =
-        {
-            {
-                sLink       = "[[Menaphos]]",
-                name        = "Shifting Tombs",
-                title       = "shifting tombs",
-                icon        = "Shifting Tombs obelisk",
-                iconSize    = 27,
-                level       = 50,
-                xp          = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Hall of Memories",
-                icon        = "Guthixian butterfly",
-                iconSize    = 27,
-                level       = 70,
-                xp          = 0,
-                trade       = 0,
-                members     = true
-            }
-        }
-        return methods
-    end
-
 
     if trainMethod == "Memory-storage bots" then
         local methods =
