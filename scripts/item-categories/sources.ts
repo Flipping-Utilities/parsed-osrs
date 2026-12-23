@@ -128,7 +128,8 @@ function loadClogSections(collectionLogPage: string): Map<string, string> {
 
 export function loadItems(): { items: Item[]; geItems: Item[] } {
   const items = readJson<Item[]>(path.join(DATA, "items", "all-items.json"));
-  return { items, geItems: items.filter((i) => i.isOnGrandExchange) };
+  // Items removed from the game keep `exchange = Yes` on their page, but nobody can trade them.
+  return { items, geItems: items.filter((i) => i.isOnGrandExchange && !i.historical) };
 }
 
 /** Item pages (pages with an `{{Infobox Item}}`) and the title index, from the scraper DB. */
