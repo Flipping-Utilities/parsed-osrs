@@ -17,7 +17,7 @@ p._div = function(args)
     local limitwidthbool = yn(args.limitwidth or 'yes', true)
     local style = hc(args.style) and args.style or nil
 
-    local div = mw.html.create('div')
+    local div = mw.html.create('span')
 
     local arrow = 'no'
     if hasarrow then
@@ -40,8 +40,10 @@ p._div = function(args)
 		:cssText(style)
         :css('display', 'none')
         :attr(attrs)
-        :tag('div')
+        :tag('span')
         :addClass('js-tooltip-text')
+	    :css('box-decoration-break', 'clone')
+	    :css('-webkit-box-decoration-break', 'clone')
         :wikitext(content)
         :done()
         :done()

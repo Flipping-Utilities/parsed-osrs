@@ -5613,7 +5613,8 @@
   {
     "id": 28563,
     "ids": [
-      28563
+      28563,
+      42860
     ],
     "name": "Anvil",
     "aliases": [
@@ -5641,7 +5642,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Lovakengj",
+    "location": "Lovakengj, Ancient Prison",
     "options": [
       "Smith"
     ],
@@ -5721,43 +5722,6 @@
       "Smith"
     ],
     "examine": "An ancient metallic anvil, completely undamaged or corroded despite its age."
-  },
-  {
-    "id": 28563,
-    "ids": [
-      28563
-    ],
-    "name": "Anvil",
-    "aliases": [
-      "Were to find anvil",
-      "Anvils",
-      "Closest anvil to bank",
-      "Anivl",
-      "Anvil locations",
-      "Anvil osrs",
-      "Iron anvil",
-      "Smithing anvil",
-      "Wilderness anvil",
-      "Best place to smith",
-      "Anvil to bank",
-      "Anvi",
-      "F2p anvil",
-      "Osrs anvil",
-      "Anvil\\",
-      "Best smithing anvil",
-      "Closest bank to anvil",
-      "Anvi;",
-      "Bank anvil",
-      "Avil",
-      "Anvil'"
-    ],
-    "members": true,
-    "quest": "No",
-    "location": "Ancient Prison",
-    "options": [
-      "Smith"
-    ],
-    "examine": "An immensely solid anvil."
   },
   {
     "id": 51501,
@@ -16839,6 +16803,21 @@
       "None"
     ],
     "examine": "A bed fit for a king."
+  },
+  {
+    "id": 9612,
+    "ids": [
+      9612
+    ],
+    "name": "Bed",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Makeover Mage's house",
+    "options": [
+      "None"
+    ],
+    "examine": "The Makeover Mage's bed."
   },
   {
     "id": 40231,
@@ -34924,6 +34903,36 @@
     "examine": "What pulls these?"
   },
   {
+    "id": 20342,
+    "ids": [
+      20342
+    ],
+    "name": "Cart",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Sophanem, Ruins of Unkah.",
+    "options": [
+      "None"
+    ],
+    "examine": "Best used with a horse."
+  },
+  {
+    "id": 20343,
+    "ids": [
+      20343
+    ],
+    "name": "Cart",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Sophanem, Ruins of Unkah.",
+    "options": [
+      "None"
+    ],
+    "examine": "Best used with a horse."
+  },
+  {
     "id": 6971,
     "ids": [
       6971
@@ -45650,6 +45659,21 @@
     "examine": "An old-looking chest."
   },
   {
+    "id": 42158,
+    "ids": [
+      42158
+    ],
+    "name": "Chest",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Shayzien, Deadman Arenas",
+    "options": [
+      "None"
+    ],
+    "examine": "It's locked tight. It probably contains someone else's valuable possessions."
+  },
+  {
     "id": 2828,
     "ids": [
       2828
@@ -49006,6 +49030,21 @@
       "None"
     ],
     "examine": "Looks comfortable..."
+  },
+  {
+    "id": 2615,
+    "ids": [
+      2615
+    ],
+    "name": "Coffin",
+    "aliases": [],
+    "members": false,
+    "quest": "Vampyre Slayer",
+    "location": "Draynor Manor",
+    "options": [
+      "None"
+    ],
+    "examine": "Spooky!"
   },
   {
     "id": 12802,
@@ -59244,7 +59283,7 @@
     "name": "Crystal ball",
     "aliases": [],
     "members": false,
-    "quest": "",
+    "quest": "No",
     "location": "Varrock Square",
     "options": [
       "None"
@@ -62299,7 +62338,7 @@
     "options": [
       "Enter"
     ],
-    "examine": "A magical portal of teleportation."
+    "examine": "A magical portal of teleportation, leading to the Dark Wizards' Tower."
   },
   {
     "id": 47232,
@@ -70916,6 +70955,38 @@
       "None"
     ],
     "examine": "An old door."
+  },
+  {
+    "id": 6920,
+    "ids": [
+      6920,
+      22540
+    ],
+    "name": "Door",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Dorgesh-Kaan mine",
+    "options": [
+      "Open"
+    ],
+    "examine": "A heavy door decorated with bone."
+  },
+  {
+    "id": 6919,
+    "ids": [
+      6919,
+      22539
+    ],
+    "name": "Door",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Dorgesh-Kaan mine",
+    "options": [
+      "Open"
+    ],
+    "examine": "A heavy door decorated with bone."
   },
   {
     "id": 15305,
@@ -88795,7 +88866,7 @@
     "options": [
       "Search"
     ],
-    "examine": "A hot place for forging things in."
+    "examine": "This ancient furnace is partially molten and buried by piles of debris. There's a small compartment inside with oddly-shaped sections..."
   },
   {
     "id": 36195,
@@ -165660,6 +165731,21 @@
     "examine": "There's a pickaxe stuck in one of them."
   },
   {
+    "id": 34548,
+    "ids": [
+      34548
+    ],
+    "name": "Rocks",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Karuulm Slayer Dungeon",
+    "options": [
+      "Climb"
+    ],
+    "examine": "Igneous rock is formed when magma cools and solidifies. It may do this underground or above the surface."
+  },
+  {
     "id": 27062,
     "ids": [
       27062
@@ -178668,6 +178754,96 @@
     "examine": "A shrine to the fallen Myreque."
   },
   {
+    "id": 52419,
+    "ids": [
+      52419
+    ],
+    "name": "Shrine",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Fortis temple",
+    "options": [
+      "None"
+    ],
+    "examine": "A shrine dedicated to a Varlamorian who has passed beyond this realm."
+  },
+  {
+    "id": 52420,
+    "ids": [
+      52420
+    ],
+    "name": "Shrine",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Fortis temple",
+    "options": [
+      "None"
+    ],
+    "examine": "A shrine dedicated to a Varlamorian who has passed beyond this realm."
+  },
+  {
+    "id": 52421,
+    "ids": [
+      52421
+    ],
+    "name": "Shrine",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Fortis temple",
+    "options": [
+      "None"
+    ],
+    "examine": "A shrine dedicated to a Varlamorian who has passed beyond this realm."
+  },
+  {
+    "id": 52422,
+    "ids": [
+      52422
+    ],
+    "name": "Shrine",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Fortis temple",
+    "options": [
+      "None"
+    ],
+    "examine": "A shrine dedicated to a Varlamorian who has passed beyond this realm."
+  },
+  {
+    "id": 52423,
+    "ids": [
+      52423
+    ],
+    "name": "Shrine",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Fortis temple",
+    "options": [
+      "None"
+    ],
+    "examine": "A shrine dedicated to a Varlamorian who has passed beyond this realm."
+  },
+  {
+    "id": 52424,
+    "ids": [
+      52424
+    ],
+    "name": "Shrine",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Fortis temple",
+    "options": [
+      "None"
+    ],
+    "examine": "A shrine dedicated to a Varlamorian who has passed beyond this realm."
+  },
+  {
     "id": 52405,
     "ids": [
       52405
@@ -179140,6 +179316,21 @@
       "None"
     ],
     "examine": "Gielinor Postal Delivery Team."
+  },
+  {
+    "id": 9696,
+    "ids": [
+      9696
+    ],
+    "name": "Sign",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "Makeover Mage's house",
+    "options": [
+      "None"
+    ],
+    "examine": "I wonder what's inside?"
   },
   {
     "id": 1049,
@@ -202331,10 +202522,24 @@
     "quest": "No",
     "location": "Kharazi Jungle, Kourend Woodland, River Salve, Ratcatchers Mansion",
     "options": [
-      "Look",
-      "Search"
+      "Take"
     ],
     "examine": "These tall reeds have a long tube for a stem. Interesting..."
+  },
+  {
+    "id": 34962,
+    "ids": [
+      34962
+    ],
+    "name": "Tall Reeds",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Prifddinas",
+    "options": [
+      "None"
+    ],
+    "examine": "These tall reeds look so pretty by the water."
   },
   {
     "id": 14843,

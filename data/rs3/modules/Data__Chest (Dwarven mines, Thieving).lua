@@ -24,4 +24,5 @@ return {
 	{ total = 1, luminiteOre = 0, runiteOre = 1, luminiteSpirit = 0, runiteSpirit = 0, evidence = '', username = 'Kristjanlink', timestamp = '2026-09-01 12:50:04' },
 	{ total = 48, luminiteOre = 12, runiteOre = 12, luminiteSpirit = 35, runiteSpirit = 48, evidence = '', username = '~2026-NutcrackerBeamBeanie20459', timestamp = '2026-10-05 14:17:54' },
 	{ total = 15, luminiteOre = 6, runiteOre = 6, luminiteSpirit = 6, runiteSpirit = 3, evidence = '', username = 'null', timestamp = '2026-11-10 13:25:24' },
+	{ total = 100, luminiteOre = 25, runiteOre = 21, luminiteSpirit = 69, runiteSpirit = 70, evidence = '', username = 'IronRealAnti', timestamp = '2026-12-23 22:28:06' },
 }
