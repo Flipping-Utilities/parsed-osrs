@@ -152,6 +152,14 @@ return function(trainMethod)
                 xp          = 260,
                 material    = {1, "Yew logs"}
             }, {
+                name        = "Petrified roots",
+                level       = 67,
+                xp          = 457.6,
+                material    = {1, "Petrified roots"},
+	            mtrade      = 0,
+                trade       = 0,
+                members     = true
+			}, {
                 name        = "Magic logs",
                 level       = 75,
                 xp          = 303.8,
@@ -206,6 +214,14 @@ return function(trainMethod)
                 material    = {1, "Cursed magic logs"},
                 mtrade      = 0,
                 trade       = 0
+            }, {
+                name        = "Petrified bark",
+                level       = 85,
+                xp          = 702,
+                material    = {1, "Petrified bark"},
+	            mtrade      = 0,
+                trade       = 0,
+                members     = true
             }, {
                 name        = "Bad egg",
                 level       = 87,
@@ -270,11 +286,19 @@ return function(trainMethod)
                 xp          = 553,
                 material    = {1, "Eternal magic logs"},
                 members     = true
+			}, {
+			    name        = "Petrified logs",
+                level       = 103,
+                xp          = 1029.6,
+                material    = {1, "Petrified logs"},
+	            mtrade      = 0,
+                trade       = 0,
+                members     = true
             }
         }
         return methods
     end
-
+	
     -- Bonfire method
     if trainMethod == "Bonfire" then
         local methods =
@@ -748,75 +772,6 @@ return function(trainMethod)
         return methods
     end
 
-    -- Level unlocks below this
-    -- Milestones
-    if trainMethod == "Milestones" then
-        local methods =
-        {
-            {
-                name        = "Logs",
-                title       = "Norma logs",
-                level       = 1,
-                xp          = 40,
-                material    = {1, "Logs"}
-            }, {
-                name        = "Oak logs",
-                level       = 15,
-                xp          = 60,
-                material    = {1, "Oak logs"}
-            }, {
-                name        = "Willow logs",
-                level       = 30,
-                xp          = 90,
-                material    = {1, "Willow logs"}
-            }, {
-                name        = "Teak logs",
-                level       = 35,
-                xp          = 105,
-                material    = {1, "Teak logs"}
-            }, {
-                name        = "Maple logs",
-                level       = 45,
-                xp          = 135,
-                material    = {1, "Maple logs"}
-            }, {
-                name        = "Mahogany logs",
-                level       = 50,
-                xp          = 157.5,
-                material    = {1, "Mahogany logs"}
-            }, {
-                name        = "Eucalyptus logs",
-                level       = 58,
-                xp          = 193.5,
-                material    = {1, "Eucalyptus logs"},
-                members     = true
-            }, {
-                name        = "Yew logs",
-                level       = 60,
-                xp          = 202.5,
-                material    = {1, "Yew logs"}
-            }, {
-                name        = "Magic logs",
-                level       = 75,
-                xp          = 303.8,
-                material    = {1, "Magic logs"}
-            }, {
-                name        = "Elder logs",
-                level       = 90,
-                xp          = 434,
-                material    = {1, "Elder logs"},
-                members     = true
-            }, {
-                name        = "Eternal magic logs",
-                level       = 100,
-                xp          = 552,
-                material    = {1, "Eternal magic logs"},
-                members     = true
-            }
-        }
-        return methods
-    end
-
     if trainMethod == "Standard" then
         local methods =
         {
@@ -909,14 +864,6 @@ return function(trainMethod)
                 xp          = 157.5,
                 material    = {1, "Mahogany logs"},
                 game        = 1
-            }, {
-                sLink       = "Replace Dorgeshuun",
-                name        = "Light orb",
-                title       = "light orb",
-                level       = 52,
-                xp          = 1000,
-                material    = {1, "Cave goblin wire", 1, "Light orb"},
-                members     = true
             }, {
                 name        = "Mahogany pyre logs",
                 level       = 55,
@@ -1335,7 +1282,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "River Salve beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 43,
                 xp          = 216.2,
@@ -1346,7 +1293,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Rag & Bone Man beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 43.1,
                 xp          = 235.8,
@@ -1365,7 +1312,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Jolly Boar Inn beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 48,
                 xp          = 193.8,
@@ -1373,10 +1320,18 @@ return function(trainMethod)
                 mtrade      = 0,
                 trade       = 0,
                 members     = true
+			}, {
+                sLink       = "Replace Dorgeshuun",
+                name        = "Light orb",
+                title       = "light orb",
+                level       = 52,
+                xp          = 1000,
+                material    = {1, "Cave goblin wire", 1, "Light orb"},
+                members     = true
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Varrock Palace beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 53,
                 xp          = 178.5,
@@ -1396,7 +1351,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Grand Exchange beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 59,
                 xp          = 194.3,
@@ -1407,7 +1362,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Edgeville beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 62.1,
                 xp          = 86.7,
@@ -1418,7 +1373,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Edgeville Monastery beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 68,
                 xp          = 224.4,
@@ -1429,7 +1384,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Goblin Village beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 72,
                 xp          = 194.8,
@@ -1449,7 +1404,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Burthorpe beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 76,
                 xp          = 195.3,
@@ -1460,7 +1415,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Death Plateau beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 79.1,
                 xp          = 249.9,
@@ -1471,7 +1426,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Trollheim beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 83,
                 xp          = 201,
@@ -1482,7 +1437,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "God Wars Dungeon beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 87,
                 xp          = 255,
@@ -1515,7 +1470,7 @@ return function(trainMethod)
             }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Chaos Temple beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 89,
                 xp          = 198.9,
@@ -1533,16 +1488,9 @@ return function(trainMethod)
                 trade       = 0,
                 members     = true
             }, {
-                name        = "Starved ancient effigy",
-                level       = 91,
-                xp          = 15000,
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
                 name        = "All Fired Up (minigame)",
                 title       = "Frozen Waste Plateau beacon",
-                icon        = "Beacon map icon",
+                icon        = "Fired Up Beacon map icon",
                 material    = {20, "Magic logs"},
                 level       = 92.1,
                 xp          = 147.9,
@@ -1558,132 +1506,95 @@ return function(trainMethod)
                 mtrade      = 0,
                 trade       = 0,
                 members     = true
-            }, {
-                name        = "Nourished ancient effigy",
-                level       = 93,
-                xp          = 20000,
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Sated ancient effigy",
-                level       = 95,
-                xp          = 25000,
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Gorged ancient effigy",
-                level       = 97,
-                xp          = 30000,
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
             }
         }
         return methods
     end
 
-    -- Daemonheim items
-    if trainMethod == "Daemonheim" then
+    -- Woodcutting w/ Superheat form + Wood spirits
+    if trainMethod == "Woodcutting w/ Superheat form + Wood spirits" then
         local methods =
         {
             {
-                name        = "Tangle gum branches",
+                name        = "Logs",
                 level       = 1,
-                xp          = 25,
-                material    = {1, "Tangle gum branches"},
-                currency    = "rusty",
-                value       = 225,
-                mtrade      = 0,
-                trade       = 0
+                xp          = 80,
+                multiplier  = 2,
+                material    = {1, "Wood spirit"},
+                members     = true			
             }, {
-                name        = "Seeping elm branches",
-                level       = 10,
-                xp          = 44.5,
-                material    = {1, "Seeping elm branches"},
-                currency    = "rusty",
-                value       = 600,
-                mtrade      = 0,
-                trade       = 0
+                name        = "Oak logs",
+                level       = 15,
+                xp          = 120,
+                multiplier  = 2,
+                material    = {1, "Oak wood spirit"},
+                members     = true
             }, {
-                name        = "Blood spindle branches",
-                level       = 20,
-                xp          = 65.6,
-                material    = {1, "Blood spindle branches"},
-                currency    = "rusty",
-                value       = 1650,
-                mtrade      = 0,
-                trade       = 0
-            }, {
-                name        = "Utuku branches",
+                name        = "Willow logs",
                 level       = 30,
-                xp          = 88.3,
-                material    = {1, "Utuku branches"},
-                currency    = "rusty",
-                value       = 3750,
-                mtrade      = 0,
-                trade       = 0
+                xp          = 180,
+				multiplier  = 2,
+                material    = {1, "Willow wood spirit"},
+                members     = true
             }, {
-                name        = "Spinebeam branches",
-                level       = 40,
-                xp          = 112.6,
-                material    = {1, "Spinebeam branches"},
-                currency    = "rusty",
-                value       = 7875,
-                mtrade      = 0,
-                trade       = 0
+                name        = "Teak logs",
+                level       = 35,
+                xp          = 210,
+				multiplier  = 2,
+                material    = {1, "Teak wood spirit"},
+                members     = true
             }, {
-                name        = "Bovistrangler branches",
+                name        = "Maple logs",
+                level       = 45,
+                xp          = 270,
+				multiplier  = 2,
+                material    = {1, "Maple wood spirit"},
+                members     = true
+            }, {
+                name        = "Acadia logs",
+                level       = 47,
+                xp          = 280,
+				multiplier  = 2,
+                material    = {1, "Acadia wood spirit"},
+                members     = true
+            }, {
+                name        = "Mahogany logs",
                 level       = 50,
-                xp          = 138.5,
-                material    = {1, "Bovistrangler branches"},
-                currency    = "rusty",
-                value       = 12500,
-                mtrade      = 0,
-                trade       = 0
+                xp          = 315,
+				multiplier  = 2,
+                material    = {1, "Mahogany wood spirit"},
+                members     = true
             }, {
-                name        = "Thigat branches",
+                name        = "Yew logs",
                 level       = 60,
-                xp          = 166,
-                material    = {1, "Thigat branches"},
-                currency    = "rusty",
-                value       = 22500,
-                mtrade      = 0,
-                trade       = 0,
+                xp          = 405,
+				multiplier  = 2,
+                material    = {1, "Yew wood spirit"},
                 members     = true
             }, {
-                name        = "Corpsethorn branches",
-                level       = 70,
-                xp          = 195.1,
-                material    = {1, "Corpsethorn branches"},
-                currency    = "rusty",
-                value       = 35000,
-                mtrade      = 0,
-                trade       = 0,
+                name        = "Magic logs",
+                level       = 75,
+                xp          = 607.6,
+				multiplier  = 2,
+                material    = {1, "Magic wood spirit"},
                 members     = true
             }, {
-                name        = "Entgallow branches",
-                level       = 80,
-                xp          = 226,
-                material    = {1, "Entgallow branches"},
-                currency    = "rusty",
-                value       = 60000,
-                mtrade      = 0,
-                trade       = 0,
-                members     = true
-            }, {
-                name        = "Grave creeper branches",
+                name        = "Elder logs",
                 level       = 90,
-                xp          = 258,
-                material    = {1, "Grave creeper branches"},
-                currency    = "rusty",
-                value       = 117500,
-                mtrade      = 0,
-                trade       = 0,
+                xp          = 868.6,
+				multiplier  = 2,
+                material    = {1, "Elder wood spirit"},
+                members     = true
+            }, {
+                name        = "Eternal magic logs",
+                level       = 100,
+                xp          = 1104,
+				multiplier  = 2,
+                material    = {1, "Eternal magic wood spirit"},
                 members     = true
             }
         }
         return methods
     end
+	
 end

@@ -3,6 +3,7 @@ local maps = require('Module:Map')
 local hc = require('Module:Paramtest').has_content
 local default_to = require('Module:Paramtest').default_to
 local onMain = require('Module:Mainonly').on_main
+local yesno = require('Module:Yesno')
 
 local p = {}
 
@@ -52,7 +53,7 @@ function p._npcmap(args)
 		or 'square'
 	):lower()
 
-	if onMain() and not args.noBucket then
+	if onMain() and not yesno(args.noBucket, false) and yesno(args.bucket, true) then
 		for _, pin in ipairs(args.pins) do
 			local bucket_data = {
 				type = 'npc',
@@ -159,7 +160,7 @@ function p._monstermap(args)
 		and 'maplink'
 		or 'mapframe'
 
-	if onMain() and not args.noBucket then
+	if onMain() and not yesno(args.noBucket, false) and yesno(args.bucket, true) then
 		for _, pin in ipairs(args.pins) do
 			local bucket_data = {
 				type = 'monster',
@@ -205,7 +206,7 @@ function p._objectmap(args)
 		args.etype = 'maplink'
 	end
 
-	if onMain() and not args.noBucket then
+	if onMain() and not yesno(args.noBucket, false) and yesno(args.bucket, true) then
 		for i, pin in ipairs(args.pins) do
 			local bucket_data = {
 				type = 'object',
@@ -274,7 +275,7 @@ function p._spawnmaplink(args)
 
 	if onMain() then
 		table.insert(out, "[[Category:Items that have spawns]]")
-		if not args.noBucket then
+		if not yesno(args.noBucket, false) and yesno(args.bucket, true) then
 			for i, pin in ipairs(args.pins) do
 				local bucket_data = {
 					type = 'item spawn',
@@ -325,7 +326,7 @@ function p._teleportmap(args)
 		:css('align-items', 'flex-end')
 		:css('margin', '-10px')
 
-	local add_to_bucket = onMain() and not args.noBucket
+	local add_to_bucket = onMain() and not yesno(args.noBucket, false) and yesno(args.bucket, true)
 
 	for i = 1, 99 do
 		--unindexed args can be counted as index 1
@@ -401,7 +402,7 @@ function p._teleportcombinedmap(args)
 	]]
 
 	local flatten = hc(args.flatten)
-	local add_to_bucket = onMain() and not args.noBucket
+	local add_to_bucket = onMain() and not yesno(args.noBucket, false) and yesno(args.bucket, true)
 	local map_args = {}
 	for i = 1, 99 do
 		--unindexed args can be counted as index 1
@@ -563,7 +564,7 @@ function p._maptemp(args, templateArgs)
 		or (hc(templateArgs.type) and templateArgs.type:lower())
 		or 'mapframe'
 
-	if onMain() and not args.noBucket then
+	if onMain() and not yesno(args.noBucket, false) and yesno(args.bucket, true) then
 		for _, pin in ipairs(args.pins) do
 			local bucket_data = {
 				type = 'generic',
