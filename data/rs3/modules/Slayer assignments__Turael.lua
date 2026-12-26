@@ -1,8 +1,8 @@
 return {
 	
 	["Ankou"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 15,
 		reqs = {
 			combat = 0,
@@ -10,8 +10,8 @@ return {
 	},
 	
 	["Bats"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 15,
 		reqs = {
 			combat = 40,
@@ -19,8 +19,8 @@ return {
 	},
 
 	["Beastmaster's hounds"] = {
-		min = nil,
-		max = nil,
+		min = 30,
+		max = 60,
 		weight = 15,
 		reqs = {
 			combat = 0,
@@ -29,8 +29,8 @@ return {
 	},
 	
 	["Brine rats"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 15,
 		reqs = {
 			combat = 0,
@@ -40,8 +40,8 @@ return {
 	},
 	
 	["Catablepon"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 10,
 		reqs = {
 			combat = 50,
@@ -50,8 +50,8 @@ return {
 	},
 
 	["Chaos druids"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 12,
 		reqs = {
 			combat = 0,
@@ -60,8 +60,8 @@ return {
 	},
 	
 	["Dwarves"] = {
-		min = nil,
-		max = nil,
+		min = 50,
+		max = 75,
 		weight = 15,
 		reqs = {
 			combat = 0,
@@ -70,8 +70,8 @@ return {
 	},
 	
 	["Ghosts"] = {
-		min = nil,
-		max = nil,
+		min = 50,
+		max = 75,
 		weight = 12,
 		reqs = {
 			combat = 25,
@@ -80,8 +80,8 @@ return {
 	},
 	
 	["Hill giants"] = {
-		min = nil,
-		max = nil,
+		min = 50,
+		max = 80,
 		weight = 15,
 		reqs = {
 			combat = 40,
@@ -90,8 +90,8 @@ return {
 	},
 	
 	["Infernal mages"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 80,
 		weight = 10,
 		reqs = {
 			combat = 0,
@@ -101,8 +101,8 @@ return {
 	},
 	
 	["Moss giants"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 80,
 		weight = 10,
 		reqs = {
 			combat = 50,
@@ -111,8 +111,8 @@ return {
 	},
 	
 	["Pyrefiends"] = {
-		min = nil,
-		max = nil,
+		min = 50,
+		max = 80,
 		weight = 12,
 		reqs = {
 			combat = 55,
@@ -127,12 +127,13 @@ return {
 		reqs = {
 			combat = 0,
 			slayer = 28,
+			other = 'Unknown additional requirements',
 		},
 	},
 
 	["Skeletons"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 15,
 		reqs = {
 			combat = 15,
@@ -141,8 +142,8 @@ return {
 	},
 
 	["Spiders"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 12,
 		reqs = {
 			combat = 0,
@@ -151,8 +152,8 @@ return {
 	},
 
 	["Trolls"] = {
-		min = nil,
-		max = nil,
+		min = 40,
+		max = 60,
 		weight = 12,
 		reqs = {
 			combat = 0,
@@ -161,8 +162,8 @@ return {
 	},
 
 	["Wolves"] = {
-		min = nil,
-		max = nil,
+		min = 45,
+		max = 60,
 		weight = 10,
 		reqs = {
 			combat = 8,

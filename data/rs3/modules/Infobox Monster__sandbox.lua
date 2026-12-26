@@ -287,8 +287,8 @@ function p.main(frame)
 		{ name = 'id_bucket', func = { name = h.idbucket, params = { 'id' }, flag = 'p' } },
 		{ name = 'chisel_links', func = { name = h.make_chisel_links, params = { 'id_bucket', 'name' }, flag = 'd' } },
 		{ name = 'histid', func = { name = h.iddisp, params = { 'histid' }, flag = 'p' } },
+		{ name = 'histid_bucket', func = { name = h.idbucket, params = { 'histid' }, flag = 'p' }, dupes = true },
 		{ name = 'hist_chisel_links', func = { name = 'make_chisel_links', params = { 'name', '<br>', 'mrnd', 'histid', 'mrod', 'histobjectid' }, flag = { 'p', 'r', 'r', 'p', 'r', 'p' } } },
-		{ name = 'rscid', func = 'numbers' },
 		{ name = 'dropversion', func = { name = h.dropversionparg, params = { 'dropversion', 'version' }, flag = 'd' } },
 		{ name = 'dropversion_bucket', func = { name = h.dropversionbucketparg, params = { 'name', 'dropversion', 'version' }, flag = 'd' } },
 		{ name = 'bucketarg', func = { name = h.bucketarg, params = { 'id_bucket', 'name', 'vanchor', 'level_bucket', 'size', 'examine', 'leagueRegion_raw', 'xpraw', 'thievelvl_bucket', 'members',
@@ -527,15 +527,15 @@ function p.main(frame)
 	ret:addRow { { tag = 'th', content = '[[File:Combat swords.png|link=|20px]] XP', colspan = '20' },
 		{ tag = 'argd', class = 'mob-cb-xp', css = { ['text-align'] = 'left' }, content = 'experience', colspan = '40' } }
 
-	if _not_assigned == false or slayer_level == true then
-		ret:addRow { { tag = 'th', content = '[[File:Slayer-icon.png|link=|20px]] XP', colspan = '20' },
-			{ tag = 'argd', class = 'mob-slay-xp', css = { ['text-align'] = 'left' }, content = 'slayxp', colspan = '40' } }
-	end
-
 	ret:addRow { { tag = 'th', content = '[[File:Constitution-icon.png|link=|20px]] XP', colspan = '20' },
 		{ tag = 'argd', class = 'mob-hp-xp', css = { ['text-align'] = 'left' }, content = 'hpxp', colspan = '40' } }
 		:addRow { { tag = 'th', content = '[[File:Invention-icon.png|link=|20px]] [[Equipment level#Equipment experience|XP]]', colspan = '20' },
 			{ tag = 'argd', class = 'mob-eq-xp', css = { ['text-align'] = 'left' }, content = 'wepxp', colspan = '40' } }
+
+	if _not_assigned == false or slayer_level == true then
+		ret:addRow { { tag = 'th', content = '[[File:Slayer-icon.png|link=|20px]] XP', colspan = '20' },
+			{ tag = 'argd', class = 'mob-slay-xp', css = { ['text-align'] = 'left' }, content = 'slayxp', colspan = '40' } }
+	end
 
 	----------------
 	-- Slayer info
@@ -562,70 +562,79 @@ function p.main(frame)
 	----------------
 	-- OFFENSIVE STATS
 	----------------
-	local max_disc = 'This value is the standard, non-legacy value. The number reflects the BASE maximum hit used by the monster in damage calculations. Damage-boosting mechanics such as enrage are not taken into consideration.'
 	ret:pad(60)
 		:addRow { { tag = 'th', content = 'Offensive', class = { 'infobox-subheader', 'offensive-header' }, colspan = '60' } }
 
-		:addRow { { tag = 'th', content = 'Max standard hit', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
-	-- PARAMETER: max_melee | max_ranged | max_magic | max_necromancy | max_spec
-		:addRow {
-			{ tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Maximum standard melee hit', colspan = '12' },
-			{ tag = 'td', content = '[[File:Ranged-icon.png|20px|link=]]', title = 'Maximum standard ranged hit', colspan = '12' },
-			{ tag = 'td', content = '[[File:Magic-icon.png|20px|link=]]', title = 'Maximum standard magic hit', colspan = '12' },
-			{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Maximum standard necromancy hit', colspan = '12' },
-			{ tag = 'td', content = '[[File:Weapon Special Attack.png|20px|link=]]', title = 'Maximum typeless/special hit', colspan = '12' } }
-		:addRow {
-			{ tag = 'argd', content = 'max_melee', title = max_disc, colspan = '12' },
-			{ tag = 'argd', content = 'max_ranged', title = max_disc, colspan = '12' },
-			{ tag = 'argd', content = 'max_magic', title = max_disc, colspan = '12' },
-			{ tag = 'argd', content = 'max_necromancy', title = max_disc, colspan = '12' },
-			{ tag = 'argd', content = 'max_spec', title = max_disc, colspan = '12' } }
-
 	-- PARAMETER: style | rate (formely speed)
-		:addRow { { tag = 'th', content = 'Style', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '30' },
-			{ tag = 'th', content = '[[Attack rate|Rate]]', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '30' } }
+	ret:addRow { { tag = 'th', content = 'Style', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '30' },
+		{ tag = 'th', content = '[[Attack rate|Rate]]', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '30' } }
 
 		:addRow { { tag = 'argd', content = 'style', colspan = '30' },
 			{ tag = 'argd', content = 'speed', colspan = '30' } }
 
-		:addRow { { tag = 'th', content = 'Skill levels', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
-
-	-- Accuracy parameters
-	local levels_disc = "This is the monster's level in this combat skill. It functions in the same way a player's does - it affects the accuracy or armour in the same way (but not damage)."
+	-- Skills
+	ret:addRow { { tag = 'th', content = 'Stats', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
 
 	-- PARAMETER: attack | ranged | magic | necromancy
 	ret:addRow {
-		{ tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Attack level', colspan = '15' },
-		{ tag = 'td', content = '[[File:Ranged-icon.png|20px|link=]]', title = 'Ranged level', colspan = '15' },
-		{ tag = 'td', content = '[[File:Magic-icon.png|20px|link=]]', title = 'Magic level', colspan = '15' },
-		{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Necromancy level', colspan = '15' },
+		{ tag = 'td', content = '', title = '', colspan = '20' },
+		{ tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Attack', colspan = '10' },
+		{ tag = 'td', content = '[[File:Ranged-icon.png|20px|link=]]', title = 'Ranged', colspan = '10' },
+		{ tag = 'td', content = '[[File:Magic-icon.png|20px|link=]]', title = 'Magic', colspan = '10' },
+		{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Necromancy', colspan = '10' },
 	}
 
-		:addRow {
-			{ tag = 'argd', content = 'attack', title = levels_disc, colspan = '15' },
-			{ tag = 'argd', content = 'ranged', title = levels_disc, colspan = '15' },
-			{ tag = 'argd', content = 'magic', title = levels_disc, colspan = '15' },
-			{ tag = 'argd', content = 'necromancy', title = levels_disc, colspan = '15' },
-		}
+	local levels_disc = "This is the monster's level in this combat skill. It functions in the same way a player's does - it affects the accuracy or armour in the same way (but not damage)."
 
+	ret:addRow {
+		{ tag = 'th', content = 'Level', title = 'Skill level', colspan = '20' },
+		{ tag = 'argd', content = 'attack', title = levels_disc, colspan = '10' },
+		{ tag = 'argd', content = 'ranged', title = levels_disc, colspan = '10' },
+		{ tag = 'argd', content = 'magic', title = levels_disc, colspan = '10' },
+		{ tag = 'argd', content = 'necromancy', title = levels_disc, colspan = '10' },
+	}
+
+	local max_disc = 'This value is the standard, non-legacy value. The number reflects the base maximum hit used by the monster in damage calculations. Damage-boosting mechanics such as enrage are not taken into consideration.'
+
+	-- PARAMETER: max_melee | max_ranged | max_magic | max_necromancy | max_spec
+	ret:addRow {
+		{ tag = 'th', content = 'Max std. hit', title = 'Maximum standard hit', colspan = '20' },
+		{ tag = 'argd', content = 'max_melee', title = max_disc, colspan = '10' },
+		{ tag = 'argd', content = 'max_ranged', title = max_disc, colspan = '10' },
+		{ tag = 'argd', content = 'max_magic', title = max_disc, colspan = '10' },
+		{ tag = 'argd', content = 'max_necromancy', title = max_disc, colspan = '10' },
+	}
+
+	-- Accuracy parameters
 	-- PARAMETER: acc_melee | acc_ranged | acc_magic | acc_necromancy
-		:addRow {
-			{ tag = 'th', content = '[[Hit chance|Accuracy]]', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' },
-		}
+	ret:addRow {
+		{ tag = 'th', content = '[[Hit chance|Accuracy]]', title = 'Base hit chance', colspan = '20' },
+		{ tag = 'argd', content = 'acc_melee', title = 'Melee accuracy as a function of 2.5 * f(x)', colspan = '10' },
+		{ tag = 'argd', content = 'acc_ranged', title = 'Ranged accuracy as a function of 2.5 * f(x)', colspan = '10' },
+		{ tag = 'argd', content = 'acc_magic', title = 'Magic accuracy as a function of 2.5 * f(x)', colspan = '10' },
+		{ tag = 'argd', content = 'acc_necromancy', title = 'Necromancy accuracy as a function of 2.5 * f(x)', colspan = '10' },
+	}
 
-		:addRow {
-			{ tag = 'td', content = '[[File:Attack-icon.png|20px|link=]]', title = 'Melee accuracy as a function of 2.5 * f(x)', colspan = '15' },
-			{ tag = 'td', content = '[[File:Ranged-icon.png|20px|link=]]', title = 'Ranged accuracy as a function of 2.5 * f(x)', colspan = '15' },
-			{ tag = 'td', content = '[[File:Magic-icon.png|20px|link=]]', title = 'Magic accuracy as a function of 2.5 * f(x)', colspan = '15' },
-			{ tag = 'td', content = '[[File:Necromancy-icon.png|20px|link=]]', title = 'Necromancy accuracy as a function of 2.5 * f(x)', colspan = '15' },
-		}
+	ret:pad(60)
 
-		:addRow {
-			{ tag = 'argd', content = 'acc_melee', colspan = '15' },
-			{ tag = 'argd', content = 'acc_ranged', colspan = '15' },
-			{ tag = 'argd', content = 'acc_magic', colspan = '15' },
-			{ tag = 'argd', content = 'acc_necromancy', colspan = '15' },
-		}
+	local special_hit = ret:param('max_spec', 'f')
+	local _special_hit = false
+	if infobox.isDefined(special_hit.d) and special_hit.d ~= 'N/A' and special_hit.d ~= 0 and special_hit.d ~= '0' then
+		_special_hit = true
+	end
+	if not _special_hit and special_hit.switches then
+		for _, v in ipairs(special_hit.switches) do
+			if infobox.isDefined(v) and v ~= 'N/A' and v ~= 0 and v ~= '0' then
+				_special_hit = true
+				break
+			end
+		end
+	end
+
+	if _special_hit then
+		ret:addRow { { tag = 'th', content = 'Maximum typeless/special hit', class = { 'infobox-subheader', 'offensive-subheader' }, colspan = '60' } }
+			:addRow { { tag = 'argd', content = 'max_spec', title = max_disc, colspan = '60' } }
+	end
 
 	-- PARAMETER: abilities
 	-- only add if they exist
@@ -636,7 +645,7 @@ function p.main(frame)
 	end
 	if not _abilities and abilities.switches then
 		for _, v in ipairs(abilities.switches) do
-			if v ~= nil then
+			if infobox.isDefined(v) and v ~= 'None' then
 				_abilities = true
 				break
 			end
@@ -656,7 +665,7 @@ function p.main(frame)
 	end
 	if not _prayers and prayers.switches then
 		for _, v in ipairs(prayers.switches) do
-			if v ~= nil then
+			if infobox.isDefined(v) and v ~= 'None' then
 				_prayers = true
 				break
 			end
@@ -713,17 +722,42 @@ function p.main(frame)
 		meta = { addClass = 'advanced-data' },
 	}
 		:pad(60, 'advanced-data')
-		:addRow {
-			{ tag = 'th', content = 'NPC ID', colspan = '15' },
-			{ tag = 'argd', content = 'id', css = { ['text-align'] = 'left' }, colspan = '45' },
+
+	ret:addRow {
+		{ tag = 'th', content = 'Config name', colspan = '20' },
+		{ tag = 'argd', content = 'configname', css = { ['text-align'] = 'left' }, colspan = '40' },
+		meta = { addClass = 'advanced-data' },
+	}
+
+	if ret:paramDefined('id', 'all') or not ret:paramDefined('histid', 'all') then
+		ret:addRow {
+			{ tag = 'th', content = 'NPC ID', colspan = '20' },
+			{ tag = 'argd', content = 'id', css = { ['text-align'] = 'left' }, colspan = '40' },
 			meta = { addClass = 'advanced-data' },
 		}
-		:addRow {
-			{ tag = 'th', content = 'Links', colspan = '15' },
-			{ tag = 'argd', content = 'chisel_links', css = { ['text-align'] = 'left' }, colspan = '45' },
+			:addRow {
+				{ tag = 'th', content = 'Links', colspan = '20' },
+				{ tag = 'argd', content = 'chisel_links', css = { ['text-align'] = 'left' }, colspan = '40' },
+				meta = { addClass = 'advanced-data' },
+			}
+			:pad(60, 'advanced-data')
+	end
+	if ret:paramDefined('histid', 'all') or ret:paramDefined('histobjectid', 'all') then
+		if ret:paramDefined('histid', 'all') then
+			ret:addRow {
+				{ tag = 'th', content = 'Historical ID', colspan = '20' },
+				{ tag = 'argd', content = 'histid', css = { ['text-align'] = 'left' }, colspan = '40' },
+				meta = { addClass = 'advanced-data' },
+			}
+		end
+		ret:addRow {
+			{ tag = 'th', content = 'Historical Links', colspan = '20' },
+			{ tag = 'argd', content = 'hist_chisel_links', css = { ['text-align'] = 'left' }, colspan = '40' },
 			meta = { addClass = 'advanced-data' },
 		}
-		:pad(60, 'advanced-data')
+	end
+
+	ret:pad(60, 'advanced-data')
 
 	ret:addDropLevelVars('combat', 'level_bucket')
 	ret:addDropLevelVars('slayer', 'slaylvl_bucket')
@@ -970,28 +1004,26 @@ function h.immuneargs(arg, argr)
 	local arg_ret
 
 	if arg_v == -1 then
-		arg_ret = nil
-	else
-		arg_v = yesno(arg_v)
-		local argf = '<span class="infobox-monster-%s infobox-monster-%s monster-%s-%s" title="This monster is%s %s.">%s</span>'
-		local f1, f3, f4
-		local f2 = string.gsub(argr, '_', ' ')
-		local f5 = string.gsub(argr, 'immune_to_', '')
-
-		if arg_v then
-			f1 = ''
-			f3 = 'Immune'
-			f4 = 'immune'
-		else
-			f1 = ' not'
-			f3 = 'Not immune'
-			f4 = 'susceptible'
-		end
-
-		arg_ret = string.format(argf, f4, f5, f5, f4, f1, f2, f3)
+		return nil
 	end
 
-	return arg_ret
+	arg_v = yesno(arg_v)
+
+	local f1, f3, f4
+	if arg_v then
+		f1 = ''
+		f3 = 'Immune'
+		f4 = 'immune'
+	else
+		f1 = ' not'
+		f3 = 'None'
+		f4 = 'susceptible'
+	end
+
+	local f2 = string.gsub(argr, '_', ' ')
+	local f5 = string.gsub(argr, 'immune_to_', '')
+
+	return string.format('<span class="infobox-monster-%s infobox-monster-%s monster-%s-%s" title="This monster is%s %s.">%s</span>', f4, f5, f5, f4, f1, f2, f3)
 end
 
 function h.immunebucketargs(arg)
@@ -1939,6 +1971,7 @@ function h.addcategories(args, catargs)
 			necromancy = 'Needs necromancy stats added',
 			id = 'NPCs without ID',
 			leagueRegion = 'Needs League region/Monster',
+			configname = 'Needs non-player character config name',
 		},
 		-- regex
 		grep = {

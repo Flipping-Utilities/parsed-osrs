@@ -303,7 +303,7 @@ return {
 		max = 80,
 		weight = 15,
 		reqs = {
-			combat = 28,
+			slayer = 28,
 		},
 	},
 
