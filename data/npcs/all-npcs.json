@@ -4798,20 +4798,6 @@
     "examine": "A little girl who looks like she wants a Christmas present."
   },
   {
-    "id": 17018,
-    "name": "Angela",
-    "aliases": [],
-    "members": false,
-    "race": "Human",
-    "location": "",
-    "quest": "",
-    "gender": "Female",
-    "options": [
-      "Talk-to"
-    ],
-    "examine": "A little girl who looks like she wants a Christmas present."
-  },
-  {
     "id": 10412,
     "name": "Angelo",
     "aliases": [],
@@ -122795,6 +122781,24 @@
     }
   },
   {
+    "id": 16856,
+    "name": "Sergeant Hudson",
+    "aliases": [],
+    "members": true,
+    "race": "Human",
+    "location": "Land's End",
+    "quest": "The Writing's on the Wall",
+    "gender": "Male",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "He has a tired look to him.",
+    "position": {
+      "x": 1519,
+      "y": 3439
+    }
+  },
+  {
     "id": 16861,
     "name": "Sergeant Hudson",
     "aliases": [],
@@ -122808,8 +122812,8 @@
     ],
     "examine": "He has a tired look to him.",
     "position": {
-      "x": 1521,
-      "y": 3567
+      "x": 1519,
+      "y": 3439
     }
   },
   {

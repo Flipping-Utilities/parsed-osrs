@@ -112,7 +112,7 @@ local function armour_methods()
         "Yakhide armour (top)",
     }
 
-    local recipe_ids = recipe_utils.concat(
+    local recipe_ids = recipe_utils.concat_sequence(
         dragonhide,
         dragonhide_shields,
         spiky,
@@ -179,7 +179,7 @@ local function jewellery_methods()
                 if string.sub(full_jewellery_name, -1) == ")" then
                     title = string.sub(full_jewellery_name, 1, -2) .. ", from uncut)"
                 end
-                table.insert(chains, { name = title, recipes = recipe_utils.concat(recipe_chain, { gem }) })
+                table.insert(chains, { name = title, recipes = recipe_utils.concat_sequence(recipe_chain, { gem }) })
             end
         end
         return chains
@@ -229,7 +229,7 @@ local function jewellery_methods()
         { name = "Unpowered symbol", recipes = { "Unpowered symbol", "Unstrung emblem" } },
     })
 
-    return recipe_utils.concat(gem_jewellery, single_recipe_jewellery, multi_recipe)
+    return recipe_utils.concat_sequence(gem_jewellery, single_recipe_jewellery, multi_recipe)
 end
 
 local function pottery_methods()
@@ -268,7 +268,7 @@ local function pottery_methods()
         { name = "Pot lid", recipes = { "Pot lid", "Unfired pot lid" } },
     })
 
-    return recipe_utils.concat(urns, other_pottery)
+    return recipe_utils.concat_sequence(urns, other_pottery)
 end
 
 local function miscellaneous_methods()
@@ -370,7 +370,7 @@ local function miscellaneous_methods()
         },
     }
 
-    return recipe_utils.concat(recipes, chained_recipes, hardcoded)
+    return recipe_utils.concat_sequence(recipes, chained_recipes, hardcoded)
 end
 
 --[=[ upgradeable_armour

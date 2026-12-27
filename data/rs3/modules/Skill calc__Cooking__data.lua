@@ -70,7 +70,7 @@ local function meat_methods()
             },
         },
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
     local hardcoded = {
         {
             name        = "Ugthanki kebab",
@@ -119,7 +119,7 @@ local function meat_methods()
         },
     }
 
-    return recipe_utils.concat(entries, hardcoded)
+    return recipe_utils.concat_sequence(entries, hardcoded)
 end
 
 local function fish_methods()
@@ -185,7 +185,7 @@ local function fish_methods()
             },
         },
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
     local hardcoded = {
         {
             name        = "Great maki",
@@ -314,7 +314,7 @@ local function fish_methods()
         },
     }
 
-    return recipe_utils.concat(entries, hardcoded)
+    return recipe_utils.concat_sequence(entries, hardcoded)
 end
 
 local function pie_methods()
@@ -403,7 +403,7 @@ local function pie_methods()
         },
     })
 
-    return recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    return recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
 end
 
 local function cheesecake_methods()
@@ -415,7 +415,7 @@ local function cheesecake_methods()
         "Lemon cheesecake",
         "Bacon cheesecake",
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes))
 
     return entries
 end
@@ -468,7 +468,7 @@ local function pizza_methods()
             },
         },
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
 
     return entries
 end
@@ -550,7 +550,7 @@ local function potatoes_methods()
             },
         },
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
 
     return entries
 end
@@ -570,13 +570,13 @@ local function brewing_methods()
 	-- The page name and GE name for kegs differ, have to remap manually.
 	-- Correct fix is an optional map from page name -> GE name
 	for _, recipe in ipairs(recipes) do
-        recipe.name = recipe.product
-        recipe.title = recipe.product
+        recipe.name = recipe.products[1].name
+        recipe.title = recipe.products[1].name
     end
     local chained_recipes = recipe_utils.recipe_chains("Cooking", {
         { name = "Jug of wine", recipes = { "Jug of wine#Jug of wine_2", "Unfermented wine" } },
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
     for _, entry in ipairs(entries) do
         entry.urns = false
     end
@@ -601,7 +601,7 @@ local function brewing_methods()
         },
     }
 
-    return recipe_utils.concat(entries, hardcoded)
+    return recipe_utils.concat_sequence(entries, hardcoded)
 end
 
 local function churning_methods()
@@ -619,7 +619,7 @@ local function churning_methods()
         { name = "Cheese (Semi-Scratch)", recipes = { "Cheese", "Cheese wheel#Cheese wheel_2" } },
         { name = "Cheese (Scratch)", recipes = { "Cheese", "Cheese wheel" } },
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
 
     return entries
 end
@@ -663,7 +663,7 @@ local function other_methods()
         },
         { name = "Tuna and corn", recipes = { "Tuna and corn", "Chopped tuna", "Cooked sweetcorn", "Tuna" } },
     })
-    local entries = recipe_utils.format_for_calculator(recipe_utils.concat(recipes, chained_recipes))
+    local entries = recipe_utils.format_for_calculator(recipe_utils.concat_sequence(recipes, chained_recipes))
     local hardcoded = {
         {
             name        = "Cake",
@@ -690,7 +690,7 @@ local function other_methods()
         },
     }
 
-    return recipe_utils.concat(entries, hardcoded)
+    return recipe_utils.concat_sequence(entries, hardcoded)
 end
 
 local function gnome_drinks_methods()
@@ -1152,7 +1152,7 @@ return function(trainMethod)
     elseif trainMethod == "Urns" then
         return urns_methods()
     elseif trainMethod == "All" then
-        return recipe_utils.concat(
+        return recipe_utils.concat_sequence(
             meat_methods(),
             fish_methods(),
             pie_methods(),

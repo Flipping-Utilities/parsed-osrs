@@ -208,7 +208,7 @@ local function bows_scratch_methods()
     for _, recipes in ipairs(upgradeable) do
         local base = recipes[1]
         for mark = 1, 5 do
-            recipes = recipe_utils.concat({ base .. " Mk. " .. mark }, recipes)
+            recipes = recipe_utils.concat_sequence({ base .. " Mk. " .. mark }, recipes)
         end
         table.insert(chains, { name = recipes[1], recipes = recipes })
     end
@@ -233,7 +233,7 @@ local function bows_martial_methods()
 end
 
 local function bows_methods()
-    return recipe_utils.concat(
+    return recipe_utils.concat_sequence(
         bows_unstrung_methods(),
         bows_stringing_methods(),
         bows_scratch_methods(),
@@ -299,7 +299,7 @@ local function unfinished_projectiles_methods()
         },
     }
 
-    return recipe_utils.concat(recipes, by_material, hardcoded)
+    return recipe_utils.concat_sequence(recipes, by_material, hardcoded)
 end
 
 local function dungeoneering_arrows_methods()
@@ -339,7 +339,7 @@ local function dungeoneering_traps_methods()
 end
 
 local function dungeoneering_methods()
-    return recipe_utils.concat(
+    return recipe_utils.concat_sequence(
         dungeoneering_arrows_methods(),
         dungeoneering_bows_methods(),
         dungeoneering_staves_methods(),
@@ -391,7 +391,7 @@ local function miscellaneous_methods()
         },
     }
 
-    return recipe_utils.concat(recipes, chained_recipes, hardcoded, unfinished_projectiles_methods())
+    return recipe_utils.concat_sequence(recipes, chained_recipes, hardcoded, unfinished_projectiles_methods())
 end
 
 return function(trainMethod)

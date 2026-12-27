@@ -127,12 +127,12 @@ local function tolist(...)
     end
 end
 
-local function concat(arg)
+local function concat_if_present(arg, sep)
 	if not infobox.isDefined(arg) then
 		return nil
 	end
 
-	return table.concat(arg)
+	return table.concat(arg, sep)
 end
 
 -- Make list of clickpics for output
@@ -621,7 +621,7 @@ function p._main(args, mand)
 
 	ret:defineParams{
 		{ name = 'skillnames', func = { name = tolist, params = { 'skill1name', 'skill2name', 'skill3name', 'skill4name', 'skill5name' }, flag = 'd' }, dupes = true },
-		{ name = 'skillnames_str', func = { name = concat, params = { 'skillnames', ',' }, flag = { 'd', 'r' } } },
+		{ name = 'skillnames_str', func = { name = concat_if_present, params = { 'skillnames', ',' }, flag = { 'd', 'r' } } },
 		{ name = 'skillnames_bucket', func = { name = csv_to_multi, params = { 'skillnames_str', false }, flag = { 'd', 'r' } } },
 		{ name = 'levels', func = { name = tolist, params = { 'skill1lvl', 'skill2lvl', 'skill3lvl', 'skill4lvl', 'skill5lvl' }, flag = 'd' }, dupes = true },
 		{ name = 'boostables', func = { name = tolist, params = { 'skill1boostable', 'skill2boostable', 'skill3boostable', 'skill4boostable', 'skill5boostable' }, flag = 'p' }, dupes = true },

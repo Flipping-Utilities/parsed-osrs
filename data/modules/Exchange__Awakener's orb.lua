@@ -2,7 +2,7 @@ return {
     itemId     = 28334,
     icon       = "Awakener's orb.png",
     item       = "Awakener's orb",
-    alchable   = true,
+    alchable   = false,
     value      = 75000,
     limit      = 50,
     members    = true,

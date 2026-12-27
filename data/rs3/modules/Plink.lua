@@ -18,23 +18,24 @@ function p.main(frame)
 end
 
 function p._plink(link, args)
-	local args = args or {}
-	local link = link or args.link or ''
+	args = args or {}
+	link = link or args.link or ''
 	local pic = args.pic or link
 	local txt = args.txt or link
 	return plink(link, pic, txt, args.size)
 end
 
 function p._plinkp(link, args)
-	local args = args or {}
-	local link = link or args.link or ''
-	local pic = args.pic or link
-	return plink(link, pic, '', args.size)
+	args = args or {}
+	-- Allow overriding link target independently from pic filename
+	local target = args.link or link or ''
+	local pic = args.pic or link or target
+	return plink(target, pic, '', args.size)
 end
 
 function p._plinkt(link, args)
-	local args = args or {}
-	local link = link or args.link or ""
+	args = args or {}
+	link = link or args.link or ""
 	local pic = args.pic or link
 	local filetype = args.gif and "gif" or "png"
 	local border = args.border and args.border:lower() or ""

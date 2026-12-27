@@ -19,7 +19,7 @@ local lang = mw.getContentLanguage()
 local expr = mw.ext.ParserFunctions.expr
 
 -- forward declarations
-local storeprice, dungprice, compcost, calculateCostByMethod
+local storeprice, dungprice, compcost, popresourceCost, calculateCostByMethod
 
 --[===========================================[
 HELPER FUNCTIONS
@@ -225,6 +225,17 @@ local function getSmugglePrice(item)
     return dungprice(item)
 end
 
+-- value of player-owned port resources (from Bucket:Infobox_pop_resource)
+local function getPopResourceValue(item)
+    if not popresourceCost then
+        popresourceCost = require('Module:Pop resource cost')._calcvalue
+    end
+
+    local price, note = popresourceCost(item, 1, true)
+
+    return { round(price, 2), note }
+end
+
 function calculateCostByMethod(method, method_expr, cost_unit, portion)
     local price, price_note
     local price_note_deduplicate = false
@@ -299,6 +310,15 @@ function calculateCostByMethod(method, method_expr, cost_unit, portion)
         else
             price = nil
             price_note = "Error: No smuggler price could be found for: " .. method_expr
+        end
+    elseif method == 'popresource' then
+        local ok, temp_cost = pcall(getPopResourceValue, method_expr)
+        if ok then
+            price = temp_cost[1]
+            price_note = temp_cost[2]
+        else
+            price = nil
+            price_note = "Error: No port resource value could be found for: " .. method_expr
         end
     elseif method == 'invocation' then
         price = preprocess(method_expr)

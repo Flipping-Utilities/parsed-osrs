@@ -8247,6 +8247,21 @@
     "leagueRegion": "Asgarnia"
   },
   {
+    "id": 15803,
+    "name": "Apep",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "South-east of Draynor Village, Temple of Amascut",
+    "quest": "Stolen Hearts, Diamond in the Rough",
+    "gender": "Male",
+    "options": [
+      "Talk to"
+    ],
+    "examine": "Will need to keep an eye on this snake.",
+    "leagueRegion": "Misthalin"
+  },
+  {
     "id": 13232,
     "name": "Apmeken",
     "aliases": [
@@ -86454,6 +86469,21 @@
     "leagueRegion": "Asgarnia"
   },
   {
+    "id": 15806,
+    "name": "Heru",
+    "aliases": [],
+    "members": false,
+    "race": "Human",
+    "location": "South-east of Draynor Village, Temple of Amascut",
+    "quest": "Stolen Hearts, Diamond in the Rough",
+    "gender": "Male",
+    "options": [
+      "Talk to"
+    ],
+    "examine": "As dangerous as he is stupid and ugly (i.e. very).",
+    "leagueRegion": "Misthalin"
+  },
+  {
     "id": 2157,
     "name": "Hervi",
     "aliases": [],
@@ -121671,7 +121701,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "A mourner, or plague healer."
+    "examine": "A mourner, or plague healer.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 19645,
@@ -121691,7 +121722,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "A mourner, or plague healer."
+    "examine": "A mourner, or plague healer.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 19635,
@@ -121710,7 +121742,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A mourner, or plague healer."
+    "examine": "A mourner, or plague healer.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 19625,
@@ -129814,6 +129847,7 @@
     "quest": "Recipe for Disaster",
     "gender": "Male",
     "options": [
+      "Talk to",
       "Examine"
     ],
     "examine": "Spymaster of Al Kharid."
@@ -129859,7 +129893,7 @@
     ],
     "members": false,
     "race": "Human",
-    "location": "",
+    "location": "Sophanem",
     "quest": "Contact!",
     "gender": "Male",
     "options": [
@@ -129883,7 +129917,7 @@
     ],
     "members": false,
     "race": "Human",
-    "location": "",
+    "location": "Sophanem",
     "quest": "Contact!",
     "gender": "Male",
     "options": [
@@ -129907,7 +129941,7 @@
     ],
     "members": false,
     "race": "Human",
-    "location": "",
+    "location": "Uzer Mastaba",
     "quest": "Do No Evil",
     "gender": "Male",
     "options": [
@@ -138534,7 +138568,7 @@
     "options": [
       "Examine"
     ],
-    "examine": "He exudes an aura of wisdom far beyond his years might suggest.",
+    "examine": "Bruised and beaten, but he still looks regal.",
     "leagueRegion": "Misthalin"
   },
   {
@@ -145122,21 +145156,6 @@
     "leagueRegion": "Kandarin"
   },
   {
-    "id": 31518,
-    "name": "Reindeer",
-    "aliases": [],
-    "members": false,
-    "race": "Reindeer",
-    "location": "Christmas Village",
-    "quest": "No",
-    "gender": "Hide",
-    "options": [
-      "Examine"
-    ],
-    "examine": "A majestic looking reindeer.",
-    "leagueRegion": "No"
-  },
-  {
     "id": 17190,
     "name": "Reindeer",
     "aliases": [],
@@ -145239,7 +145258,7 @@
     "members": false,
     "race": "Human",
     "location": "Varrock Palace library",
-    "quest": "",
+    "quest": "A Tail of Two Cats",
     "gender": "Male",
     "options": [],
     "examine": "Reldo the librarian.",
@@ -163891,6 +163910,27 @@
     "leagueRegion": "Desert"
   },
   {
+    "id": 14665,
+    "name": "Sister Cecilia",
+    "aliases": [
+      "Cecilia",
+      "Sister cecilia",
+      "Cecelia",
+      "Cecila",
+      "Sister cecelia"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Abbey of St. Elspereth Citharede",
+    "quest": "One Piercing Note",
+    "gender": "Female",
+    "options": [
+      "Examine"
+    ],
+    "examine": "It looks like she's in charge of the choir.",
+    "leagueRegion": "Desert"
+  },
+  {
     "id": 14670,
     "name": "Sister Debora",
     "aliases": [
@@ -163906,7 +163946,7 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "* She smells of machine-oil. * She smells of machine-oil and fear.",
+    "examine": "She smells of machine-oil.",
     "leagueRegion": "Desert"
   },
   {
@@ -163925,7 +163965,7 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "* She smells of machine-oil. * She smells of machine-oil and fear.",
+    "examine": "She smells of machine-oil and fear.",
     "leagueRegion": "Desert"
   },
   {
@@ -163944,7 +163984,7 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "* She smells of machine-oil. * She smells of machine-oil and fear.",
+    "examine": "She smells of machine-oil.",
     "leagueRegion": "Desert"
   },
   {
@@ -163961,7 +164001,8 @@
     "options": [
       "Talk to"
     ],
-    "examine": "It looks like she's the abbey's cook."
+    "examine": "It looks like she's the abbey's cook.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 14887,
@@ -201807,7 +201848,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A dead yak."
+    "examine": "A dead yak.",
+    "leagueRegion": "No"
   },
   {
     "id": 31315,
@@ -201821,7 +201863,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "An aggressive yak."
+    "examine": "An aggressive yak.",
+    "leagueRegion": "No"
   },
   {
     "id": 31315,
@@ -201835,7 +201878,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A hungry yak."
+    "examine": "A hungry yak.",
+    "leagueRegion": "No"
   },
   {
     "id": 31315,
@@ -201849,7 +201893,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A sickly yak."
+    "examine": "A sickly yak.",
+    "leagueRegion": "No"
   },
   {
     "id": 31319,
@@ -201863,7 +201908,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "An average yak."
+    "examine": "An average yak.",
+    "leagueRegion": "No"
   },
   {
     "id": 21365,

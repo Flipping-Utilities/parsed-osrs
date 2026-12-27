@@ -84,7 +84,7 @@ local function elder_charms_methods()
 end
 
 local function all_charms_methods()
-    return recipe_utils.concat(
+    return recipe_utils.concat_sequence(
         gold_charms_methods(),
         green_charms_methods(),
         crimson_charms_methods(),

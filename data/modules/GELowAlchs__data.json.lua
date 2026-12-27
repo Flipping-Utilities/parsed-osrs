@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1798260081,
-	"%LAST_UPDATE_F%": "26 December 2026 04:41:21 (UTC)",
+	"%LAST_UPDATE%": 1798341497,
+	"%LAST_UPDATE_F%": "27 December 2026 03:18:17 (UTC)",
 	"3rd Age amulet": 20200,
 	"3rd Age axe": 22000,
 	"3rd Age bow": 60000,
@@ -413,7 +413,6 @@
 	"Avantoe seed": 3,
 	"Avernic defender hilt": 1000000,
 	"Avernic treads": 76800,
-	"Awakener's orb": 30000,
 	"Axeman's folly": 1,
 	"Axeman's folly(4)": 1,
 	"Axeman's folly(m)": 1,

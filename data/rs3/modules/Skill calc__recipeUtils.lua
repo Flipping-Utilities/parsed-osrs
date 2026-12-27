@@ -1,15 +1,16 @@
 ---@class Chain
 ---@field name string entry name
 ---@field recipes string[] recipe names, the first one making the entry's product. A page name means the first recipe for the skill on that page. To pick another, give the recipe's full name from the bucket's page_name_sub field, e.g. "Crossbow string#Crossbow string_2"
----@field cancel_returned? boolean subtract byproducts from materials, for tools that are used in one recipe and returned by another, e.g. "Cake tin"
+---@field cancel_returned? boolean subtract products from materials, for tools that are used in one recipe and returned by another, e.g. "Cake tin"
 
----@class Material
----@field count number
----@field priced boolean true if the material has a GE price
+---@class RecipeMaterial
+---@field name string Name of the material (almost always an item name)
+---@field count number Number of materials used or produced
+---@field priced boolean true if the item has a GE price
 
 ---@class Recipe
 ---@field name string page name
----@field product string item name of the product
+---@field products RecipeMaterial[] every output, the main product first, empty if the recipe makes nothing
 ---@field icon? string file name of the product's image, without the extension
 ---@field title? string entry name, only set by recipe_chains
 ---@field level number level required in the skill
@@ -17,9 +18,8 @@
 ---@field ticks? number game ticks one action takes, nil if the wiki has no value
 ---@field members boolean true if the recipe is members only
 ---@field product_priced boolean true if the product has a GE price
----@field output_count number number of products one action makes
----@field materials table<string, Material> map from material name to material
----@field byproducts table<string, number> map from item name to count, for every output after the first
+---@field output_count number number of the main product one action makes, 1 if the recipe makes nothing
+---@field materials table<string, RecipeMaterial> map from material name to material
 
 ---@class CalculatorEntry
 ---@field name string
@@ -94,16 +94,16 @@ local function extract_data_from_bucket(skill, names)
         local row = by_sub_name[name] or first_on_page[name]
         if row then
             local production = mw.text.jsonDecode(row.production_json)
+            local main_output = production.outputs[1] or {}
             local recipe = {
                 name = row.page_name,
-                product = production.outputs[1].name,
-                icon = string.match(production.outputs[1].image or "", "^(.-)%.png"),
+                products = {},
+                icon = string.match(main_output.image or "", "^(.-)%.png"),
                 members = production.members == "Yes",
-                product_priced = production.outputs[1].cost_method == "gemw",
-                output_count = tonumber(production.outputs[1].quantity),
+                product_priced = main_output.cost_method == "gemw",
+                output_count = tonumber(main_output.quantity or 1),
                 ticks = tonumber(production.ticks),
                 materials = {},
-                byproducts = {},
             }
             for _, requirement in ipairs(production.skills) do
                 if string.lower(requirement.name) == string.lower(skill) then
@@ -113,13 +113,17 @@ local function extract_data_from_bucket(skill, names)
             end
             for _, material in ipairs(production.materials) do
                 recipe.materials[material.name] = {
+                    name = material.name,
                     count = tonumber(material.quantity),
                     priced = material.cost_method == "gemw",
                 }
             end
-            for output_index = 2, #production.outputs do
-                local output = production.outputs[output_index]
-                recipe.byproducts[output.name] = tonumber(output.quantity)
+            for _, output in ipairs(production.outputs) do
+                table.insert(recipe.products, {
+                    name = output.name,
+                    count = tonumber(output.quantity),
+                    priced = output.cost_method == "gemw",
+                })
             end
             recipes[i] = recipe
         end
@@ -127,14 +131,28 @@ local function extract_data_from_bucket(skill, names)
     return recipes
 end
 
----Adds a recipe's experience, materials and byproducts to an entry. Any material that is
+---Adds a product to a list, or to its count if the list already has it.
+---@param products RecipeMaterial[] list to add to, changed in place
+---@param item RecipeMaterial
+---@param multiplier number how many times to add it
+local function add_product(products, item, multiplier)
+    for _, product in ipairs(products) do
+        if product.name == item.name then
+            product.count = product.count + item.count * multiplier
+            return
+        end
+    end
+    table.insert(products, { name = item.name, count = item.count * multiplier, priced = item.priced })
+end
+
+---Adds a recipe's experience, materials and products after the first to an entry. Any material that is
 ---itself made by a recipe of the chain is replaced by that recipe, by calling this function again.
 ---@param entry Recipe entry to add to, changed in place
 ---@param recipe_contents table<string, Recipe> map from recipe name, as given in the chain, to its recipe
----@param chain_products table<string, string> map from the page name of each of the chain's recipes to its recipe name, as given in the chain
+---@param recipes_with_products table<string, string> map from the page name of each of the chain's recipes that has products to its recipe name, as given in the chain
 ---@param name string name of the recipe to add
 ---@param count number number of its product required
-local function add_recipe(entry, recipe_contents, chain_products, name, count)
+local function add_recipe(entry, recipe_contents, recipes_with_products, name, count)
     local step = recipe_contents[name]
     -- How many of this recipe are required overall
     local multiplier = count / step.output_count
@@ -142,17 +160,17 @@ local function add_recipe(entry, recipe_contents, chain_products, name, count)
     entry.xp = entry.xp + step.xp * multiplier
     entry.ticks = entry.ticks and step.ticks and entry.ticks + step.ticks * multiplier
     entry.members = entry.members or step.members
-    for byproduct_name, byproduct_count in pairs(step.byproducts) do
-        entry.byproducts[byproduct_name] = (entry.byproducts[byproduct_name] or 0) + byproduct_count * multiplier
+    for index = 2, #step.products do
+        add_product(entry.products, step.products[index], multiplier)
     end
     -- Recurse over every material this recipe needs
     for material_name, material in pairs(step.materials) do
         -- If this material is one of the chain's products, add the recipe that makes it
-        if chain_products[material_name] then
-            add_recipe(entry, recipe_contents, chain_products, chain_products[material_name], material.count * multiplier)
+        if recipes_with_products[material_name] then
+            add_recipe(entry, recipe_contents, recipes_with_products, recipes_with_products[material_name], material.count * multiplier)
         -- Otherwise it's just a material
         else
-            local total = entry.materials[material_name] or { count = 0, priced = material.priced }
+            local total = entry.materials[material_name] or { name = material_name, count = 0, priced = material.priced }
             total.count = total.count + material.count * multiplier
             entry.materials[material_name] = total
         end
@@ -161,7 +179,7 @@ end
 
 ---Combines several recipes into one table entry each, using one query for every recipe named.
 ---Each entry is for one action of the chain's first recipe. Experience, ticks, materials and
----byproducts are summed over the chain, with other recipes counted as many times as their
+---products after the first are summed over the chain, with other recipes counted as many times as their
 ---products are needed. Materials made by a recipe of the chain are left out.
 ---level is the highest of any recipe, members is true if any recipe is members only, and
 ---ticks is nil if any recipe has no value.
@@ -190,7 +208,7 @@ local function recipe_chains(skill, chains)
     for _, chain in ipairs(chains) do
         local complete = true
         for _, recipe in ipairs(chain.recipes) do
-            complete = complete and recipe_contents[recipe] ~= nil
+            complete = complete and recipe_contents[recipe] ~= nil and recipe_contents[recipe].xp ~= nil
         end
         if complete then
             local final_product_name = chain.recipes[1]
@@ -198,7 +216,7 @@ local function recipe_chains(skill, chains)
             -- Base entry to accumulate over
             local entry = {
                 name = final_recipe.name,
-                product = final_recipe.product,
+                products = {},
                 icon = final_recipe.icon,
                 title = chain.name,
                 level = 0,
@@ -208,21 +226,32 @@ local function recipe_chains(skill, chains)
                 product_priced = final_recipe.product_priced,
                 output_count = final_recipe.output_count,
                 materials = {},
-                byproducts = {},
             }
-            --
-            local chain_products = {}
-            for _, recipe in ipairs(chain.recipes) do
-                chain_products[recipe_contents[recipe].name] = recipe
+            local main_product = final_recipe.products[1]
+            if main_product then
+                add_product(entry.products, main_product, 1)
             end
-            add_recipe(entry, recipe_contents, chain_products, final_product_name, final_recipe.output_count)
+            --
+            local recipes_with_products = {}
+            for _, recipe in ipairs(chain.recipes) do
+                -- add_recipe can't handle recipes with no products
+                -- The correct solution is to build the DAG of recipes
+                -- and determine material flows from that, which can handle
+                -- any number of outputs. But this is annoying to implement
+                -- and doesn't actually provide any new functionality, since
+                -- almost all recipes are 0 or 1 output.
+                if #recipe_contents[recipe].products > 0 then
+                    recipes_with_products[recipe_contents[recipe].name] = recipe
+                end
+            end
+            add_recipe(entry, recipe_contents, recipes_with_products, final_product_name, final_recipe.output_count)
             if chain.cancel_returned then
-                for byproduct_name, byproduct_count in pairs(entry.byproducts) do
-                    local material = entry.materials[byproduct_name]
+                for _, product in ipairs(entry.products) do
+                    local material = entry.materials[product.name]
                     if material then
-                        material.count = material.count - byproduct_count
+                        material.count = material.count - product.count
                         if material.count < 1e-9 then
-                            entry.materials[byproduct_name] = nil
+                            entry.materials[product.name] = nil
                         end
                     end
                 end
@@ -305,9 +334,9 @@ end
 
 ---Concatenates a set of sequences.
 ---@generic T
----@param ... T[]
+---@param ... T[] A sequence of T[]
 ---@return T[] # the values of every input, in order
-local function concat(...)
+local function concat_sequence(...)
     local result = {}
     for _, list in ipairs({ ... }) do
         for _, value in ipairs(list) do
@@ -322,5 +351,5 @@ return {
     recipe_chains = recipe_chains,
     single_recipes = single_recipes,
     format_for_calculator = format_for_calculator,
-    concat = concat,
+    concat_sequence = concat_sequence,
 }
