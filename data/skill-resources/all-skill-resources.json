@@ -1254,6 +1254,17 @@
     "drops": []
   },
   {
+    "name": "Dead Fremennik",
+    "skill": "Agility",
+    "aliases": [],
+    "level": 1,
+    "xp": 1,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
     "name": "Debris",
     "skill": "Agility",
     "aliases": [],
@@ -1840,6 +1851,17 @@
     "aliases": [],
     "level": 1,
     "xp": 106,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
+    "name": "Gap",
+    "skill": "Agility",
+    "aliases": [],
+    "level": 1,
+    "xp": 0,
     "tool": "",
     "time": "",
     "variants": [],
@@ -2794,6 +2816,17 @@
     ],
     "level": 70,
     "xp": 45,
+    "tool": "",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
+    "name": "Mast",
+    "skill": "Agility",
+    "aliases": [],
+    "level": 1,
+    "xp": 0,
     "tool": "",
     "time": "",
     "variants": [],
@@ -6631,19 +6664,19 @@
       "Grapple yanille"
     ],
     "level": null,
-    "xp": null,
-    "tool": "",
+    "xp": 0,
+    "tool": "None",
     "time": "",
     "variants": [
       {
-        "name": "Grappled Wall",
-        "xp": 0,
+        "name": "Grapple",
         "tool": "Crossbow and"
       },
       {
-        "name": "Jump Wall",
-        "xp": 0,
-        "tool": "None"
+        "name": "Barehanded"
+      },
+      {
+        "name": "Jump Wall"
       }
     ],
     "drops": []

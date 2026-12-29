@@ -40,17 +40,17 @@
 		"label": "4"
 	},
 	{
-		"regionId": 11070,
-		"regionX": 2,
-		"regionY": 10,
+		"regionId": 11069,
+		"regionX": 4,
+		"regionY": 53,
 		"z": 0,
 		"color": "#FFE2EF0A",
 		"label": "5"
 	},
 	{
 		"regionId": 11070,
-		"regionX": 60,
-		"regionY": 43,
+		"regionX": 24,
+		"regionY": 23,
 		"z": 0,
 		"color": "#FFE2EF0A",
 		"label": "6"

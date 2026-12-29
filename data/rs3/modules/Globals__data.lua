@@ -7,10 +7,10 @@ return {
     
     
     
-    -- Quests
+    -- Quests which only include permanent quests, so no seasonal quests and no miniquests
     ["quests"] = {
         "the total number of quests",
-        "278"
+        "279"
     },
     ["quests p2p"] = {
         "the total number of quests exclusive for members",
@@ -18,7 +18,7 @@ return {
     },
     ["quests f2p"] = {
         "the total amount of free-to-play quests",
-        "46"
+        "47"
     },
     ["quest points"] = {
         "the total amount of quest points",

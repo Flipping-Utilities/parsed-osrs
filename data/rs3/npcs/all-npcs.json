@@ -974,7 +974,9 @@
     "location": "Pirates' Cove",
     "quest": "No",
     "gender": "Male",
-    "options": [],
+    "options": [
+      "Talk to"
+    ],
     "examine": "A pirate through and through.",
     "leagueRegion": "Fremennik"
   },
@@ -994,7 +996,9 @@
     "location": "Lunar Isle",
     "quest": "No",
     "gender": "Male",
-    "options": [],
+    "options": [
+      "Talk to"
+    ],
     "examine": "A pirate through and through.",
     "leagueRegion": "Fremennik"
   },
@@ -3993,7 +3997,7 @@
     ],
     "members": true,
     "race": "Gnome",
-    "location": "Cutscene (Bolrie's diary)",
+    "location": "Cutscene (Bolrie's Diary)",
     "quest": "The Path of Glouphrie",
     "gender": "Male",
     "options": [
@@ -4821,7 +4825,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "* An excited dwarf.\n* A worried looking dwarf."
+    "examine": "* An excited dwarf.\n* A worried looking dwarf.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 26748,
@@ -18948,7 +18953,7 @@
     "id": 32869,
     "name": "Ben",
     "aliases": [],
-    "members": false,
+    "members": true,
     "race": "Human",
     "location": "Marigold Farm",
     "quest": "Heralds of Crimson",
@@ -101984,7 +101989,7 @@
       "Lady keli"
     ],
     "members": false,
-    "race": "God disguised as human",
+    "race": "Cat",
     "location": "East of Wizard's Tower bridge",
     "quest": "Stolen Hearts",
     "gender": "Female",
@@ -102004,7 +102009,7 @@
       "Lady keli"
     ],
     "members": true,
-    "race": "God disguised as human",
+    "race": "Cat",
     "location": "* Temple of Amascut\n* Wanderer's tent\n* Soul Altar",
     "quest": "Diamond in the Rough, 'Phite Club",
     "gender": "Female",
@@ -115256,7 +115261,7 @@
     "name": "Menaphite guard",
     "aliases": [],
     "members": true,
-    "race": "",
+    "race": "Human",
     "location": "Menaphos Imperial district",
     "quest": "Beneath Scabaras' Sands",
     "gender": "",
@@ -115270,7 +115275,7 @@
     "name": "Menaphite guard",
     "aliases": [],
     "members": true,
-    "race": "",
+    "race": "Human",
     "location": "Menaphos Imperial district",
     "quest": "Beneath Scabaras' Sands",
     "gender": "",
@@ -115833,10 +115838,10 @@
     "name": "Menaphite royal guard",
     "aliases": [],
     "members": true,
-    "race": "",
+    "race": "Human",
     "location": "Golden Palace, Menaphos Imperial district",
     "quest": "Beneath Scabaras' Sands, Eclipse of the Heart, Pharaoh's Folly",
-    "gender": "",
+    "gender": "Male",
     "options": [
       "Examine"
     ],
@@ -145423,7 +145428,10 @@
     "location": "Grand Exchange",
     "quest": "No",
     "gender": "Male",
-    "options": [],
+    "options": [
+      "Talk to",
+      "Guide price logs"
+    ],
     "examine": "A tribal man, for sure.",
     "leagueRegion": "Misthalin"
   },
@@ -165744,7 +165752,8 @@
     "options": [
       "Talk to"
     ],
-    "examine": "The local metalworker."
+    "examine": "The local metalworker.",
+    "leagueRegion": "Asgarnia"
   },
   {
     "id": 26260,

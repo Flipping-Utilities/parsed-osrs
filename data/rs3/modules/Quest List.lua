@@ -89,7 +89,11 @@ function p.main(frame)
     end
 
     if category == 'timeline' then
-        query.where('official_timeline', subcategory)
+		if string.lower(subcategory) == 'notseasonal' then
+			query.where('official_timeline', '!=', 'Seasonal')
+		else
+			query.where('official_timeline', subcategory)
+		end
     end
 
     local quests = query.run()

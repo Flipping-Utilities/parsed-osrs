@@ -3498,7 +3498,7 @@
       "Amitire plant 1"
     ],
     "members": true,
-    "quest": "",
+    "quest": "The Blood Moon Rises",
     "location": "",
     "options": [
       "Pick-from"
@@ -7574,6 +7574,21 @@
       "Build"
     ],
     "examine": "A case for you to keep your armour in."
+  },
+  {
+    "id": 42827,
+    "ids": [
+      42827
+    ],
+    "name": "Armour crate",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "The Node",
+    "options": [
+      "Take"
+    ],
+    "examine": "A crate full of Ironman helmets."
   },
   {
     "id": 21447,
@@ -14640,6 +14655,21 @@
     "examine": "A wooden barrel filled with coal."
   },
   {
+    "id": 27758,
+    "ids": [
+      27758
+    ],
+    "name": "Barrel",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Port Piscarilius",
+    "options": [
+      "None"
+    ],
+    "examine": "A wooden barrel for storage."
+  },
+  {
     "id": 51565,
     "ids": [
       51565
@@ -16804,6 +16834,51 @@
       "None"
     ],
     "examine": "The Makeover Mage's bed."
+  },
+  {
+    "id": 10358,
+    "ids": [
+      10358
+    ],
+    "name": "Bed",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Ratcatchers Mansion",
+    "options": [
+      "None"
+    ],
+    "examine": "A lovely, comfy-looking big bed."
+  },
+  {
+    "id": 10359,
+    "ids": [
+      10359
+    ],
+    "name": "Bed",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Ratcatchers Mansion",
+    "options": [
+      "None"
+    ],
+    "examine": "A drab-looking bed."
+  },
+  {
+    "id": 10512,
+    "ids": [
+      10512
+    ],
+    "name": "Bed",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "None"
+    ],
+    "examine": "A comfy looking big bed."
   },
   {
     "id": 40231,
@@ -53926,6 +54001,21 @@
     "examine": "Items are for sale here."
   },
   {
+    "id": 10813,
+    "ids": [
+      10813
+    ],
+    "name": "Counter",
+    "aliases": [],
+    "members": false,
+    "quest": "The Hand in the Sand",
+    "location": "Port Sarim",
+    "options": [
+      "None"
+    ],
+    "examine": "There is a vial on it."
+  },
+  {
     "id": 12114,
     "ids": [
       12114
@@ -57551,6 +57641,21 @@
     "examine": "A crate of tools."
   },
   {
+    "id": 27754,
+    "ids": [
+      27754
+    ],
+    "name": "Crate",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Port Piscarilius",
+    "options": [
+      "None"
+    ],
+    "examine": "A crate for shipping goods."
+  },
+  {
     "id": 5115,
     "ids": [
       5115
@@ -57966,6 +58071,51 @@
       "Search"
     ],
     "examine": "Gives me crate expectations."
+  },
+  {
+    "id": 27755,
+    "ids": [
+      27755
+    ],
+    "name": "Crates",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Port Piscarilius",
+    "options": [
+      "None"
+    ],
+    "examine": "Some crates for shipping goods."
+  },
+  {
+    "id": 27756,
+    "ids": [
+      27756
+    ],
+    "name": "Crates",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Port Piscarilius",
+    "options": [
+      "None"
+    ],
+    "examine": "Some crates for shipping goods."
+  },
+  {
+    "id": 27757,
+    "ids": [
+      27757
+    ],
+    "name": "Crates",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Port Piscarilius",
+    "options": [
+      "None"
+    ],
+    "examine": "Some crates for shipping goods."
   },
   {
     "id": 56113,
@@ -71925,7 +72075,7 @@
       "Search",
       "Shut"
     ],
-    "examine": "This may be worth searching."
+    "examine": "These may be worth searching."
   },
   {
     "id": 5618,
@@ -86052,6 +86202,44 @@
     "examine": "Is that... blood?"
   },
   {
+    "id": 10388,
+    "ids": [
+      10388
+    ],
+    "name": "Fountain",
+    "aliases": [
+      "Fountains",
+      "Water fountain",
+      "Fontain"
+    ],
+    "members": true,
+    "quest": "None",
+    "location": "Nardah",
+    "options": [
+      "None"
+    ],
+    "examine": "There's no water here."
+  },
+  {
+    "id": 10388,
+    "ids": [
+      10388
+    ],
+    "name": "Fountain",
+    "aliases": [
+      "Fountains",
+      "Water fountain",
+      "Fontain"
+    ],
+    "members": true,
+    "quest": "Spirits of the Elid",
+    "location": "Nardah",
+    "options": [
+      "None"
+    ],
+    "examine": "Nardah's main water supply."
+  },
+  {
     "id": 153,
     "ids": [
       153
@@ -90609,6 +90797,201 @@
       "Jump"
     ],
     "examine": "I can jump over here."
+  },
+  {
+    "id": 63885,
+    "ids": [
+      63885
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63873,
+    "ids": [
+      63873
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63874,
+    "ids": [
+      63874
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63875,
+    "ids": [
+      63875
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63876,
+    "ids": [
+      63876
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63877,
+    "ids": [
+      63877
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63878,
+    "ids": [
+      63878
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63880,
+    "ids": [
+      63880
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63881,
+    "ids": [
+      63881
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63872,
+    "ids": [
+      63872
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63882,
+    "ids": [
+      63882
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63883,
+    "ids": [
+      63883
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
+  },
+  {
+    "id": 63884,
+    "ids": [
+      63884
+    ],
+    "name": "Gap",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Jump"
+    ],
+    "examine": "Don't slip!"
   },
   {
     "id": 16470,
@@ -99332,6 +99715,21 @@
     "examine": "Hank - He looks much better now."
   },
   {
+    "id": 42828,
+    "ids": [
+      42828
+    ],
+    "name": "Hardcore armour crate",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "The Node",
+    "options": [
+      "Take"
+    ],
+    "examine": "A crate full of Ironman helmets."
+  },
+  {
     "id": 31933,
     "ids": [
       31933
@@ -99344,7 +99742,7 @@
     "options": [
       "None"
     ],
-    "examine": "A hardcore ironman succumbing to death. This mode was added to the game on November 10th, 2016."
+    "examine": "A Hardcore Ironman succumbing to death. This mode was added to the game on November 10th, 2016."
   },
   {
     "id": 18855,
@@ -108757,7 +109155,8 @@
   {
     "id": 2671,
     "ids": [
-      2671
+      2671,
+      44030
     ],
     "name": "Kharidian cactus (Dry)",
     "aliases": [
@@ -108781,7 +109180,8 @@
   {
     "id": 2670,
     "ids": [
-      2670
+      2670,
+      44029
     ],
     "name": "Kharidian cactus (Healthy)",
     "aliases": [
@@ -111008,6 +111408,21 @@
     "location": "The Fractured Archive",
     "options": [],
     "examine": "Still alight after all this time. Are those Fremennik symbols?"
+  },
+  {
+    "id": 10307,
+    "ids": [
+      10307
+    ],
+    "name": "Lantern",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "None"
+    ],
+    "examine": "Emits light."
   },
   {
     "id": 7423,
@@ -116385,7 +116800,7 @@
     "options": [
       "Squeeze-through"
     ],
-    "examine": "Hmmm... I wonder if it's loose enough to get through."
+    "examine": "Hmm... I wonder if it's loose enough to get through."
   },
   {
     "id": 19171,
@@ -121276,6 +121691,36 @@
       "None"
     ],
     "examine": "A slimy ship mast."
+  },
+  {
+    "id": 63616,
+    "ids": [
+      63616
+    ],
+    "name": "Mast (The Graveyard, shortcut)",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Cross"
+    ],
+    "examine": "I can probably walk across this without falling."
+  },
+  {
+    "id": 63617,
+    "ids": [
+      63617
+    ],
+    "name": "Mast (The Graveyard, shortcut)",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Cross"
+    ],
+    "examine": "I can probably walk across this without falling."
   },
   {
     "id": 31916,
@@ -150643,21 +151088,6 @@
     "examine": "Sever the hand that holds us in chains! Down with the Council!"
   },
   {
-    "id": 63631,
-    "ids": [
-      63631
-    ],
-    "name": "Prow",
-    "aliases": [],
-    "members": true,
-    "quest": "The Graveyard",
-    "location": "The Graveyard",
-    "options": [
-      "Pass-through"
-    ],
-    "examine": "You can probably pass through here."
-  },
-  {
     "id": 63632,
     "ids": [
       63632
@@ -150673,9 +151103,9 @@
     "examine": "This doesnt look very sturdy."
   },
   {
-    "id": 63860,
+    "id": 63630,
     "ids": [
-      63860
+      63630
     ],
     "name": "Prow",
     "aliases": [],
@@ -150683,9 +151113,9 @@
     "quest": "The Graveyard",
     "location": "The Graveyard",
     "options": [
-      "Cross"
+      "Pass-through"
     ],
-    "examine": "Looks like it is possible to balance across the fallen prow."
+    "examine": "You can probably pass through here."
   },
   {
     "id": 63862,
@@ -150698,14 +151128,14 @@
     "quest": "The Graveyard",
     "location": "The Graveyard",
     "options": [
-      "Clear-debris"
+      "Chop"
     ],
     "examine": "The prow could make a good crossing point if it is chopped down."
   },
   {
-    "id": 63863,
+    "id": 63861,
     "ids": [
-      63863
+      63861
     ],
     "name": "Prow",
     "aliases": [],
@@ -150714,6 +151144,21 @@
     "location": "The Graveyard",
     "options": [
       "Cross-bridge"
+    ],
+    "examine": "Looks like it is possible to balance across the fallen prow."
+  },
+  {
+    "id": 63859,
+    "ids": [
+      63859
+    ],
+    "name": "Prow",
+    "aliases": [],
+    "members": true,
+    "quest": "The Graveyard",
+    "location": "The Graveyard",
+    "options": [
+      "Cross"
     ],
     "examine": "Looks like it is possible to balance across the fallen prow."
   },
@@ -153381,6 +153826,42 @@
       "Take"
     ],
     "examine": "A device for imposing human-nature's arrogant will."
+  },
+  {
+    "id": 10335,
+    "ids": [
+      10335,
+      10336,
+      10337,
+      10338
+    ],
+    "name": "Rat wall",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Spectate"
+    ],
+    "examine": "I could use this to observe the rats from a safe distance."
+  },
+  {
+    "id": 10342,
+    "ids": [
+      10342,
+      10343,
+      10344,
+      10345
+    ],
+    "name": "Rat wall",
+    "aliases": [],
+    "members": true,
+    "quest": "No",
+    "location": "Varies",
+    "options": [
+      "Spectate"
+    ],
+    "examine": "I could use this to observe the rats from a safe distance."
   },
   {
     "id": 9332,
@@ -166795,8 +167276,7 @@
   {
     "id": 51746,
     "ids": [
-      51746,
-      51787
+      51746
     ],
     "name": "Roots",
     "aliases": [],
@@ -168523,7 +169003,7 @@
     "options": [
       "Grapple"
     ],
-    "examine": "Town wall."
+    "examine": "This wall has seen better days."
   },
   {
     "id": 53023,
@@ -170448,7 +170928,7 @@
     "options": [
       "Smith"
     ],
-    "examine": "Wouldn't be useful for smithing anything but bronze."
+    "examine": "Won't be useful for smithing anything apart from bronze."
   },
   {
     "id": 60511,
@@ -190490,6 +190970,21 @@
     "location": "The Node",
     "options": [
       "None"
+    ],
+    "examine": "Ironmen; standing not alone, but together."
+  },
+  {
+    "id": 42823,
+    "ids": [
+      42823
+    ],
+    "name": "Statue",
+    "aliases": [],
+    "members": false,
+    "quest": "No",
+    "location": "The Node",
+    "options": [
+      "Read"
     ],
     "examine": "Ironmen; standing not alone, but together."
   },

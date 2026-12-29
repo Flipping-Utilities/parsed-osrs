@@ -4789,7 +4789,7 @@
     "aliases": [],
     "members": false,
     "race": "Human",
-    "location": "",
+    "location": "East Varrock, between the pillory and the bank",
     "quest": "",
     "gender": "Female",
     "options": [
@@ -15737,9 +15737,9 @@
     "quest": "The Blood Moon Rises",
     "gender": "",
     "options": [
-      "Wrangle"
+      "None"
     ],
-    "examine": "Its very bitey, but displays great potential as a rope."
+    "examine": "An iron-rich reptilian."
   },
   {
     "id": 16238,
@@ -15751,9 +15751,9 @@
     "quest": "The Blood Moon Rises",
     "gender": "",
     "options": [
-      "None"
+      "Wrangle"
     ],
-    "examine": "An iron-rich reptilian."
+    "examine": "It's very bitey, but displays great potential as a rope."
   },
   {
     "id": 12343,
@@ -33339,7 +33339,7 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "The head cook of Lumbridge castle.",
+    "examine": "The head cook of Lumbridge Castle.",
     "leagueRegion": "Misthalin"
   },
   {
@@ -50164,6 +50164,31 @@
     "leagueRegion": "No"
   },
   {
+    "id": 16806,
+    "name": "Feoras",
+    "aliases": [
+      "Feoras",
+      "Smelting tutor",
+      "Smithing Apprentice",
+      "Smithing apprentice"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Lumbridge",
+    "quest": "",
+    "gender": "Male",
+    "options": [
+      "Talk-to",
+      "Trade"
+    ],
+    "examine": "The local blacksmith. He looks a bit fiery.",
+    "leagueRegion": "Misthalin",
+    "position": {
+      "x": 3226,
+      "y": 3254
+    }
+  },
+  {
     "id": 12702,
     "name": "Ferain",
     "aliases": [],
@@ -66834,7 +66859,7 @@
       "Talk-to",
       "Age"
     ],
-    "examine": "Servant of the Duke of Lumbridge.",
+    "examine": "A servant of the Duke of Lumbridge.",
     "leagueRegion": "Misthalin",
     "position": {
       "x": 3212,
@@ -66970,7 +66995,7 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "Formerly part of a militia. Now a member of the Myreque.",
+    "examine": "Formerly part of a militia, now a member of the Myreque.",
     "leagueRegion": "Morytania",
     "position": {
       "x": 3504,
@@ -66991,7 +67016,7 @@
     "options": [
       "None"
     ],
-    "examine": "Formerly part of a militia. Now a member of the Myreque.",
+    "examine": "Formerly part of a militia, now a member of the Myreque.",
     "leagueRegion": "Morytania",
     "position": {
       "x": 3504,
@@ -67396,7 +67421,7 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "An ancient looking gnome.",
+    "examine": "An ancient-looking gnome.",
     "leagueRegion": "Kandarin",
     "position": {
       "x": 2678,
@@ -71718,7 +71743,7 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "One of the inhabitants of the camp.",
+    "examine": "One of the inhabitants of Rellekka",
     "leagueRegion": "Fremennik",
     "position": {
       "x": 2669,
@@ -81069,7 +81094,7 @@
     "quest": "",
     "gender": "Male",
     "options": [],
-    "examine": "He has judgmental eyes.",
+    "examine": "He has judgemental eyes.",
     "leagueRegion": "Morytania",
     "position": {
       "x": 3749,
@@ -85512,7 +85537,7 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "He provides new players with useful information.",
+    "examine": "He's always happy to provide useful information.",
     "leagueRegion": "Misthalin",
     "position": {
       "x": 3238,
@@ -94494,6 +94519,28 @@
       "Talk-to"
     ],
     "examine": "He looks scared.",
+    "leagueRegion": "Misthalin",
+    "position": {
+      "x": 3099,
+      "y": 3269
+    }
+  },
+  {
+    "id": 3479,
+    "name": "Morgan",
+    "aliases": [
+      "Morgen",
+      "Morgan's house"
+    ],
+    "members": false,
+    "race": "Human",
+    "location": "Draynor Village",
+    "quest": "Vampyre Slayer",
+    "gender": "Male",
+    "options": [
+      "Talk-to"
+    ],
+    "examine": "He looks relaxed.",
     "leagueRegion": "Misthalin",
     "position": {
       "x": 3099,
@@ -116169,7 +116216,7 @@
     "quest": "A Tail of Two Cats While Guthix Sleeps",
     "gender": "Male",
     "options": [],
-    "examine": "A battle hardened hero.",
+    "examine": "A battle-hardened hero.",
     "leagueRegion": "No"
   },
   {
@@ -148304,7 +148351,7 @@
     "options": [
       "Talk-to"
     ],
-    "examine": "One of the inhabitants of the camp.",
+    "examine": "One of the inhabitants of the Rellekka.",
     "leagueRegion": "Fremennik",
     "position": {
       "x": 2665,
@@ -148327,7 +148374,7 @@
       "Talk-to",
       "Exchange-all"
     ],
-    "examine": "One of the inhabitants of the camp.",
+    "examine": "One of the inhabitants of Rellekka.",
     "leagueRegion": "Fremennik",
     "position": {
       "x": 2665,

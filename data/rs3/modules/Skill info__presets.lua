@@ -113,7 +113,6 @@ function p.divination(args)
     }
     local mustargs = {
     }
-    --mw.logObject({ map, default_values, mustargs })
     return apply_preset(args, map, default_values), mustargs
 end
 
@@ -130,7 +129,6 @@ function p.farming(args)
     }
     local mustargs = {
     }
-    --mw.logObject({ map, default_values, mustargs })
     return apply_preset(args, map, default_values), mustargs
 end
 
@@ -384,7 +382,7 @@ function p.prayer(args)
         default_values['skill1lvl' .. currentSwitch] = args.level
         default_values['skill2exp' .. currentSwitch] = -1
         default_values['skill3exp' .. currentSwitch] = -1
-        default_values['item' .. currentSwitch] = "N/A"
+        default_values['item' .. currentSwitch] = "[[" .. args.name .. "]]"
         default_values['facility' .. currentSwitch] = "N/A"
         default_values['tool' .. currentSwitch] = "N/A"
 
@@ -397,7 +395,7 @@ function p.prayer(args)
             default_values['skill1exp' .. currentSwitch] = times(args.xp, 2)
             default_values['skill2exp' .. currentSwitch] = -1
             default_values['skill3exp' .. currentSwitch] = -1
-            default_values['item' .. currentSwitch] = "N/A"
+            default_values['item' .. currentSwitch] = "[[" .. args.name .. "]]"
             default_values['facility' .. currentSwitch] = "N/A"
             default_values['tool' .. currentSwitch] = "[[Dragon Rider amulet]]"
         end
@@ -410,7 +408,7 @@ function p.prayer(args)
         default_values['skill1exp' .. currentSwitch] = times(args.xp, 3.5)
         default_values['skill2exp' .. currentSwitch] = -1
         default_values['skill3exp' .. currentSwitch] = -1
-        default_values['item' .. currentSwitch] = "N/A"
+        default_values['item' .. currentSwitch] = "[[" .. args.name .. "]]"
         default_values['facility' .. currentSwitch] = "N/A"
         default_values['tool' .. currentSwitch] = "[[Auto-sanctifier]]"
 
@@ -423,7 +421,7 @@ function p.prayer(args)
             default_values['skill1exp' .. currentSwitch] = times(args.xp, 3.5)
             default_values['skill2exp' .. currentSwitch] = -1
             default_values['skill3exp' .. currentSwitch] = -1
-            default_values['item' .. currentSwitch] = "[[Powder of burials]]"
+            default_values['item' .. currentSwitch] = "[[Powder of burials]], [[" .. args.name .. "]]"
             default_values['facility' .. currentSwitch] = "N/A"
             default_values['tool' .. currentSwitch] = "N/A"
         end
@@ -436,7 +434,7 @@ function p.prayer(args)
         default_values['skill1exp' .. currentSwitch] = times(args.xp, 1.5)
         default_values['skill2exp' .. currentSwitch] = -1
         default_values['skill3exp' .. currentSwitch] = -1
-        default_values['item' .. currentSwitch] = "N/A"
+        default_values['item' .. currentSwitch] = "[[" .. args.name .. "]]"
         default_values['facility' .. currentSwitch] = "[[Altar]]"
         default_values['tool' .. currentSwitch] = "N/A"
 
@@ -452,7 +450,7 @@ function p.prayer(args)
         default_values['skill2label' .. currentSwitch] = "No [[Chapel#Lamps|burners]]"
         default_values['skill2exp' .. currentSwitch] = times(args.xp, 2.5)
         default_values['skill3exp' .. currentSwitch] = -1
-        default_values['item' .. currentSwitch] = "[[Clean marrentill]]"
+        default_values['item' .. currentSwitch] = "[[Clean marrentill]], [[" .. args.name .. "]]"
         default_values['facility' .. currentSwitch] = "[[Gilded altar]]"
         default_values['tool' .. currentSwitch] = "N/A"
 
@@ -464,7 +462,7 @@ function p.prayer(args)
         default_values['skill1exp' .. currentSwitch] = times(args.xp, 3.5)
         default_values['skill2exp' .. currentSwitch] = -1
         default_values['skill3exp' .. currentSwitch] = -1
-        default_values['item' .. currentSwitch] = "N/A"
+        default_values['item' .. currentSwitch] = "[[" .. args.name .. "]]"
         default_values['facility' .. currentSwitch] = "[[Chaos altar (Wilderness)]]"
         default_values['tool' .. currentSwitch] = "N/A"
 
@@ -483,7 +481,7 @@ function p.prayer(args)
         default_values['skill3lvl' .. currentSwitch] = args.level
         default_values['skill3label' .. currentSwitch] = "Tier 3"
         default_values['skill3exp' .. currentSwitch] = times(args.xp, 3.0)
-        default_values['item' .. currentSwitch] = "N/A"
+        default_values['item' .. currentSwitch] = "[[" .. args.name .. "]]"
         default_values['facility' .. currentSwitch] = "[[Altar (Fort Forinthry)|Fort Forinthry altar]]"
         default_values['tool' .. currentSwitch] = "N/A"
 
@@ -496,7 +494,7 @@ function p.prayer(args)
             default_values['skill1exp' .. currentSwitch] = times(args.xp, 4)
             default_values['skill2exp' .. currentSwitch] = -1
             default_values['skill3exp' .. currentSwitch] = -1
-            default_values['item' .. currentSwitch] = "[[Bucket of slime]]"
+            default_values['item' .. currentSwitch] = "[[Bucket of slime]], [[" .. args.name .. "]]"
             default_values['facility' .. currentSwitch] = "[[Ectofuntus]]"
             default_values['tool' .. currentSwitch] = "N/A"
         end

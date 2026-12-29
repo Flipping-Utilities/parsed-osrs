@@ -3,20 +3,26 @@ local p = {}
 -- Pickaxes
 p.picks = {
 ['Bronze']		= {name = '[[File:Bronze pickaxe.png|link=]] [[Bronze pickaxe|Bronze]]',				level = 1,  min = 3,    max = 7,    avg = 5,	pen = 0,    mem = 0,    aug = 0},
+['Gilded bronze']		= {name = '[[File:Gilded bronze pickaxe.png|link=]] [[Gilded bronze pickaxe|Gilded bronze]]',				level = 1,  min = 3,    max = 7,    avg = 5,	pen = 0,    mem = 1,    aug = 0},
 ['Dwarven army axe']		= {name = '[[File:Dwarven army axe.png|link=]] [[Dwarven army axe]]',				level = 1,  min = 3,    max = 7,    avg = 5,	pen = 0,    mem = 0,    aug = 0},
 ['Iron']		= {name = '[[File:Iron pickaxe.png|link=]] [[Iron pickaxe|Iron]]',					level = 10, min = 5,    max = 15,   avg = 10,	pen = 5,    mem = 0,    aug = 0},
+['Gilded iron']		= {name = '[[File:Gilded iron pickaxe.png|link=]] [[Gilded iron pickaxe|Gilded iron]]',					level = 10, min = 5,    max = 15,   avg = 10,	pen = 5,    mem = 1,    aug = 0},
 ['Iron + 1']		= {name = '[[File:Iron pickaxe.png|link=]] [[Iron pickaxe + 1|Iron + 1]]', 				level = 10, min = 6,    max = 16,   avg = 11,	pen = 5,    mem = 0,    aug = 0},
 ['Steel']		= {name = '[[File:Steel pickaxe.png|link=]] [[Steel pickaxe|Steel]]',					level = 20, min = 10,   max = 30,   avg = 20,	pen = 15,    mem = 0,   aug = 0},
+['Gilded steel']		= {name = '[[File:Gilded steel pickaxe.png|link=]] [[Gilded steel pickaxe|Gilded steel]]',					level = 20, min = 10,   max = 30,   avg = 20,	pen = 15,    mem = 1,   aug = 0},
 ['Steel + 1'] 		= {name = '[[File:Steel pickaxe.png|link=]] [[Steel pickaxe + 1|Steel + 1]]',   			level = 20, min = 11,   max = 31,   avg = 21,	pen = 15,    mem = 0,   aug = 0},
 ['Mithril'] 		= {name = '[[File:Mithril pickaxe.png|link=]] [[Mithril pickaxe|Mithril]]',				level = 30, min = 15,   max = 45,   avg = 30,   pen = 30,    mem = 0,   aug = 0},
+['Gilded mithril'] 		= {name = '[[File:Gilded mithril pickaxe.png|link=]] [[Gilded mithril pickaxe|Gilded mithril]]',				level = 30, min = 15,   max = 45,   avg = 30,   pen = 30,    mem = 1,   aug = 0},
 ['Mithril + 1']		= {name = '[[File:Mithril pickaxe.png|link=]] [[Mithril pickaxe + 1|Mithril + 1]]',   			level = 30, min = 16,   max = 46,   avg = 31,   pen = 30,    mem = 0,   aug = 0},
 ['Mithril + 2']		= {name = '[[File:Mithril pickaxe.png|link=]] [[Mithril pickaxe + 2|Mithril + 2]]',   			level = 30, min = 17,   max = 47,   avg = 32,   pen = 30,    mem = 0,   aug = 0},
 ['Adamant'] 		= {name = '[[File:Adamant pickaxe.png|link=]] [[Adamant pickaxe|Adamant]]',				level = 40, min = 20,   max = 60,   avg = 40,   pen = 50,    mem = 0,   aug = 0},
+['Gilded adamant'] 		= {name = '[[File:Gilded adamant pickaxe.png|link=]] [[Gilded adamant pickaxe|Gilded adamant]]',				level = 40, min = 20,   max = 60,   avg = 40,   pen = 50,    mem = 1,   aug = 0},
 ['Adamant + 1']		= {name = '[[File:Adamant pickaxe.png|link=]] [[Adamant pickaxe + 1|Adamant + 1]]',   			level = 40, min = 21,   max = 61,   avg = 41,   pen = 50,    mem = 0,   aug = 0},
 ['Adamant + 2']		= {name = '[[File:Adamant pickaxe.png|link=]] [[Adamant pickaxe + 2|Adamant + 2]]',   			level = 40, min = 22,   max = 62,   avg = 42,   pen = 50,    mem = 0,   aug = 0},
 ['Sacred clay']		= {name = '[[File:Sacred clay pickaxe.png|link=]] [[Sacred clay pickaxe|Sacred clay]]',  					level = 50, min = 25,   max = 75,   avg = 50,    mem = 1,   pen = 75,   aug = 0},
 ['Volatile clay']		= {name = '[[File:Volatile clay pickaxe.png|link=]] [[Volatile clay pickaxe|Volatile clay]]',  					level = 50, min = 25,   max = 75,   avg = 50,   pen = 75,    mem = 1,   aug = 0},
 ['Rune']		= {name = '[[File:Rune pickaxe.png|link=]] [[Rune pickaxe|Rune]]',  					level = 50, min = 25,   max = 75,   avg = 50,   pen = 75,    mem = 0,   aug = 0},
+['Gilded rune']		= {name = '[[File:Gilded rune pickaxe.png|link=]] [[Gilded rune pickaxe|Gilded rune]]',  					level = 50, min = 25,   max = 75,   avg = 50,   pen = 75,    mem = 1,   aug = 0},
 ['Rune + 1']		= {name = '[[File:Rune pickaxe.png|link=]] [[Rune pickaxe + 1|Rune + 1]]', 				level = 50, min = 26,   max = 76,   avg = 51,   pen = 75,    mem = 0,   aug = 0},
 ['Rune + 2']		= {name = '[[File:Rune pickaxe.png|link=]] [[Rune pickaxe + 2|Rune + 2]]', 				level = 50, min = 27,   max = 77,   avg = 52,   pen = 75,    mem = 0,   aug = 0},
 ['Rune + 3']		= {name = '[[File:Rune pickaxe.png|link=]] [[Rune pickaxe + 3|Rune + 3]]', 				level = 50, min = 28,   max = 78,   avg = 53,   pen = 75,    mem = 0,   aug = 0},
@@ -26,6 +32,7 @@ p.picks = {
 ['Orikalkum + 2'] 	= {name = '[[File:Orikalkum pickaxe.png|link=]] [[Orikalkum pickaxe + 2|Orikalkum + 2]]',   		level = 60, min = 32,   max = 92,   avg = 62,   pen = 105,    mem = 1,  aug = 0},
 ['Orikalkum + 3'] 	= {name = '[[File:Orikalkum pickaxe + 3.png|link=]] [[Orikalkum pickaxe + 3|Orikalkum + 3]]',   	level = 60, min = 33,   max = 93,   avg = 63,   pen = 105,    mem = 1,  aug = 0},
 ['Dragon']		= {name = '[[File:Dragon pickaxe.png|link=]] [[Dragon pickaxe|Dragon]]',    				level = 60, min = 33,   max = 93,   avg = 63,   pen = 105,    mem = 1,  aug = 1},
+['Gilded dragon']		= {name = '[[File:Gilded dragon pickaxe.png|link=]] [[Gilded dragon pickaxe|Gilded dragon]]',    				level = 60, min = 33,   max = 93,   avg = 63,   pen = 105,    mem = 1,  aug = 1},
 ['Necronium']		= {name = '[[File:Necronium pickaxe.png|link=]] [[Necronium pickaxe|Necronium]]', 			level = 70, min = 35,   max = 105,  avg = 70,   pen = 140,    mem = 1,  aug = 0},
 ['Necronium + 1'] 	= {name = '[[File:Necronium pickaxe.png|link=]] [[Necronium pickaxe + 1|Necronium + 1]]',   		level = 70, min = 36,   max = 106,  avg = 71,   pen = 140,    mem = 1,  aug = 0},
 ['Necronium + 2'] 	= {name = '[[File:Necronium pickaxe.png|link=]] [[Necronium pickaxe + 2|Necronium + 2]]',   		level = 70, min = 37,   max = 107,  avg = 72,   pen = 140,    mem = 1,  aug = 0},
@@ -55,7 +62,7 @@ p.picks = {
 }
 
 -- The order in which the pickaxe table will loop through
-p.picks_order = {'Bronze', 'Dwarven army axe', 'Iron', 'Iron + 1', 'Steel', 'Steel + 1', 'Mithril', 'Mithril + 1', 'Mithril + 2', 'Adamant', 'Adamant + 1', 'Adamant + 2', 'Sacred clay', 'Volatile clay', 'Rune', 'Rune + 1', 'Rune + 2', 'Rune + 3', 'Inferno adze', 'Orikalkum', 'Orikalkum + 1', 'Orikalkum + 2', 'Orikalkum + 3', 'Dragon', 'Necronium', 'Necronium + 1', 'Necronium + 2', 'Necronium + 3', 'Necronium + 4', 'Crystal', 'Bane', 'Bane + 1', 'Bane + 2', 'Bane + 3', 'Bane + 4', 'Imcando', 'Elder rune', 'Elder rune + 1', 'Elder rune + 2', 'Elder rune + 3', 'Elder rune + 4', 'Elder rune + 5', 'Earth and song', 'Primal', 'Primal + 1', 'Primal + 2', 'Primal + 3', 'Primal + 4', 'Primal + 5', 'Life and death'}
+p.picks_order = {'Bronze', 'Gilded bronze', 'Dwarven army axe', 'Iron', 'Gilded iron', 'Iron + 1', 'Steel', 'Gilded steel', 'Steel + 1', 'Mithril', 'Gilded mithril', 'Mithril + 1', 'Mithril + 2', 'Adamant', 'Gilded adamant', 'Adamant + 1', 'Adamant + 2', 'Sacred clay', 'Volatile clay', 'Rune', 'Gilded rune', 'Rune + 1', 'Rune + 2', 'Rune + 3', 'Inferno adze', 'Orikalkum', 'Orikalkum + 1', 'Orikalkum + 2', 'Orikalkum + 3', 'Dragon', 'Gilded dragon', 'Necronium', 'Necronium + 1', 'Necronium + 2', 'Necronium + 3', 'Necronium + 4', 'Crystal', 'Bane', 'Bane + 1', 'Bane + 2', 'Bane + 3', 'Bane + 4', 'Imcando', 'Elder rune', 'Elder rune + 1', 'Elder rune + 2', 'Elder rune + 3', 'Elder rune + 4', 'Elder rune + 5', 'Earth and song', 'Primal', 'Primal + 1', 'Primal + 2', 'Primal + 3', 'Primal + 4', 'Primal + 5', 'Life and death'}
 
 -- Shortened list of pickaxes
 p.short_picks_order = {'Bronze', 'Iron + 1', 'Steel + 1', 'Mithril + 2', 'Adamant + 2', 'Rune + 3', 'Orikalkum + 3', 'Dragon', 'Necronium + 4', 'Crystal', 'Bane + 4', 'Imcando', 'Elder rune + 5', 'Earth and song', 'Primal + 5', 'Life and death'}

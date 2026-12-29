@@ -332,6 +332,31 @@ local function format_for_calculator(recipes)
     return entries
 end
 
+---Finds which of the given items are members only.
+---Some recipes (particularly those produced by Module:Skill info) don't carry
+---membership information and it has to be loaded separately.
+---Should be refactored.
+---@param names string[] item page names
+---@return table<string, boolean> # map from page name to true, for members only items
+local function check_membership(names)
+    local conditions = {}
+    for _, name in ipairs(names) do
+        table.insert(conditions, { "page_name", name })
+    end
+    local rows = bucket("infobox_item")
+        .select("page_name", "is_members_only")
+        .where(bucket.Or(unpack(conditions)))
+        .limit(5000)
+        .run()
+    local members = {}
+    for _, row in ipairs(rows) do
+        if row.is_members_only then
+            members[row.page_name] = true
+        end
+    end
+    return members
+end
+
 ---Concatenates a set of sequences.
 ---@generic T
 ---@param ... T[] A sequence of T[]
@@ -351,5 +376,6 @@ return {
     recipe_chains = recipe_chains,
     single_recipes = single_recipes,
     format_for_calculator = format_for_calculator,
+    check_membership = check_membership,
     concat_sequence = concat_sequence,
 }
