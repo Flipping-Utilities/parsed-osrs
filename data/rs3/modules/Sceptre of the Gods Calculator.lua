@@ -1,14 +1,49 @@
-local yesno = require('Module:Yesno')
 local chart = require('Module:Chart data')
-local array = require('Module:Array')
 local addCommas = require('Module:Addcommas')._add
-local negativeHypergeometric  = require('Module:Probability').negativeHypergeometric
 local min = math.min
 local max = math.max
 local floor = math.floor
 local abs = math.abs
 
 local p = {}
+
+-- Builds a cumulative distribution and calculates the expected attempts.
+local function variableProbability(probabilityFunction, maxAttempts, targetChance, tailProbability)
+	local distribution = {}
+	local survival = 1
+	local average = 0
+	local attempt = 0
+
+	while true do
+		attempt = attempt + 1
+		average = average + survival
+
+		local chance = probabilityFunction(attempt)
+		survival = survival * (1 - chance)
+
+		distribution[attempt] = 1 - survival
+
+		if attempt >= maxAttempts and distribution[attempt] >= targetChance then
+			break
+		end
+	end
+
+	-- Expected attempts remaining after the final calculated attempt.
+	average = average + survival / tailProbability
+	
+	return distribution, average
+end
+
+-- Returns the first attempt where the cumulative probability reaches chance.
+local function inverseCdf(distribution, chance)
+	for attempt = 1, #distribution do
+		if distribution[attempt] >= chance then
+			return attempt
+		end
+	end
+
+	return nil
+end
 
 local function formatDecimal(num, isTrueMinMax)
     num = max(min(num, 100 - 1e-9), 0)
@@ -62,7 +97,11 @@ local function createPlot(probArr, attempts)
 
     if attempts <= #probArr then
         plot:newDataSet{
-            data = { {x=0, y=probArr[attempts]}, {x=attempts, y=probArr[attempts]}, {x=attempts, y=0} },
+            data = { 
+				{ x=0, y=probArr[attempts] }, 
+				{ x=attempts, y=probArr[attempts] }, 
+				{ x=attempts, y=0 } 
+			},
             pointRadius = 0,
             borderDash = {10, 10},
             borderWidth = 1,
@@ -79,23 +118,46 @@ function p.main(frame)
 end
 
 function p._main(args)
-    local attempts = tonumber(args.attempts) or 1
-    local useLuck = yesno(args.luckRing) or yesno(args.camo)
+	local luckModifiers = {
+		none = 0,
+		t2 = 0.01,
+		t3 = 0.02,
+		t4 = 0.03
+	}
 
-    local dropDenominator = useLuck and 480 or 625
-    local averageAttempts = negativeHypergeometric.mean(dropDenominator, 20)
-    averageAttempts = math.floor(averageAttempts * 10 + 0.5) / 10  -- Round to 1 decimal place
-    local attemptProb = negativeHypergeometric.cdf(attempts, dropDenominator, 20, true)
+	local luck = tostring(args.luck or 'none'):lower()
+	local luckModifier = luckModifiers[luck] or 0
 
-    local attemptCountFor50 = negativeHypergeometric.inverseCdf(0.50, dropDenominator, 20)
-    local attemptCountFor90 = negativeHypergeometric.inverseCdf(0.90, dropDenominator, 20)
-    local attemptCountFor99 = negativeHypergeometric.inverseCdf(0.99, dropDenominator, 20)
-    local attemptCountFor9999 = negativeHypergeometric.inverseCdf(0.9999, dropDenominator, 20)
-    
-    local probArr = {}
-    for x = 1, attemptCountFor9999 do
-    	probArr[x] = negativeHypergeometric.cdf(x, dropDenominator, 20, true)
-    end
+	-- First attempt uses n = 0, giving base denominator of 480.
+	-- Decreases the denominator for each attempt after that until 1/20
+	local minimumDenominator = 20
+	local maxAttempts = 480 - minimumDenominator + 1
+	local function scepterDropProbability(attempt)
+		local denominator = max(minimumDenominator, 480 - (attempt - 1))
+
+		return 1 / (denominator * (1 - luckModifier))
+	end
+
+	-- The base sequence reaches a guaranteed drop within 480 attempts.
+	local tailProbability = 1 / (minimumDenominator * (1 - luckModifier))
+
+	local distribution, averageAttempts = variableProbability(scepterDropProbability, maxAttempts, 0.9999, tailProbability)
+
+	averageAttempts = floor(averageAttempts * 10 + 0.5) / 10
+	local attempts = floor(tonumber(args.attempts) or 1)
+	attempts = max(1, min(attempts, maxAttempts))
+
+	local attemptProb = distribution[attempts] * 100
+	local attemptCountFor50 = inverseCdf(distribution, 0.50)
+	local attemptCountFor90 = inverseCdf(distribution, 0.90)
+	local attemptCountFor99 = inverseCdf(distribution, 0.99)
+	local attemptCountFor9999 = inverseCdf(distribution, 0.9999)
+
+	-- Convert distribution to percentages for the chart.
+	local probArr = {}
+	for attempt = 1, maxAttempts do
+		probArr[attempt] = distribution[attempt] * 100
+	end
 
     local plot = createPlot(probArr, attempts)
 

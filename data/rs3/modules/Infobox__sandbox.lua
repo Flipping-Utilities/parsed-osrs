@@ -108,8 +108,8 @@ local function makeChiselLinks(...)
 	local ERR_RET = '<strong class="error" title="There is an error with this infobox\'s module">ERROR!</strong>'
 	local TYPES = {
 		[0] = { -- defaults
-			id_suffix = '#',
-			id_sep = '@',
+			id_suffix = '?q=',
+			id_sep = '&q=',
 		},
 		bestiary = {
 			url = 'https://chisel.weirdgloop.org/bestiary/',
@@ -164,11 +164,9 @@ local function makeChiselLinks(...)
 					if #id_vals == 1 then
 						local _id = tonumber(id_vals[1])
 						if not is_best and _id then
-							link = string.format('[%s?%s#%s-%s %s%s]',
+							link = string.format('[%s/detail?id=%s %s%s]',
 								                  id_type.url,
 								                  _id,
-								                  math.max(_id - 15, 0),
-								                  _id + 15,
 								                  id_type.txt,
 								                  _id)
 						else
@@ -191,7 +189,7 @@ local function makeChiselLinks(...)
 			elseif is_main then
 				-- For main type, must explicitly define it as "no" to hide this search link
 				name = name:gsub(' ', '%%20')
-				table.insert(links, string.format('[%s#%s %s]', main_type.url, name, main_type.txt))
+				table.insert(links, string.format('[%s/detail?id=%s %s]', main_type.url, name, main_type.txt))
 			end
 		else
 			mw.log('makeChiselLinks: invalid link type: ' + id_type)

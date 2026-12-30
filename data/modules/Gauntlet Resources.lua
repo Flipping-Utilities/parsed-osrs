@@ -185,7 +185,7 @@ function format_output(mats)
 		out:node(format_line('Corrupted ore', 'Ore', mats['ore']))
 	end
 
-	if (mats['ore'] or 0) > 0 then
+	if (mats['bark'] or 0) > 0 then
 		out:node(format_line('Phren bark (corrupted)', 'Phren bark', mats['bark']))
 	end
 

@@ -9,11 +9,13 @@ return {
 	{name = 'Arctic pine logs', level = 54, xp = 145},
 	{name = 'Eucalyptus logs', level = 58, xp = 165},
 	{name = 'Mahogany logs', level = 60, xp = 125},
-	{name = 'Yew logs', level = 70, xp = 187.5},
+	{name = 'Petrified roots', level = 65, xp = 168},
 	{name = 'Choking ivy', level = 68, xp = 332.5, image = "Choking ivy icon"},
+	{name = 'Yew logs', level = 70, xp = 187.5},
 	{name = 'Blisterwood logs', level = 76, xp = 265},
 	{name = 'Magic logs', level = 80, xp = 365},
 	{name = 'Bloodwood logs', level = 85, xp = 320},
+	{name = 'Petrified bark', level = 85, xp = 390},
 	{name = 'Timber fungus', level = 88, xp = 550},
 	{name = 'Bamboo', level = 90, xp = 202.5},
 	{name = 'Elder logs', level = 90, xp = 425},
@@ -21,5 +23,6 @@ return {
 	{name = 'Crystal tree', level = 94, xp = 350, image = "Crystal geode"},
 	{name = 'Golden bamboo', level = 96, xp = 655.5},
 	{name = 'Eternal magic logs', level = 100, xp = 635},
-	{name = 'Eternal magic logs', level = 103, xp = 647.7}
+	{name = 'Eternal magic logs', level = 103, xp = 647.7},
+	{name = 'Petrified logs', level = 105, xp = 694}
 }

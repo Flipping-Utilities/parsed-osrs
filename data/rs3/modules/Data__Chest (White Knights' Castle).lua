@@ -6,4 +6,7 @@ return {
 	{ total = 19, helm = 1, body = 4, legs = 2, shield = 3, gauntlets = 5, boots = 4, evidence = '', username = '~2026-ResizableShrinkWindswept4612', timestamp = '2026-03-21 10:40:17' },
 	{ total = 100, helm = 15, body = 19, legs = 13, shield = 17, gauntlets = 19, boots = 17, evidence = '', username = '~2026-ResizableShrinkWindswept4612', timestamp = '2026-03-21 11:13:33' },
 	{ total = 28, helm = 8, body = 5, legs = 3, shield = 4, gauntlets = 5, boots = 3, evidence = 'single inventory of looting', username = 'null', timestamp = '2026-05-22 23:15:51' },
+	{ total = 50, helm = 12, body = 11, legs = 7, shield = 4, gauntlets = 9, boots = 7, evidence = 'https://postimg.cc/nXMJ63p4', username = 'SuchName Wow', timestamp = '2026-12-29 13:01:10' },
+	{ total = 231, helm = 33, body = 43, legs = 42, shield = 43, gauntlets = 30, boots = 40, evidence = 'https://postimg.cc/HcHc4ryg', username = 'SuchName Wow', timestamp = '2026-12-29 16:03:36' },
+	{ total = 100, helm = 19, body = 16, legs = 20, shield = 16, gauntlets = 17, boots = 12, evidence = 'https://postimg.cc/V0c972Yx', username = 'SuchName Wow', timestamp = '2026-12-29 22:21:11' },
 }
