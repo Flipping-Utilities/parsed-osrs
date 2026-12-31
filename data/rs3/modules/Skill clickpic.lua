@@ -7,6 +7,7 @@ local userError = require("Module:User error")
 local lang = mw.getContentLanguage()
 local hc = require('Module:Paramtest').has_content
 local yesno = require('Module:Yesno')
+local on_main = require("Module:Mainonly").on_main
 
 local dpt = '<sup class="noprint">&#91;<span class="fact-text" title="The text in the vicinity of this tag needs clean-up.">clean-up needed</span>&#93;</sup>[[Category:Pages with deprecated parameters]]'
 
@@ -15,7 +16,15 @@ local function fnum(x)
         return commas(x)
     end
 
-    return tonumber(x) or ''
+    return tonumber(x) or x
+end
+
+local function errorString(msg)
+	mw.log("Skill clickpic error: " .. msg)
+	if on_main() then
+		msg = msg .. "[[Category:Erroneous parameter]]"
+	end
+	return userError(msg)
 end
 
 local function formatSkillreq(skill, level, image, link, append_link)
@@ -39,12 +48,12 @@ end
 function p.main(frame)
     local args = frame:getParent().args
 
-    return p._main(args[1] or '', args[2], args.link, false)
+    return p._main(args[1] or args['Skill'] or '', args[2], args.link, false)
 end
 
 function p._main(name, level_txt, link, append_link)
     if type(name) ~= 'string' or pics[name:lower()] == nil then
-        return userError('Not a valid skill name: ' .. name) .. '[[Category:Erroneous parameter]]'
+        return errorString('Skill clickpic with invalid skill: "' .. name .. '"')
     end
 
     local file = pics[name:lower()]
@@ -93,22 +102,17 @@ end
 
 function p._req(name, level_txt)
     if type(name) ~= 'string' or pics[name:lower()] == nil then
-        return userError('Not a valid skill name: ' .. name) .. '[[Category:Erroneous parameter]]'
+        return errorString('Skillreq with invalid skill name: "' .. name .. '"')
     end
 
     local file = pics[name:lower()]
     local skill = file.link
 
     if not hc(level_txt) then
-        return userError('It requires a valid level: ' .. level_txt) .. '[[Category:Erroneous parameter]]'
+        return errorString('Skillreq missing level')
     end
 
-    local level = lang:parseFormattedNumber(level_txt or '')
-    if level == nil then
-        return userError('It requires a single number of level: ' .. level_txt) .. '[[Category:Erroneous parameter]]'
-    end
-
-    local ret = formatSkillreq(skill, level, file.image, skill, true)
+    local ret = formatSkillreq(skill, level_txt, file.image, skill, true)
     return tostring(ret)
 end
 

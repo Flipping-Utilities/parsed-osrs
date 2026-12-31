@@ -79,7 +79,7 @@ p.tmw_essence			= 10								-- Number of ticks per bbc for melting down essence
 p.tmw_inlay				= 1000								-- Number of ticks an energised inlay takes
 p.tmw_complete			= 1000								-- Number of ticks per bbc for forging trimmed masterwork
 
-p.picks = {	-- Pickaxes 
+p.picks = {	-- Pickaxes
 ['Bronze']			= {name = '[[File:Bronze pickaxe.png|link=]] [[Bronze pickaxe|Bronze]]',	level = 1,  min = 3,    max = 7,    avg = 5,	pen = 0,    aug = 0},
 
 ['Iron']			= {name = '[[File:Iron pickaxe.png|link=]] [[Iron pickaxe|Iron]]',			level = 10, min = 5,    max = 15,   avg = 10,	pen = 5,    aug = 0},
@@ -140,15 +140,15 @@ p.picks = {	-- Pickaxes
 }
 -- The order in which the pickaxe table will loop through
 p.picks_order = {
-	'Bronze', 
-	'Iron', 'Iron+1', 
-	'Steel', 'Steel+1', 
-	'Mithril', 'Mithril+1', 'Mithril+2', 
-	'Adamant', 'Adamant+1', 'Adamant+2', 
-	'Rune', 'Rune+1', 'Rune+2', 'Rune+3', 'Inferno adze', 
-	'Orikalkum', 'Orikalkum+1', 'Orikalkum+2', 'Orikalkum+3', 'Dragon', 
-	'Necronium', 'Necronium+1', 'Necronium+2', 'Necronium+3', 'Necronium+4', 'Crystal', 
-	'Bane', 'Bane+1', 'Bane+2', 'Bane+3', 'Bane+4', 'Imcando', 
+	'Bronze',
+	'Iron', 'Iron+1',
+	'Steel', 'Steel+1',
+	'Mithril', 'Mithril+1', 'Mithril+2',
+	'Adamant', 'Adamant+1', 'Adamant+2',
+	'Rune', 'Rune+1', 'Rune+2', 'Rune+3', 'Inferno adze',
+	'Orikalkum', 'Orikalkum+1', 'Orikalkum+2', 'Orikalkum+3', 'Dragon',
+	'Necronium', 'Necronium+1', 'Necronium+2', 'Necronium+3', 'Necronium+4', 'Crystal',
+	'Bane', 'Bane+1', 'Bane+2', 'Bane+3', 'Bane+4', 'Imcando',
 	'Elder rune', 'Elder rune+1', 'Elder rune+2', 'Elder rune+3', 'Elder rune+4', 'Elder rune+5', 'Earth and Song',
 	'Primal', 'Primal+1', 'Primal+2', 'Primal+3', 'Primal+4', 'Primal+5', 'Life and Death'
 }
@@ -1728,7 +1728,7 @@ p.metals = {
 		{ name = 'Bronze mace', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Bronze med helm', bars = 2, cat = 'Armour', plus = true, mats = {} },
 		{ name = 'Bronze nails', bars = 1, cat = 'Other', plus = false, mats = {}, number = 75 },
-		{ name = 'Bronze off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} }, 
+		{ name = 'Bronze off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Bronze off hand claws', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Bronze off hand dagger', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Bronze off hand longsword', bars = 2, cat = 'Weapons', plus = true, mats = {} },
@@ -1754,11 +1754,13 @@ p.metals = {
 	ores = {														-- Ores required to make bar
 		{
 			ge = gemw.price('Copper ore'),										-- Ore GE name
+			name = 'Copper ore',
 			count = 1,												-- Number required for bar
 			link = '[[File:Copper ore.png|link=]] [[Copper ore]]',	-- Image and name link for ore
 		},
 		{
 			ge = gemw.price('Tin ore'),
+			name = 'Tin ore',
 			count = 1,
 			link = '[[File:Tin ore.png|link=]] [[Tin ore]]',
 		},
@@ -1778,6 +1780,7 @@ p.metals = {
 	blast_furnace = 0,												-- Whether this bar can be smelted at the blast furnace
 	old = 1,														-- Whether this bar is obtainable pre-rework
 	price = gemw.price('Bronze bar'),								-- Current GE Price
+	ge_name = 'Bronze bar',
 	},
 {
 	metal = 'Iron',
@@ -1820,7 +1823,7 @@ p.metals = {
 		{ name = 'Iron mace', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Iron med helm', bars = 2, cat = 'Armour', plus = true, mats = {} },
 		{ name = 'Iron nails', bars = 1, cat = 'Other', plus = false, mats = {}, number = 75 },
-		{ name = 'Iron off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} }, 
+		{ name = 'Iron off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Iron off hand claws', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Iron off hand dagger', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Iron off hand longsword', bars = 2, cat = 'Weapons', plus = true, mats = {} },
@@ -1846,6 +1849,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Iron ore'),
+			name = 'Iron ore',
 			count = 2,
 			link = '[[File:Iron ore.png|link=]] [[Iron ore]]',
 		},
@@ -1864,6 +1868,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 1,
 	price = gemw.price('Iron bar'),
+	ge_name = 'Iron bar',
 	},
 {
 	metal = 'Silver',
@@ -1875,6 +1880,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Silver ore'),
+			name = 'Silver ore',
 			count = 1,
 			link = '[[File:Silver ore.png|link=]] [[Silver ore]]',
 		},
@@ -1888,6 +1894,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Silver bar'),
+	ge_name = 'Silver bar',
 	},
 {
 	metal = 'Steel',
@@ -1933,7 +1940,7 @@ p.metals = {
 		{ name = 'Steel mace', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Steel med helm', bars = 2, cat = 'Armour', plus = true, mats = {} },
 		{ name = 'Steel nails', bars = 1, cat = 'Other', plus = false, mats = {}, number = 75 },
-		{ name = 'Steel off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} }, 
+		{ name = 'Steel off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Steel off hand claws', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Steel off hand dagger', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Steel off hand longsword', bars = 2, cat = 'Weapons', plus = true, mats = {} },
@@ -1957,11 +1964,13 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Iron ore'),
+			name = 'Iron ore',
 			count = 1,
 			link = '[[File:Iron ore.png|link=]] [[Iron ore]]',
 		},
 		{
 			ge = gemw.price('Coal'),
+			name = 'Coal',
 			count = 1,
 			link = '[[File:Coal.png|link=]] [[Coal]]',
 		},
@@ -1981,6 +1990,7 @@ p.metals = {
 	blast_furnace = 1,
 	old = 1,
 	price = gemw.price('Steel bar'),
+	ge_name = 'Steel bar',
 	},
 {
 	metal = 'Mithril',
@@ -2023,7 +2033,7 @@ p.metals = {
 		{ name = 'Mithril mace', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Mithril med helm', bars = 2, cat = 'Armour', plus = true, mats = {} },
 		{ name = 'Mithril nails', bars = 1, cat = 'Other', plus = false, mats = {}, number = 75 },
-		{ name = 'Mithril off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} }, 
+		{ name = 'Mithril off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Mithril off hand claws', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Mithril off hand dagger', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Mithril off hand longsword', bars = 2, cat = 'Weapons', plus = true, mats = {} },
@@ -2051,11 +2061,13 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Mithril ore'),
+			name = 'Mithril ore',
 			count = 1,
 			link = '[[File:Mithril ore.png|link=]] [[Mithril ore]]',
 		},
 		{
 			ge = gemw.price('Coal'),
+			name = 'Coal',
 			count = 1,
 			link = '[[File:Coal.png|link=]] [[Coal]]',
 		},
@@ -2075,6 +2087,7 @@ p.metals = {
 	blast_furnace = 1,
 	old = 1,
 	price = gemw.price('Mithril bar'),
+	ge_name = 'Mithril bar',
 	},
 {
 	metal = 'Gold',
@@ -2086,6 +2099,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Gold ore'),
+			name = 'Gold ore',
 			count = 1,
 			link = '[[File:Gold ore.png|link=]] [[Gold ore]]',
 		},
@@ -2099,6 +2113,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Gold bar'),
+	ge_name = 'Gold bar',
 	},
 {
 	metal = 'Adamant',
@@ -2141,7 +2156,7 @@ p.metals = {
 		{ name = 'Adamant mace', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Adamant med helm', bars = 2, cat = 'Armour', plus = true, mats = {} },
 		{ name = 'Adamant nails', bars = 1, cat = 'Other', plus = false, mats = {}, number = 75 },
-		{ name = 'Adamant off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} }, 
+		{ name = 'Adamant off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Adamant off hand claws', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Adamant off hand dagger', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Adamant off hand longsword', bars = 2, cat = 'Weapons', plus = true, mats = {} },
@@ -2166,11 +2181,13 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Adamantite ore'),
+			name = 'Adamantite ore',
 			count = 1,
 			link = '[[File:Adamantite ore.png|link=]] [[Adamantite ore]]',
 		},
 		{
 			ge = gemw.price('Luminite'),
+			name = 'Luminite',
 			count = 1,
 			link = '[[File:Luminite.png|link=]] [[Luminite]]',
 		},
@@ -2190,6 +2207,7 @@ p.metals = {
 	blast_furnace = 1,
 	old = 1,
 	price = gemw.price('Adamant bar'),
+	ge_name = 'Adamant bar',
 	},
 {
 	metal = 'Rune',
@@ -2234,7 +2252,7 @@ p.metals = {
 		{ name = 'Rune mace', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Rune med helm', bars = 2, cat = 'Armour', plus = true, mats = {} },
 		{ name = 'Rune nails', bars = 1, cat = 'Other', plus = false, mats = {}, number = 75 },
-		{ name = 'Rune off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} }, 
+		{ name = 'Rune off hand battleaxe', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Rune off hand claws', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Rune off hand dagger', bars = 2, cat = 'Weapons', plus = true, mats = {} },
 		{ name = 'Rune off hand longsword', bars = 2, cat = 'Weapons', plus = true, mats = {} },
@@ -2257,11 +2275,13 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Runite ore'),
+			name = 'Runite ore',
 			count = 1,
 			link = '[[File:Runite ore.png|link=]] [[Runite ore]]',
 		},
 		{
 			ge = gemw.price('Luminite'),
+			name = 'Luminite',
 			count = 1,
 			link = '[[File:Luminite.png|link=]] [[Luminite]]',
 		},
@@ -2281,6 +2301,7 @@ p.metals = {
 	blast_furnace = 1,
 	old = 1,
 	price = gemw.price('Rune bar'),
+	ge_name = 'Rune bar',
 	},
 {
 	metal = 'Orikalkum',
@@ -2318,11 +2339,13 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Orichalcite ore'),
+			name = 'Orichalcite ore',
 			count = 1,
 			link = '[[File:Orichalcite ore.png|link=]] [[Orichalcite ore]]',
 		},
 		{
 			ge = gemw.price('Drakolith'),
+			name = 'Drakolith',
 			count = 1,
 			link = '[[File:Drakolith.png|link=]] [[Drakolith]]',
 		},
@@ -2344,6 +2367,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Orikalkum bar'),
+	ge_name = 'Orikalkum bar',
 	},
 {
 	metal = 'Necronium',
@@ -2381,11 +2405,13 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Necrite ore'),
+			name = 'Necrite ore',
 			count = 1,
 			link = '[[File:Necrite ore.png|link=]] [[Necrite ore]]',
 		},
 		{
 			ge = gemw.price('Phasmatite'),
+			name = 'Phasmatite',
 			count = 1,
 			link = '[[File:Phasmatite.png|link=]] [[Phasmatite]]',
 		},
@@ -2407,6 +2433,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Necronium bar'),
+	ge_name = 'Necronium bar',
 	},
 {
 	metal = 'Bane',
@@ -2444,6 +2471,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Banite ore'),
+			name = 'Banite ore',
 			count = 2,
 			link = '[[File:Banite ore.png|link=]] [[Banite ore]]',
 		},
@@ -2464,6 +2492,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Bane bar'),
+	ge_name = 'Bane bar',
 	},
 {
 	metal = 'Elder rune',
@@ -2503,16 +2532,19 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Rune bar'),
+			name = 'Rune bar',
 			count = 1,
 			link = '[[File:Rune bar.png]] [[Rune bar]]',
 		},
 		{
 			ge = gemw.price('Light animica'),
+			name = 'Light animica',
 			count = 1,
 			link = '[[File:Light animica.png|link=]] [[Light animica]]',
 		},
 		{
 			ge = gemw.price('Dark animica'),
+			name = 'Dark animica',
 			count = 1,
 			link = '[[File:Dark animica.png|link=]] [[Dark animica]]',
 		},
@@ -2535,6 +2567,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Elder rune bar'),
+	ge_name = 'Elder rune bar',
 	},
 {
 	metal = 'Elder rune',
@@ -2550,21 +2583,25 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Runite ore'),
+			name = 'Runite ore',
 			count = 1,
 			link = '[[File:Runite ore.png|link=]] [[Runite ore]]',
 		},
 		{
 			ge = gemw.price('Luminite'),
+			name = 'Luminite',
 			count = 1,
 			link = '[[File:Luminite.png|link=]] [[Luminite]]',
 		},
 		{
 			ge = gemw.price('Light animica'),
+			name = 'Light animica',
 			count = 1,
 			link = '[[File:Light animica.png|link=]] [[Light animica]]',
 		},
 		{
 			ge = gemw.price('Dark animica'),
+			name = 'Dark animica',
 			count = 1,
 			link = '[[File:Dark animica.png|link=]] [[Dark animica]]',
 		},
@@ -2578,6 +2615,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Elder rune bar'),
+	ge_name = 'Elder rune bar',
 },
 {
 	metal = 'Primal',
@@ -2617,57 +2655,67 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Novite ore'),
+			name = 'Novite ore',
 			count = 1,
 			link = '[[File:Novite ore.png|link=]] [[Novite ore]]',
 		},
 		{
 			ge = gemw.price('Bathus ore'),
+			name = 'Bathus ore',
 			count = 1,
 			link = '[[File:Bathus ore.png|link=]] [[Bathus ore]]',
 		},
 		{
 			ge = gemw.price('Marmaros ore'),
+			name = 'Marmaros ore',
 			count = 1,
 			link = '[[File:Marmaros ore.png|link=]] [[Marmaros ore]]',
 		},
 		{
 			ge = gemw.price('Kratonium ore'),
+			name = 'Kratonium ore',
 			count = 1,
 			link = '[[File:Kratonium ore.png|link=]] [[Kratonium ore]]',
 		},
 		{
 			ge = gemw.price('Fractite ore'),
+			name = 'Fractite ore',
 			count = 1,
 			link = '[[File:Fractite ore.png|link=]] [[Fractite ore]]',
 		},
 		{
 			ge = gemw.price('Zephyrium ore'),
+			name = 'Zephyrium ore',
 			count = 1,
 			link = '[[File:Zephyrium ore.png|link=]] [[Zephyrium ore]]',
 		},
 		{
 			ge = gemw.price('Argonite ore'),
+			name = 'Argonite ore',
 			count = 1,
 			link = '[[File:Argonite ore.png|link=]] [[Argonite ore]]',
 		},
 		{
 			ge = gemw.price('Katagon ore'),
+			name = 'Katagon ore',
 			count = 1,
 			link = '[[File:Katagon ore.png|link=]] [[Katagon ore]]',
 		},
 		{
 			ge = gemw.price('Gorgonite ore'),
+			name = 'Gorgonite ore',
 			count = 1,
 			link = '[[File:Gorgonite ore.png|link=]] [[Gorgonite ore]]',
 		},
 		{
 			ge = gemw.price('Promethium ore'),
+			name = 'Promethium ore',
 			count = 1,
 			link = '[[File:Promethium ore.png|link=]] [[Promethium ore]]',
 		},
 	},
 	-- primary = '[[File:Novite ore.png|link=]] [[Novite ore]]',
-	-- secondary = '[[File:Bathus ore.png|link=]] [[Bathus ore]]',	
+	-- secondary = '[[File:Bathus ore.png|link=]] [[Bathus ore]]',
 	max_heat = 108,
 	max_heat_inc = {102,109},
 	smelt_rate_level = {101,106},
@@ -2681,6 +2729,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Primal bar'),
+	ge_name = 'Primal bar',
 },
 {
 	metal = 'Platinum',
@@ -2692,6 +2741,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Platinum ore'),
+			name = 'Platinum ore',
 			count = 1,
 			link = '[[File:Platinum ore.png|link=]] [[Platinum ore]]',
 		},
@@ -2705,6 +2755,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Platinum bar'),
+	ge_name = 'Platinum bar',
 	},
 {
 	metal = 'Corrupted ore',
@@ -2720,6 +2771,7 @@ p.metals = {
 	ores = {
 		{
 			ge = 0,
+			name = 'Corrupted ore',
 			count = 1,
 			link = '[[File:Corrupted ore.png|link=]] [[Corrupted ore]]',
 		},
@@ -2748,51 +2800,61 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Bronze bar'),
+			name = 'Bronze bar',
 			count = 1,
 			link = '[[File:Bronze bar.png|link=]] [[Bronze bar]]',
 		},
 		{
 			ge = gemw.price('Iron bar'),
+			name = 'Iron bar',
 			count = 1,
 			link = '[[File:Iron bar.png|link=]] [[Iron bar]]',
 		},
 		{
 			ge = gemw.price('Steel bar'),
+			name = 'Steel bar',
 			count = 1,
 			link = '[[File:Steel bar.png|link=]] [[Steel bar]]',
 		},
 		{
 			ge = gemw.price('Mithril bar'),
+			name = 'Mithril bar',
 			count = 1,
 			link = '[[File:Mithril bar.png|link=]] [[Mithril bar]]',
 		},
 		{
 			ge = gemw.price('Adamant bar'),
+			name = 'Adamant bar',
 			count = 1,
 			link = '[[File:Adamant bar.png|link=]] [[Adamant bar]]',
 		},
 		{
 			ge = gemw.price('Rune bar'),
+			name = 'Rune bar',
 			count = 1,
 			link = '[[File:Rune bar.png|link=]] [[Rune bar]]',
 		},
 		{
 			ge = gemw.price('Orikalkum bar'),
+			name = 'Orikalkum bar',
 			count = 1,
 			link = '[[File:Orikalkum bar.png|link=]] [[Orikalkum bar]]',
 		},
 		{
 			ge = gemw.price('Necronium bar'),
+			name = 'Necronium bar',
 			count = 1,
 			link = '[[File:Necronium bar.png|link=]] [[Necronium bar]]',
 		},
 		{
 			ge = gemw.price('Bane bar'),
+			name = 'Bane bar',
 			count = 1,
 			link = '[[File:Bane bar.png|link=]] [[Bane bar]]',
 		},
 		{
 			ge = gemw.price('Elder rune bar'),
+			name = 'Elder rune bar',
 			count = 1,
 			link = '[[File:Elder rune bar.png|link=]] [[Elder rune bar]]',
 		},
@@ -2806,6 +2868,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Concentrated alloy bar'),
+	ge_name = 'Concentrated alloy bar',
 	},
 {
 	metal = 'Enriched alloy bar',
@@ -2821,6 +2884,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Concentrated alloy bar'),
+			name = 'Concentrated alloy bar',
 			count = 5,
 			link = '[[File:Concentrated alloy bar.png|link=]] [[Concentrated alloy bar]]',
 		},
@@ -2834,6 +2898,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Enriched alloy bar'),
+	ge_name = 'Enriched alloy bar',
 	},
 {
 	metal = 'Immaculate alloy bar',
@@ -2849,6 +2914,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Enriched alloy bar'),
+			name = 'Enriched alloy bar',
 			count = 10,
 			link = '[[File:Enriched alloy bar.png|link=]] [[Enriched alloy bar]]',
 		},
@@ -2862,6 +2928,7 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Immaculate alloy bar'),
+	ge_name = 'Immaculate alloy bar',
 	},
 {
 	metal = 'Glorious bar',
@@ -2877,6 +2944,7 @@ p.metals = {
 	ores = {
 		{
 			ge = gemw.price('Immaculate alloy bar'),
+			name = 'Immaculate alloy bar',
 			count = 1,
 			link = '[[File:Immaculate alloy bar.png|link=]] [[Immaculate alloy bar]]',
 		},
@@ -2890,11 +2958,12 @@ p.metals = {
 	blast_furnace = 0,
 	old = 0,
 	price = gemw.price('Glorious bar'),
+	ge_name = 'Glorious bar',
 	},
 }
 
 -- Base bar costs for equipment
-p.bbc = {	
+p.bbc = {
 	['2h sword']                = 4,
 	['armoured boots']          = 1,
 	['full helm']               = 2,
@@ -3050,7 +3119,7 @@ p.tinker = {
 	['Tinker 2'] = 0.04,
 	['Tinker 3'] = 0.06,
 	['Tinker 4'] = 0.08,
-	
+
 }
 
 p.furnace = {
@@ -3076,7 +3145,7 @@ p.rapid = {
 	['Rapid 1'] =	{ progress = 1.05,	heat = 2},
 	['Rapid 2'] =	{ progress = 1.1,	heat = 2},
 	['Rapid 3'] =	{ progress = 1.15,	heat = 2},
-	['Rapid 4'] =	{ progress = 1.20,	heat = 2},	
+	['Rapid 4'] =	{ progress = 1.20,	heat = 2},
 }
 
 p.solemn = {
@@ -3287,7 +3356,7 @@ p.method_s = {
 	},
 ['High Heat'] = {
 	progress = 2,	-- Progress multiplier
-	superheat = 2,	-- Progress multiplier with superheat form 
+	superheat = 2,	-- Progress multiplier with superheat form
 	coal = 0,		-- Whether coal is used
 	refill = 1,		-- Whether this method refills heat
 	},
@@ -3376,7 +3445,7 @@ p.tokens = {
 	{ name = 'kiteshield',	tokens = 40,	type = 'plated',	size = 'Medium',	rune = 'Large',		bar = 3,},
 	{ name = 'platebody',	tokens = 50,	type = 'plated',	size = 'Huge',		rune = 'Huge',		bar = 5,},
 	{ name = 'dagger',		tokens = 5,		type = 'spiky',		size = 'Tiny',		rune = 'Tiny',		bar = 1,},
-	{ name = 'mace',		tokens = 10,	type = 'blunt',		size = 'Tiny',		rune = 'Tiny',		bar = 1,},	
+	{ name = 'mace',		tokens = 10,	type = 'blunt',		size = 'Tiny',		rune = 'Tiny',		bar = 1,},
 	{ name = 'claw',		tokens = 5,		type = 'spiky',		size = 'Tiny',		rune = 'Tiny',		bar = 2,},
 	{ name = 'sword',		tokens = 15,	type = 'spiky',		size = 'Tiny',		rune = 'Tiny',		bar = 1,},
 	{ name = 'scimitar',	tokens = 20,	type = 'bladed',	size = 'Small',		rune = 'Medium',	bar = 2,},
@@ -3455,7 +3524,7 @@ p.skillchompa = {
 p.skillchompa_order = {'Cobalt','Viridian','Azure','Crimson','Crystal'}
 
 p.malevolent = {	-- Malevolent Essence
-	{name = '[[File:Malevolent helm.png|link=]] [[Malevolent helm]]',		bbc = 2, price = (gemw.price('Malevolent helm'))},		
+	{name = '[[File:Malevolent helm.png|link=]] [[Malevolent helm]]',		bbc = 2, price = (gemw.price('Malevolent helm'))},
 	{name = '[[File:Malevolent cuirass.png|link=]] [[Malevolent cuirass]]',	bbc = 6, price = (gemw.price('Malevolent cuirass'))},
 	{name = '[[File:Malevolent greaves.png|link=]] [[Malevolent greaves]]',	bbc = 4, price = (gemw.price('Malevolent greaves'))},
 }	-- Cheapest price of 12 Malevolent essence for a TMW set:

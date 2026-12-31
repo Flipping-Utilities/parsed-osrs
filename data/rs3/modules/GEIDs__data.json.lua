@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1798526662,
-	"%LAST_UPDATE_F%": "29 December 2026 06:44:22 (UTC)",
+	"%LAST_UPDATE%": 1798627930,
+	"%LAST_UPDATE_F%": "30 December 2026 10:52:10 (UTC)",
 	"'Ancient gizmos' blueprint": 50109,
 	"'Ancient tools' blueprint": 50112,
 	"'Diamond' title scroll": 52959,

@@ -4015,6 +4015,17 @@
     "drops": []
   },
   {
+    "name": "Dummy",
+    "skill": "Attack",
+    "aliases": [],
+    "level": 1,
+    "xp": 15,
+    "tool": "Appropriate weapon for the required attack style",
+    "time": "",
+    "variants": [],
+    "drops": []
+  },
+  {
     "name": "Killing the 'thing under the bed'",
     "skill": "Constitution",
     "aliases": [
@@ -17395,7 +17406,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -17751,7 +17762,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -18397,7 +18408,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -19698,7 +19709,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -25913,7 +25924,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -27022,7 +27033,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -27649,7 +27660,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -29156,7 +29167,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -30128,7 +30139,7 @@
         "name": "Damaged dinosaur hide",
         "itemId": 48024,
         "quantity": "1",
-        "rarity": "9/10",
+        "rarity": "5/6",
         "altRarity": "",
         "rarityNotes": ""
       },
@@ -43394,42 +43405,6 @@
     "name": "Chest",
     "skill": "Thieving",
     "aliases": [
-      "Paladin chest",
-      "Ardougne castle chest",
-      "Chest king lathas",
-      "King lathas chest",
-      "Ardy chest",
-      "Chests in king lathas"
-    ],
-    "level": 72,
-    "xp": 1131.3,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (scabarite cavern)",
-      "Scabarite chest",
-      "Scabarite cavern chest",
-      "Scabarite cave chest",
-      "Scarabite chest",
-      "Scarabite cavern chest"
-    ],
-    "level": 70,
-    "xp": 1034.1,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
       "Chest (Heists)"
     ],
     "level": 95,
@@ -43451,294 +43426,11 @@
   {
     "name": "Chest",
     "skill": "Thieving",
-    "aliases": [
-      "Chest dwarven mine",
-      "Dwarven chests",
-      "Dwarven mines chest",
-      "Dwarf chest",
-      "Chest (dwarven mine)"
-    ],
-    "level": 71,
-    "xp": 1078.4,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Double ammo mould",
-        "itemId": 59903,
-        "quantity": "1",
-        "rarity": "8/1000",
-        "altRarity": "8/990",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chests in keldagrim",
-      "Keldagrim chest",
-      "Keldagrim chests",
-      "Chest keldagrim",
-      "Chests keldagrim",
-      "Chest in keldagrim"
-    ],
-    "level": 94,
-    "xp": 2892.2,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Darkmeyer chest",
-      "Chests in darkmeyer",
-      "Darkmeyer chests",
-      "Chest in darkmeyer",
-      "Chest darkmeyer",
-      "Chests darkmeyer",
-      "Chests in darkmyer",
-      "Darkmyer chest",
-      "Darkmeye chest"
-    ],
-    "level": 116,
-    "xp": 5915.3,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Ring of Vitur",
-        "itemId": 59954,
-        "quantity": "1",
-        "rarity": "1/5000",
-        "altRarity": "1/4850",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (magic gear)",
-      "Yanille Wizard Guild Chests",
-      "Wizard guild chest",
-      "Chests in wizards guild",
-      "Chest wizards guild",
-      "Chests in the wizards guild",
-      "Wizards guild chest",
-      "Wizard's guild chest",
-      "Wizards guild chests",
-      "Chest in wizards guild",
-      "Chest wizard guild",
-      "Chests wizards guild",
-      "Wizards chest",
-      "Chests in wizard guild",
-      "Wizard guild chests",
-      "Chests wizard guild"
-    ],
-    "level": 110,
-    "xp": 5098.2,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Wizard tower chest",
-      "Wizards tower chest",
-      "Wizards tower chests",
-      "Chest wizard tower",
-      "Wizard's tower chest",
-      "Wizard tower chests",
-      "Wizards' tower chest",
-      "Chest in wizard tower",
-      "Chests in wizards tower",
-      "Chests in the wizards tower",
-      "Chests wizards tower",
-      "Chests in wizard tower",
-      "Chests wizard tower",
-      "Mage tower chest"
-    ],
-    "level": 77,
-    "xp": 1400.2,
-    "tool": "Lockpick",
-    "time": "15 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Cadarn Clan Chests",
-      "Cadarn chest",
-      "Cadarn chests",
-      "Cadarn clan chest",
-      "Cadern chest",
-      "Chest cadarn",
-      "Chest in prif",
-      "Chest prif",
-      "Chests in prifddinas",
-      "Chest in prifddinas",
-      "Cadaran chest",
-      "Cardan chest",
-      "Chests prif",
-      "Cardarn chest"
-    ],
-    "level": 103,
-    "xp": 4145,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Living rock cavern chest",
-      "Living rock caverns chest",
-      "Living rock chests",
-      "Chests in living rock caverns",
-      "Lrc chest",
-      "Lrc chests",
-      "Living rock cavern chests",
-      "Chest living rock",
-      "Living rock chest",
-      "Chest living rock cavern",
-      "Chests in the living rock caverns",
-      "Chest in living rock caverns",
-      "Chests living rock cavern",
-      "Living cavern chest"
-    ],
-    "level": 101,
-    "xp": 3872.3,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
     "aliases": [],
     "level": 108,
     "xp": 2736,
     "tool": "",
     "time": "",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (Ourania Runecrafting Altar)",
-      "Ourania chest",
-      "Ourania altar chest",
-      "Ourania altar cave",
-      "Ourania Altar Cave Chests",
-      "Zmi chests",
-      "Chest ourania",
-      "Ourania chests",
-      "Chests in ourania",
-      "Chests in the ourania",
-      "Ourania altar chests",
-      "Chests in ourania altar cave",
-      "Ourania cave chest",
-      "Ouriana chests"
-    ],
-    "level": 107,
-    "xp": 4689.4,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chests in city of um",
-      "Chests in the city of um",
-      "City of Um Chests",
-      "City of um chest",
-      "City of um chests",
-      "Chests in um",
-      "Um chest",
-      "Um chests",
-      "Chest city of um",
-      "Chest in the city of um",
-      "Chest um",
-      "Chests city of um",
-      "Chests um",
-      "Chest in city of um",
-      "Chest in um",
-      "Chest of um",
-      "Chests of um",
-      "Chest (um)"
-    ],
-    "level": 112,
-    "xp": 5370.4,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (White Knight)",
-      "White knight chest",
-      "Thieving chest falador",
-      "White knight castle chest",
-      "White knights chest",
-      "Chest white knight",
-      "White knights castle chest",
-      "Chests white knight",
-      "Chest white knights castle"
-    ],
-    "level": 88,
-    "xp": 2274.1,
-    "tool": "Lockpick",
-    "time": "18 seconds",
-    "variants": [],
-    "drops": []
-  },
-  {
-    "name": "Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chests in the black knights' fortress",
-      "Black knight chest",
-      "Black knights fortress chest",
-      "Black knights fortress chests",
-      "Black knight fortress chest",
-      "Chest black knight",
-      "Black knights chest",
-      "Chest black knight fortress",
-      "Chests in black knights fortress",
-      "Black knight fortress chests",
-      "Black Knights' Fortress chest",
-      "Chests black knight fortress",
-      "Chest black knights fortress",
-      "Black knight chests"
-    ],
-    "level": 98,
-    "xp": 3464,
-    "tool": "Lockpick",
-    "time": "18 seconds",
     "variants": [],
     "drops": []
   },
@@ -53927,115 +53619,6 @@
     "drops": []
   },
   {
-    "name": "Reinforced chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Rich chest",
-      "Rich Chest",
-      "Rich chests",
-      "Dorgesh-Kaan Rich Chest",
-      "Chest (Dorgesh-Kaan Rich)",
-      "Chest (Dorgesh-Kaan, gem) (Charms)",
-      "Chest (Dorgesh-Kaan, gem)",
-      "Reinforced Chest (Dorgesh-Kaan)"
-    ],
-    "level": 78,
-    "xp": 1456.1,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "100",
-        "rarity": "Uncommon",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Gold charm",
-        "itemId": 18017,
-        "quantity": "1-2",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Blue charm",
-        "itemId": 18020,
-        "quantity": "1-2",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "750",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut ruby",
-        "itemId": 1619,
-        "quantity": "2-4",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut diamond",
-        "itemId": 1617,
-        "quantity": "2-4",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Big bones",
-        "itemId": 532,
-        "quantity": "11-14 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Dragon bones",
-        "itemId": 536,
-        "quantity": "6-10 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Light orb",
-        "itemId": 10973,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Gold stone spirit",
-        "itemId": 44803,
-        "quantity": "3-5",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Sealed clue scroll (medium)",
-        "itemId": 42007,
-        "quantity": "1",
-        "rarity": "Uncommon",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
     "name": "Rhod",
     "skill": "Thieving",
     "aliases": [],
@@ -55125,389 +54708,6 @@
         "itemId": 4674,
         "quantity": "1",
         "rarity": "Always",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Secure Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (Dorgesh-Kaan) (Charms)",
-      "Chests in dorgesh-kaan",
-      "Chests in dorgesh",
-      "Chest in dorgesh-kaan",
-      "Chest (Dorgesh-Kaan)",
-      "Secure Chest (Dorgesh-Kaan)",
-      "Secure chest (Dorgesh-Kaan, charms)"
-    ],
-    "level": 52,
-    "xp": 460.4,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Gold charm",
-        "itemId": 18017,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "500",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Cave goblin wire",
-        "itemId": 10981,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Empty light orb",
-        "itemId": 10980,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Light orb",
-        "itemId": 10973,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Big bones",
-        "itemId": 532,
-        "quantity": "2-4 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Bones",
-        "itemId": 526,
-        "quantity": "4-6 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut sapphire",
-        "itemId": 1623,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Uncut ruby",
-        "itemId": 1619,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Gold stone spirit",
-        "itemId": 44803,
-        "quantity": "1-3",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Sealed clue scroll (easy)",
-        "itemId": 42006,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "100",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Secure Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (Oldak) (Charms)",
-      "Chest (Oldak)",
-      "Secure Chest (Oldak)",
-      "Secure chest (Oldak, charms)",
-      "Oldak chest"
-    ],
-    "level": 52,
-    "xp": 460.4,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Gold charm",
-        "itemId": 18017,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "500",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Molten glass",
-        "itemId": 1775,
-        "quantity": "5 (noted)",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Dorgesh-kaan sphere",
-        "itemId": 10972,
-        "quantity": "3",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Nature rune",
-        "itemId": 561,
-        "quantity": "5",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Death rune",
-        "itemId": 560,
-        "quantity": "5",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Law rune",
-        "itemId": 563,
-        "quantity": "5",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Cave goblin wire",
-        "itemId": 10981,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Empty light orb",
-        "itemId": 10980,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Light orb",
-        "itemId": 10973,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Sealed clue scroll (easy)",
-        "itemId": 42006,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "100",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      }
-    ]
-  },
-  {
-    "name": "Secure Chest",
-    "skill": "Thieving",
-    "aliases": [
-      "Chest (Zanik) (Charms)",
-      "Chest (Zanik)",
-      "Secure Chest (Zanik)",
-      "Secure chest (Zanik, charms)"
-    ],
-    "level": 52,
-    "xp": 460.4,
-    "tool": "Lockpick",
-    "time": "9 seconds",
-    "variants": [],
-    "drops": [
-      {
-        "name": "Gold charm",
-        "itemId": 18017,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "500",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "H.A.M. hood",
-        "itemId": 4302,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "H.A.M. shirt",
-        "itemId": 4298,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "H.A.M. robe",
-        "itemId": 4300,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "H.A.M. gloves",
-        "itemId": 4308,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "H.A.M. boots",
-        "itemId": 4310,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "H.A.M. cloak",
-        "itemId": 4304,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "H.A.M. logo",
-        "itemId": 4306,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Oil lantern (oil)",
-        "itemId": 4537,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Bullseye lantern (oil)",
-        "itemId": 4548,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Mining helmet",
-        "itemId": 5014,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Cave goblin wire",
-        "itemId": 10981,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Empty light orb",
-        "itemId": 10980,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Light orb",
-        "itemId": 10973,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Sealed clue scroll (easy)",
-        "itemId": 42006,
-        "quantity": "1",
-        "rarity": "Common",
-        "altRarity": "",
-        "rarityNotes": ""
-      },
-      {
-        "name": "Coins",
-        "itemId": 995,
-        "quantity": "100",
-        "rarity": "Common",
         "altRarity": "",
         "rarityNotes": ""
       }

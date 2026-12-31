@@ -6,4 +6,5 @@ return {
 	{ total = 55, sword2h = 15, axe = 3, claw = 3, swordLong = 7, mace = 8, scimitar = 3, spear = 4, warhammer = 12, evidence = '', username = 'Kristjanlink', timestamp = '2026-09-01 22:28:53' },
 	{ total = 245, sword2h = 36, axe = 32, claw = 36, swordLong = 22, mace = 23, scimitar = 35, spear = 29, warhammer = 32, evidence = '', username = 'Buda819', timestamp = '2026-12-24 10:23:14' },
 	{ total = 494, sword2h = 57, axe = 60, claw = 56, swordLong = 60, mace = 66, scimitar = 58, spear = 62, warhammer = 75, evidence = '', username = 'Buda819', timestamp = '2026-12-25 00:41:34' },
+	{ total = 24, sword2h = 3, axe = 5, claw = 3, swordLong = 1, mace = 1, scimitar = 3, spear = 4, warhammer = 4, evidence = 'https://postimg.cc/XrRZFwqR', username = 'SuchName Wow', timestamp = '2026-12-30 10:21:51' },
 }

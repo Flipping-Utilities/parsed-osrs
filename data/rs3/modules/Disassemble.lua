@@ -1631,7 +1631,7 @@ function addCategories(args, catargs)
 
     foreach_switched_args(args.base_cost, function(base_cost)
         if isDefined(base_cost) and base_cost.error == 'mismatch_version' then
-            table.insert(ret, 'Erroneous parameter')
+            --table.insert(ret, 'Erroneous parameter')
             return true
         end
     end)

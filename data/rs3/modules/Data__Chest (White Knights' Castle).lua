@@ -9,4 +9,6 @@ return {
 	{ total = 50, helm = 12, body = 11, legs = 7, shield = 4, gauntlets = 9, boots = 7, evidence = 'https://postimg.cc/nXMJ63p4', username = 'SuchName Wow', timestamp = '2026-12-29 13:01:10' },
 	{ total = 231, helm = 33, body = 43, legs = 42, shield = 43, gauntlets = 30, boots = 40, evidence = 'https://postimg.cc/HcHc4ryg', username = 'SuchName Wow', timestamp = '2026-12-29 16:03:36' },
 	{ total = 100, helm = 19, body = 16, legs = 20, shield = 16, gauntlets = 17, boots = 12, evidence = 'https://postimg.cc/V0c972Yx', username = 'SuchName Wow', timestamp = '2026-12-29 22:21:11' },
+	{ total = 50, helm = 6, body = 10, legs = 9, shield = 12, gauntlets = 8, boots = 5, evidence = 'https://postimg.cc/z3MwGR52', username = 'SuchName Wow', timestamp = '2026-12-30 09:47:42' },
+	{ total = 200, helm = 28, body = 26, legs = 34, shield = 36, gauntlets = 38, boots = 38, evidence = '', username = 'Me Eat Books', timestamp = '2026-12-30 10:41:19' },
 }
