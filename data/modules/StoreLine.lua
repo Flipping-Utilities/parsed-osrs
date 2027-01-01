@@ -39,25 +39,44 @@ local function ticktime(ticks)
     return ret
 end
 
+-- mediawiki expands template calls before we reach the module so we need to
+-- check for the html for a ref instead
+local endRef = "^(.-)%s*(\127'\"`UNIQ%-%-ref%-%x+%-QINU`\"'\127)%s*$"
+
+-- function for slorpglorpin anything that matches endRef from an argument
+local function getArg(text, default)
+	local refs = ''
+	while text do
+		local rest, marker = text:match(endRef)
+		if not marker then break end
+		text = rest
+		refs = marker .. refs -- keep original order
+	end
+	return params.default_to(text, default), refs
+end
+
 function p.main(frame)
     local args = frame:getParent().args
 
-    -- Params and defaults
-    local name, stock, buyvalue, sellvalue, geprice, rowShopVersion = params.defaults{
-        {args.name or args.Name, ''},
-        {args.stock or args.Stock, ''},
-        {args.buy or args.Buy, ''},
-        {args.sell or args.Sell, ''},
-        {args.geprice or args.geprice, ''},
-        {args.shopversion, ''}
-    }
+	-- params which get a slorpglorpin for footnotes
+	local name, nameRefs = getArg(args.name or args.Name, '')
+	local stock, stockRefs = getArg(args.stock or args.Stock, '')
+	local restock, restockRefs = getArg(args.restock or args.Restock, -1)
+	local buyvalue, buyvalueRefs = getArg(args.buy or args.Buy, '')
+	local sellvalue, sellvalueRefs = getArg(args.sell or args.Sell, '')
+	local geprice, gepriceRefs = getArg(args.geprice or args.Geprice or args.GEprice or args.GEPrice, '')
+
+	-- no footnotes? <megamind.png>
+	local rowShopVersion = params.default_to(args.shopversion or args.ShopVersion, '')
+	local gemw = yesno(params.default_to(args.gemw, 'yes'), false)
+
+	-- some params default to the name
+	local gemwname = params.default_to(args.gemwname or args.GEMWName, name)
+	local bucketname = params.default_to(args.bucketname or args.BucketName, name)
+	local displayname = params.default_to(args.displayname or args.DisplayName, name)
+	local image = 'File:' .. params.default_to(args.image or args.Image, name .. '.png')
+	
     local itemvalue = ''
-    local gemwname = params.default_to(args.gemwname,name)
-    local bucketname = params.default_to(args.bucketname,name)
-    local displayname = params.default_to(args.displayname or args.DisplayName,name)
-    local image = 'File:' .. params.default_to(args.image or args.Image, name .. '.png')
-    local gemw = yesno(args.gemw or 'yes', false)
-    local restock = params.default_to(args.restock or args.Restock,-1)
 
     -- Check precached Module:GEPrices/data
     if gemw and geprice == '' then
@@ -158,7 +177,7 @@ function p.main(frame)
         ret:tag('td'):wikitext(mw.ustring.format('[[%s|link=%s]]', image, name))
     end
     -- no hideXXX parameter for the column that lists the actual items.
-    ret:tag('td'):css('text-align','left'):wikitext(mw.ustring.format('[[%s|%s]]', name, displayname))
+    ret:tag('td'):css('text-align','left'):wikitext(mw.ustring.format('[[%s|%s]]', name, displayname) .. nameRefs)
     if not hidestock then
         if stock=='N/A' then
             ret:tag('td'):attr('data-sort-value', 0):attr('class','table-na'):wikitext('<small>N/A</small>'):done()
@@ -166,18 +185,18 @@ function p.main(frame)
             ret:tag('td'):wikitext('<span style="font-size:120%;">∞</span>'):done()
         else
             ret:tag('td')
-                :wikitext(stock)
+                :wikitext(stock .. stockRefs)
             :done()
         end
     end
     if not hiderestock then
         if restock=='N/A' or stock=='N/A' or stock=='∞' then
-            ret:tag('td'):attr('data-sort-value', 0):attr('class','table-na'):wikitext('<small>N/A</small>'):done()
+            ret:tag('td'):attr('data-sort-value', 0):attr('class','table-na'):wikitext('<small>N/A</small>' .. restockRefs):done()
         elseif restock == -1 then
-            ret:tag('td'):attr('data-sort-value', -1):wikitext('<small>unknown</small>[[Category:Needs restock time]]'):done()
+            ret:tag('td'):attr('data-sort-value', -1):wikitext('<small>unknown</small>[[Category:Needs restock time]]' .. restockRefs):done()
         else
             ret:tag('td'):attr('data-sort-value', restock)
-                :wikitext(ticktime(tonumber(restock) or 0) .. ' (' .. commas._add(restock) .. 't)')
+                :wikitext(ticktime(tonumber(restock) or 0) .. ' (' .. commas._add(restock) .. 't)' .. restockRefs)
             :done()
         end
     else
@@ -185,33 +204,33 @@ function p.main(frame)
     end
     if not hidesell then
         if sellvalue == 'N/A' then
-            ret:tag('td'):attr('data-sort-value', 0):attr('class','table-na'):wikitext('<small>N/A</small>'):done()
+            ret:tag('td'):attr('data-sort-value', 0):attr('class','table-na'):wikitext('<small>N/A</small>' .. sellvalueRefs):done()
         elseif sell_bucket == 0 then
             ret:tag('td')
                 :attr('data-sort-value', 0)
-                :wikitext('<small>Free</small>')
+                :wikitext('<small>Free</small>' .. sellvalueRefs)
             :done()
         else
             ret:tag('td')
                 :attr('data-sort-value', sell_bucket)
-                :wikitext(sellvalue)
+                :wikitext(sellvalue .. sellvalueRefs)
             :done()
         end
     end
     if not hidebuy then
         if buyvalue=='N/A' then
-            ret:tag('td'):attr('data-sort-value', 0):attr('class','table-na'):wikitext('<small>N/A</small>'):done()
+            ret:tag('td'):attr('data-sort-value', 0):attr('class','table-na'):wikitext('<small>N/A</small>' .. buyvalueRefs):done()
         else
             ret:tag('td')
                     :attr('data-sort-value', buy_bucket or 0)
-                    :wikitext(buyvalue)
+                    :wikitext(buyvalue .. buyvalueRefs)
                :done()
         end
     end
     if not hidege then
         ret:tag('td')
                 :attr('data-sort-value', ge_sort)
-                :wikitext(geprice)
+                :wikitext(geprice .. gepriceRefs)
             :done()
     end
 

@@ -178,6 +178,7 @@ local questList = {
 		requirements = string.format('%s recommended', SCP('Combat', '95')),
 		rewards = { 50000, 1 },
 		restrictions = 'Attack Strength Defence Magic Ranged Hitpoints',
+		notes = 'The chosen skill must be at least level 60',
 		qualifier = '([[Miniquests|miniquest]])'
 	},
 	{

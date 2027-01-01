@@ -1,6 +1,6 @@
 {
-	"%LAST_UPDATE%": 1798627930,
-	"%LAST_UPDATE_F%": "30 December 2026 10:52:10 (UTC)",
+	"%LAST_UPDATE%": 1798733353,
+	"%LAST_UPDATE_F%": "31 December 2026 16:09:13 (UTC)",
 	"'Ancient gizmos' blueprint": 4000,
 	"'Ancient tools' blueprint": 4000,
 	"'XP Capacitor' blueprint": 4000,
