@@ -29,17 +29,17 @@ function p._main(idtype, ids)
 		return ''
 	elseif #_ids == 1 then
 		if tonumber(_ids[1]) then
-			return string.format(' [%sid?%s#%s-%s %s]', links[_type], _ids[1], math.max(_ids[1]-15,0), _ids[1]+15, labels[_type])
+			return string.format(' [%s?q=%s-%s&h=%s %s]', links[_type], math.max(_ids[1]-15,0), _ids[1]+15, _ids[1], labels[_type])
 		else
-			return string.format(' [%sid#%s %s]', links[_type], _ids[1], labels[_type])
+			return string.format(' [%s?q=%s %s]', links[_type], _ids[1], labels[_type])
 		end
 	else
 		local ret = ''
 		for _,i in ipairs(_ids) do
 			if tonumber(i) then
-				ret = ret .. string.format(' [%sid?%s#%s-%s %s%s]', links[_type], i, math.max(i-15,0), i+15, labels[_type], i)
+				ret = ret .. string.format(' [%s?q=%s-%s&h=%s %s%s]', links[_type], math.max(i-15,0), i+15, i, labels[_type], i)
 			else
-				ret = ret .. string.format(' [%sid#%s %s%s]', links[_type], i, labels[_type], i)
+				ret = ret .. string.format(' [%s?q=%s %s%s]', links[_type], i, labels[_type], i)
 			end
 		end
 		return ret

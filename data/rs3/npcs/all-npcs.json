@@ -1366,7 +1366,8 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 22270,
@@ -1403,7 +1404,8 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 20751,
@@ -12229,7 +12231,38 @@
     "members": true,
     "race": "Werewolf",
     "location": "Amberfell, Moonrise Dig Site",
-    "quest": "Secrets of Amberfell",
+    "quest": "Secrets of Amberfell, Heralds of Crimson",
+    "gender": "Male",
+    "options": [
+      "Talk to",
+      "Examine"
+    ],
+    "examine": "He's a young hunter.",
+    "leagueRegion": "Havenhythe"
+  },
+  {
+    "id": 32846,
+    "name": "Ash",
+    "aliases": [],
+    "members": true,
+    "race": "Werewolf",
+    "location": "Amberfell",
+    "quest": "Heralds of Crimson",
+    "gender": "Male",
+    "options": [
+      "Examine"
+    ],
+    "examine": "He's a young hunter.",
+    "leagueRegion": "Havenhythe"
+  },
+  {
+    "id": 32843,
+    "name": "Ash",
+    "aliases": [],
+    "members": true,
+    "race": "Werewolf",
+    "location": "Shrine of Inanna, varies",
+    "quest": "Heralds of Crimson",
     "gender": "Male",
     "options": [
       "Talk to",
@@ -19744,7 +19777,8 @@
       "Building Status",
       "Examine"
     ],
-    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'."
+    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 29821,
@@ -19763,7 +19797,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The former Lumber Yard owner turned fort foreman."
+    "examine": "The former Lumber Yard owner turned fort foreman.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 29948,
@@ -19782,7 +19817,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'."
+    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30545,
@@ -19800,7 +19836,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'."
+    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'.",
+    "leagueRegion": "Fremennik"
   },
   {
     "id": 30548,
@@ -19818,7 +19855,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'."
+    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'.",
+    "leagueRegion": "Fremennik"
   },
   {
     "id": 30555,
@@ -19837,7 +19875,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Fort Forinthry's 'Manager of Blueprint papers'."
+    "examine": "Fort Forinthry's 'Manager of Blueprint papers'.",
+    "leagueRegion": "Fremennik"
   },
   {
     "id": 30584,
@@ -19856,7 +19895,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Fort Forinthry's 'Manager of Blueprint papers'."
+    "examine": "Fort Forinthry's 'Manager of Blueprint papers'.",
+    "leagueRegion": "Fremennik"
   },
   {
     "id": 30700,
@@ -19875,7 +19915,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'."
+    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30710,
@@ -19894,7 +19935,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'."
+    "examine": "The former Lumber Yard owner turned 'Manager of Blueprint papers'.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 31150,
@@ -19913,7 +19955,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Fort Forinthry's 'Manager of Blueprint papers'. He's not looking so well."
+    "examine": "Fort Forinthry's 'Manager of Blueprint papers'. He's not looking so well.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 31151,
@@ -19932,7 +19975,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Fort Forinthry's 'Manager of Blueprint papers'. He's not looking so well."
+    "examine": "Fort Forinthry's 'Manager of Blueprint papers'. He's not looking so well.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 21306,
@@ -19951,7 +19995,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Fort Forinthry's 'Manager of Blueprint papers'."
+    "examine": "Fort Forinthry's 'Manager of Blueprint papers'.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 42,
@@ -19970,7 +20015,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Official fence inspector for Gielinor."
+    "examine": "Official fence inspector for Gielinor.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 5152,
@@ -45256,11 +45302,11 @@
     "id": 32886,
     "name": "Dead bear",
     "aliases": [],
-    "members": false,
-    "race": "",
+    "members": true,
+    "race": "Bear",
     "location": "Moonsylvar Wood",
     "quest": "Heralds of Crimson",
-    "gender": "",
+    "gender": "N/A",
     "options": [
       "Track",
       "Examine"
@@ -45291,7 +45337,8 @@
     "quest": "Dead and Buried",
     "gender": "Male",
     "options": [],
-    "examine": "They fought and lost. Slain by a necromancer."
+    "examine": "They fought and lost. Slain by a necromancer.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30114,
@@ -45305,7 +45352,8 @@
     "quest": "Dead and Buried",
     "gender": "Female",
     "options": [],
-    "examine": "They fought and lost. Slain by a necromancer."
+    "examine": "They fought and lost. Slain by a necromancer.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 29063,
@@ -45556,7 +45604,8 @@
       "Death event",
       "Examine"
     ],
-    "examine": "I wish I could tell where he was looking."
+    "examine": "I wish I could tell where he was looking.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 8867,
@@ -45598,7 +45647,8 @@
       "Death event",
       "Examine"
     ],
-    "examine": "I wish I could tell where he was looking."
+    "examine": "I wish I could tell where he was looking.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 12379,
@@ -45636,7 +45686,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "What could be beneath that hood?"
+    "examine": "What could be beneath that hood?",
+    "leagueRegion": "No"
   },
   {
     "id": 14385,
@@ -45674,7 +45725,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Founder and leader of The Horsemen."
+    "examine": "Founder and leader of The Horsemen.",
+    "leagueRegion": "No"
   },
   {
     "id": 14386,
@@ -45713,7 +45765,8 @@
       "Follow",
       "Examine"
     ],
-    "examine": "Founder and leader of The Horsemen."
+    "examine": "Founder and leader of The Horsemen.",
+    "leagueRegion": "No"
   },
   {
     "id": 14387,
@@ -45750,7 +45803,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "Founder and leader of The Horsemen."
+    "examine": "Founder and leader of The Horsemen.",
+    "leagueRegion": "No"
   },
   {
     "id": 16927,
@@ -45788,7 +45842,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The guide of souls to the underworld, ready for battle."
+    "examine": "The guide of souls to the underworld, ready for battle.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 16928,
@@ -45825,7 +45880,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "The guide of souls to the underworld."
+    "examine": "The guide of souls to the underworld.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 18454,
@@ -45862,7 +45918,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "The reaper of souls."
+    "examine": "The reaper of souls.",
+    "leagueRegion": "No"
   },
   {
     "id": 18455,
@@ -45899,7 +45956,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "The reaper of souls."
+    "examine": "The reaper of souls.",
+    "leagueRegion": "No"
   },
   {
     "id": 18517,
@@ -45936,7 +45994,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "The reaper of souls."
+    "examine": "The reaper of souls.",
+    "leagueRegion": "No"
   },
   {
     "id": 18516,
@@ -45974,7 +46033,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The reaper of souls."
+    "examine": "The reaper of souls.",
+    "leagueRegion": "No"
   },
   {
     "id": 20164,
@@ -46013,7 +46073,8 @@
       "Rewards",
       "Examine"
     ],
-    "examine": "He seems frustrated about something."
+    "examine": "He seems frustrated about something.",
+    "leagueRegion": "No"
   },
   {
     "id": 20699,
@@ -46051,7 +46112,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Responsible for overseeing the balance between life and death."
+    "examine": "Responsible for overseeing the balance between life and death.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 21928,
@@ -46090,7 +46152,8 @@
       "Check souls",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 22206,
@@ -46128,7 +46191,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 22217,
@@ -46165,7 +46229,8 @@
     "options": [
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 22267,
@@ -46203,7 +46268,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 22292,
@@ -46241,7 +46307,8 @@
       "Command",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 23318,
@@ -46278,7 +46345,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "My greatest enemy."
+    "examine": "My greatest enemy.",
+    "leagueRegion": "Tirannwn"
   },
   {
     "id": 23816,
@@ -46315,7 +46383,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "The grim reaper."
+    "examine": "The grim reaper.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 23908,
@@ -46353,7 +46422,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The grim reaper."
+    "examine": "The grim reaper.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 24964,
@@ -46392,7 +46462,8 @@
       "Progress",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 25904,
@@ -46432,7 +46503,8 @@
       "Toggle broadcasts",
       "Examine"
     ],
-    "examine": "Death"
+    "examine": "Death",
+    "leagueRegion": "No"
   },
   {
     "id": 25918,
@@ -46469,7 +46541,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "Death"
+    "examine": "Death",
+    "leagueRegion": "No"
   },
   {
     "id": 27302,
@@ -46507,7 +46580,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 27304,
@@ -46546,7 +46620,8 @@
       "Open Spooky shop",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 28026,
@@ -46584,7 +46659,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "No"
   },
   {
     "id": 29137,
@@ -46622,7 +46698,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": ""
+    "examine": "",
+    "leagueRegion": "Misthalin, Tirannwn"
   },
   {
     "id": 30252,
@@ -46660,7 +46737,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "I wish I could tell where he was looking."
+    "examine": "I wish I could tell where he was looking.",
+    "leagueRegion": "No"
   },
   {
     "id": 30253,
@@ -46698,7 +46776,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The guide of souls to the Underworld."
+    "examine": "The guide of souls to the Underworld.",
+    "leagueRegion": "No"
   },
   {
     "id": 30288,
@@ -46736,7 +46815,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "The guide of souls to the Underworld."
+    "examine": "The guide of souls to the Underworld.",
+    "leagueRegion": "No"
   },
   {
     "id": 31378,
@@ -46768,13 +46848,53 @@
     "members": false,
     "race": "Undead",
     "location": "Harvest Hollow",
-    "quest": "Field of Screams",
+    "quest": "All Souls' Eve, Field of Screams",
     "gender": "Male",
     "options": [
       "Talk to",
       "Examine"
     ],
-    "examine": "Harold, a founding member of The Horsemen."
+    "examine": "Harold, a founding member of The Horsemen.",
+    "leagueRegion": "No"
+  },
+  {
+    "id": 32923,
+    "name": "Death",
+    "aliases": [
+      "Death (NPC)",
+      "The Grim Spectre of Death",
+      "Grim spectre of death",
+      "Death (person)",
+      "Grim reaper",
+      "Grim Spectre of Death",
+      "The grim reaper",
+      "Death'",
+      "Harold Death Esquire",
+      "Harold Death",
+      "Hde",
+      "Grim Reaper",
+      "Old Boney",
+      "Contract options",
+      "Death (2020 Hallowe'en event)",
+      "Deatht",
+      "Death\\",
+      "Deatg",
+      "Deat",
+      "Dearh",
+      "Deth",
+      "ADRETTE VOGT"
+    ],
+    "members": false,
+    "race": "Undead",
+    "location": "Death's office",
+    "quest": "All Souls' Eve",
+    "gender": "Male",
+    "options": [
+      "Talk to",
+      "Examine"
+    ],
+    "examine": "He decides who to free, and who to blame.",
+    "leagueRegion": "No"
   },
   {
     "id": 64089,
@@ -66888,7 +67008,8 @@
     "quest": "Battle of Forinthry",
     "gender": "Female",
     "options": [],
-    "examine": "Hard at work, repairing the workshop."
+    "examine": "Hard at work, repairing the workshop.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30719,
@@ -66902,7 +67023,8 @@
     "quest": "Battle of Forinthry",
     "gender": "Male",
     "options": [],
-    "examine": "Hard at work, repairing the workshop."
+    "examine": "Hard at work, repairing the workshop.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30719,
@@ -66916,7 +67038,8 @@
     "quest": "Battle of Forinthry",
     "gender": "Male",
     "options": [],
-    "examine": "Taking a break. He's earned it."
+    "examine": "Taking a break. He's earned it.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30727,
@@ -66930,7 +67053,8 @@
     "quest": "Battle of Forinthry",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a fort knight."
+    "examine": "Maybe one day they'll be a fort knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30727,
@@ -66944,7 +67068,8 @@
     "quest": "Battle of Forinthry",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a fort knight."
+    "examine": "Maybe one day they'll be a fort knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30907,
@@ -66958,7 +67083,8 @@
     "quest": "Requiem for a Dragon",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a fort knight."
+    "examine": "Maybe one day they'll be a fort knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30908,
@@ -66972,7 +67098,8 @@
     "quest": "Requiem for a Dragon",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a fort knight."
+    "examine": "Maybe one day they'll be a fort knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 31146,
@@ -66986,7 +67113,8 @@
     "quest": "Ode of the Devourer",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a fort knight."
+    "examine": "Maybe one day they'll be a fort knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 31147,
@@ -67000,7 +67128,8 @@
     "quest": "Ode of the Devourer",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a fort knight."
+    "examine": "Maybe one day they'll be a fort knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30031,
@@ -67014,7 +67143,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a Fort Knight."
+    "examine": "Maybe one day they'll be a Fort Knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30032,
@@ -67028,7 +67158,8 @@
     "quest": "No",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a Fort Knight."
+    "examine": "Maybe one day they'll be a Fort Knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30111,
@@ -67042,7 +67173,8 @@
     "quest": "Dead and Buried",
     "gender": "Male",
     "options": [],
-    "examine": "Armed and ready."
+    "examine": "Armed and ready.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30113,
@@ -67056,7 +67188,8 @@
     "quest": "Dead and Buried",
     "gender": "Female",
     "options": [],
-    "examine": "Armed and ready."
+    "examine": "Armed and ready.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30039,
@@ -67070,7 +67203,8 @@
     "quest": "Unwelcome Guests",
     "gender": "Male",
     "options": [],
-    "examine": "A member of your guard, for now."
+    "examine": "A member of your guard, for now.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30040,
@@ -67084,7 +67218,8 @@
     "quest": "Unwelcome Guests",
     "gender": "Male",
     "options": [],
-    "examine": "Maybe one day they'll be a Fort Knight."
+    "examine": "Maybe one day they'll be a Fort Knight.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30639,
@@ -67098,7 +67233,8 @@
     "quest": "Battle of Forinthry",
     "gender": "Female",
     "options": [],
-    "examine": "Armed and ready."
+    "examine": "Armed and ready.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 30639,
@@ -67112,7 +67248,8 @@
     "quest": "Battle of Forinthry",
     "gender": "Male",
     "options": [],
-    "examine": "Armed and ready."
+    "examine": "Armed and ready.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 18036,
@@ -70674,13 +70811,14 @@
     "members": true,
     "race": "Mahjarrat",
     "location": "Fremennik Province",
-    "quest": "",
+    "quest": "The General's Shadow (miniquest)",
     "gender": "Male",
     "options": [
       "Talk to",
       "Examine"
     ],
-    "examine": "He looks really nasty. Smells bad, too."
+    "examine": "He looks really nasty. Smells bad, too.",
+    "leagueRegion": "Fremennik"
   },
   {
     "id": 14287,
@@ -70707,7 +70845,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "Leader of the Khazard Army. A Mahjarrat, too."
+    "examine": "Leader of the Khazard Army. A Mahjarrat, too.",
+    "leagueRegion": "Fremennik"
   },
   {
     "id": 18489,
@@ -70735,7 +70874,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Leader of the Khazard Army. A Mahjarrat, too."
+    "examine": "Leader of the Khazard Army. A Mahjarrat, too.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 20643,
@@ -70763,7 +70903,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Leader of the Khazard Army. A Mahjarrat, too."
+    "examine": "Leader of the Khazard Army. A Mahjarrat, too.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 20648,
@@ -70790,7 +70931,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "Leader of the Khazard Army. A Mahjarrat, too."
+    "examine": "Leader of the Khazard Army. A Mahjarrat, too.",
+    "leagueRegion": "Morytania,Wilderness"
   },
   {
     "id": 20732,
@@ -70817,7 +70959,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "Leader of the Khazard army. A Mahjarrat, too."
+    "examine": "Leader of the Khazard army. A Mahjarrat, too.",
+    "leagueRegion": "Morytania"
   },
   {
     "id": 23632,
@@ -70845,7 +70988,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "Leader of the Khazard army. A Mahjarrat, too."
+    "examine": "Leader of the Khazard army. A Mahjarrat, too.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 28753,
@@ -70872,7 +71016,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A fierce and terrible Mahjarrat general."
+    "examine": "A fierce and terrible Mahjarrat general.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 28757,
@@ -70900,7 +71045,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "A fierce and terrible Mahjarrat general."
+    "examine": "A fierce and terrible Mahjarrat general.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 29402,
@@ -70928,7 +71074,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "A fierce and terrible Mahjarrat general."
+    "examine": "A fierce and terrible Mahjarrat general.",
+    "leagueRegion": "Wilderness,Misthalin"
   },
   {
     "id": 29750,
@@ -70955,7 +71102,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A fierce and terrible Mahjarrat general."
+    "examine": "A fierce and terrible Mahjarrat general.",
+    "leagueRegion": "Wilderness,Misthalin"
   },
   {
     "id": 30628,
@@ -70982,7 +71130,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "A fierce and terrible Mahjarrat general."
+    "examine": "A fierce and terrible Mahjarrat general.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 14564,
@@ -71009,7 +71158,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "He looks really nasty. Smells bad, too."
+    "examine": "He looks really nasty. Smells bad, too.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 14565,
@@ -71036,7 +71186,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "He looks really nasty. Smells bad, too."
+    "examine": "He looks really nasty. Smells bad, too.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 17272,
@@ -71063,7 +71214,8 @@
     "options": [
       "Examine"
     ],
-    "examine": "He looks really nasty. Smells bad, too."
+    "examine": "He looks really nasty. Smells bad, too.",
+    "leagueRegion": "Desert"
   },
   {
     "id": 13578,
@@ -78644,7 +78796,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "I wish I could tell where he was looking."
+    "examine": "I wish I could tell where he was looking.",
+    "leagueRegion": "No"
   },
   {
     "id": 8977,
@@ -78682,7 +78835,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "He gives you a creepy stare despite his face being hidden."
+    "examine": "He gives you a creepy stare despite his face being hidden.",
+    "leagueRegion": "No"
   },
   {
     "id": 2946,
@@ -126756,7 +126910,7 @@
     "options": [
       "Examine"
     ],
-    "examine": "The throne looks to be harnessing some sort of energy.",
+    "examine": "The scourge of souls.",
     "leagueRegion": "Misthalin"
   },
   {
@@ -126817,7 +126971,7 @@
     "options": [
       "Examine"
     ],
-    "examine": "The throne looks to be harnessing some sort of energy.",
+    "examine": "The scourge of souls.",
     "leagueRegion": "Misthalin"
   },
   {
@@ -127066,7 +127220,7 @@
     "options": [
       "Examine"
     ],
-    "examine": "",
+    "examine": "The scourge of souls.",
     "leagueRegion": "Misthalin"
   },
   {
@@ -141936,11 +142090,11 @@
       "Ranger in wendlewick",
       "Ranger pickpocket"
     ],
-    "members": false,
-    "race": "",
+    "members": true,
+    "race": "Human",
     "location": "Wendlewick",
     "quest": "Heralds of Crimson",
-    "gender": "",
+    "gender": "Male",
     "options": [
       "Examine"
     ],
@@ -141956,11 +142110,11 @@
       "Ranger in wendlewick",
       "Ranger pickpocket"
     ],
-    "members": false,
-    "race": "",
+    "members": true,
+    "race": "Human",
     "location": "Wendlewick",
     "quest": "Heralds of Crimson",
-    "gender": "",
+    "gender": "Female",
     "options": [
       "Examine"
     ],
@@ -151290,7 +151444,7 @@
     "name": "Sanguine crawler",
     "aliases": [],
     "members": true,
-    "race": "",
+    "race": "Tree",
     "location": "Wendlewick lighthouse",
     "quest": "Heralds of Crimson",
     "gender": "",
@@ -154774,7 +154928,8 @@
       "Trade",
       "Examine"
     ],
-    "examine": "He changes the shape of wood."
+    "examine": "He changes the shape of wood.",
+    "leagueRegion": "Misthalin"
   },
   {
     "id": 12239,
@@ -154793,7 +154948,8 @@
       "Talk to",
       "Examine"
     ],
-    "examine": "He changes the shape of wood."
+    "examine": "He changes the shape of wood.",
+    "leagueRegion": "Kandarin"
   },
   {
     "id": 20309,
@@ -188151,8 +188307,8 @@
     "id": 32884,
     "name": "Vampyre",
     "aliases": [],
-    "members": false,
-    "race": "",
+    "members": true,
+    "race": "Vampyre",
     "location": "Raz's hut",
     "quest": "Heralds of Crimson",
     "gender": "",
@@ -190529,7 +190685,7 @@
     "race": "Human",
     "location": "Wendlewick",
     "quest": "Heralds of Crimson",
-    "gender": "",
+    "gender": "Male",
     "options": [
       "Examine"
     ],
@@ -190537,14 +190693,14 @@
     "leagueRegion": "Havenhythe"
   },
   {
-    "id": 32878,
+    "id": 32879,
     "name": "Villager",
     "aliases": [],
     "members": false,
     "race": "Human",
     "location": "Wendlewick",
     "quest": "Heralds of Crimson",
-    "gender": "",
+    "gender": "Male",
     "options": [
       "Examine"
     ],

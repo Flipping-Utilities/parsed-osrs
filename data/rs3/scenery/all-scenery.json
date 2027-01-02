@@ -5329,7 +5329,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Pray",
       "Remove"
@@ -9645,7 +9645,10 @@
     "members": true,
     "quest": "No",
     "location": "Araxyte Hive",
-    "options": [],
+    "options": [
+      "Search",
+      "Leave"
+    ],
     "examine": "Smells like rewards."
   },
   {
@@ -16858,8 +16861,9 @@
     "examine": "I can store my items here."
   },
   {
-    "id": 125115,
+    "id": 125239,
     "ids": [
+      125239,
       125115
     ],
     "name": "Bank chest",
@@ -16876,8 +16880,9 @@
     "examine": "Provides easy access to your bank."
   },
   {
-    "id": 134035,
+    "id": 125720,
     "ids": [
+      125720,
       134035
     ],
     "name": "Bank chest",
@@ -16894,8 +16899,9 @@
     "examine": "Provides easy access to your bank."
   },
   {
-    "id": 124914,
+    "id": 124905,
     "ids": [
+      124905,
       124914
     ],
     "name": "Bank chest",
@@ -67548,7 +67554,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Craft",
       "Remove"
@@ -301152,7 +301158,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Examine"
     ],
@@ -301430,7 +301436,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Workshop of a player-owned house",
+    "location": "Workshop",
     "options": [
       "Examine"
     ],
@@ -301448,7 +301454,7 @@
     ],
     "members": true,
     "quest": "No",
-    "location": "Workshop of a player-owned house",
+    "location": "Workshop",
     "options": [
       "Examine"
     ],
@@ -318677,7 +318683,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Search",
       "Upgrade",
@@ -318695,7 +318701,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Search",
       "Upgrade",
@@ -318713,7 +318719,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Search",
       "Upgrade",
@@ -318731,7 +318737,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Search",
       "Upgrade",
@@ -318749,7 +318755,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Search",
       "Remove",
@@ -344974,7 +344980,7 @@
     "aliases": [],
     "members": true,
     "quest": "Love Story",
-    "location": "Wise Old Man's Player Owned House",
+    "location": "Wise Old Man's house",
     "options": [
       "Work-at",
       "Remove",

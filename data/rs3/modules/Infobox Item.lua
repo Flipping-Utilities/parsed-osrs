@@ -1508,7 +1508,7 @@ function make_chisel_links(id, name)
 		local id1 = tonumber(ids[1])
 		if id1 then
 			if #ids == 1 then
-				link1 = string.format('%s?q=%s-%s&h=%s', link1, id1 - 15, id1 + 15, id1)
+				link1 = string.format('%s?q=%s-%s&h=%s', link1, math.max(id1 - 15, 0), id1 + 15, id1)
 				link2 = link2 .. id1
 			else
 				for i, j in ipairs(ids) do

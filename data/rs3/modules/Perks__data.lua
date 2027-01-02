@@ -1,7 +1,7 @@
 -- <pre>
 return {
 	['profane'] = {
-		name = 'Profane',
+		name = 'Profane (perk)',
 		weapon = false,
 		armour = true,
 		tool = false,
